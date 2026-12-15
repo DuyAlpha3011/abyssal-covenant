@@ -7,7 +7,19 @@
     {
       "type": "patchouli:spotlight",
       "item": "abyssal:blood_seal_wax",
-      "text": "$(#ddaa33)Vaelith:$() sereth-nai$(br)$(#ddaa33)Vật Chứa:$() Rosa (Cô gái làm bánh)$(br)$(#ddaa33)Đền Thờ:$() Làng Đầu Tiên$(br)$(#ddaa33)Ba Trụ Đêm:$() Amon, Gremory, Buer$(br2)Thần của lời thề, mùa gặt và sợi dây gắn bó giữa người với người."
+      "title": "Thần Giao Ước & Huyết Thệ (sereth-nai)",
+      "text": "$(#ddaa33)Vật Chứa:$() Rosa (Cô gái làm bánh)$(br)$(#ddaa33)Đền Thờ:$() Làng Đầu Tiên$(br)$(#ddaa33)Lời nhận lễ:$() $(o)\"Sáp đỏ. Mọi lời hứa đều cần dấu niêm. Ta ghi nhận.\"$()$(br2)Nữ thần của nhân duyên, mùa gặt và mọi lời thề đóng dấu sáp đỏ trong thung lũng."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Ba Thủ Lĩnh & Thung Lũng Oakhaven",
+      "text": "$(#cc6666)Ba thủ lĩnh thuộc pha Thượng Huyền:$() Amon (đầu pha), Gremory (đỉnh pha), và Buer (cuối pha).$(br2)Kinh sách ca ngợi Sereth từng che chở trăm hộ dân Oakhaven — nhưng ở đền lại rỉ tai chuyện một cuốn sổ cái mật ghi rõ trăm hộ dân đó đã được chôn dưới nền móng mới."
+    },
+    {
+      "type": "patchouli:text",
+      "advancement": "abyssal:lexicon_unlocked",
+      "title": "Bản Chất Thật: Chủ Nợ Huyết Thệ",
+      "text": "Sereth cố tình không nói với Rosa nửa lời để giữ cô hoàn toàn ngây thơ làm mỏ neo tình cảm: $(o)\"Người thương của ngươi đang đeo nhẫn của ta. Ngồi vào ghế thứ tám, và nó sống trọn đời trong bếp lửa ấy.\"$()$(br2)Khi Rosa chết thật, dấu sáp trên bệ đền nứt đôi và các cặp vợ chồng trong làng ly hôn."
     }
   ]
 }

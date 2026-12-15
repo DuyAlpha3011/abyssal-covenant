@@ -87,3 +87,31 @@
   - `node tools/lint/lint.mjs`: **PASS** (`205` JSON/mcmeta, `11` JS, `11` SNBT, **`0` warnings, `0` errors**).
   - `node --check` on `08_false_vault.js`, `07_commands.js`, `abyssal_registry.js`: `0` errors; `16/16` modified/new text files UTF-8 without BOM (`BOM_FAILS=0`).
   - `dist/abyssal-covenant-0.2.0.mrpack` rebuilt (`4,940,974` B); port `25565` fresh-world boot smoke test **PASSED** (`Done` in 68s, KubeJS Startup `1/1` 32 sounds `0` err/`0` warn, Server `9/9` incl. `08_false_vault.js` `0` err/`0` warn).
+
+---
+
+## 9. Brutal Anti-Slop Overhaul & Critical ~100-NPC Stack Fix (`#84`–`#101`)
+### What Was Honestly Broken / Sloppy Before
+1. **NPCs & Dungeon Stacking (`@scripter`):** Zero code actually spawned the 7 Vessels, Cha Sở Hollis, or 7 Crypt Sleepers; `onNightfall` Lucia hunter & `spawnHollowHeartInfected` lacked singleton/one-time guards; modded crypt/dungeon villagers (`minecraft:villager`, `mca:*`, `easy_npc:*`) had no crowd-stack safety cap (allowing ~100 stacked NPCs in cramped crypts); Oda's 300 HP ship-deck duel (§6.2) and `onVesselDawnRespawn` entity respawn were unimplemented.
+2. **Bare-Box / Open-Air Structures (`@scripter`):** `ensureSitesInitialized` dumped floating Crypt blocks on bare grass and buried Core blocks in solid stone with zero chamber walls/roof/alcoves/landmarks; `08_false_vault.js` was a flat `11×6×11` box.
+3. **Flat Cubes & Identical Bottles (`@artist`):** 15+ story block models (`eighth_axle`, `ledger_table`, `machine_core`, `memory_vial_chest`, `relic_chest`, 6 intact + 6 broken god seals, `seal_door`) were lazy flat `cube_all`/`cube_bottom_top`/`orientable` cubes; 6 seals were identical recolored diamonds; `memory_vial`/`sculk_antidote`/`lantern_oil_mute` shared one blocky bottle silhouette; `tomb_eight_coffins.png` had a `"TOMBOF"` typography bug.
+4. **Quest Spoiler Leaks, Raw Code IDs & 1-Page Codex Stubs (`@quests`):** `08_goetia_bosses.snbt` spoiled Act II/III Spirit/Sculk lore at minute 1, contained raw backtick entity IDs (`` `mowziesmobs:umvuthi` ``) with 1-line stubs and XP-only rewards; 16 of 35 Patchouli entries were 1-page stubs and 4 entries still held `§18` placeholder markers.
+
+### What Is Independently Verified Fixed Now
+- **100-NPC Stack Elimination & Singleton Easy NPC Manager (`@scripter` `#96` + `#99`):**
+  - Strict Singleton Easy NPC Manager spawns **exact 1** `easy_npc:humanoid_slim` (Slim 3px custom vessel skin) for all 7 Vessels at their own distinct posts, `easy_npc:humanoid` for Cha Sở Hollis, and 7 distinct sleepers in 7 recessed West-wall Crypt alcoves.
+  - Caught & verified `#98` -> `#99` hardening: all `ent.persistentData` tags run **after** `ent.mergeNbt` AND `ent.spawn()`, world-wide `UUID.fromString` check in `abyssal_npc_uuids` prevents wandering duplicates, and `runNpcDeduplicationSweep` (load, login, every `100` ticks, `/abyssal cleanup_npcs`) deduplicates singletons + culls non-singleton dungeon villager stacks (`>6` in any `3×3×3` pit -> trims to `3`).
+  - Implemented Oda's 300 HP duel, dawn Vessel respawns & cleanup (`Yara`/`lucia_hunter`), and re-synced all 7 `design/lore-data/*.json` files.
+- **4 Voxel Blueprint-Faithful Gothic Structures (`@scripter` `#96`):**
+  - Built enclosed `19×8×15` Gothic Starting Crypt (ribbed vaults, central dais + 7 moon-phase coffins semicircle, 7 iron-barred sleeper alcoves, `tally_wall`, twin chests, `seal_door` + 6 glowing God Seals + anti-bypass push-back + Malyth antechamber), `19×11×19` copper-clockwork Core Sanctum (`y=-48`), Village Square + 36-block-deep 7-layer Well + Oda's 13-long Dark-Oak Ship & Pier + Ines Cabin, and `13×7×21` vaulted colonnade 7:3 False Treasure Room. Added `/abyssal tp_site <crypt|core|village|dock|ines_hut>` and `/abyssal cleanup_npcs`.
+- **Sculpted 3D Models & Visual Polish (`@artist` `#94`):**
+  - Automated audit confirmed **`FLAT_NON_WALL_MODELS=0`** across all 21 non-wall story blocks (4-element sarcophagi, 6 unique hand-drawn heraldic god seals in 3D relief, 5-element angled `heart_lever`, 4-element slanted-book `ledger_table`, 9-element hollow `eighth_axle`, 8-element suspended-crystal `machine_core`, 3-element sculpted chests).
+  - Visually verified updated `contact.png` & `contact_canon_v3.png`: distinct silhouettes for `memory_vial`/`sculk_antidote`/`lantern_oil_mute`, circular crimson `blood_seal_wax`, directional-shaded Slim-3px Ael Vessel skins (unified moon-silver hair & pale grey eyes), subtle 16-tooth gear moon, and fixed `"TOMB OF EIGHT PHASES"`.
+- **Quests & Patchouli Overhaul (`@quests` `#97`):**
+  - Automated audit confirmed **`PATCHOULI_STUBS=0`** (all 35 entries now 2–3 rich pages = 87 pages total, `0` placeholders, all 7 god entries have advancement-gated Architect reveal Page 3) and **`FTB_BACKTICKS=0`** (118 quests across 9 chapters, `0` raw code IDs, `0` Act I–II spoiler leaks, `0` XP-only boss quests, `0` coordinate overlaps).
+- **Final Verification Gate (`@packdev` `#101` + `@editor`):**
+  - `node tools/lint/lint.mjs`: **PASS** (`205` JSON/mcmeta, `11` JS, `11` SNBT, **`0` warnings, `0` errors**).
+  - `tools/art/.venv/Scripts/python.exe tools/art/verify_assets.py`: **PASS** (`23/23` items, `22/22` blocks / `45` PNGs + all 21 3D models, `32/32` mono OGG sounds, `7/7` Slim 3px Vessel skins).
+  - `node tools/shader/validate-shaders.mjs`: **PASS** (`84` glslang checks, `45` lang keys, `0` errors).
+  - Governance & Hygiene: **ZERO** edits to `docs/lore/**` or `design/**`; **95/95** modified/new text files UTF-8 without BOM (`BOM_FAILS=0`); `JS_ERRORS=0`, `PS_ERRORS=0`.
+  - Rebuilt `dist/abyssal-covenant-0.2.0.mrpack` (`4,967,627` B); fresh-world port `25565` server boot **PASSED** (`Done (21.211s)!`, KubeJS `1/1` startup + `9/9` server `0` err/`0` warn, FTB Quests `9` chapters / `118` quests `0` err, Patchouli `0` err, live post-boot `abyssal cleanup_npcs` `0` exceptions & `0` stacked NPCs).

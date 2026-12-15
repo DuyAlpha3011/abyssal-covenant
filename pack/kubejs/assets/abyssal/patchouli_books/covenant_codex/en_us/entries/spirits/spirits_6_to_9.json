@@ -8,8 +8,13 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "title": "Bốn Tinh Linh Cuối Cùng",
-      "text": "6. $(#aa55ff)Lhen$() (Đêm 6): Thì thầm hiện đủ nghĩa; boss nói chuyện trước khi đánh.$(br)7. $(#aa55ff)Vosk$() (Đêm 7): Quái nhút nhát (cowardly) không tấn công; Paimon nhận ra ngươi.$(br)8. $(#aa55ff)Imre$() (Đêm 8): Luôn thấy 7 sợi chỉ và hướng từng cô.$(br)9. $(#cc0000)Zhaal$() (Đêm Trụ 9): Phá được Lõi Cỗ Máy; sau khi cắt hết dây, giữ ngươi khỏi chết thật."
+      "title": "Đêm 6 & 7: Lhen · Vosk",
+      "text": "6. $(#aa55ff)Lhen, Kẻ Nói Thay$() (Đêm 6): $(o)\"Để ta dịch cho. Chúng nó không gào đâu, chúng nó đang van.\"$() → Thì thầm hiện đủ nghĩa; 21 boss nói chuyện trước khi đánh.$(br2)7. $(#aa55ff)Vosk, Người Nhà$() (Đêm 7): $(o)\"Bảy mươi hai cái tên. Giờ có thêm tên ngươi.\"$() → Quái nhút nhát không tấn công; Paimon nhận ra ngươi."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Đêm 8 & Đêm Trụ Cuối 9: Imre · Zhaal",
+      "text": "8. $(#aa55ff)Imre, Sợi Chỉ$() (Đêm 8): $(o)\"Ngươi muốn thấy chúng không? Bảy sợi. Lúc nào cũng có.\"$() → Luôn thấy 7 sợi chỉ và hướng từng Vật Chứa còn sống.$(br2)9. $(#cc0000)Zhaal, Kẻ Đóng Tháng$() (Đêm Trụ 9): $(o)\"Chín đêm đủ rồi. Đi tắt cái mặt trăng giả ấy đi.\"$() → Đủ sức phá lõi; giữ ngươi khỏi chết thật sau khi cắt hết 7 dây."
     }
   ]
 }

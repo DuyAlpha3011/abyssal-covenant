@@ -1,24 +1,19 @@
 #!/usr/bin/env python3
 """
-Generate all Phase B CONTRACT v2.0.0 ("Tám Pha Trăng") visual assets, block models,
+Generate all Phase B CONTRACT v2.0.0 ("Tám Pha Trăng") visual assets, sculpted 3D block models,
 and blockstates for Abyssal Covenant (@artist).
 
-Implements every visual requirement in design/CONTRACT.md v2.0.0 and docs/lore/HOI_LORE.md Q-10:
-  1. 7 Vessel skins (64x64 RGBA, SLIM 3px arms, unified Ael moon-silver hair & pale grey eyes + god marks):
-     pack/kubejs/assets/abyssal/textures/entity/vessels/{elin,lucia,oda,wren,ines,yara,rosa}.png
-  2. Subtle gear-tooth false moon (128x64 RGBA) replacing minecraft:environment/moon_phases.png
-     + mirrored at abyssal:environment/moon_phases_gear.png, plus True Whole Moon (64x64 RGBA) at
-     abyssal:environment/true_moon.png.
-  3. 9 new CONTRACT v2 §12.3 16x16 item textures + hollow-circle bronze tag synced to vessel_zero_tag.png
-     (and kept at hollow_circle_tag.png).
-  4. All 22 CONTRACT v2 §12.4 custom block textures (16x16 RGBA), sculpted block models,
-     item models, and blockstates matching @scripter's exact properties:
-       - coffin_{full,waning_gibbous,third_quarter,waning_crescent,waxing_crescent,first_quarter,waxing_gibbous,new}
-       - tally_wall (count=7..15)
-       - seal_door
-       - seal_{aureth,thalor,veyra,nyxar,kaelen,sereth} (broken=false/true)
-       - heart_lever, ledger_table, eighth_axle, machine_core, memory_vial_chest, relic_chest
-  5. 3 high-res 200x200 CANON v3 codex plates under textures/gui/canon_v3/.
+Anti-Slop Craft Pass:
+  - Hand-crafted directional pixel shading on all 7 Slim-3px Ael Vessel skins (zero random noise static,
+    clean draped hoods/folds/pleats/belts/laces, crystal-clear unified Ael lunar-silver hair & pale grey eyes).
+  - Distinct hand-drawn 16x16 heraldic pixel emblems for all 6 God Seals (intact + shattered states)
+    plus chiseled stone relief shading on all 8 Moon-Phase Coffin lids & 9 Tally Wall variants.
+  - Real multi-element sculpted 3D Minecraft JSON block models for coffins, god seals, seal_door,
+    heart_lever, ledger_table (3D podium + raised open book), eighth_axle (recessed brass gear socket),
+    machine_core (containment cage + interlocking brass rings + suspended core), memory_vial_chest
+    (sculpted reliquary chest + overhang lid + 3D clasp), and relic_chest.
+  - Polished silhouettes & directional rim highlights on all 9 new v2 items + vessel_zero_tag.
+  - Subtle 16-micro-tooth gear moon (CONTRACT §14) + toothless True Whole Moon.
 """
 
 import json
@@ -85,146 +80,171 @@ def blend(c1: tuple[int, int, int, int], c2: tuple[int, int, int, int], t: float
     )
 
 
+def render_16_grid(rows: list[str], pal: dict[str, tuple[int, int, int, int]]) -> Image.Image:
+    assert len(rows) == 16, f"Expected 16 rows, got {len(rows)}"
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px = img.load()
+    for y, row in enumerate(rows):
+        assert len(row) == 16, f"Row {y} len={len(row)} != 16: {row}"
+        for x, ch in enumerate(row):
+            px[x, y] = pal[ch]
+    return img
+
+
 # ---------------------------------------------------------------------------
 # 1. SEVEN VESSEL SKINS (64x64 RGBA, SLIM 3px ARMS — CONTRACT §6.1 & Q-10)
 # ---------------------------------------------------------------------------
-# ALL 7 share Ael's exact moon-silver grey hair, pale grey eyes, and face!
-# Differentiated ONLY by each god's mark and role outfit per HOI_LORE Q-10.
+# Intentional pixel-art directional shading (NO random noise static!):
+# - All 7 share Ael's exact face, moon-silver grey hair, and pale grey eyes.
+# - Vertical drapery folds, collar shadows, waist belts, hem trim, boot laces.
 
-AEL_SKIN = rgba("#e4d8cc")
-AEL_SKIN_SH = rgba("#c9b9aa")
-AEL_SKIN_HI = rgba("#efe6dc")
-AEL_BLUSH = rgba("#d9b5b0")
-AEL_LIP = rgba("#b98a86")
+AEL_SKIN = rgba("#e6dad0")
+AEL_SKIN_SH = rgba("#cab8aa")
+AEL_SKIN_HI = rgba("#f2eae2")
+AEL_BLUSH = rgba("#dcaeb0")
+AEL_LIP = rgba("#b88684")
 
-# Sun-tanned Ael skin for Oda (Q-10: "da rám nắng", identical facial structure)
-ODA_SKIN = rgba("#c9a384")
-ODA_SKIN_SH = rgba("#ad8566")
-ODA_SKIN_HI = rgba("#dab89a")
-ODA_BLUSH = rgba("#bd8e7a")
-ODA_LIP = rgba("#9e6e64")
+ODA_SKIN = rgba("#cba486")
+ODA_SKIN_SH = rgba("#ac8364")
+ODA_SKIN_HI = rgba("#dcbba0")
+ODA_BLUSH = rgba("#be8c78")
+ODA_LIP = rgba("#9c6c62")
 
-# Unified Ael moon-silver hair ("tóc bạc ánh xám màu trăng") & pale grey eyes ("mắt xám nhạt")
-AEL_HAIR_DARK = rgba("#7b8594")
-AEL_HAIR_MID = rgba("#a8b2c0")
-AEL_HAIR_HI = rgba("#d8e0ea")
-AEL_EYE = rgba("#909ca8")
+AEL_HAIR_DEEP = rgba("#636d7c")
+AEL_HAIR_DARK = rgba("#7e8998")
+AEL_HAIR_MID = rgba("#abb5c4")
+AEL_HAIR_HI = rgba("#dde4ee")
+AEL_EYE = rgba("#8d9aa8")
 
 
-def fill_rect(px, x: int, y: int, w: int, h: int, col: tuple[int, int, int, int], noise_seed: int = 0, jitter: int = 0):
-    rng = np.random.default_rng(noise_seed) if jitter > 0 else None
+def fill_rect(px, x: int, y: int, w: int, h: int, col: tuple[int, int, int, int]):
     for yy in range(y, y + h):
         for xx in range(x, x + w):
-            if jitter > 0 and col[3] > 0:
-                dj = int(rng.integers(-jitter, jitter + 1))
-                px[xx, yy] = (
-                    max(0, min(255, col[0] + dj)),
-                    max(0, min(255, col[1] + dj)),
-                    max(0, min(255, col[2] + dj)),
-                    col[3],
-                )
-            else:
-                px[xx, yy] = col
+            px[xx, yy] = col
 
 
-def paint_box(px, ox: int, oy: int, w: int, h: int, d: int, base_col: tuple[int, int, int, int], seed: int = 1):
-    """Fill all 6 faces of a Minecraft UV box (works for both 4px boxes and 3px Slim arm boxes!)."""
-    top = shade(base_col, 1.07)
-    bot = shade(base_col, 0.78)
-    front = base_col
-    side = shade(base_col, 0.90)
-    back = shade(base_col, 0.85)
-    fill_rect(px, ox + d, oy, w, d, top, seed + 1, 4)               # Top
-    fill_rect(px, ox + d + w, oy, w, d, bot, seed + 2, 4)          # Bottom
-    fill_rect(px, ox, oy + d, d, h, side, seed + 3, 4)             # Right
-    fill_rect(px, ox + d, oy + d, w, h, front, seed + 4, 4)        # Front
-    fill_rect(px, ox + d + w, oy + d, d, h, side, seed + 5, 4)     # Left
-    fill_rect(px, ox + d + w + d, oy + d, w, h, back, seed + 6, 4) # Back
+def paint_shaded_box(px, ox: int, oy: int, w: int, h: int, d: int, base_col: tuple[int, int, int, int], folds: bool = True):
+    """Fill a Minecraft UV box with clean directional top-down shading & vertical fabric folds (zero random noise)."""
+    top = shade(base_col, 1.10)
+    bot = shade(base_col, 0.72)
+    fill_rect(px, ox + d, oy, w, d, top)           # Top
+    fill_rect(px, ox + d + w, oy, w, d, bot)       # Bottom
+
+    # Paint 4 vertical faces: Right, Front, Left, Back
+    faces = [
+        (ox, oy + d, d, h, 0.88),
+        (ox + d, oy + d, w, h, 1.00),
+        (ox + d + w, oy + d, d, h, 0.92),
+        (ox + d + w + d, oy + d, w, h, 0.84),
+    ]
+    for fx, fy, fw, fh, face_mul in faces:
+        for dy in range(fh):
+            # Subtle top-to-bottom ambient occlusion gradient
+            v_mul = face_mul * (1.06 - 0.16 * (dy / max(1, fh - 1)))
+            for dx in range(fw):
+                e_mul = 0.90 if (dx == 0 or dx == fw - 1) else 1.0
+                if folds and fw >= 4 and (dx in (1, fw - 2)) and dy >= 2:
+                    e_mul *= 1.05
+                px[fx + dx, fy + dy] = shade(base_col, v_mul * e_mul)
 
 
 def paint_ael_base_head(
     px,
+    hair_deep: tuple[int, int, int, int] = AEL_HAIR_DEEP,
     hair_dark: tuple[int, int, int, int] = AEL_HAIR_DARK,
     hair_mid: tuple[int, int, int, int] = AEL_HAIR_MID,
     hair_hi: tuple[int, int, int, int] = AEL_HAIR_HI,
     eye_col: tuple[int, int, int, int] = AEL_EYE,
-    eye_white: tuple[int, int, int, int] = (240, 242, 244, 255),
+    eye_white: tuple[int, int, int, int] = (242, 244, 247, 255),
     skin: tuple[int, int, int, int] = AEL_SKIN,
     skin_sh: tuple[int, int, int, int] = AEL_SKIN_SH,
     skin_hi: tuple[int, int, int, int] = AEL_SKIN_HI,
     blush: tuple[int, int, int, int] = AEL_BLUSH,
     lip: tuple[int, int, int, int] = AEL_LIP,
     undereye: tuple[int, int, int, int] | None = None,
-    seed: int = 10,
 ):
-    """Paint Ael's unified lunar-silver hair, pale grey eyes, and facial structure onto Head base."""
-    paint_box(px, 0, 0, 8, 8, 8, hair_mid, seed=seed)
-    fill_rect(px, 16, 0, 8, 8, skin_sh)  # Chin/neck underside
+    """Paint Ael's hand-shaded unified face, silky moon-silver hair strands, and pale lunar-grey eyes."""
+    paint_shaded_box(px, 0, 0, 8, 8, 8, hair_mid, folds=False)
+    fill_rect(px, 16, 0, 8, 8, skin_sh)  # Chin underside
 
-    # Subtle silver-grey hair strands on top & back
-    for x in range(8, 16):
-        if x % 3 == 0:
-            px[x, 2] = hair_hi
-            px[x, 5] = hair_dark
+    # Clean directional hair strands on crown (top: 8..15, 0..7)
+    for y in range(0, 8):
+        for x in range(8, 16):
+            if x in (11, 12):
+                px[x, y] = hair_dark  # center part
+            elif y in (2, 3) and x in (9, 10, 13, 14):
+                px[x, y] = hair_hi    # crown lunar sheen
+            elif y in (0, 7):
+                px[x, y] = hair_dark
+
+    # Silky vertical hair flow on back (24..31, 8..15) and sides (0..7 & 16..23, 8..15)
     for y in range(8, 16):
         for x in range(24, 32):
-            if (x + y) % 4 == 0:
-                px[x, y] = hair_dark
-            elif (x * 3 + y) % 5 == 0:
+            if x in (25, 28, 30) and y in (10, 11):
                 px[x, y] = hair_hi
-    for side_x in (0, 16):
+            elif x in (24, 27, 31) or y == 15:
+                px[x, y] = hair_dark
+            else:
+                px[x, y] = hair_mid
+    for sx in (0, 16):
         for y in range(8, 16):
-            for x in range(side_x, side_x + 8):
-                if (x + y) % 3 == 0:
+            for x in range(sx, sx + 8):
+                if y in (10, 11) and (x - sx) in (2, 5):
+                    px[x, y] = hair_hi
+                elif (x - sx) in (0, 3, 7) or y == 15:
                     px[x, y] = hair_dark
+                else:
+                    px[x, y] = hair_mid
+        # Soft cheek edge framing
         px[7, 12] = skin_sh
         px[7, 13] = skin_sh
         px[16, 12] = skin_sh
         px[16, 13] = skin_sh
 
-    # Front Face (x: 8..15, y: 8..15)
-    fill_rect(px, 8, 8, 8, 8, skin, seed + 20, 2)
+    # Front Face (8..15, 8..15) — clean smooth porcelain shading
+    fill_rect(px, 8, 8, 8, 8, skin)
     for y in range(10, 16):
         px[8, y] = skin_sh
         px[15, y] = skin_sh
-    px[8, 15] = shade(skin_sh, 0.92)
-    px[15, 15] = shade(skin_sh, 0.92)
+    px[8, 15] = shade(skin_sh, 0.90)
+    px[15, 15] = shade(skin_sh, 0.90)
     px[11, 10] = skin_hi
     px[12, 10] = skin_hi
+    px[11, 11] = skin_hi
+    px[12, 11] = skin_hi
 
-    # Unified Ael bangs on base layer (y=8..9)
-    fill_rect(px, 8, 8, 8, 2, hair_mid, seed + 21, 3)
+    # Clean arched bangs (y=8..9)
+    for x in range(8, 16):
+        px[x, 8] = hair_dark if x in (8, 11, 15) else hair_mid
+        px[x, 9] = hair_hi if x in (10, 13) else hair_mid
+    px[11, 9] = skin  # soft forehead parting
     px[8, 10] = hair_dark
     px[15, 10] = hair_dark
-    px[10, 9] = hair_hi
-    px[13, 9] = hair_hi
-    px[11, 9] = skin
 
-    # Soft silver-grey brows (y=10)
-    brow = shade(hair_dark, 0.88)
-    px[9, 10] = brow
-    px[10, 10] = brow
-    px[13, 10] = brow
-    px[14, 10] = brow
+    # Delicate brows
+    px[9, 10] = hair_deep
+    px[10, 10] = hair_dark
+    px[13, 10] = hair_dark
+    px[14, 10] = hair_deep
 
-    # Pale grey Ael eyes (y=11..12)
-    lash = shade(hair_dark, 0.62)
-    eye_hi = blend(eye_col, (255, 255, 255, 255), 0.42)
+    # Expressive luminous pale-grey Ael eyes (y=11..12)
+    eye_hi = blend(eye_col, (255, 255, 255, 255), 0.45)
+    eye_deep = shade(eye_col, 0.72)
+    px[8, 11] = hair_deep
+    px[15, 11] = hair_deep
     px[9, 11] = eye_white
-    px[10, 11] = eye_col
-    px[9, 12] = blend(eye_white, skin, 0.22)
+    px[10, 11] = eye_deep
+    px[9, 12] = blend(eye_white, skin, 0.20)
     px[10, 12] = eye_hi
-    px[13, 11] = eye_col
+    px[13, 11] = eye_deep
     px[14, 11] = eye_white
     px[13, 12] = eye_hi
-    px[14, 12] = blend(eye_white, skin, 0.22)
-    px[8, 11] = lash
-    px[15, 11] = lash
+    px[14, 12] = blend(eye_white, skin, 0.20)
 
     if undereye is not None:
         px[9, 13] = undereye
-        px[10, 13] = undereye
-        px[13, 13] = undereye
+        px[10, 13] = blend(undereye, skin, 0.35)
+        px[13, 13] = blend(undereye, skin, 0.35)
         px[14, 13] = undereye
     else:
         px[9, 13] = blush
@@ -234,6 +254,8 @@ def paint_ael_base_head(
     px[11, 13] = skin_sh
     px[11, 14] = lip
     px[12, 14] = lip
+    px[10, 15] = skin_sh
+    px[13, 15] = skin_sh
 
 
 def paint_limbs_slim(
@@ -243,310 +265,335 @@ def paint_limbs_slim(
     skin_hand: tuple[int, int, int, int],
     skirt_col: tuple[int, int, int, int],
     boot_col: tuple[int, int, int, int],
-    seed: int = 30,
     barefoot: bool = False,
     left_arm_metal: tuple[int, int, int, int] | None = None,
 ):
-    """Paint SLIM 3px arms (Right 40,16 w=3 h=12 d=4; Left 32,48 w=3 h=12 d=4) & standard 4px legs."""
-    # Right Arm (Slim 3x12x4) -> spans x=40..53 (14px wide), cols 54..55 stay transparent!
-    paint_box(px, 40, 16, 3, 12, 4, sleeve_col, seed=seed)
+    """Paint SLIM 3px arms (cols 54..55 & 46..47 transparent) & cleanly pleated/laced legs."""
+    # Right Arm (Slim 3x12x4)
+    paint_shaded_box(px, 40, 16, 3, 12, 4, sleeve_col, folds=False)
     for x in range(40, 54):
+        px[x, 27] = shade(sleeve_col, 0.72)  # sleeve fold shadow above cuff
         px[x, 28] = cuff_col
         for y in range(29, 32):
-            px[x, y] = skin_hand
-    fill_rect(px, 47, 16, 3, 4, shade(skin_hand, 0.90))
+            px[x, y] = shade(skin_hand, 1.0 - 0.06 * (y - 29))
+    fill_rect(px, 47, 16, 3, 4, shade(skin_hand, 0.88))
 
-    # Left Arm (Slim 3x12x4) -> spans x=32..45 (14px wide), cols 46..47 stay transparent!
+    # Left Arm (Slim 3x12x4)
     arm_l_col = left_arm_metal if left_arm_metal else sleeve_col
-    paint_box(px, 32, 48, 3, 12, 4, arm_l_col, seed=seed + 7)
+    paint_shaded_box(px, 32, 48, 3, 12, 4, arm_l_col, folds=False)
     if left_arm_metal:
+        # Articulated clockwork brass forearm with elbow hinge & wrist piston ring (Wren)
         for x in range(32, 46):
-            px[x, 56] = shade(left_arm_metal, 0.65)
-            px[x, 60] = shade(left_arm_metal, 1.25)
-            px[x, 62] = shade(left_arm_metal, 0.72)
+            px[x, 55] = shade(left_arm_metal, 0.55)
+            px[x, 56] = shade(left_arm_metal, 1.28)
+            px[x, 57] = shade(left_arm_metal, 0.68)
+            px[x, 60] = shade(left_arm_metal, 0.52)
+            px[x, 61] = shade(left_arm_metal, 1.22)
+            px[x, 63] = shade(left_arm_metal, 0.70)
+        # Vertical brass piston seam on front (x=37)
+        for y in range(52, 63):
+            if y not in (55, 56, 60):
+                px[37, y] = shade(left_arm_metal, 1.18)
     else:
         for x in range(32, 46):
+            px[x, 59] = shade(sleeve_col, 0.72)
             px[x, 60] = cuff_col
             for y in range(61, 64):
-                px[x, y] = skin_hand
-        fill_rect(px, 39, 48, 3, 4, shade(skin_hand, 0.90))
+                px[x, y] = shade(skin_hand, 1.0 - 0.06 * (y - 61))
+        fill_rect(px, 39, 48, 3, 4, shade(skin_hand, 0.88))
 
-    # Right Leg (0,16) and Left Leg (16,48) — 4x12x4
-    for (ox, oy, s) in [(0, 16, seed + 14), (16, 48, seed + 21)]:
-        paint_box(px, ox, oy, 4, 12, 4, skirt_col, seed=s)
+    # Legs with subtle skirt pleat & boot lace detailing
+    for (ox, oy) in [(0, 16), (16, 48)]:
+        paint_shaded_box(px, ox, oy, 4, 12, 4, skirt_col, folds=True)
+        # Subtle skirt hem band before boots
+        for x in range(ox, ox + 16):
+            px[x, oy + 10] = shade(skirt_col, 0.78)
         if barefoot:
             for x in range(ox, ox + 16):
+                px[x, oy + 11] = shade(skirt_col, 1.08)
                 for y in range(oy + 12, oy + 16):
-                    px[x, y] = skin_hand if y >= oy + 14 else shade(skin_hand, 0.88)
-            fill_rect(px, ox + 8, oy, 4, 4, shade(skin_hand, 0.88))
+                    px[x, y] = shade(skin_hand, 0.90 if y == oy + 12 else 1.0)
+            fill_rect(px, ox + 8, oy, 4, 4, shade(skin_hand, 0.85))
         else:
             for x in range(ox, ox + 16):
-                px[x, oy + 11] = shade(boot_col, 1.15)
+                px[x, oy + 11] = shade(boot_col, 1.22)
                 for y in range(oy + 12, oy + 16):
-                    px[x, y] = shade(boot_col, 0.92 if y == oy + 15 else 1.0)
-            fill_rect(px, ox + 8, oy, 4, 4, shade(boot_col, 0.70))
+                    px[x, y] = shade(boot_col, 0.85 if y == oy + 15 else 1.0)
+            # Crisp boot lace highlights on front center of boots
+            px[ox + 5, oy + 12] = shade(boot_col, 1.38)
+            px[ox + 6, oy + 13] = shade(boot_col, 1.38)
+            px[ox + 5, oy + 14] = shade(boot_col, 1.32)
+            fill_rect(px, ox + 8, oy, 4, 4, shade(boot_col, 0.65))
 
 
 def make_vessel_elin() -> Image.Image:
-    """Elin — Mũ trùm (Pha Gần Tròn / Malyth). Unified Ael silver hair & pale grey eyes under dark tomb hood."""
+    """Elin — Smooth draped tomb-keeper mourning hood (NO blocky cheek dots!), layered slate robe, waxing-gibbous crest."""
     img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
     px = img.load()
-    robe_d, robe_m, trim = rgba("#191e27"), rgba("#252d3a"), rgba("#227c76")
-    brass, boot = rgba("#c29b4a"), rgba("#12151c")
+    robe_d, robe_m, robe_l, trim = rgba("#151a22"), rgba("#222a36"), rgba("#2f3a4a"), rgba("#268882")
+    brass, brass_hi, boot = rgba("#c49c4c"), rgba("#e8c878"), rgba("#12151c")
 
-    paint_ael_base_head(px, seed=101)
+    paint_ael_base_head(px)
 
-    paint_box(px, 16, 16, 8, 12, 4, robe_m, seed=102)
+    # Torso: Deep layered mourning robe with V-collar & waxing-gibbous embroidery
+    paint_shaded_box(px, 16, 16, 8, 12, 4, robe_m, folds=True)
     px[23, 20] = AEL_SKIN
     px[24, 20] = AEL_SKIN
-    # Waxing-gibbous moon embroidery on chest
+    px[22, 20] = robe_l
+    px[25, 20] = robe_l
+    # Waxing-gibbous gold-bone crest on chest
     for (x, y) in [(23, 22), (24, 22), (23, 23), (24, 23), (25, 23), (23, 24), (24, 24), (25, 24), (23, 25), (24, 25)]:
-        px[x, y] = rgba("#d8c896")
-    px[22, 23] = rgba("#3e4c5c")
-    px[22, 24] = rgba("#3e4c5c")
+        px[x, y] = rgba("#ded0a2")
+    px[22, 23] = rgba("#3d4c5c")
+    px[22, 24] = rgba("#3d4c5c")
+    # Leather belt + brass clasp + glowing memory vial + tomb key
     for x in range(16, 40):
         px[x, 28] = robe_d
-    px[23, 28] = brass
+    px[23, 28] = brass_hi
     px[24, 28] = brass
-    px[21, 29] = rgba("#58e0d0")  # hanging memory vial
-    px[26, 29] = brass            # tomb key
+    px[21, 29] = rgba("#58e2d2")
+    px[21, 30] = rgba("#2ca49c")
+    px[26, 29] = brass_hi
+    px[26, 30] = brass
 
-    paint_limbs_slim(px, robe_m, trim, AEL_SKIN, robe_d, boot, seed=103)
+    paint_limbs_slim(px, robe_m, trim, AEL_SKIN, robe_d, boot)
 
-    # Hat overlay: Deep dark tomb-keeper hood framing Ael's silver bangs
-    paint_box(px, 32, 0, 8, 8, 8, robe_d, seed=104)
+    # Hat overlay: Smooth draped Gothic mourning hood (continuous dark hood, refined teal inner hem along top arch)
+    paint_shaded_box(px, 32, 0, 8, 8, 8, robe_d, folds=False)
     fill_rect(px, 41, 10, 6, 6, (0, 0, 0, 0))
+    fill_rect(px, 48, 0, 8, 8, (0, 0, 0, 0))
+    # Smooth arched hood framing without polka-dot edges
     for x in range(40, 48):
-        px[x, 8] = robe_d
+        px[x, 8] = robe_l if 42 <= x <= 45 else robe_d
         px[x, 9] = trim if 41 <= x <= 46 else robe_d
     for y in range(10, 16):
-        px[40, y] = trim if y % 2 == 0 else robe_d
-        px[47, y] = trim if y % 2 == 0 else robe_d
-    fill_rect(px, 48, 0, 8, 8, (0, 0, 0, 0))
+        px[40, y] = robe_d
+        px[47, y] = robe_d
+    px[40, 15] = trim
+    px[47, 15] = trim
 
-    # Jacket overlay: Cloak lapels
-    for y in range(36, 48):
-        px[20, y] = robe_d
-        px[21, y] = trim if y % 4 == 0 else robe_d
-        px[26, y] = trim if y % 4 == 0 else robe_d
-        px[27, y] = robe_d
-    for x in range(20, 28):
+    # Jacket overlay: Draped tomb shawl & twin brass cloak clasps
+    for x in range(16, 40):
         px[x, 36] = robe_d
-    px[22, 37] = brass
-    px[25, 37] = brass
+    for y in range(37, 48):
+        px[20, y] = robe_d
+        px[21, y] = robe_l if y < 44 else trim
+        px[26, y] = robe_l if y < 44 else trim
+        px[27, y] = robe_d
+    px[22, 37] = brass_hi
+    px[25, 37] = brass_hi
     return img
 
 
 def make_vessel_lucia() -> Image.Image:
-    """Lucia — Mắt đục trắng + khăn bịt mắt (Pha Tròn / Aureth). Unified Ael silver hair, cloudy blind eyes + ivory-gold blindfold."""
+    """Lucia — Blindfolded paladin sword-maiden (Aureth). Crisp gold filigree blindfold, ivory-steel plate, crimson sash."""
     img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
     px = img.load()
-    ivory, gold, crimson, steel = rgba("#ded8c6"), rgba("#d4a84c"), rgba("#8c202c"), rgba("#8f98a6")
+    ivory, gold, gold_hi, crimson, steel = rgba("#e0dac8"), rgba("#cca046"), rgba("#fae6a4"), rgba("#8e202c"), rgba("#96a0ae")
 
-    # Unified Ael moon-silver hair, cloudy milky-white blind eyes on base face
-    paint_ael_base_head(px, eye_col=rgba("#d8dce0"), eye_white=rgba("#eceef0"), seed=201)
+    paint_ael_base_head(px, eye_col=rgba("#d8dce0"), eye_white=rgba("#eef0f2"))
 
-    paint_box(px, 16, 16, 8, 12, 4, ivory, seed=202)
+    paint_shaded_box(px, 16, 16, 8, 12, 4, ivory, folds=True)
     for x in range(20, 28):
         px[x, 20] = gold
-    # Full-moon golden sun disc emblem on chest
+    # Full-moon golden sun crest on breastplate with specular center
     for (x, y) in [(23, 22), (24, 22), (22, 23), (23, 23), (24, 23), (25, 23), (22, 24), (23, 24), (24, 24), (25, 24), (23, 25), (24, 25)]:
         px[x, y] = gold
-    px[23, 23] = rgba("#fff2b8")
-    px[24, 24] = rgba("#fff2b8")
+    px[23, 23] = gold_hi
+    px[24, 23] = gold_hi
+    px[23, 24] = gold_hi
+    # Crimson church sash & sword belt
     for x in range(16, 40):
         px[x, 28] = crimson
-    px[23, 28] = gold
+    px[23, 28] = gold_hi
     px[24, 28] = gold
-    px[21, 27] = crimson
-    px[22, 29] = crimson
-    px[22, 30] = crimson
+    for (sx, sy) in [(21, 27), (22, 29), (22, 30), (21, 31)]:
+        px[sx, sy] = crimson
 
-    paint_limbs_slim(px, ivory, gold, AEL_SKIN, ivory, steel, seed=203)
-    # Slim 3px steel & gold pauldrons on arm overlays (14px width each!)
+    paint_limbs_slim(px, ivory, gold, AEL_SKIN, ivory, steel)
+    # Sculpted steel & gold pauldrons on Slim 3px arm overlays
     for (ox, oy) in [(40, 32), (48, 48)]:
         for x in range(ox, ox + 14):
-            for y in range(oy + 4, oy + 8):
-                px[x, y] = steel if y < oy + 7 else gold
+            px[x, oy + 4] = shade(steel, 1.15)
+            px[x, oy + 5] = steel
+            px[x, oy + 6] = shade(steel, 0.85)
+            px[x, oy + 7] = gold
 
-    # Hat overlay: Ivory-gold silk blindfold across eyes + golden halo circlet + silver back cascade
+    # Hat overlay: Ivory silk blindfold with crisp gold filigree + golden halo circlet + silver hair cascade
     for x in range(32, 64):
         px[x, 11] = ivory
-        px[x, 12] = shade(ivory, 0.92)
-    px[43, 11] = gold
-    px[44, 11] = gold
-    px[43, 12] = gold
+        px[x, 12] = shade(ivory, 0.90)
+    for x in (41, 43, 44, 46):
+        px[x, 11] = gold
+    px[43, 12] = gold_hi
     px[44, 12] = gold
     for x in range(40, 48):
         px[x, 9] = gold
-    px[43, 8] = rgba("#fff2b8")
-    px[44, 8] = rgba("#fff2b8")
-    fill_rect(px, 56, 10, 8, 6, AEL_HAIR_MID, 205, 4)
+    px[43, 8] = gold_hi
+    px[44, 8] = gold_hi
+    for y in range(10, 16):
+        for x in range(56, 64):
+            px[x, y] = AEL_HAIR_HI if (x in (58, 61) and y in (11, 12)) else (AEL_HAIR_DARK if x in (56, 63) else AEL_HAIR_MID)
     return img
 
 
 def make_vessel_oda() -> Image.Image:
-    """Oda — Tóc ướt bết muối, da rám nắng (Pha Khuyết Dần / Thalor). Wet darkened Ael silver-grey hair, sun-tanned Ael face."""
+    """Oda — Sea captain (Thalor). Sun-tanned Ael face, wet darkened salt-matted silver hair, navy greatcoat, sea scarf."""
     img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
     px = img.load()
-    # Wet salt-matted silver-grey (same hue family as Ael, darkened by seawater + salt flecks)
-    wet_d, wet_m, wet_h = rgba("#586370"), rgba("#7c8896"), rgba("#c4d0da")
-    navy, navy_d, shirt, brass = rgba("#1f3a4d"), rgba("#142634"), rgba("#cfc9bc"), rgba("#c49a48")
-    sea_teal = rgba("#3c8ca0")
+    wet_deep, wet_d, wet_m, wet_h = rgba("#424d5a"), rgba("#5b6776"), rgba("#7f8c9c"), rgba("#c4d2de")
+    navy, navy_d, shirt, brass, brass_hi = rgba("#1e3b4e"), rgba("#132533"), rgba("#d4cec0"), rgba("#c69c48"), rgba("#ebd082")
+    sea_teal = rgba("#3e92a6")
 
     paint_ael_base_head(
         px,
-        hair_dark=wet_d, hair_mid=wet_m, hair_hi=wet_h,
+        hair_deep=wet_deep, hair_dark=wet_d, hair_mid=wet_m, hair_hi=wet_h,
         eye_col=AEL_EYE,
         skin=ODA_SKIN, skin_sh=ODA_SKIN_SH, skin_hi=ODA_SKIN_HI,
         blush=ODA_BLUSH, lip=ODA_LIP,
-        seed=301,
     )
-    # Tiny pale salt crystals on damp hair
-    px[9, 8] = rgba("#dde6ec")
-    px[14, 9] = rgba("#dde6ec")
+    px[9, 8] = rgba("#e0eaf0")
+    px[14, 9] = rgba("#e0eaf0")
 
-    paint_box(px, 16, 16, 8, 12, 4, navy, seed=302)
+    paint_shaded_box(px, 16, 16, 8, 12, 4, navy, folds=True)
     for y in range(20, 28):
         px[23, y] = shirt
-        px[24, y] = shirt
+        px[24, y] = shade(shirt, 0.94)
     for y in (22, 24, 26):
-        px[21, y] = brass
+        px[21, y] = brass_hi
         px[26, y] = brass
     for x in range(16, 40):
-        px[x, 28] = rgba("#3b281c")
-    px[23, 28] = brass
+        px[x, 28] = rgba("#3c281c")
+    px[23, 28] = brass_hi
     px[24, 28] = sea_teal
 
-    paint_limbs_slim(px, navy, brass, ODA_SKIN, navy_d, rgba("#241a14"), seed=303)
+    paint_limbs_slim(px, navy, brass, ODA_SKIN, navy_d, rgba("#241912"))
 
-    # Hat overlay: Sea-captain cap + wet salt-matted silver hair strands sticking to temples
-    paint_box(px, 32, 0, 8, 3, 8, navy_d, seed=304)
+    # Hat overlay: Captain's tricorn brim with brass anchor pin + wet salt-matted hair locks
+    paint_shaded_box(px, 32, 0, 8, 3, 8, navy_d, folds=False)
     for x in range(32, 64):
-        px[x, 10] = brass if x in (43, 44) else navy_d
+        px[x, 10] = brass_hi if x in (43, 44) else navy_d
     for y in range(11, 16):
         px[40, y] = wet_d
         px[47, y] = wet_d
-    px[41, 11] = wet_m  # wet strand stuck to brow
-    # Jacket overlay: Sea coat lapels & sea-foam scarf
+    px[41, 10] = wet_deep
+    # Jacket overlay: Sea-foam scarf & double-breasted coat lapels
     for x in range(20, 28):
         px[x, 36] = sea_teal
-    px[22, 37] = sea_teal
+    px[22, 37] = shade(sea_teal, 1.15)
     px[25, 37] = sea_teal
     for y in range(38, 48):
         px[20, y] = navy_d
-        px[21, y] = brass if y in (39, 43) else navy
+        px[21, y] = brass_hi if y in (39, 43) else navy
         px[26, y] = brass if y in (39, 43) else navy
         px[27, y] = navy_d
     return img
 
 
 def make_vessel_wren() -> Image.Image:
-    """Wren — Tóc cháy xém cắt ngắn, muội than (Pha Hạ Huyền / Veyra). Cropped singed silver-grey hair, soot smudges, brass clockwork heart."""
+    """Wren — Clockwork mechanic (Veyra). Cropped singed silver hair, soot, brass goggles, glowing half-moon heart, Slim brass arm."""
     img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
     px = img.load()
-    leather, vest, brass, brass_hi = rgba("#3b2b22"), rgba("#543d30"), rgba("#c49642"), rgba("#f0cb72")
-    soot = rgba("#262220")
-    singed_tip = rgba("#3d3a3c")
+    leather, vest, brass, brass_hi = rgba("#3a2920"), rgba("#553e30"), rgba("#c89842"), rgba("#f4d27a")
+    soot, iron = rgba("#242020"), rgba("#3c4048")
+    singed_tip = rgba("#3e3a3c")
 
-    paint_ael_base_head(px, seed=401)
-    # Cropped short singed back hair (expose pale neck at bottom of back y=14..15) + charcoal scorch tips!
+    paint_ael_base_head(px)
+    # Cropped short singed back hair + charcoal tips + furnace soot smudge on cheek
     for x in range(24, 32):
         px[x, 13] = singed_tip
         px[x, 14] = AEL_SKIN_SH
         px[x, 15] = AEL_SKIN_SH
-    # Singed uneven fringe tips & furnace soot smudge on cheek
-    px[8, 9] = singed_tip
-    px[10, 9] = singed_tip
-    px[15, 9] = singed_tip
-    px[9, 13] = rgba("#78706c")   # charcoal soot on right cheek
-    px[10, 14] = rgba("#8c847e")
+    for sx in (8, 10, 14, 15):
+        px[sx, 9] = singed_tip
+    px[9, 13] = rgba("#786f6a")
+    px[10, 14] = rgba("#8e857e")
 
-    paint_box(px, 16, 16, 8, 12, 4, vest, seed=402)
+    paint_shaded_box(px, 16, 16, 8, 12, 4, vest, folds=True)
     px[23, 20] = AEL_SKIN
     px[24, 20] = AEL_SKIN
-    # Exposed brass clockwork heart engraved with Third-Quarter half-moon
+    # Dark iron collar rivets framing exposed glowing brass clockwork heart w/ carved half-moon
     for y in range(21, 26):
+        px[21, y] = iron
+        px[26, y] = iron
         for x in range(22, 26):
             px[x, y] = brass
+    px[22, 21] = brass_hi
     px[23, 22] = brass_hi
-    px[23, 23] = rgba("#ffea9e")
+    px[23, 23] = rgba("#fff0a8")
     px[23, 24] = brass_hi
     px[24, 22] = soot
-    px[24, 23] = rgba("#1e1a18")
+    px[24, 23] = rgba("#181616")
     px[24, 24] = soot
     for x in range(16, 40):
         px[x, 28] = leather
     for x in (20, 23, 24, 27):
-        px[x, 28] = brass
+        px[x, 28] = brass_hi
 
-    # Slim 3px mechanical brass left arm!
-    paint_limbs_slim(px, leather, brass, AEL_SKIN, soot, rgba("#261c16"), seed=403, left_arm_metal=brass)
+    paint_limbs_slim(px, leather, brass, AEL_SKIN, soot, rgba("#261c16"), left_arm_metal=brass)
 
-    # Hat overlay: Brass mechanic goggles resting on forehead
+    # Hat overlay: Brass mechanic goggles with cyan glass glints
     for x in range(32, 64):
         px[x, 9] = leather
     for (x, y) in [(41, 8), (42, 8), (41, 9), (42, 9), (45, 8), (46, 8), (45, 9), (46, 9)]:
         px[x, y] = brass
-    px[41, 9] = rgba("#58d6ca")
-    px[46, 9] = rgba("#58d6ca")
+    px[41, 9] = rgba("#62e2d4")
+    px[46, 9] = rgba("#62e2d4")
     px[43, 9] = brass_hi
     px[44, 9] = brass_hi
 
-    # Jacket overlay: Leather straps framing exposed brass heart
+    # Jacket overlay: Leather harness straps framing exposed brass heart
     for y in range(36, 48):
         px[20, y] = leather
         px[27, y] = leather
     for x in range(21, 27):
         px[x, 42] = leather
-        px[x, 43] = leather
-        px[x, 46] = brass if x in (22, 25) else leather
+        px[x, 43] = shade(leather, 0.85)
+        px[x, 46] = brass_hi if x in (22, 25) else leather
     return img
 
 
 def make_vessel_ines() -> Image.Image:
-    """Ines — Tóc tết đóng băng (Pha Trăng Tàn / Nyxar). Braided Ael silver-grey hair with frozen ice tips, fur winter cloak, phials."""
+    """Ines — Snow apothecary (Nyxar). Frozen ice-tipped silver braid, wolf-fur mantle, waning-crescent brooch, phials."""
     img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
     px = img.load()
-    cloak, cloak_d, fur, vial_g = rgba("#465969"), rgba("#2c3945"), rgba("#d6dfe6"), rgba("#5ad2b8")
-    ice_hi, ice_mid = rgba("#cceefa"), rgba("#8acae4")
+    cloak, cloak_d, fur, vial_g = rgba("#465a6a"), rgba("#2a3744"), rgba("#dce5ec"), rgba("#5ad4ba")
+    ice_hi, ice_mid = rgba("#d2f2ff"), rgba("#8acbe6")
 
-    paint_ael_base_head(px, blush=rgba("#d0b4be"), seed=501)
-    # Frozen braid chevron pattern on back & frost tips on front bangs
+    paint_ael_base_head(px, blush=rgba("#d2b4be"))
     for y in range(8, 16):
         px[27, y] = ice_hi if y % 2 == 0 else AEL_HAIR_DARK
         px[28, y] = AEL_HAIR_HI if y % 2 == 0 else ice_mid
     px[8, 10] = ice_hi
     px[15, 10] = ice_hi
 
-    paint_box(px, 16, 16, 8, 12, 4, cloak, seed=502)
+    paint_shaded_box(px, 16, 16, 8, 12, 4, cloak, folds=True)
     for x in range(21, 27):
         px[x, 20] = fur
-    px[23, 22] = fur
-    px[22, 23] = fur
-    px[22, 24] = fur
-    px[23, 25] = fur
+    for (bx, by) in [(23, 22), (22, 23), (22, 24), (23, 25)]:
+        px[bx, by] = ice_hi
     for x in range(16, 40):
         px[x, 28] = cloak_d
     px[21, 28] = vial_g
-    px[21, 29] = vial_g
-    px[26, 28] = rgba("#c94a58")
-    px[26, 29] = rgba("#c94a58")
+    px[21, 29] = shade(vial_g, 0.82)
+    px[26, 28] = rgba("#d4505e")
+    px[26, 29] = rgba("#9c2e3a")
 
-    paint_limbs_slim(px, cloak, fur, AEL_SKIN, cloak_d, rgba("#283038"), seed=503)
+    paint_limbs_slim(px, cloak, fur, AEL_SKIN, cloak_d, rgba("#262f38"))
 
-    # Hat overlay: Frost-encrusted silver braid hanging on sides & fur hood trim
+    # Hat overlay: Fur-trimmed winter hood arch + frost-tipped silver side braids
     for x in range(40, 48):
         px[x, 8] = cloak_d
         px[x, 9] = fur
     for y in range(10, 16):
         px[40, y] = ice_hi if y in (12, 15) else AEL_HAIR_MID
         px[47, y] = ice_hi if y in (13, 15) else AEL_HAIR_MID
-    fill_rect(px, 56, 8, 8, 8, cloak_d, 504, 4)
-    # Jacket overlay: Wolf-fur mantle + frozen silver side braid over chest
+    fill_rect(px, 56, 8, 8, 8, cloak_d)
+
+    # Jacket overlay: Fluffy white wolf-fur shoulder mantle + frozen braid hanging down left chest
     for x in range(16, 40):
         px[x, 36] = fur
-        px[x, 37] = shade(fur, 0.92)
+        px[x, 37] = shade(fur, 0.90)
     for y in range(38, 43):
         px[21, y] = ice_mid if y % 2 == 0 else AEL_HAIR_MID
     px[21, 43] = ice_hi
@@ -554,83 +601,87 @@ def make_vessel_ines() -> Image.Image:
 
 
 def make_vessel_yara() -> Image.Image:
-    """Yara — Tóc rối (Pha Lưỡi Liềm Đầu / Kaelen). Wild tangled Ael silver-grey hair over face, sleepless eyes, pale nightgown, barefoot."""
+    """Yara — Sleepwalker (Kaelen). Cleanly readable pale grey eyes + sleepless circles framed by wild tangled silver hair, barefoot."""
     img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
     px = img.load()
-    gown, gown_sh, shawl, silver = rgba("#c4bdd0"), rgba("#978ca8"), rgba("#4a3366"), rgba("#dde4f0")
+    gown, gown_sh, shawl, silver = rgba("#c8c0d4"), rgba("#968aa8"), rgba("#4b3468"), rgba("#e4ecfa")
 
-    paint_ael_base_head(px, undereye=rgba("#8c809a"), seed=601)
+    paint_ael_base_head(px, undereye=rgba("#8c7e9e"))
 
-    paint_box(px, 16, 16, 8, 12, 4, gown, seed=602)
+    paint_shaded_box(px, 16, 16, 8, 12, 4, gown, folds=True)
     px[23, 20] = AEL_SKIN
     px[24, 20] = AEL_SKIN
-    px[24, 22] = silver
-    px[25, 23] = silver
-    px[25, 24] = silver
-    px[24, 25] = silver
+    for (bx, by) in [(24, 22), (25, 23), (25, 24), (24, 25)]:
+        px[bx, by] = silver
     for x in range(16, 40):
         px[x, 27] = shawl
 
-    paint_limbs_slim(px, gown, gown_sh, AEL_SKIN, gown, gown_sh, seed=603, barefoot=True)
+    paint_limbs_slim(px, gown, gown_sh, AEL_SKIN, gown, gown_sh, barefoot=True)
 
-    # Hat overlay: Wild tangled disheveled Ael silver hair locks falling asymmetrically across face!
-    fill_rect(px, 56, 8, 8, 8, AEL_HAIR_MID, 604, 6)
+    # Hat overlay: Wild disheveled silver locks framing cheeks WITHOUT obscuring eyes!
+    for y in range(8, 16):
+        for x in range(56, 64):
+            px[x, y] = AEL_HAIR_DARK if (x + y) % 3 == 0 else (AEL_HAIR_HI if (x * 2 + y) % 5 == 0 else AEL_HAIR_MID)
     for y in range(8, 16):
         px[40, y] = AEL_HAIR_DARK if y % 2 == 0 else AEL_HAIR_MID
         px[47, y] = AEL_HAIR_MID if y % 2 == 0 else AEL_HAIR_DARK
-    # Uneven messy bangs falling across forehead & right eye edge
+    # Uneven wispy bangs ONLY across upper forehead (y=8..9) + one stray wisp along right edge (x=47,46 at y=13..15)
     for (hx, hy, hc) in [
         (41, 8, AEL_HAIR_HI), (42, 8, AEL_HAIR_MID), (44, 8, AEL_HAIR_DARK), (46, 8, AEL_HAIR_MID),
-        (41, 9, AEL_HAIR_MID), (43, 9, AEL_HAIR_HI), (45, 9, AEL_HAIR_MID), (46, 9, AEL_HAIR_DARK),
-        (41, 10, AEL_HAIR_DARK), (45, 10, AEL_HAIR_MID), (46, 10, AEL_HAIR_MID),
-        (46, 11, AEL_HAIR_DARK), (46, 12, AEL_HAIR_MID), (41, 13, AEL_HAIR_DARK),
+        (41, 9, AEL_HAIR_MID), (45, 9, AEL_HAIR_HI), (46, 9, AEL_HAIR_DARK),
+        (46, 13, AEL_HAIR_MID), (46, 14, AEL_HAIR_DARK), (41, 14, AEL_HAIR_MID),
     ]:
         px[hx, hy] = hc
-    # Jacket overlay: Drifting dream-shawl & trailing tangled silver hair strands on chest
+
+    # Jacket overlay: Drifting violet dream-shawl & trailing tangled silver wisps
     for y in range(36, 45):
         px[20, y] = shawl
         px[27, y] = shawl
     for x in range(21, 27):
         px[x, 36] = shawl
-    px[22, 37] = AEL_HAIR_MID
+    px[21, 37] = AEL_HAIR_MID
     px[26, 37] = AEL_HAIR_DARK
     px[26, 38] = AEL_HAIR_MID
     return img
 
 
 def make_vessel_rosa() -> Image.Image:
-    """Rosa — Khăn trùm làm bánh (Pha Thượng Huyền / Sereth). Unified Ael silver hair tucked under cream baker's kerchief, flour apron, gold wedding ring."""
+    """Rosa — Village baker (Sereth). Arched cream kerchief over silver hair, flour-dusted apron, gold wedding ring."""
     img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
     px = img.load()
-    dress, apron, apron_sh, kerchief = rgba("#8c393d"), rgba("#e4dac6"), rgba("#c4b8a0"), rgba("#ede4d2")
-    gold_ring = rgba("#f2ca52")
+    dress, apron, apron_sh, kerchief = rgba("#8e3a3e"), rgba("#e6dcc8"), rgba("#c4b69e"), rgba("#f0e8d8")
+    gold_ring = rgba("#f6ce56")
 
-    paint_ael_base_head(px, blush=rgba("#dfa29e"), seed=701)
+    paint_ael_base_head(px, blush=rgba("#e2a4a0"))
 
-    paint_box(px, 16, 16, 8, 12, 4, dress, seed=702)
+    paint_shaded_box(px, 16, 16, 8, 12, 4, dress, folds=True)
     px[23, 20] = AEL_SKIN
     px[24, 20] = AEL_SKIN
-    fill_rect(px, 21, 22, 6, 10, apron, 703, 4)
-    px[22, 26] = rgba("#f6f2e8")
-    px[25, 28] = rgba("#f6f2e8")
-    px[23, 29] = rgba("#f6f2e8")
+    # Cleanly shaded baker's apron with folded hem & flour flecks
+    for y in range(22, 32):
+        for x in range(21, 27):
+            c = shade(apron, 0.92 if x in (21, 26) else 1.0)
+            if y == 31:
+                c = apron_sh
+            px[x, y] = c
+    px[22, 26] = rgba("#faf6ee")
+    px[25, 28] = rgba("#faf6ee")
+    px[23, 29] = rgba("#faf6ee")
     for x in range(16, 40):
         px[x, 26] = apron_sh
 
-    paint_limbs_slim(px, dress, apron, AEL_SKIN, dress, rgba("#3d281c"), seed=704)
-    # Gleaming gold wedding ring on Rosa's Slim 3px left hand (front x=36..38, y=62)
+    paint_limbs_slim(px, dress, apron, AEL_SKIN, dress, rgba("#3e281c"))
     px[37, 62] = gold_ring
     px[38, 62] = gold_ring
 
-    # Hat overlay: Cream linen baker's headscarf arched over Ael's silver-grey bangs
-    paint_box(px, 32, 0, 8, 4, 8, kerchief, seed=705)
+    # Hat overlay: Arched cream linen baker's kerchief
+    paint_shaded_box(px, 32, 0, 8, 4, 8, kerchief, folds=False)
     fill_rect(px, 41, 9, 6, 3, (0, 0, 0, 0))
+    fill_rect(px, 48, 0, 8, 8, (0, 0, 0, 0))
     for x in range(40, 48):
         px[x, 8] = kerchief if x in (40, 41, 46, 47) else apron_sh
     px[40, 9] = kerchief
     px[47, 9] = kerchief
-    fill_rect(px, 48, 0, 8, 8, (0, 0, 0, 0))
-    # Soft silver braids peeking on chest overlay
     for y in range(36, 41):
         px[21, y] = AEL_HAIR_MID
         px[26, y] = AEL_HAIR_MID
@@ -663,11 +714,6 @@ def generate_moons():
     RP_MC_ENV.mkdir(parents=True, exist_ok=True)
     RP_ABYSSAL_ENV.mkdir(parents=True, exist_ok=True)
 
-    # 2A. Subtle Gear-Tooth False Moon Phases (128x64: 4x2 of 32x32 tiles)
-    # Per CONTRACT §14 & HOI_LORE Q-10/Q-11:
-    # - Clean, pale ivory-silver false beauty (NO blood red on phase 0!)
-    # - Subtle, fine 16-tooth micro-serrations (~0.8-1.1px low-alpha edge) + whisper-faint
-    #   concentric machined ring: looks almost natural at a glance, mechanical on close inspection!
     w, h = 128, 64
     canvas = np.zeros((h, w, 4), dtype=np.uint8)
     rng = np.random.default_rng(1408)
@@ -679,11 +725,9 @@ def generate_moons():
     rr = np.sqrt(nx * nx + ny * ny)
     ang = np.arctan2(ny, nx)
 
-    # Fine 16 micro-teeth protruding subtly by just ~0.095 normalized radius (~1px) at soft alpha
     tooth_wave = np.cos(ang * 16.0)
     in_disc = rr <= 0.99
     is_micro_tooth = (rr > 0.97) & (rr <= 1.09) & (tooth_wave > 0.25)
-    # Whisper-faint geometric machining ring (blends into lunar maria unless inspected closely)
     faint_seam = np.exp(-((rr - 0.78) ** 2) / 0.0022) * 0.065
     faint_spokes = (rr > 0.42) & (rr < 0.78) & (np.abs(np.sin(ang * 4.0)) < 0.055)
 
@@ -714,14 +758,12 @@ def generate_moons():
             lit = np.clip((nx - 0.44) * 3.2 + 0.5, 0.11, 1.0)
         elif kind == "first_quarter":
             lit = np.clip((nx) * 3.2 + 0.5, 0.11, 1.0)
-        else:  # waxing_gibbous
+        else:
             lit = np.clip((nx + 0.38) * 2.8 + 0.5, 0.11, 1.0)
 
-        # Organic-looking pale ivory-silver lunar surface with subtle mechanical undertones
         maria = 0.86 + 0.09 * np.sin(nx * 4.4 + ny * 3.8) + 0.045 * craters
         surf = np.clip(maria - faint_seam - 0.045 * faint_spokes.astype(np.float32), 0.55, 1.05)
 
-        # Clean cool pale moon-ivory (Aureth's deceptive beauty) with whisper of warm brass on micro-teeth
         r_disc = 236.0 * surf * lit
         g_disc = 234.0 * surf * lit
         b_disc = 226.0 * surf * lit
@@ -732,7 +774,6 @@ def generate_moons():
         tooth_alpha = np.clip(140.0 * lit, 28.0, 152.0)
 
         if kind == "new":
-            # New Moon: dark deep-slate disc with whisper-thin pale hollow ring & faintest rim notches
             hollow = (rr >= 0.85) & (rr <= 0.97)
             r_disc = np.where(hollow, 68.0, 16.0)
             g_disc = np.where(hollow, 98.0, 20.0)
@@ -740,9 +781,7 @@ def generate_moons():
             r_tooth, g_tooth, b_tooth = 58.0, 74.0, 82.0
             tooth_alpha = np.full_like(nx, 48.0)
 
-        # Soft subtle moonlight halo
         halo = np.exp(-np.maximum(0.0, rr - 0.96) ** 2 / 0.10) * (0.18 if kind != "new" else 0.06)
-
         tile[..., 0] = np.where(in_disc, r_disc, np.where(is_micro_tooth, r_tooth, 210.0 * halo))
         tile[..., 1] = np.where(in_disc, g_disc, np.where(is_micro_tooth, g_tooth, 216.0 * halo))
         tile[..., 2] = np.where(in_disc, b_disc, np.where(is_micro_tooth, b_tooth, 224.0 * halo))
@@ -756,12 +795,10 @@ def generate_moons():
         canvas[y0:y0 + 32, x0:x0 + 32] = np.clip(tile, 0, 255).astype(np.uint8)
 
     gear_img = Image.fromarray(canvas, "RGBA")
-    # Replace minecraft moon_phases.png directly per CONTRACT §14 AND mirror in abyssal env!
     gear_img.save(RP_MC_ENV / "moon_phases.png", "PNG")
     gear_img.save(RP_ABYSSAL_ENV / "moon_phases_gear.png", "PNG")
 
-    # 2B. True Whole Moon (64x64 RGBA) — True Ending "Tên":
-    # Pure, smooth, whole silver-ivory full moon with ZERO gear teeth!
+    # True Whole Moon (64x64 RGBA) — smooth, organic, toothless
     S = 64
     ty, tx = np.mgrid[0:S, 0:S].astype(np.float32)
     tnx = (tx - 31.5) / 20.5
@@ -788,7 +825,7 @@ def generate_moons():
 
 
 # ---------------------------------------------------------------------------
-# 3. CONTRACT v2.0.0 §12.1 & §12.3 CUSTOM ITEM TEXTURES (16x16 RGBA)
+# 3. POLISHED CONTRACT v2.0.0 ITEM TEXTURES (16x16 RGBA)
 # ---------------------------------------------------------------------------
 ITEM_PAL = {
     ".": (0, 0, 0, 0),
@@ -796,138 +833,142 @@ ITEM_PAL = {
     "D": (26, 30, 38, 255),      # deep slate
     "S": (48, 56, 68, 255),      # shadow steel
     "M": (82, 92, 108, 255),     # mid iron/stone
-    "L": (132, 144, 162, 255),   # light silver-steel
-    "W": (236, 232, 218, 255),   # bright bone/white
-    "B": (192, 178, 150, 255),   # parchment ivory
-    "b": (134, 118, 92, 255),    # aged parchment shadow
-    "c": (76, 52, 26, 255),      # dark aged bronze
-    "r": (146, 102, 48, 255),    # weathered bronze
-    "G": (196, 148, 74, 255),    # burnished brass
-    "Y": (236, 200, 116, 255),   # bright brass/gold
+    "L": (140, 152, 170, 255),   # light silver-steel
+    "W": (240, 236, 224, 255),   # bright bone/white
+    "B": (196, 182, 152, 255),   # parchment ivory
+    "b": (132, 114, 86, 255),    # aged parchment shadow
+    "c": (74, 48, 24, 255),      # dark aged leather/bronze
+    "r": (146, 100, 46, 255),    # weathered bronze
+    "G": (198, 150, 74, 255),    # burnished brass
+    "Y": (242, 206, 118, 255),   # bright brass/gold
     "t": (18, 86, 84, 255),      # deep sculk teal
-    "T": (38, 158, 150, 255),    # sculk teal / verdigris
-    "C": (92, 236, 216, 255),    # glowing cyan sculk
-    "f": (68, 134, 168, 255),    # deep frost blue
-    "F": (154, 222, 244, 255),   # bright frost ice
-    "I": (222, 246, 255, 255),   # ice white glint
-    "u": (34, 62, 106, 255),     # blueprint indigo-blue
-    "U": (58, 102, 162, 255),    # blueprint mid blue
-    "s": (118, 174, 232, 255),   # true sky blue
-    "v": (128, 30, 42, 255),     # dried crimson
-    "a": (96, 92, 88, 255),      # scorched ash
+    "T": (38, 162, 154, 255),    # sculk teal / verdigris
+    "C": (96, 240, 220, 255),    # glowing cyan sculk
+    "f": (64, 128, 166, 255),    # deep frost blue
+    "F": (152, 222, 246, 255),   # bright frost ice
+    "I": (228, 248, 255, 255),   # ice white glint
+    "u": (30, 58, 104, 255),     # blueprint indigo-blue
+    "U": (58, 104, 168, 255),    # blueprint mid blue
+    "s": (86, 148, 218, 255),    # deep cobalt true sky
+    "v": (136, 28, 40, 255),     # crimson wax
+    "a": (86, 82, 78, 255),      # scorched ash
 }
 
 V2_ITEM_SPRITES: dict[str, list[str]] = {
-    # Hollow-circle bronze tag (synced to BOTH vessel_zero_tag.png per §12.1 AND hollow_circle_tag.png)
     "hollow_circle_tag": [
         "................",
         "......KKKK......",
-        ".....KG..GK.....",
-        "....KGYrrYGK....",
-        "...KGrrrrrrGK...",
+        ".....KY..GK.....",
+        "....KGYrrGGK....",
+        "...KGYrrrrrGK...",
         "...KGrDDDDrrK...",
         "...KGDYrrYDGK...",
         "...KGDr..rDGK...",
         "...KGDr..rDGK...",
-        "...KGDYrrYDGK...",
-        "...KGrDDDDrrK...",
-        "...KGrTrrTrGK...",
+        "...KGDGrrGDGK...",
+        "...KGrDDDDcrK...",
+        "...KGrTrrTcrK...",
         "....KGccccGK....",
         ".....KKKKKK.....",
         "................",
         "................",
     ],
-    # §12.3 New Items (9)
+    # Torn, singed Cycle 5 parchment scrap with glowing Vaelith runes & dark wax corner
     "cycle5_note": [
         "................",
-        "....KKKKKKKK....",
-        "...KBBBBBBaaK...",
-        "..KBWbbbbBaaK...",
-        "..KBbTCCbBaaK...",
-        "..KBbBBBBbaK....",
-        "..KBbCCTBbBK....",
-        "..KBbBBbTBbK....",
-        "..KBbTCBBbBK....",
-        "..KBbBBBBbbK....",
-        "...KBbCCbbK.....",
-        "...KBBbbbbK.....",
+        ".....KKKKKKK....",
+        "....KWWWWBBaK...",
+        "...KWBBbBBaaK...",
+        "...KBTCCbBBaK...",
+        "..KWBbBbbBBK....",
+        "..KWBCCbTBbK....",
+        "..KWBbBbTBbK....",
+        "..KWBTCbBBbK....",
+        "...KBbBBvbbK....",
+        "...KBBbvvbaK....",
+        "....KBBbbaK.....",
         "....KaaaaK......",
         ".....KKKK.......",
         "................",
         "................",
     ],
+    # Stitched leather farmer's lunar almanac with crescent moon clasp & dog-eared bone pages
     "old_almanac": [
         "................",
-        "...KKKKKKKKKK...",
-        "..KccccccccccK..",
-        "..KcBBBBBBBBcK..",
-        "..KcBWYYWBBbcK..",
-        "..KcBYYYYBBbcK..",
-        "..KcBWYYWBBbcK..",
-        "..KcBbbbbBBbcK..",
-        "..KcBDDDDDDbcK..",
-        "..KcBWWbWWbbcK..",
-        "..KcBbbbbbbbcK..",
-        "..KccccccccccK..",
-        "...KKKKKKKKKK...",
-        "................",
+        "....KKKKKKKKK...",
+        "...KccrrrrrrWK..",
+        "..KcGrcccccBWK..",
+        "..KcGrcYYWcBWK..",
+        "..KcGrcYcccBWK..",
+        "..KcGrcYYWcBWK..",
+        "..KcGrcccccBWK..",
+        "..KcGrcbBbcbWK..",
+        "..KcGrcbBbcBWK..",
+        "..KcGrcccccBWK..",
+        "..KccrrrrrrbWK..",
+        "...KWWWWWWWWK...",
+        "....KKKKKKKK....",
         "................",
         "................",
     ],
+    # Rolled-corner Create technical blueprint with cyan compass drafting circles
     "brass_compass_blueprint": [
         "................",
         "..KKKKKKKKKKKK..",
-        ".KuuuuuuuuuuuuK.",
-        ".KuUUUWWWWUUUuK.",
-        ".KuUUWUUUUWUUuK.",
-        ".KuUWUUYYUUWUuK.",
-        ".KuUWUYCCYUWUuK.",
-        ".KuUWUUYYUUWUuK.",
-        ".KuUUWUUUUWUUuK.",
-        ".KuUUUWWWWUUUuK.",
-        ".KuUWWUUUUWWUuK.",
-        ".KuuuuuuuuuuuuK.",
+        ".KuuuuuuuuuBWWK.",
+        ".KuUUIWWIIuBWWK.",
+        ".KuUIuuuuIUuKK..",
+        ".KuUuuIYYuuUuK..",
+        ".KuIuYCIYIuUuK..",
+        ".KuUuuIYYuuUuK..",
+        ".KuUIuuuuIUuUK..",
+        ".KuUUIWWIIuUUK..",
+        ".KuUWUuuUWUuUK..",
+        ".KuuuuuuuuuuuK..",
         "..KKKKKKKKKKKK..",
         "................",
         "................",
         "................",
     ],
+    # Burnished Create brass compass with sculk-teal needle pointing to the Core
     "brass_compass": [
         "................",
         "......KKKK......",
-        ".....KGGGGK.....",
-        "....KKYYYYKK....",
+        ".....KYYYYK.....",
+        "....KKYGGYKK....",
         "...KGYDDDDYGK...",
         "..KGYDDCCDDYGK..",
         "..KGYDDCWDDYGK..",
         "..KGYDDTTDDYGK..",
-        "..KGYDDrDDDYGK..",
-        "..KGYDDDDDDYGK..",
-        "...KGYGGGGYGK...",
+        "..KGYDDrrDDYGK..",
+        "..KGYDDDDDDGGK..",
+        "...KGGrrrrGGK...",
         "....KKGGGGKK....",
         ".....KKKKKK.....",
         "................",
         "................",
         "................",
     ],
+    # Curved Gothic frosted silver chalice with rising pale-ice mercy draught wisps
     "ines_mercy_cup": [
         "................",
-        "................",
-        "...KKKKKKKKKK...",
-        "..KLIIIIIIIIKL..",
-        "..KLFFFFFFFFKL..",
-        "..KMffFIIFffMK..",
+        "......I..F......",
+        ".......FI.......",
+        "..KKKKKKKKKKKK..",
+        ".KLIIIIIIIIIIKL.",
+        "..KLFFFFFFFFLK..",
+        "..KMfFFIIFFfMK..",
         "...KMffffffMK...",
-        "....KMMMMMMK....",
-        ".....KSSMMK.....",
-        "......KMMK......",
-        "......KLLK......",
-        ".....KMMMMK.....",
-        "....KLLLLLLK....",
-        "....KKKKKKKK....",
-        "................",
+        "....KSMMMMSK....",
+        ".....KSLSK......",
+        "......KMK.......",
+        ".....KLLLK......",
+        "....KMMMMMK.....",
+        "...KLLLLLLLK....",
+        "...KKKKKKKKK....",
         "................",
     ],
+    # Slender crystalline frost-silver apothecary needle with glowing ice shaft & dark wrapped grip
     "ines_frost_needle": [
         "................",
         ".............KK.",
@@ -939,22 +980,23 @@ V2_ITEM_SPRITES: dict[str, list[str]] = {
         ".......KIFK.....",
         "......KFFK......",
         ".....KLLK.......",
-        "....KDDK........",
-        "...KDLDK........",
+        "....KDSK........",
+        "...KDLWK........",
         "..KDDDK.........",
         "..KLLK..........",
         "..KKK...........",
         "................",
     ],
+    # Veyra mechanical brass-and-obsidian siphon extractor with glowing sculk chamber
     "core_extractor": [
         "................",
         "............KK..",
         "...........KLLK.",
         "..........KLKK..",
-        "........KKGKK...",
+        "........KKYKK...",
         ".......KGYGGK...",
         "......KGTCCGK...",
-        ".....KGTCCGGK...",
+        ".....KGTICGGK...",
         "....KGtTTGGK....",
         "...KGDttGDK.....",
         "..KGGDDDDK......",
@@ -964,36 +1006,38 @@ V2_ITEM_SPRITES: dict[str, list[str]] = {
         "................",
         "................",
     ],
+    # Ethereal teardrop crystal prism holding deep cobalt true sky & bright twinkling stars
     "sky_memory": [
         "................",
         ".......KK.......",
         "......KIIK......",
-        ".....KIFFIK.....",
-        "....KIFssFIK....",
-        "...KIFsWIsFIK...",
-        "..KIFsWIIWsFIK..",
-        "..KIFssWWssFIK..",
-        "..KIFssssssFIK..",
-        "...KIFsWssFIK...",
-        "....KIFffFIK....",
-        ".....KIFFIK.....",
-        "......KIIK......",
-        ".......KK.......",
+        ".....KIssIK.....",
+        "....KIsWssIK....",
+        "...KIssssFIK....",
+        "..KIsWssIIsIK...",
+        "..KIsssWIIsIK...",
+        "..KIFssWWssFK...",
+        "...KIFssssFK....",
+        "....KIFffFK.....",
+        ".....KIIFK......",
+        "......KIK.......",
+        ".......K........",
         "................",
         "................",
     ],
+    # Hovering glowing spirit core ringed by fractured tarnished-brass cage arcs
     "boss_core": [
         "................",
         ".....KKKKKK.....",
         "...KKGYYYYGKK...",
-        "..KGYtCCCCtYGK..",
+        "..KYDtCCCCtDYK..",
         "..KGtCWWWWCtGK..",
-        ".KGYCWIIIIWCYGK.",
-        ".KGYCWICCIWCYGK.",
-        ".KGYCWIIIIWCYGK.",
+        ".KYtCWIIIIWCtYK.",
+        ".KGtCWICCIWCtGK.",
+        ".KYtCWIIIIWCtYK.",
         "..KGtCWWWWCtGK..",
-        "..KGYtCCCCtYGK..",
-        "...KKGYYYYGKK...",
+        "..KYDtCCCCtDYK..",
+        "...KKGrrrrGKK...",
         ".....KKKKKK.....",
         "................",
         "................",
@@ -1001,68 +1045,51 @@ V2_ITEM_SPRITES: dict[str, list[str]] = {
         "................",
     ],
 }
-
-
-def render_16(rows: list[str]) -> Image.Image:
-    assert len(rows) == 16
-    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    px = img.load()
-    for y, row in enumerate(rows):
-        assert len(row) == 16, f"Row {y} len={len(row)}"
-        for x, ch in enumerate(row):
-            px[x, y] = ITEM_PAL[ch]
-    return img
 
 
 def generate_v2_items():
     ITEM_DIR.mkdir(parents=True, exist_ok=True)
     for item_id, rows in V2_ITEM_SPRITES.items():
-        img = render_16(rows)
-        img.save(ITEM_DIR / f"{item_id}.png", "PNG")
-    # Sync hollow_circle_tag.png -> vessel_zero_tag.png per CONTRACT v2 §12.1
-    tag_img = render_16(V2_ITEM_SPRITES["hollow_circle_tag"])
-    tag_img.save(ITEM_DIR / "vessel_zero_tag.png", "PNG")
+        render_16_grid(rows, ITEM_PAL).save(ITEM_DIR / f"{item_id}.png", "PNG")
+    render_16_grid(V2_ITEM_SPRITES["hollow_circle_tag"], ITEM_PAL).save(ITEM_DIR / "vessel_zero_tag.png", "PNG")
 
 
 # ---------------------------------------------------------------------------
-# 4. ALL 22 CONTRACT v2.0.0 §12.4 BLOCK TEXTURES, MODELS & BLOCKSTATES
+# 4. SCULPTED 3D BLOCK MODELS, BLOCKSTATES & HAND-CRAFTED BLOCK TEXTURES (22 BLOCKS)
 # ---------------------------------------------------------------------------
 COFFIN_PHASES = [
-    (0, "full",            "full",            (226, 198, 128)),
-    (1, "waning_gibbous",  "waning_gibbous",  (138, 196, 214)),
-    (2, "third_quarter",   "third_quarter",   (208, 162, 86)),
-    (3, "waning_crescent", "waning_crescent", (184, 216, 232)),
-    (4, "new_hollow",      "new",             (86, 216, 200)),   # abyssal:coffin_new
-    (5, "waxing_crescent", "waxing_crescent", (182, 134, 224)),
-    (6, "first_quarter",   "first_quarter",   (214, 126, 114)),
-    (7, "waxing_gibbous",  "waxing_gibbous",  (132, 210, 196)),
+    (0, "full",            "full",            (232, 204, 134)),
+    (1, "waning_gibbous",  "waning_gibbous",  (142, 202, 222)),
+    (2, "third_quarter",   "third_quarter",   (216, 170, 92)),
+    (3, "waning_crescent", "waning_crescent", (188, 220, 238)),
+    (4, "new_hollow",      "new",             (84, 224, 206)),   # abyssal:coffin_new
+    (5, "waxing_crescent", "waxing_crescent", (186, 138, 228)),
+    (6, "first_quarter",   "first_quarter",   (220, 132, 118)),
+    (7, "waxing_gibbous",  "waxing_gibbous",  (136, 214, 200)),
 ]
 
-SEAL_GODS = {
-    "aureth": (236, 200, 108),  # solar gold
-    "thalor": (76, 168, 206),   # abyssal sea blue
-    "veyra":  (218, 134, 52),   # furnace brass-ember
-    "nyxar":  (154, 222, 244),  # frost ice
-    "kaelen": (176, 114, 226),  # dream amethyst
-    "sereth": (204, 66, 76),    # oath hearth crimson
-}
 
-
-def _make_stone_slab(seed: int, central: bool = False) -> np.ndarray:
+def _make_chiseled_stone(seed: int, bronze_trim: bool = False) -> np.ndarray:
+    """Crisp top-left lit, bottom-right shadowed chiseled deepslate tomb slab (no flat noisy soup)."""
     rng = np.random.default_rng(seed)
     arr = np.zeros((16, 16, 4), dtype=np.uint8)
     for y in range(16):
         for x in range(16):
-            n = int(rng.integers(28, 39))
+            grain = int(rng.integers(-3, 4))
             if x in (0, 15) or y in (0, 15):
-                arr[y, x] = [14, 16, 22, 255]
-            elif x in (1, 14) or y in (1, 14):
-                arr[y, x] = [58, 52, 40, 255] if central else [46, 50, 58, 255]
+                arr[y, x] = [13, 15, 21, 255]
+            elif x == 1 or y == 1:
+                arr[y, x] = [74, 66, 48, 255] if bronze_trim else [60, 66, 76, 255]   # top-left bevel highlight
+            elif x == 14 or y == 14:
+                arr[y, x] = [40, 34, 24, 255] if bronze_trim else [24, 28, 36, 255]   # bottom-right bevel shadow
             elif x in (2, 13) or y in (2, 13):
-                arr[y, x] = [20, 24, 30, 255]
+                arr[y, x] = [18, 21, 28, 255]  # recessed chisel channel
             else:
-                dust = 14 if rng.random() < 0.14 else 0
-                arr[y, x] = [n + dust, n + 2 + dust, n + 6 + dust, 255]
+                base = 34 + grain - (y // 4)
+                arr[y, x] = [base, base + 3, base + 8, 255]
+    # Subtle carved corner studs
+    for (cx, cy) in [(2, 2), (13, 2), (2, 13), (13, 13)]:
+        arr[cy, cx] = [164, 130, 62, 255] if bronze_trim else [74, 80, 92, 255]
     return arr
 
 
@@ -1070,44 +1097,53 @@ def generate_coffins():
     COFFIN_DIR.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(808)
 
+    # Coffin side: Gothic stone pilasters, beveled top/bottom ledges, tarnished brass corner studs
     side = np.zeros((16, 16, 4), dtype=np.uint8)
     for y in range(16):
         for x in range(16):
-            n = int(rng.integers(26, 37))
+            g = int(rng.integers(-2, 3))
             if y in (0, 15) or x in (0, 15):
-                side[y, x] = [13, 16, 22, 255]
-            elif y in (2, 13):
-                side[y, x] = [52, 56, 66, 255]
-            elif y in (3, 12):
-                side[y, x] = [18, 21, 28, 255]
-            elif x in (4, 11) and 4 <= y <= 11:
-                side[y, x] = [20, 24, 32, 255]
+                side[y, x] = [13, 15, 21, 255]
+            elif y == 1 or y == 13:
+                side[y, x] = [62, 68, 78, 255]
+            elif y == 2 or y == 14:
+                side[y, x] = [22, 26, 34, 255]
+            elif x in (4, 11) and 3 <= y <= 12:
+                side[y, x] = [19, 22, 29, 255]
+            elif x in (3, 12) and 3 <= y <= 12:
+                side[y, x] = [48, 53, 62, 255]
             else:
-                dust = 10 if (y <= 4 and rng.random() < 0.25) else 0
-                side[y, x] = [n + dust, n + 2 + dust, n + 6 + dust, 255]
+                b = 33 + g
+                side[y, x] = [b, b + 3, b + 7, 255]
     for (rx, ry) in [(2, 4), (13, 4), (2, 11), (13, 11)]:
-        side[ry, rx] = [142, 112, 54, 255]
+        side[ry, rx] = [168, 132, 62, 255]
     Image.fromarray(side, "RGBA").save(COFFIN_DIR / "coffin_side.png", "PNG")
 
-    end = _make_stone_slab(809, central=False)
+    end = _make_chiseled_stone(809, bronze_trim=False)
     for y in range(5, 11):
         for x in range(5, 11):
-            end[y, x] = [18, 22, 28, 255] if (x in (5, 10) or y in (5, 10)) else [38, 42, 50, 255]
+            if x == 5 or y == 5:
+                end[y, x] = [20, 24, 32, 255]
+            elif x == 10 or y == 10:
+                end[y, x] = [56, 62, 72, 255]
+            else:
+                end[y, x] = [34, 38, 46, 255]
     Image.fromarray(end, "RGBA").save(COFFIN_DIR / "coffin_end.png", "PNG")
 
     inside = np.zeros((16, 16, 4), dtype=np.uint8)
     for y in range(16):
         for x in range(16):
             if x in (0, 15) or y in (0, 15):
-                inside[y, x] = [34, 38, 46, 255]
+                inside[y, x] = [36, 40, 48, 255]
             elif x in (1, 14) or y in (1, 14):
                 inside[y, x] = [16, 18, 24, 255]
             else:
-                n = int(rng.integers(14, 22))
-                dust = 18 if rng.random() < 0.20 else 0
+                n = int(rng.integers(15, 23))
+                dust = 14 if (x + y) % 5 == 0 else 0
                 inside[y, x] = [n + dust, n + 2 + dust, n + 5 + dust, 255]
     Image.fromarray(inside, "RGBA").save(COFFIN_DIR / "coffin_inside.png", "PNG")
 
+    # 8 Beveled Chiseled-Relief Moon-Phase Coffin Lids + Sculpted 5-Element Gothic Sarcophagus Models
     yy, xx = np.mgrid[0:16, 0:16].astype(np.float32)
     nx = (xx - 7.5) / 4.4
     ny = (yy - 7.5) / 4.4
@@ -1115,22 +1151,29 @@ def generate_coffins():
 
     for idx, file_slug, block_slug, tint in COFFIN_PHASES:
         central = (file_slug == "new_hollow")
-        lid = _make_stone_slab(900 + idx, central=central)
+        lid = _make_chiseled_stone(900 + idx, bronze_trim=central)
         tr, tg, tb = tint
         for y in range(3, 13):
             for x in range(3, 13):
                 r = float(rr[y, x])
                 if r > 1.15:
                     continue
+                # Top-left directional relief factor
+                relief = 1.10 - 0.18 * ((nx[y, x] + ny[y, x]) * 0.5)
                 if central:
                     if 0.68 <= r <= 1.05:
-                        lid[y, x] = [int(tr * 0.85), int(tg * 0.85), int(tb * 0.85), 255]
+                        lid[y, x] = [
+                            min(255, int(tr * 0.85 * relief)),
+                            min(255, int(tg * 0.85 * relief)),
+                            min(255, int(tb * 0.85 * relief)),
+                            255,
+                        ]
                     elif 0.50 <= r < 0.68:
                         lid[y, x] = [10, 14, 18, 255]
                     elif r < 0.50:
-                        lid[y, x] = [24, 28, 34, 255]
+                        lid[y, x] = [20, 24, 31, 255]
                     elif 1.05 < r <= 1.15:
-                        lid[y, x] = [12, 16, 20, 255]
+                        lid[y, x] = [12, 16, 22, 255]
                 else:
                     if r <= 0.98:
                         vx = float(nx[y, x])
@@ -1144,24 +1187,23 @@ def generate_coffins():
                             or (file_slug == "waxing_gibbous" and vx >= -0.38)
                         )
                         if lit:
-                            lid[y, x] = [
-                                min(255, int(155 + (tr - 155) * 0.55)),
-                                min(255, int(150 + (tg - 150) * 0.55)),
-                                min(255, int(142 + (tb - 142) * 0.55)),
-                                255,
-                            ]
+                            cr = min(255, int((156 + (tr - 156) * 0.58) * relief))
+                            cg = min(255, int((150 + (tg - 150) * 0.58) * relief))
+                            cb = min(255, int((142 + (tb - 142) * 0.58) * relief))
+                            lid[y, x] = [cr, cg, cb, 255]
                         else:
                             lid[y, x] = [14, 17, 23, 255]
                     elif 0.98 < r <= 1.15:
                         lid[y, x] = [13, 16, 22, 255]
-        if central:
-            for (cx, cy) in [(2, 2), (13, 2), (2, 13), (13, 13)]:
-                lid[cy, cx] = [166, 132, 62, 255]
 
         lid_rel = f"coffin_lid_{idx}_{file_slug}"
         Image.fromarray(lid, "RGBA").save(COFFIN_DIR / f"{lid_rel}.png", "PNG")
 
-        # Emit sculpted coffin block model (low stone sarcophagus 12px tall w/ carved moon lid!), blockstate & item model
+        # Multi-element sculpted Gothic stone sarcophagus:
+        #   1) Stepped base plinth [0,0,0]-[16,2,16]
+        #   2) Tapered tomb body [1,2,1]-[15,10,15]
+        #   3) Heavy beveled lid cornice [0,10,0]-[16,13,16]
+        #   4) Raised carved moon-phase stone inlay tablet [2,13,2]-[14,14,14]
         block_id = f"coffin_{block_slug}"
         model = {
             "parent": "minecraft:block/block",
@@ -1174,27 +1216,48 @@ def generate_coffins():
             },
             "elements": [
                 {
-                    "from": [1, 0, 1],
-                    "to": [15, 11, 15],
+                    "from": [0, 0, 0],
+                    "to": [16, 2, 16],
                     "faces": {
-                        "down":  {"uv": [1, 1, 15, 15], "texture": "#bottom", "cullface": "down"},
-                        "up":    {"uv": [1, 1, 15, 15], "texture": "#lid"},
-                        "north": {"uv": [1, 5, 15, 16], "texture": "#end"},
-                        "south": {"uv": [1, 5, 15, 16], "texture": "#end"},
-                        "west":  {"uv": [1, 5, 15, 16], "texture": "#side"},
-                        "east":  {"uv": [1, 5, 15, 16], "texture": "#side"},
+                        "down":  {"uv": [0, 0, 16, 16], "texture": "#bottom", "cullface": "down"},
+                        "up":    {"uv": [0, 0, 16, 16], "texture": "#end"},
+                        "north": {"uv": [0, 14, 16, 16], "texture": "#end"},
+                        "south": {"uv": [0, 14, 16, 16], "texture": "#end"},
+                        "west":  {"uv": [0, 14, 16, 16], "texture": "#side"},
+                        "east":  {"uv": [0, 14, 16, 16], "texture": "#side"},
                     },
                 },
                 {
-                    "from": [0, 11, 0],
+                    "from": [1, 2, 1],
+                    "to": [15, 10, 15],
+                    "faces": {
+                        "north": {"uv": [1, 4, 15, 12], "texture": "#end"},
+                        "south": {"uv": [1, 4, 15, 12], "texture": "#end"},
+                        "west":  {"uv": [1, 4, 15, 12], "texture": "#side"},
+                        "east":  {"uv": [1, 4, 15, 12], "texture": "#side"},
+                    },
+                },
+                {
+                    "from": [0, 10, 0],
                     "to": [16, 13, 16],
                     "faces": {
                         "down":  {"uv": [0, 0, 16, 16], "texture": "#bottom"},
                         "up":    {"uv": [0, 0, 16, 16], "texture": "#lid"},
-                        "north": {"uv": [0, 0, 16, 2], "texture": "#end"},
-                        "south": {"uv": [0, 0, 16, 2], "texture": "#end"},
-                        "west":  {"uv": [0, 0, 16, 2], "texture": "#side"},
-                        "east":  {"uv": [0, 0, 16, 2], "texture": "#side"},
+                        "north": {"uv": [0, 0, 16, 3], "texture": "#end"},
+                        "south": {"uv": [0, 0, 16, 3], "texture": "#end"},
+                        "west":  {"uv": [0, 0, 16, 3], "texture": "#side"},
+                        "east":  {"uv": [0, 0, 16, 3], "texture": "#side"},
+                    },
+                },
+                {
+                    "from": [2, 13, 2],
+                    "to": [14, 14, 14],
+                    "faces": {
+                        "up":    {"uv": [2, 2, 14, 14], "texture": "#lid"},
+                        "north": {"uv": [2, 2, 14, 3], "texture": "#end"},
+                        "south": {"uv": [2, 2, 14, 3], "texture": "#end"},
+                        "west":  {"uv": [2, 2, 14, 3], "texture": "#side"},
+                        "east":  {"uv": [2, 2, 14, 3], "texture": "#side"},
                     },
                 },
             ],
@@ -1204,39 +1267,166 @@ def generate_coffins():
         write_json_nobom(KUBE_MODELS_ITEM / f"{block_id}.json", {"parent": f"abyssal:block/{block_id}"})
 
 
-def _write_cube_all_block(block_id: str, tex_name: str | None = None):
-    tex = tex_name or block_id
-    write_json_nobom(KUBE_MODELS_BLOCK / f"{block_id}.json", {
-        "parent": "minecraft:block/cube_all",
-        "textures": {"all": f"abyssal:block/{tex}"},
-    })
-    write_json_nobom(KUBE_BLOCKSTATES / f"{block_id}.json", {
-        "variants": {"": {"model": f"abyssal:block/{block_id}"}},
-    })
-    write_json_nobom(KUBE_MODELS_ITEM / f"{block_id}.json", {"parent": f"abyssal:block/{block_id}"})
+# Distinct hand-drawn 16x16 heraldic pixel emblems for each of the 6 God Seals!
+SEAL_SPRITES: dict[str, tuple[dict[str, tuple[int, int, int, int]], list[str]]] = {
+    # Aureth: Radiant 8-rayed False Sun / Solar Eye
+    "aureth": (
+        {"K": (13, 15, 21, 255), "S": (30, 34, 42, 255), "B": (58, 52, 40, 255), "g": (162, 122, 48, 255), "G": (228, 186, 86, 255), "Y": (254, 236, 162, 255), "d": (18, 20, 26, 255)},
+        [
+            "KKKKKKKKKKKKKKKK",
+            "KBBBBBBBBBBBBBBK",
+            "KBdddddggdddddBK",
+            "KBdSdddGGdddSdBK",
+            "KBdgdSGYGSdgdSBK",
+            "KBddGGYYYYGGddBK",
+            "KBddGYdYYdYGddBK",
+            "KBgGYYdKKdYYGgBK",
+            "KBgGYYdKKdYYGgBK",
+            "KBddGYdYYdYGddBK",
+            "KBddGGYYYYGGddBK",
+            "KBdgdSGYGSdgdSBK",
+            "KBdSdddGGdddSdBK",
+            "KBdddddggdddddBK",
+            "KBBBBBBBBBBBBBBK",
+            "KKKKKKKKKKKKKKKK",
+        ],
+    ),
+    # Thalor: Abyssal Trident & Crashing Sea Wave
+    "thalor": (
+        {"K": (13, 15, 21, 255), "S": (28, 34, 44, 255), "B": (44, 58, 68, 255), "t": (32, 108, 138, 255), "T": (68, 174, 212, 255), "C": (154, 234, 248, 255), "d": (18, 22, 28, 255)},
+        [
+            "KKKKKKKKKKKKKKKK",
+            "KBBBBBBBBBBBBBBK",
+            "KBddddddddddddBK",
+            "KBddCddCCddCddBK",
+            "KBddTddTTddTddBK",
+            "KBddTddTTddTddBK",
+            "KBddtTTCCtTtddBK",
+            "KBdddttTTttdddBK",
+            "KBdddddTTdddddBK",
+            "KBdCtddTTddtCdBK",
+            "KBdTTttTTttTTdBK",
+            "KBddtTTCCtTtddBK",
+            "KBddddtTTtddddBK",
+            "KBddddddddddddBK",
+            "KBBBBBBBBBBBBBBK",
+            "KKKKKKKKKKKKKKKK",
+        ],
+    ),
+    # Veyra: 8-Tooth Furnace Cogwheel with Glowing Ember Core
+    "veyra": (
+        {"K": (13, 15, 21, 255), "S": (32, 32, 38, 255), "B": (62, 50, 38, 255), "r": (144, 72, 28, 255), "G": (214, 146, 56, 255), "o": (244, 128, 36, 255), "Y": (254, 216, 118, 255), "d": (18, 18, 22, 255)},
+        [
+            "KKKKKKKKKKKKKKKK",
+            "KBBBBBBBBBBBBBBK",
+            "KBdddddGGdddddBK",
+            "KBddGddGGddGddBK",
+            "KBdGGGGrrGGGGdBK",
+            "KBddGrroorrGddBK",
+            "KBddGroYYorGddBK",
+            "KBGGroYddYorGGBK",
+            "KBGGroYddYorGGBK",
+            "KBddGroYYorGddBK",
+            "KBddGrroorrGddBK",
+            "KBdGGGGrrGGGGdBK",
+            "KBddGddGGddGddBK",
+            "KBdddddGGdddddBK",
+            "KBBBBBBBBBBBBBBK",
+            "KKKKKKKKKKKKKKKK",
+        ],
+    ),
+    # Nyxar: 6-Point Frozen Frost Crystal / Ice Star
+    "nyxar": (
+        {"K": (13, 15, 21, 255), "S": (28, 34, 44, 255), "B": (48, 60, 72, 255), "f": (72, 138, 174, 255), "F": (146, 218, 244, 255), "I": (228, 248, 255, 255), "d": (18, 22, 28, 255)},
+        [
+            "KKKKKKKKKKKKKKKK",
+            "KBBBBBBBBBBBBBBK",
+            "KBdddddIIdddddBK",
+            "KBddFddFFddFddBK",
+            "KBdddFfFFfFdddBK",
+            "KBdFddFIIFddFdBK",
+            "KBddffIffIffddBK",
+            "KBIIFFfIIfFFIIBK",
+            "KBIIFFfIIfFFIIBK",
+            "KBddffIffIffddBK",
+            "KBdFddFIIFddFdBK",
+            "KBdddFfFFfFdddBK",
+            "KBddFddFFddFddBK",
+            "KBdddddIIdddddBK",
+            "KBBBBBBBBBBBBBBK",
+            "KKKKKKKKKKKKKKKK",
+        ],
+    ),
+    # Kaelen: Dream Veil Eye & Twin Crescents
+    "kaelen": (
+        {"K": (13, 15, 21, 255), "S": (30, 26, 40, 255), "B": (58, 46, 72, 255), "p": (112, 64, 156, 255), "P": (178, 114, 232, 255), "W": (236, 220, 252, 255), "d": (18, 16, 26, 255)},
+        [
+            "KKKKKKKKKKKKKKKK",
+            "KBBBBBBBBBBBBBBK",
+            "KBddddppppddddBK",
+            "KBddpPPWWPPpddBK",
+            "KBdPPddppddPPdBK",
+            "KBdPddPPPPddPdBK",
+            "KBpddPPWWPPddpBK",
+            "KBpdPPWddWPPdpBK",
+            "KBpdPPWddWPPdpBK",
+            "KBpddPPWWPPddpBK",
+            "KBdPddPPPPddPdBK",
+            "KBdPPddppddPPdBK",
+            "KBddpPPWWPPpddBK",
+            "KBddddppppddddBK",
+            "KBBBBBBBBBBBBBBK",
+            "KKKKKKKKKKKKKKKK",
+        ],
+    ),
+    # Sereth: Bound Hearth-Flame & Oath Ring
+    "sereth": (
+        {"K": (13, 15, 21, 255), "S": (34, 26, 30, 255), "B": (68, 42, 44, 255), "v": (128, 28, 38, 255), "V": (204, 58, 68, 255), "Y": (244, 198, 108, 255), "d": (20, 16, 20, 255)},
+        [
+            "KKKKKKKKKKKKKKKK",
+            "KBBBBBBBBBBBBBBK",
+            "KBddddvVVvddddBK",
+            "KBddvVVYYVVvddBK",
+            "KBdvVddYYddVvdBK",
+            "KBdVdVYYYYVdVdBK",
+            "KBdVdVVVVVVdVdBK",
+            "KBvVddVVVVddVvBK",
+            "KBvVdddVVdddVvBK",
+            "KBdVddvVVvddVdBK",
+            "KBdVdvVYYVvdVdBK",
+            "KBdvVVYddYVVvdBK",
+            "KBddvVVVVVVvddBK",
+            "KBddddvvvvddddBK",
+            "KBBBBBBBBBBBBBBK",
+            "KKKKKKKKKKKKKKKK",
+        ],
+    ),
+}
 
 
 def generate_other_v2_blocks():
     BLOCK_DIR.mkdir(parents=True, exist_ok=True)
 
-    # 4A. tally_wall (count=7..15) — Tomb wall scratched with 7..15 fingernail tally marks!
+    # 4A. tally_wall (count=7..15) — Deeply scratched bone-white fingernail tally groups with bevel recess
     tally_variants = {}
     for cnt in range(7, 16):
-        arr = _make_stone_slab(1100 + cnt, central=False)
-        # Draw `cnt` bright pale-bone fingernail scratch marks arranged in up to 3 rows of 5
+        arr = _make_chiseled_stone(1100 + cnt, bronze_trim=False)
         for i in range(cnt):
             row = i // 5
             col = i % 5
             sx = 3 + col * 2 + (1 if col >= 4 else 0)
             sy = 3 + row * 4
             if sx < 14 and sy + 2 < 14:
-                arr[sy, sx] = [196, 188, 172, 255]
-                arr[sy + 1, sx] = [164, 156, 140, 255]
-                arr[sy + 2, sx] = [128, 122, 110, 255]
-                # Cross-slash on every 5th mark (tally bundle of 5)
+                # Dark gouged shadow to left + bright scratched limestone edge
+                if sx - 1 >= 2:
+                    arr[sy, sx - 1] = [14, 16, 22, 255]
+                    arr[sy + 1, sx - 1] = [14, 16, 22, 255]
+                arr[sy, sx] = [208, 200, 184, 255]
+                arr[sy + 1, sx] = [176, 168, 152, 255]
+                arr[sy + 2, sx] = [132, 126, 114, 255]
                 if col == 4 and sx - 7 >= 2:
                     for k in range(4):
-                        arr[sy + (k % 3), sx - 7 + k * 2] = [212, 196, 164, 255]
+                        arr[sy + (k % 3), sx - 7 + k * 2] = [224, 208, 174, 255]
         img = Image.fromarray(arr, "RGBA")
         img.save(BLOCK_DIR / f"tally_wall_{cnt}.png", "PNG")
         if cnt == 7:
@@ -1250,57 +1440,119 @@ def generate_other_v2_blocks():
     write_json_nobom(KUBE_BLOCKSTATES / "tally_wall.json", {"variants": tally_variants})
     write_json_nobom(KUBE_MODELS_ITEM / "tally_wall.json", {"parent": "abyssal:block/tally_wall_7"})
 
-    # 4B. seal_door — Unbreakable dark basalt tomb slab with 6 radial lock channels & central hollow-circle lock
-    sd = _make_stone_slab(1200, central=True)
+    # 4B. seal_door — Sculpted multi-element heavy obsidian vault slab with recessed lock frame & brass bands
+    sd = _make_chiseled_stone(1200, bronze_trim=True)
     for y in range(2, 14):
-        sd[y, 7] = [20, 24, 32, 255]
-        sd[y, 8] = [20, 24, 32, 255]
-    # 6 golden-brass socket points arranged around central hollow lock
+        sd[y, 7] = [16, 20, 26, 255]
+        sd[y, 8] = [16, 20, 26, 255]
     for (gx, gy) in [(4, 4), (11, 4), (3, 8), (12, 8), (4, 11), (11, 11)]:
-        sd[gy, gx] = [184, 142, 66, 255]
-    # Central sculk-teal hollow ring
+        sd[gy, gx] = [208, 164, 78, 255]
     for (rx, ry) in [(7, 6), (8, 6), (6, 7), (9, 7), (6, 8), (9, 8), (7, 9), (8, 9)]:
-        sd[ry, rx] = [72, 206, 192, 255]
+        sd[ry, rx] = [80, 224, 208, 255]
     Image.fromarray(sd, "RGBA").save(BLOCK_DIR / "seal_door.png", "PNG")
-    _write_cube_all_block("seal_door")
+    write_json_nobom(KUBE_MODELS_BLOCK / "seal_door.json", {
+        "parent": "minecraft:block/block",
+        "textures": {"particle": "abyssal:block/seal_door", "door": "abyssal:block/seal_door", "trim": "abyssal:block/coffin/coffin_side"},
+        "elements": [
+            {
+                "from": [0, 0, 1],
+                "to": [16, 16, 15],
+                "faces": {f: {"uv": [0, 0, 16, 16], "texture": "#door"} for f in ["down", "up", "north", "south", "west", "east"]},
+            },
+            {
+                "from": [1, 1, 0],
+                "to": [15, 15, 16],
+                "faces": {
+                    "north": {"uv": [1, 1, 15, 15], "texture": "#door"},
+                    "south": {"uv": [1, 1, 15, 15], "texture": "#door"},
+                    "up":    {"uv": [1, 0, 15, 16], "texture": "#trim"},
+                    "down":  {"uv": [1, 0, 15, 16], "texture": "#trim"},
+                    "west":  {"uv": [0, 1, 16, 15], "texture": "#trim"},
+                    "east":  {"uv": [0, 1, 16, 15], "texture": "#trim"},
+                },
+            },
+        ],
+    })
+    write_json_nobom(KUBE_BLOCKSTATES / "seal_door.json", {"variants": {"": {"model": "abyssal:block/seal_door"}}})
+    write_json_nobom(KUBE_MODELS_ITEM / "seal_door.json", {"parent": "abyssal:block/seal_door"})
 
-    # 4C. seal_<godId> (6 blocks: aureth, thalor, veyra, nyxar, kaelen, sereth; property broken=false/true)
-    for idx, (gid, (gr, gg, gb)) in enumerate(SEAL_GODS.items()):
-        # Intact glowing seal
-        intact = _make_stone_slab(1300 + idx, central=True)
-        for y in range(4, 12):
-            for x in range(4, 12):
-                dist = abs(x - 7.5) + abs(y - 7.5)
-                if 2.2 <= dist <= 4.0:
-                    intact[y, x] = [gr, gg, gb, 255]
-                elif dist < 2.2:
-                    intact[y, x] = [min(255, gr + 35), min(255, gg + 35), min(255, gb + 35), 255] if (x + y) % 2 == 0 else [22, 26, 34, 255]
-        Image.fromarray(intact, "RGBA").save(BLOCK_DIR / f"seal_{gid}.png", "PNG")
+    # 4C. 6 Distinct God Seals (hand-drawn heraldic emblems + sculpted bas-relief 3D tablet models!)
+    for idx, (gid, (pal, rows)) in enumerate(SEAL_SPRITES.items()):
+        intact_img = render_16_grid(rows, pal)
+        intact_img.save(BLOCK_DIR / f"seal_{gid}.png", "PNG")
 
-        # Broken cracked dark seal
-        broken = _make_stone_slab(1350 + idx, central=False)
-        for y in range(4, 12):
-            for x in range(4, 12):
-                dist = abs(x - 7.5) + abs(y - 7.5)
-                if 2.5 <= dist <= 3.8:
-                    broken[y, x] = [int(gr * 0.28), int(gg * 0.28), int(gb * 0.28), 255]
-        # Diagonal fracture crack across stone
+        # Shattered extinguished variant: dimmed desaturated emblem + jagged deep fracture crack
+        arr = np.array(intact_img, dtype=np.float32)
+        arr[2:14, 2:14, :3] *= 0.30
+        broken_arr = np.clip(arr, 0, 255).astype(np.uint8)
         for k in range(2, 14):
             cx = k
-            cy = min(14, max(1, k + (1 if k % 3 == 0 else 0)))
-            broken[cy, cx] = [8, 10, 14, 255]
+            cy = min(14, max(1, k + (1 if k % 3 == 0 else -1 if k % 4 == 0 else 0)))
+            broken_arr[cy, cx] = [7, 9, 13, 255]
             if cx + 1 < 15:
-                broken[cy, cx + 1] = [18, 22, 28, 255]
-        Image.fromarray(broken, "RGBA").save(BLOCK_DIR / f"seal_{gid}_broken.png", "PNG")
+                broken_arr[cy, cx + 1] = [15, 18, 24, 255]
+            if cy + 1 < 15 and k in (5, 8, 11):
+                broken_arr[cy + 1, max(1, cx - 1)] = [9, 11, 16, 255]
+        Image.fromarray(broken_arr, "RGBA").save(BLOCK_DIR / f"seal_{gid}_broken.png", "PNG")
 
-        write_json_nobom(KUBE_MODELS_BLOCK / f"seal_{gid}.json", {
-            "parent": "minecraft:block/cube_all",
-            "textures": {"all": f"abyssal:block/seal_{gid}"},
-        })
-        write_json_nobom(KUBE_MODELS_BLOCK / f"seal_{gid}_broken.json", {
-            "parent": "minecraft:block/cube_all",
-            "textures": {"all": f"abyssal:block/seal_{gid}_broken"},
-        })
+        # Sculpted bas-relief seal model: recessed stone core [1,1,1]-[15,15,15] + protruding stone outer frame + raised carved medallion relief
+        def _seal_model(tex_id: str, broken: bool) -> dict:
+            elements = [
+                {
+                    "from": [0.5, 0.5, 0.5],
+                    "to": [15.5, 15.5, 15.5],
+                    "faces": {f: {"uv": [0, 0, 16, 16], "texture": "#stone"} for f in ["down", "up", "north", "south", "west", "east"]},
+                },
+                {
+                    "from": [2, 2, 0],
+                    "to": [14, 14, 16],
+                    "faces": {
+                        "north": {"uv": [2, 2, 14, 14], "texture": "#emblem"},
+                        "south": {"uv": [2, 2, 14, 14], "texture": "#emblem"},
+                        "up":    {"uv": [2, 0, 14, 16], "texture": "#stone"},
+                        "down":  {"uv": [2, 0, 14, 16], "texture": "#stone"},
+                        "west":  {"uv": [0, 2, 16, 14], "texture": "#stone"},
+                        "east":  {"uv": [0, 2, 16, 14], "texture": "#stone"},
+                    },
+                },
+                {
+                    "from": [0, 2, 2],
+                    "to": [16, 14, 14],
+                    "faces": {
+                        "west":  {"uv": [2, 2, 14, 14], "texture": "#emblem"},
+                        "east":  {"uv": [2, 2, 14, 14], "texture": "#emblem"},
+                        "up":    {"uv": [0, 2, 16, 14], "texture": "#stone"},
+                        "down":  {"uv": [0, 2, 16, 14], "texture": "#stone"},
+                        "north": {"uv": [0, 2, 16, 14], "texture": "#stone"},
+                        "south": {"uv": [0, 2, 16, 14], "texture": "#stone"},
+                    },
+                },
+            ]
+            if not broken:
+                # Top brass emblem cap when seal is intact & glowing
+                elements.append({
+                    "from": [2, 15.5, 2],
+                    "to": [14, 16, 14],
+                    "faces": {
+                        "up":    {"uv": [2, 2, 14, 14], "texture": "#emblem"},
+                        "north": {"uv": [2, 0, 14, 1], "texture": "#emblem"},
+                        "south": {"uv": [2, 0, 14, 1], "texture": "#emblem"},
+                        "west":  {"uv": [2, 0, 14, 1], "texture": "#emblem"},
+                        "east":  {"uv": [2, 0, 14, 1], "texture": "#emblem"},
+                    },
+                })
+            return {
+                "parent": "minecraft:block/block",
+                "textures": {
+                    "particle": f"abyssal:block/{tex_id}",
+                    "emblem": f"abyssal:block/{tex_id}",
+                    "stone": "abyssal:block/coffin/coffin_side",
+                },
+                "elements": elements,
+            }
+
+        write_json_nobom(KUBE_MODELS_BLOCK / f"seal_{gid}.json", _seal_model(f"seal_{gid}", False))
+        write_json_nobom(KUBE_MODELS_BLOCK / f"seal_{gid}_broken.json", _seal_model(f"seal_{gid}_broken", True))
         write_json_nobom(KUBE_BLOCKSTATES / f"seal_{gid}.json", {
             "variants": {
                 "broken=false": {"model": f"abyssal:block/seal_{gid}"},
@@ -1309,103 +1561,187 @@ def generate_other_v2_blocks():
         })
         write_json_nobom(KUBE_MODELS_ITEM / f"seal_{gid}.json", {"parent": f"abyssal:block/seal_{gid}"})
 
-    # 4D. heart_lever — Wren's brass clockwork heart lever housing + sculpted 3D lever block model
-    hl = _make_stone_slab(1400, central=True)
+    # 4D. heart_lever — Wren's sculpted brass clockwork heart housing + geared side flange + crimson/brass lever pommel
+    hl = _make_chiseled_stone(1400, bronze_trim=True)
     for y in range(3, 13):
         for x in range(3, 13):
             if x in (3, 12) or y in (3, 12):
-                hl[y, x] = [176, 134, 58, 255]
+                hl[y, x] = [194, 148, 66, 255]
             else:
-                hl[y, x] = [118, 86, 38, 255]
-    # Engraved half-moon emblem in brass plate
+                hl[y, x] = [122, 88, 38, 255]
     for y in range(5, 11):
         for x in range(5, 8):
-            hl[y, x] = [238, 206, 118, 255]
+            hl[y, x] = [244, 212, 124, 255]
         for x in range(8, 11):
-            hl[y, x] = [24, 22, 24, 255]
+            hl[y, x] = [22, 20, 24, 255]
     Image.fromarray(hl, "RGBA").save(BLOCK_DIR / "heart_lever.png", "PNG")
     write_json_nobom(KUBE_MODELS_BLOCK / "heart_lever.json", {
         "parent": "minecraft:block/block",
-        "textures": {"particle": "abyssal:block/heart_lever", "base": "abyssal:block/heart_lever"},
+        "textures": {
+            "particle": "abyssal:block/heart_lever",
+            "brass": "abyssal:block/heart_lever",
+            "stone": "abyssal:block/coffin/coffin_side",
+            "core": "abyssal:block/machine_core",
+        },
         "elements": [
             {
-                "from": [4, 0, 4],
-                "to": [12, 4, 12],
-                "faces": {f: {"texture": "#base"} for f in ["down", "up", "north", "south", "west", "east"]},
+                "from": [3, 0, 3],
+                "to": [13, 2, 13],
+                "faces": {f: {"uv": [2, 2, 14, 14], "texture": "#stone"} for f in ["down", "up", "north", "south", "west", "east"]},
             },
             {
-                "from": [7, 3, 7],
-                "to": [9, 13, 9],
-                "rotation": {"origin": [8, 4, 8], "axis": "x", "angle": -22.5},
-                "faces": {f: {"uv": [3, 3, 5, 13], "texture": "#base"} for f in ["down", "up", "north", "south", "west", "east"]},
+                "from": [4, 2, 4],
+                "to": [12, 5, 12],
+                "faces": {f: {"uv": [3, 3, 13, 13], "texture": "#brass"} for f in ["down", "up", "north", "south", "west", "east"]},
+            },
+            {
+                "from": [6, 4, 6.5],
+                "to": [10, 7, 9.5],
+                "faces": {f: {"uv": [4, 4, 12, 12], "texture": "#stone"} for f in ["down", "up", "north", "south", "west", "east"]},
+            },
+            {
+                "from": [7.2, 5, 7.2],
+                "to": [8.8, 13.5, 8.8],
+                "rotation": {"origin": [8, 5, 8], "axis": "x", "angle": -22.5},
+                "faces": {f: {"uv": [3, 3, 5, 13], "texture": "#brass"} for f in ["down", "up", "north", "south", "west", "east"]},
+            },
+            {
+                "from": [6.5, 13, 6.5],
+                "to": [9.5, 15.2, 9.5],
+                "rotation": {"origin": [8, 5, 8], "axis": "x", "angle": -22.5},
+                "faces": {f: {"uv": [1, 1, 4, 4], "texture": "#core"} for f in ["down", "up", "north", "south", "west", "east"]},
             },
         ],
     })
     write_json_nobom(KUBE_BLOCKSTATES / "heart_lever.json", {"variants": {"": {"model": "abyssal:block/heart_lever"}}})
     write_json_nobom(KUBE_MODELS_ITEM / "heart_lever.json", {"parent": "abyssal:block/heart_lever"})
 
-    # 4E. ledger_table — Carved stone pedestal with open Cycle Book ("Sổ Chu Kỳ") on top
-    lt_top = _make_stone_slab(1410, central=True)
-    # Open book pages on top (x:3..12, y:4..11)
-    for y in range(4, 12):
-        for x in range(3, 13):
-            if x in (3, 12) or y in (4, 11):
-                lt_top[y, x] = [74, 42, 26, 255]  # dark leather cover
+    # 4E. ledger_table — Sculpted 3D Gothic Stone Altar Pedestal + Raised Open 3D Cycle Book ("Sổ Chu Kỳ")!
+    lt_top = _make_chiseled_stone(1410, bronze_trim=True)
+    for y in range(3, 13):
+        for x in range(2, 14):
+            if x in (2, 13) or y in (3, 12):
+                lt_top[y, x] = [76, 42, 24, 255]
             elif x in (7, 8):
-                lt_top[y, x] = [110, 96, 76, 255]  # spine crease
+                lt_top[y, x] = [118, 98, 74, 255]
             else:
-                # Parchment with dried ink writing lines
-                lt_top[y, x] = [68, 56, 48, 255] if (y in (6, 8, 10) and x not in (4, 11)) else [212, 198, 168, 255]
-    lt_side = _make_stone_slab(1411, central=True)
+                lt_top[y, x] = [62, 50, 44, 255] if (y in (5, 7, 9, 11) and x not in (3, 12)) else [220, 206, 174, 255]
+    lt_side = _make_chiseled_stone(1411, bronze_trim=True)
     for x in range(2, 14):
-        lt_side[3, x] = [176, 136, 62, 255]
-        lt_side[12, x] = [176, 136, 62, 255]
+        lt_side[3, x] = [188, 144, 66, 255]
+        lt_side[12, x] = [188, 144, 66, 255]
     Image.fromarray(lt_top, "RGBA").save(BLOCK_DIR / "ledger_table_top.png", "PNG")
     Image.fromarray(lt_side, "RGBA").save(BLOCK_DIR / "ledger_table_side.png", "PNG")
     Image.fromarray(lt_top, "RGBA").save(BLOCK_DIR / "ledger_table.png", "PNG")
     write_json_nobom(KUBE_MODELS_BLOCK / "ledger_table.json", {
-        "parent": "minecraft:block/cube_bottom_top",
+        "parent": "minecraft:block/block",
         "textures": {
+            "particle": "abyssal:block/ledger_table_side",
             "top": "abyssal:block/ledger_table_top",
             "side": "abyssal:block/ledger_table_side",
-            "bottom": "abyssal:block/ledger_table_side",
         },
+        "elements": [
+            # Stepped stone base
+            {
+                "from": [1, 0, 1],
+                "to": [15, 2, 15],
+                "faces": {f: {"uv": [1, 13, 15, 15], "texture": "#side"} for f in ["down", "up", "north", "south", "west", "east"]},
+            },
+            # Central carved pedestal column
+            {
+                "from": [4, 2, 4],
+                "to": [12, 10, 12],
+                "faces": {f: {"uv": [4, 4, 12, 12], "texture": "#side"} for f in ["north", "south", "west", "east"]},
+            },
+            # Wide beveled altar tabletop
+            {
+                "from": [0, 10, 0],
+                "to": [16, 13, 16],
+                "faces": {
+                    "down":  {"uv": [0, 0, 16, 16], "texture": "#side"},
+                    "up":    {"uv": [0, 0, 16, 16], "texture": "#side"},
+                    "north": {"uv": [0, 1, 16, 4], "texture": "#side"},
+                    "south": {"uv": [0, 1, 16, 4], "texture": "#side"},
+                    "west":  {"uv": [0, 1, 16, 4], "texture": "#side"},
+                    "east":  {"uv": [0, 1, 16, 4], "texture": "#side"},
+                },
+            },
+            # Slanted open 3D Cycle Book ("Sổ Chu Kỳ") resting on altar!
+            {
+                "from": [2, 13, 3],
+                "to": [14, 15.2, 13],
+                "rotation": {"origin": [8, 13, 8], "axis": "x", "angle": 22.5},
+                "faces": {
+                    "up":    {"uv": [2, 3, 14, 13], "texture": "#top"},
+                    "down":  {"uv": [2, 3, 14, 13], "texture": "#top"},
+                    "north": {"uv": [2, 3, 14, 4], "texture": "#top"},
+                    "south": {"uv": [2, 12, 14, 13], "texture": "#top"},
+                    "west":  {"uv": [2, 3, 3, 13], "texture": "#top"},
+                    "east":  {"uv": [13, 3, 14, 13], "texture": "#top"},
+                },
+            },
+        ],
     })
     write_json_nobom(KUBE_BLOCKSTATES / "ledger_table.json", {"variants": {"": {"model": "abyssal:block/ledger_table"}}})
     write_json_nobom(KUBE_MODELS_ITEM / "ledger_table.json", {"parent": "abyssal:block/ledger_table"})
 
-    # 4F. eighth_axle — Empty 8th axle socket seat (machined deepslate + octagonal brass socket ring)
-    ea_top = _make_stone_slab(1420, central=True)
+    # 4F. eighth_axle — Sculpted 3D Empty Mechanical Brass-and-Deepslate 8th Axle Seat (TRUE recessed well!)
+    ea_top = _make_chiseled_stone(1420, bronze_trim=True)
     yy, xx = np.mgrid[0:16, 0:16].astype(np.float32)
     rr = np.sqrt(((xx - 7.5) / 5.5) ** 2 + ((yy - 7.5) / 5.5) ** 2)
     for y in range(16):
         for x in range(16):
             r = float(rr[y, x])
             if 0.72 <= r <= 1.05:
-                ea_top[y, x] = [188, 144, 66, 255] if (x + y) % 2 == 0 else [142, 106, 48, 255]
+                ea_top[y, x] = [206, 160, 74, 255] if (x + y) % 2 == 0 else [146, 108, 48, 255]
             elif r < 0.72:
-                ea_top[y, x] = [10, 14, 20, 255]  # empty hollow seat!
-    ea_side = _make_stone_slab(1421, central=True)
+                ea_top[y, x] = [10, 14, 20, 255]
+    ea_side = _make_chiseled_stone(1421, bronze_trim=True)
     for y in range(2, 14):
         for x in (3, 7, 8, 12):
-            ea_side[y, x] = [174, 134, 60, 255] if y % 2 == 0 else [118, 88, 42, 255]
+            ea_side[y, x] = [188, 146, 66, 255] if y % 2 == 0 else [124, 92, 42, 255]
     for (sx, sy) in [(5, 5), (10, 9), (6, 11)]:
-        ea_side[sy, sx] = [66, 208, 192, 255]
+        ea_side[sy, sx] = [74, 218, 202, 255]
     Image.fromarray(ea_top, "RGBA").save(BLOCK_DIR / "eighth_axle_top.png", "PNG")
     Image.fromarray(ea_side, "RGBA").save(BLOCK_DIR / "eighth_axle_side.png", "PNG")
     Image.fromarray(ea_top, "RGBA").save(BLOCK_DIR / "eighth_axle.png", "PNG")
     write_json_nobom(KUBE_MODELS_BLOCK / "eighth_axle.json", {
-        "parent": "minecraft:block/cube_bottom_top",
+        "parent": "minecraft:block/block",
         "textures": {
+            "particle": "abyssal:block/eighth_axle_side",
             "top": "abyssal:block/eighth_axle_top",
             "side": "abyssal:block/eighth_axle_side",
-            "bottom": "abyssal:block/eighth_axle_side",
         },
+        "elements": [
+            # Heavy lower socket base (leaves top 5px hollow in center!)
+            {
+                "from": [0, 0, 0],
+                "to": [16, 10, 16],
+                "faces": {
+                    "down":  {"uv": [0, 0, 16, 16], "texture": "#side", "cullface": "down"},
+                    "up":    {"uv": [0, 0, 16, 16], "texture": "#top"},
+                    "north": {"uv": [0, 6, 16, 16], "texture": "#side"},
+                    "south": {"uv": [0, 6, 16, 16], "texture": "#side"},
+                    "west":  {"uv": [0, 6, 16, 16], "texture": "#side"},
+                    "east":  {"uv": [0, 6, 16, 16], "texture": "#side"},
+                },
+            },
+            # 4 raised rim walls creating a real 3D recessed empty axle socket well!
+            {"from": [0, 10, 0],  "to": [16, 14, 3],  "faces": {f: {"uv": [0, 0, 16, 4], "texture": "#top" if f == "up" else "#side"} for f in ["up", "north", "south", "west", "east"]}},
+            {"from": [0, 10, 13], "to": [16, 14, 16], "faces": {f: {"uv": [0, 12, 16, 16], "texture": "#top" if f == "up" else "#side"} for f in ["up", "north", "south", "west", "east"]}},
+            {"from": [0, 10, 3],  "to": [3, 14, 13],  "faces": {f: {"uv": [0, 3, 3, 13], "texture": "#top" if f == "up" else "#side"} for f in ["up", "west", "east"]}},
+            {"from": [13, 10, 3], "to": [16, 14, 13], "faces": {f: {"uv": [13, 3, 16, 13], "texture": "#top" if f == "up" else "#side"} for f in ["up", "west", "east"]}},
+            # 4 raised brass corner axle teeth lugs
+            {"from": [0, 14, 0],   "to": [4, 16, 4],   "faces": {f: {"uv": [0, 0, 4, 4], "texture": "#top"} for f in ["up", "north", "south", "west", "east"]}},
+            {"from": [12, 14, 0],  "to": [16, 16, 4],  "faces": {f: {"uv": [12, 0, 16, 4], "texture": "#top"} for f in ["up", "north", "south", "west", "east"]}},
+            {"from": [0, 14, 12],  "to": [4, 16, 16],  "faces": {f: {"uv": [0, 12, 4, 16], "texture": "#top"} for f in ["up", "north", "south", "west", "east"]}},
+            {"from": [12, 14, 12], "to": [16, 16, 16], "faces": {f: {"uv": [12, 12, 16, 16], "texture": "#top"} for f in ["up", "north", "south", "west", "east"]}},
+        ],
     })
     write_json_nobom(KUBE_BLOCKSTATES / "eighth_axle.json", {"variants": {"": {"model": "abyssal:block/eighth_axle"}}})
     write_json_nobom(KUBE_MODELS_ITEM / "eighth_axle.json", {"parent": "abyssal:block/eighth_axle"})
 
-    # 4G. machine_core — Pressurized Reality-Engine Core (interlocking brass cage + blazing sculk-white core + heat fissures)
+    # 4G. machine_core — Sculpted 3D Reality-Engine Core (outer corner cage + interlocking brass rings + floating inner crystal core!)
     mc = np.zeros((16, 16, 4), dtype=np.uint8)
     for y in range(16):
         for x in range(16):
@@ -1413,43 +1749,129 @@ def generate_other_v2_blocks():
             if x in (0, 15) or y in (0, 15):
                 mc[y, x] = [20, 18, 22, 255]
             elif x in (1, 14) or y in (1, 14):
-                mc[y, x] = [176, 134, 58, 255]
+                mc[y, x] = [194, 148, 66, 255]
             elif r <= 2.4:
-                mc[y, x] = [226, 252, 248, 255]
+                mc[y, x] = [232, 254, 250, 255]
             elif r <= 4.3:
-                mc[y, x] = [74, 226, 208, 255]
+                mc[y, x] = [78, 232, 214, 255]
             elif r <= 5.5:
-                mc[y, x] = [212, 164, 72, 255] if (x + y) % 2 == 0 else [168, 42, 46, 255]
+                mc[y, x] = [224, 174, 78, 255] if (x + y) % 2 == 0 else [176, 44, 48, 255]
             else:
                 mc[y, x] = [24, 30, 38, 255]
     Image.fromarray(mc, "RGBA").save(BLOCK_DIR / "machine_core.png", "PNG")
-    _write_cube_all_block("machine_core")
+    write_json_nobom(KUBE_MODELS_BLOCK / "machine_core.json", {
+        "parent": "minecraft:block/block",
+        "textures": {
+            "particle": "abyssal:block/machine_core",
+            "core": "abyssal:block/machine_core",
+            "frame": "abyssal:block/eighth_axle_side",
+        },
+        "elements": [
+            # Suspended blazing inner energy core (rotated 45 deg around Y)
+            {
+                "from": [4.5, 4.5, 4.5],
+                "to": [11.5, 11.5, 11.5],
+                "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 45},
+                "faces": {f: {"uv": [3, 3, 13, 13], "texture": "#core"} for f in ["down", "up", "north", "south", "west", "east"]},
+            },
+            # Horizontal brass gyro ring
+            {
+                "from": [1, 7, 1],
+                "to": [15, 9, 15],
+                "faces": {f: {"uv": [1, 1, 15, 3], "texture": "#core"} for f in ["down", "up", "north", "south", "west", "east"]},
+            },
+            # Top & bottom containment plates
+            {
+                "from": [0, 0, 0],
+                "to": [16, 2, 16],
+                "faces": {f: {"uv": [0, 0, 16, 16], "texture": "#frame"} for f in ["down", "up", "north", "south", "west", "east"]},
+            },
+            {
+                "from": [0, 14, 0],
+                "to": [16, 16, 16],
+                "faces": {f: {"uv": [0, 0, 16, 16], "texture": "#frame"} for f in ["down", "up", "north", "south", "west", "east"]},
+            },
+            # 4 corner containment pillars
+            {"from": [0, 2, 0],   "to": [3, 14, 3],   "faces": {f: {"uv": [0, 2, 3, 14], "texture": "#frame"} for f in ["north", "south", "west", "east"]}},
+            {"from": [13, 2, 0],  "to": [16, 14, 3],  "faces": {f: {"uv": [13, 2, 16, 14], "texture": "#frame"} for f in ["north", "south", "west", "east"]}},
+            {"from": [0, 2, 13],  "to": [3, 14, 16],  "faces": {f: {"uv": [0, 2, 3, 14], "texture": "#frame"} for f in ["north", "south", "west", "east"]}},
+            {"from": [13, 2, 13], "to": [16, 14, 16], "faces": {f: {"uv": [13, 2, 16, 14], "texture": "#frame"} for f in ["north", "south", "west", "east"]}},
+        ],
+    })
+    write_json_nobom(KUBE_BLOCKSTATES / "machine_core.json", {"variants": {"": {"model": "abyssal:block/machine_core"}}})
+    write_json_nobom(KUBE_MODELS_ITEM / "machine_core.json", {"parent": "abyssal:block/machine_core"})
 
-    # 4H. memory_vial_chest — Elin's dark oak & brass reliquary chest with glowing cyan vials inside
+    # 4H & 4I. memory_vial_chest & relic_chest — Real Sculpted 3D Chest Models (14x14x14 w/ overhanging lid & 3D clasp!)
     def _make_chest_face(seed: int, front_kind: str | None = None) -> np.ndarray:
-        rng = np.random.default_rng(seed)
         c = np.zeros((16, 16, 4), dtype=np.uint8)
+        is_relic = (front_kind == "relic")
         for y in range(16):
             for x in range(16):
                 if x in (0, 15) or y in (0, 15):
-                    c[y, x] = [18, 16, 20, 255]
+                    c[y, x] = [16, 15, 20, 255]
                 elif x in (1, 14) or y in (1, 14) or y == 5:
-                    c[y, x] = [154, 118, 54, 255] if front_kind != "relic" else [86, 92, 102, 255]
+                    c[y, x] = [94, 102, 114, 255] if is_relic else [168, 128, 58, 255]
                 else:
-                    n = int(rng.integers(38, 49))
-                    c[y, x] = [n + 10, n, n - 4, 255] if front_kind != "relic" else [n, n + 3, n + 8, 255]
+                    plank = 42 + (3 if (y % 3 == 0) else 0) - (y // 5)
+                    c[y, x] = [plank, plank + 3, plank + 8, 255] if is_relic else [plank + 12, plank + 2, plank - 4, 255]
         if front_kind == "memory":
-            # Brass clasp + glowing teal memory vial window
-            c[4:7, 7:9] = [224, 186, 96, 255]
-            c[8:13, 4:12] = [16, 24, 30, 255]
+            c[4:7, 7:9] = [234, 196, 104, 255]
+            c[8:13, 4:12] = [14, 22, 28, 255]
             for vx in (5, 7, 9, 10):
-                c[9:12, vx] = [78, 226, 208, 255]
+                c[9:12, vx] = [84, 234, 216, 255]
+                c[9, vx] = [196, 252, 246, 255]
         elif front_kind == "relic":
-            # Iron clasp + engraved hollow circle emblem!
-            c[4:7, 7:9] = [192, 152, 74, 255]
+            c[4:7, 7:9] = [208, 166, 82, 255]
             for (rx, ry) in [(7, 8), (8, 8), (6, 9), (9, 9), (6, 10), (9, 10), (7, 11), (8, 11)]:
-                c[ry, rx] = [212, 174, 92, 255]
+                c[ry, rx] = [224, 184, 98, 255]
         return c
+
+    def _write_sculpted_chest(block_id: str):
+        write_json_nobom(KUBE_MODELS_BLOCK / f"{block_id}.json", {
+            "parent": "minecraft:block/block",
+            "textures": {
+                "particle": f"abyssal:block/{block_id}_side",
+                "top": f"abyssal:block/{block_id}_top",
+                "front": f"abyssal:block/{block_id}_front",
+                "side": f"abyssal:block/{block_id}_side",
+            },
+            "elements": [
+                # Chest lower box [1, 0, 1] -> [15, 10, 15]
+                {
+                    "from": [1, 0, 1],
+                    "to": [15, 10, 15],
+                    "faces": {
+                        "down":  {"uv": [1, 1, 15, 15], "texture": "#top", "cullface": "down"},
+                        "up":    {"uv": [1, 1, 15, 15], "texture": "#top"},
+                        "north": {"uv": [1, 6, 15, 16], "texture": "#front"},
+                        "south": {"uv": [1, 6, 15, 16], "texture": "#side"},
+                        "west":  {"uv": [1, 6, 15, 16], "texture": "#side"},
+                        "east":  {"uv": [1, 6, 15, 16], "texture": "#side"},
+                    },
+                },
+                # Overhanging sculpted chest lid [0.5, 10, 0.5] -> [15.5, 14, 15.5]
+                {
+                    "from": [0.5, 10, 0.5],
+                    "to": [15.5, 14, 15.5],
+                    "faces": {
+                        "down":  {"uv": [0, 0, 16, 16], "texture": "#top"},
+                        "up":    {"uv": [0, 0, 16, 16], "texture": "#top"},
+                        "north": {"uv": [0, 1, 16, 5], "texture": "#front"},
+                        "south": {"uv": [0, 1, 16, 5], "texture": "#side"},
+                        "west":  {"uv": [0, 1, 16, 5], "texture": "#side"},
+                        "east":  {"uv": [0, 1, 16, 5], "texture": "#side"},
+                    },
+                },
+                # Raised 3D front latch clasp!
+                {
+                    "from": [7, 7, 0],
+                    "to": [9, 11, 1],
+                    "faces": {f: {"uv": [7, 4, 9, 7], "texture": "#front"} for f in ["down", "up", "north", "west", "east"]},
+                },
+            ],
+        })
+        write_json_nobom(KUBE_BLOCKSTATES / f"{block_id}.json", {"variants": {"": {"model": f"abyssal:block/{block_id}"}}})
+        write_json_nobom(KUBE_MODELS_ITEM / f"{block_id}.json", {"parent": f"abyssal:block/{block_id}"})
 
     mv_top = _make_chest_face(1430)
     mv_side = _make_chest_face(1431)
@@ -1458,18 +1880,8 @@ def generate_other_v2_blocks():
     Image.fromarray(mv_side, "RGBA").save(BLOCK_DIR / "memory_vial_chest_side.png", "PNG")
     Image.fromarray(mv_front, "RGBA").save(BLOCK_DIR / "memory_vial_chest_front.png", "PNG")
     Image.fromarray(mv_front, "RGBA").save(BLOCK_DIR / "memory_vial_chest.png", "PNG")
-    write_json_nobom(KUBE_MODELS_BLOCK / "memory_vial_chest.json", {
-        "parent": "minecraft:block/orientable",
-        "textures": {
-            "top": "abyssal:block/memory_vial_chest_top",
-            "front": "abyssal:block/memory_vial_chest_front",
-            "side": "abyssal:block/memory_vial_chest_side",
-        },
-    })
-    write_json_nobom(KUBE_BLOCKSTATES / "memory_vial_chest.json", {"variants": {"": {"model": "abyssal:block/memory_vial_chest"}}})
-    write_json_nobom(KUBE_MODELS_ITEM / "memory_vial_chest.json", {"parent": "abyssal:block/memory_vial_chest"})
+    _write_sculpted_chest("memory_vial_chest")
 
-    # 4I. relic_chest — Dusty iron-banded tomb relic chest engraved with hollow circle
     rc_top = _make_chest_face(1440, "relic")
     rc_top[4:12, 4:12] = [34, 38, 46, 255]
     rc_side = _make_chest_face(1441, "relic")
@@ -1479,16 +1891,7 @@ def generate_other_v2_blocks():
     Image.fromarray(rc_side, "RGBA").save(BLOCK_DIR / "relic_chest_side.png", "PNG")
     Image.fromarray(rc_front, "RGBA").save(BLOCK_DIR / "relic_chest_front.png", "PNG")
     Image.fromarray(rc_front, "RGBA").save(BLOCK_DIR / "relic_chest.png", "PNG")
-    write_json_nobom(KUBE_MODELS_BLOCK / "relic_chest.json", {
-        "parent": "minecraft:block/orientable",
-        "textures": {
-            "top": "abyssal:block/relic_chest_top",
-            "front": "abyssal:block/relic_chest_front",
-            "side": "abyssal:block/relic_chest_side",
-        },
-    })
-    write_json_nobom(KUBE_BLOCKSTATES / "relic_chest.json", {"variants": {"": {"model": "abyssal:block/relic_chest"}}})
-    write_json_nobom(KUBE_MODELS_ITEM / "relic_chest.json", {"parent": "abyssal:block/relic_chest"})
+    _write_sculpted_chest("relic_chest")
 
 
 # ---------------------------------------------------------------------------
@@ -1502,10 +1905,11 @@ def _make_frame(title: str) -> tuple[Image.Image, ImageDraw.ImageDraw]:
     d.rectangle([6, 6, size - 7, size - 7], outline=BORDER_INNER, width=1)
     for cx, cy in [(6, 6), (size - 7, 6), (6, size - 7), (size - 7, size - 7)]:
         d.rectangle([cx - 2, cy - 2, cx + 2, cy + 2], fill=BRASS)
-    font = ImageFont.load_default()
+    t_font_path = pathlib.Path("C:/Windows/Fonts/segoeuib.ttf")
+    font = ImageFont.truetype(str(t_font_path), 11) if t_font_path.exists() else ImageFont.load_default()
     bbox = d.textbbox((0, 0), title, font=font)
     tw = bbox[2] - bbox[0]
-    d.text(((size - tw) // 2, 10), title, fill=BRASS, font=font)
+    d.text(((size - tw) // 2, 8), title, fill=BRASS, font=font)
     d.line([(16, 24), (size - 16, 24)], fill=TEAL_DIM, width=1)
     return img, d
 
@@ -1603,7 +2007,7 @@ def main():
     generate_coffins()
     generate_other_v2_blocks()
     generate_canon_v3_plates()
-    print("Generated all CONTRACT v2.0.0 visual assets, block models & blockstates!")
+    print("Generated upgraded anti-slop CONTRACT v2.0.0 textures, sculpted 3D block models & blockstates!")
 
 
 if __name__ == "__main__":

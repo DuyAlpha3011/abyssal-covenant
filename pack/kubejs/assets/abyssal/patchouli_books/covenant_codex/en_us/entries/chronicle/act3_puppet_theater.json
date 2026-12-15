@@ -8,14 +8,14 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "title": "Sân Khấu Của Thất Thần",
-      "text": "Chân Tự Điển Vaelith đã phá tan bức màn dối trá. Giáo Hội không bảo vệ loài người — cả ngôi làng và bảy cô gái là một sân khấu dựng đi dựng lại qua các chu kỳ.$(br2)Wren trao cho ngươi $(#ddaa33)Bản Vẽ La Bàn Đồng$(). Hãy lắp ráp $(#ddaa33)La Bàn Đồng$() bằng Mechanical Crafter (Create) để tìm đúng Thành Cổ chứa $(#aa55ff)Lõi Sống$() nằm ngay dưới Hầm Mộ."
+      "title": "Bức Màn Sụp Xuống",
+      "text": "Chân Tự Điển đã lật ngược toàn bộ kinh sách Giáo Hội. Quay lại nhà thờ gặp Cha Sở Hollis, ông sẽ thú nhận đã biết về \"mùa thu hoạch\" mỗi chu kỳ — thậm chí từng giao nộp con gái mình là Mira năm lên bảy để đổi lấy một vụ mùa tốt.$(br2)Cả thế giới này là một nhà hát rối dựng đi dựng lại trên xương của ngôi làng cũ."
     },
     {
       "type": "patchouli:spotlight",
       "item": "abyssal:brass_compass",
-      "title": "La Bàn Đồng",
-      "text": "Đồng thau trong xưởng Wren đúc từ cùng một lò với tám ổ trục dưới lòng đất. Kim la bàn chỉ thẳng về tọa độ lõi máy — bỏ qua các Thành Cổ khác vốn chỉ là trạm tản nhiệt nguội."
+      "title": "La Bàn Đồng Của Wren",
+      "text": "Wren trao Bản Vẽ La Bàn Đồng: $(o)\"Đồng thau đúc cùng lò với trục quay thì kim luôn chỉ về lõi. Tôi biết vì tim tôi cũng vậy.\"$()$(br2)Lắp La Bàn Đồng bằng Khung Chế Tạo Cơ Học (Create) để tìm đúng Thành Cổ duy nhất có $(#aa55ff)Lõi Sống$() nằm ngay bên dưới Hầm Mộ Mở Đầu."
     }
   ]
 }

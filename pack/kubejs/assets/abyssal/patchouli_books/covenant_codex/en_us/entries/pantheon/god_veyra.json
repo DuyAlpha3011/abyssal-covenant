@@ -7,7 +7,19 @@
     {
       "type": "patchouli:spotlight",
       "item": "abyssal:ash_cog_offering",
-      "text": "$(#ddaa33)Vaelith:$() veyra-khor$(br)$(#ddaa33)Vật Chứa:$() Wren (Thợ máy)$(br)$(#ddaa33)Đền Thờ:$() Làng Đầu Tiên$(br)$(#ddaa33)Ba Trụ Đêm:$() Bael, Belial, Malphas$(br2)Thần của lò rèn, đồng thau và bánh răng. Chính bản vẽ của Veyra dựng lại hình dáng ngôi làng sau mỗi chu kỳ."
+      "title": "Nữ Thần Tro Tàn & Lò Rèn (veyra-khor)",
+      "text": "$(#ddaa33)Vật Chứa:$() Wren (Thợ máy đồng thau)$(br)$(#ddaa33)Đền Thờ:$() Làng Đầu Tiên$(br)$(#ddaa33)Lời nhận lễ:$() $(o)\"Đồng thau chuẩn xác. Tiếp tục làm việc của bàn tay.\"$()$(br2)Mẹ của lò rèn, trục xoay và kỷ luật cơ khí. Tại đền bà còn cất giữ Dụng Cụ Rút Lõi."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Ba Thủ Lĩnh & Lò Rèn Địa Ngục",
+      "text": "$(#dd8833)Ba thủ lĩnh thuộc pha Hạ Huyền:$() Bael (đầu pha), Belial (đỉnh pha), và Malphas (cuối pha).$(br2)Cuối Bài Ca Ca Ngợi Lò Rèn còn sót một vết cháy hình vương miện vỡ cùng nét chữ giận dữ: $(o)\"Ta nhớ tên từng thanh củi.\"$()"
+    },
+    {
+      "type": "patchouli:text",
+      "advancement": "abyssal:lexicon_unlocked",
+      "title": "Bản Chất Thật: Kẻ Coi Người Là Mỡ Máy",
+      "text": "Chính bản vẽ của Veyra dựng lại từng ngôi làng y hệt nhau sau mỗi chu kỳ. Bà lạnh lùng nói: $(o)\"Bánh răng cần mỡ. Ngươi vẽ ra nó. Trục thứ tám là của ngươi. Ngồi vào, và không ai phải làm mỡ nữa.\"$()$(br2)Khi Wren kéo Cần Gạt Tim, bánh răng trên bệ đền đứng yên và tiếng máy dưới đất im bặt."
     }
   ]
 }

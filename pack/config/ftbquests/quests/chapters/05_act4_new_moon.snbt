@@ -11,22 +11,31 @@
 		{
 			dependencies: ["4EC89320C11995E5"]
 			description: [
-				"Nếu Rosa còn sống, Sereth sẽ cất lời đòi nợ. Ngoài rìa Hư Không, &dPaimon&r và &eOrobas&r đang chờ câu trả lời cuối cùng của ngươi."
+				"Nếu Rosa còn sống, Đền Sereth sẽ đòi nợ: &o\"Người thương của ngươi đang đeo nhẫn của ta. Ngồi vào ghế thứ tám, và nó sống trọn đời trong bếp lửa ấy.\"&r"
 				""
-				"Ngươi sẽ bước theo kịch bản của Thất Thần, lặp lại một trong bảy kiếp cũ, hay phá tan chiếc lồng mặt trăng giả?"
+				"Còn ngoài rìa Hư Không, Paimon và Orobas đang chờ xem lần thứ tám này ngươi sẽ lặp lại kiếp cũ hay phá vỡ vòng tròn."
 			]
 			icon: "abyssal:memory_vial"
 			id: "35C031A3832255C9"
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_040"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "29ABE8059B2A9F51"
+					silent: true
+					title: "Mảnh ghi chép: Lệnh Đòi Nợ"
+					type: "command"
+				}
+				{
+					id: "0D7AF3B20D3196AD"
 					type: "xp"
-					xp: 150
+					xp: 160
 				}
 			]
 			shape: "hexagon"
 			size: 1.4d
-			subtitle: "Hồi kết của Chu kỳ 8 đã đến rất gần"
+			subtitle: "Chuông nặng hơn mọi năm — hồi kết của Chu kỳ 8 đã tới"
 			tasks: [
 				{
 					id: "45F5F7EB4FEE6B59"
@@ -36,27 +45,36 @@
 				}
 			]
 			title: "&4Hồi IV — Đêm Trăng Non"
-			x: -6.0d
+			x: -6.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["35C031A3832255C9"]
 			description: [
-				"Kaelen đặt &dPaimon&r (`cataclysm:ender_guardian`) chặn cổng tới The End không phải để giam ngươi — mà để bảo vệ đường tới Orobas cho đúng người đến giải thoát."
+				"Kaelen đặt &dPaimon&r chặn cổng The End suốt nghìn năm để Veyra không lắp bánh răng lên bầu trời Hư Không."
 				""
-				"- Đủ &eđã đọc Sổ + Bậc Ác Quỷ ≥ 7 + không đánh trước&r → Paimon đứng yên và nhường đường."
-				"- Đánh trước hoặc thiếu điều kiện → chiến đấu như boss bình thường."
+				"- Đủ &eđã đọc Sổ Chu Kỳ + Bậc Ác Quỷ ≥ 7 + không đánh trước&r → Paimon nhận ra người nhà và đứng yên nhường đường."
+				"- Thiếu điều kiện hoặc đánh trước → giao chiến như boss bình thường."
 			]
 			icon: "minecraft:ender_pearl"
 			id: "298ED402628B4EAC"
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_041"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "1583C66D3F0D4EF1"
+					silent: true
+					title: "Mảnh ghi chép: Lời Nhắn Của Người Gác Cổng"
+					type: "command"
+				}
+				{
+					id: "578B4B1D9493149E"
 					type: "xp"
-					xp: 160
+					xp: 170
 				}
 			]
-			subtitle: "Nhường đường khi đã đọc Sổ, đạt Bậc ≥ 7 và không đánh trước"
+			subtitle: "\"Kaelen bảo ta chờ ngươi. Vương miện này xin nhường bước.\""
 			tasks: [
 				{
 					id: "7FC041469F223120"
@@ -65,28 +83,37 @@
 				}
 			]
 			title: "&dNgười Gác Cổng: Paimon (Kaelen)"
-			x: -3.5d
-			y: -1.5d
+			x: -4.0d
+			y: -1.8d
 		}
 		{
 			dependencies: ["298ED402628B4EAC"]
 			description: [
-				"Tại The End, rồng &eOrobas&r (`minecraft:ender_dragon`) sẽ không tấn công và trực tiếp trao &bKý Ức Bầu Trời&r (`abyssal:sky_memory`) nếu cả 6 Vật Chứa (trừ Elin) đã chết thật."
+				"Tại The End, rồng &eOrobas&r — chứng nhân cuối cùng của bầu trời thật — sẽ dừng đánh và trao thẳng &bKý Ức Bầu Trời&r nếu cả 6 Vật Chứa (trừ Elin) đã chết thật."
 				""
-				"- Nếu ngươi đã hạ Orobas trước đó và &cnhặt lõi&r, ngươi đã giữ sẵn Ký Ức Bầu Trời."
-				"- Nếu đã &atrả lõi&r về đền, hãy triệu hồi lại Orobas bằng tinh thể End theo cách vanilla."
+				"- Nếu ngươi đã hạ Orobas từ trước và &cnhặt lõi&r, ngươi đã giữ sẵn Ký Ức Bầu Trời."
+				"- Nếu đã &atrả lõi&r về đền, hãy triệu hồi lại rồng bằng bốn tinh thể End như cách thường."
 			]
 			icon: "abyssal:sky_memory"
 			id: "08A2AB9FB6E8CF57"
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_042"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "2C532F0B25C22708"
+					silent: true
+					title: "Mảnh ghi chép: Ký Ức Về Bầu Trời Thật"
+					type: "command"
+				}
+				{
+					id: "32BE436DEE8915CE"
 					type: "xp"
-					xp: 250
+					xp: 260
 				}
 			]
 			shape: "rsquare"
-			subtitle: "Chứng nhân cuối cùng còn nhớ bầu trời trước mặt trời giả"
+			subtitle: "\"Sông sao, gió không mùi đồng, và mặt trăng không quay. Mang về cho nàng.\""
 			tasks: [
 				{
 					id: "71420C71D5E08FF2"
@@ -95,46 +122,55 @@
 				}
 			]
 			title: "&bKý Ức Bầu Trời (Orobas)"
-			x: -1.0d
-			y: -1.5d
+			x: -1.2d
+			y: -1.8d
 		}
 		{
 			dependencies: ["35C031A3832255C9"]
 			description: [
-				"Khi 6 ấn trên cửa Hầm Mộ sụp đổ, Elin ngồi giữa bảy quan tài trống, ôm &eRương Lọ Ký Ức&r (`abyssal:memory_vial_chest`). Cô không chống cự."
+				"Khi 6 ấn vỡ, cửa Hầm Mộ sụp xuống. Elin ngồi giữa bảy quan tài trống, ôm &eRương Lọ Ký Ức&r. Cô không chống cự."
 				""
-				"&cLUẬT TUYỆT ĐỐI:&r Elin chỉ chết thật vào đúng &dĐêm Trăng Non&r (`moonPhase == 4`, khoảng `13000–23000`) khi 6 cô kia đã chết thật. Vào đêm khác, cô sẽ đầu thai lại lúc bình minh — và cô luôn nhớ mọi thứ."
+				"&cLUẬT TUYỆT ĐỐI:&r Elin chỉ chết thật vào đúng &dĐêm Trăng Non&r (đêm không có trăng sáng) sau khi 6 cô kia đã chết thật. Vào đêm khác, cô đầu thai lúc bình minh và &cvẫn nhớ hết&r."
 			]
 			icon: "abyssal:memory_vial"
 			id: "2E00C757BCFBF1D2"
 			invisible: true
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_045"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "6B62627E8B493B99"
+					silent: true
+					title: "Mảnh ghi chép: Thư Không Gửi"
+					type: "command"
+				}
+				{
+					id: "0AF8D8D20F85AA28"
 					type: "xp"
-					xp: 150
+					xp: 180
 				}
 			]
-			subtitle: "Chỉ có hiệu lực vào đúng Đêm Trăng Non (moonPhase == 4) sau khi vỡ 6 ấn"
+			subtitle: "\"Để ta xóa lần nữa. Lần này ngươi sẽ được hạnh phúc. Lần này... là ta.\""
 			tasks: [
 				{
 					id: "027E6B299CCB5419"
-					title: "Ghi nhớ điều kiện Đêm Trăng Non cho mảnh cuối cùng"
+					title: "Hiểu điều kiện Đêm Trăng Non cho mảnh cuối cùng"
 					type: "checkmark"
 				}
 			]
 			title: "&5Mảnh Cuối Cùng: Hầm Mộ Đêm Trăng Non"
-			x: -3.5d
-			y: 1.5d
+			x: -4.0d
+			y: 1.8d
 		}
 		{
 			dependencies: ["08A2AB9FB6E8CF57", "2E00C757BCFBF1D2"]
 			description: [
-				"Sau khi cả 7 sợi chỉ đứt (`abyssal_all_strings_cut = 1`), hãy xuống Thành Cổ trước khi chuông điểm 100% và chuột phải vào &eLõi Cỗ Máy&r (`abyssal:machine_core`) khi:"
-				"1. Toàn server có đủ &d9 Tinh Linh Trăng Non đang thức&r."
-				"2. Ngươi đang mang theo &bKý Ức Bầu Trời&r (`abyssal:sky_memory`)."
+				"Sau khi cả 7 sợi chỉ đã đứt, xuống Thành Cổ trước khi chuông điểm 100% và chuột phải vào &eLõi Cỗ Máy&r khi:"
+				"1. Toàn thế giới có đủ &d9 Tinh Linh Trăng Non đang thức&r."
+				"2. Ngươi đang mang theo &bKý Ức Bầu Trời&r."
 				""
-				"Mặt trời giả sẽ tắt. Vầng trăng thật tròn nguyên vẹn sẽ mọc lên."
+				"&o\"Tám trục dừng cùng lúc. Trên trời không còn bánh răng nào quay.\"&r"
 			]
 			icon: "minecraft:nether_star"
 			id: "1B3E1E20F9F31924"
@@ -147,8 +183,8 @@
 				}
 			]
 			shape: "hexagon"
-			size: 1.4d
-			subtitle: "Đủ 7 mảnh + 9 Tinh Linh thức toàn server + Ký Ức Bầu Trời"
+			size: 1.45d
+			subtitle: "Đủ 7 mảnh + 9 Tinh Linh thức toàn thế giới + Ký Ức Bầu Trời"
 			tasks: [
 				{
 					id: "413AF642075F2AA6"
@@ -158,13 +194,15 @@
 				}
 			]
 			title: "&f&lPhá Vỡ Lõi Cỗ Máy Vael-Khor"
-			x: -1.0d
-			y: 1.5d
+			x: -1.2d
+			y: 1.8d
 		}
 		{
 			dependencies: ["35C031A3832255C9"]
 			description: [
-				"Uống Chén Thuốc Của Ines để khép mắt khỏi sự thật. Sổ Chu Kỳ mở lại trang Chu kỳ 4, rồi đưa ngươi về Hầm Mộ với 8 nhóm vạch trên tường."
+				"&o\"Nhận chén thuốc. Ngủ. Trùng chu kỳ 4. Ines rửa chén, cất lên kệ, chờ.\"&r"
+				""
+				"Kích hoạt khi uống Chén Thuốc Của Ines. Đưa ngươi sang Chu kỳ 9 với 8 nhóm vạch trên tường Hầm Mộ."
 			]
 			icon: "abyssal:ines_mercy_cup"
 			id: "31BAF4D8CD5823DC"
@@ -177,7 +215,7 @@
 					xp: 200
 				}
 			]
-			subtitle: "Lặp lại Chu kỳ 4 (Nyxar / Ines) → Sang Chu kỳ 9"
+			subtitle: "Trùng Chu kỳ 4 (Nyxar / Ines) → Sang Chu kỳ 9"
 			tasks: [
 				{
 					id: "101AA9143BAE3BAC"
@@ -188,12 +226,14 @@
 			]
 			title: "&7Kết Cục: Lòng Thương Xót"
 			x: 2.0d
-			y: -3.0d
+			y: -3.75d
 		}
 		{
 			dependencies: ["35C031A3832255C9"]
 			description: [
-				"Ngủ trong khoang tàu của Oda sau lời mời ra khơi (thân thiết ≥ 60). Biển sâu nuốt cả hai như Chu kỳ 2."
+				"&o\"Lên tàu cùng Oda. Thalor thu cả hai ngoài khơi. Trùng chu kỳ 2. Biển không có đền, nhưng biển là của Thalor.\"&r"
+				""
+				"Kích hoạt khi ngủ trong khoang tàu Oda sau lời mời ra khơi (Thân Thiết ≥ 60)."
 			]
 			icon: "abyssal:abyssal_pearl_offering"
 			id: "7A03C0E220C2DC87"
@@ -206,7 +246,7 @@
 					xp: 200
 				}
 			]
-			subtitle: "Lặp lại Chu kỳ 2 (Thalor / Oda) → Sang Chu kỳ 9"
+			subtitle: "Trùng Chu kỳ 2 (Thalor / Oda) → Sang Chu kỳ 9"
 			tasks: [
 				{
 					id: "5DEC3B869C61F909"
@@ -217,11 +257,13 @@
 			]
 			title: "&3Kết Cục: Biển Nuốt"
 			x: 2.0d
-			y: -2.0d
+			y: -2.25d
 		}
 		{
 			dependencies: ["35C031A3832255C9"]
 			description: [
+				"&o\"Bảo trì đủ. Đứng trước ghế, không ngồi. Chuông điểm. Trùng chu kỳ 1, từng việc một.\"&r"
+				""
 				"Chuông điểm ở Nhiệt 100% khi không giết Vật Chứa nào và mọi người chơi đều ở Bậc Ác Quỷ ≤ 2."
 			]
 			icon: "abyssal:solar_cinder"
@@ -235,7 +277,7 @@
 					xp: 250
 				}
 			]
-			subtitle: "Lặp lại Chu kỳ 1 (Aureth / Lucia) → Sang Chu kỳ 9"
+			subtitle: "Trùng Chu kỳ 1 (Aureth / Lucia) → Sang Chu kỳ 9"
 			tasks: [
 				{
 					id: "7F0F9C26E9547181"
@@ -246,12 +288,14 @@
 			]
 			title: "&eKết Cục: Người Canh Gác"
 			x: 2.0d
-			y: -1.0d
+			y: -0.75d
 		}
 		{
 			dependencies: ["35C031A3832255C9"]
 			description: [
-				"Chuông điểm ở Nhiệt 100% khi tha cả 7 cô và chọn ở lại bên người có thân thiết cao nhất — như Chu kỳ 7 bên bếp bánh."
+				"&o\"Không cắt sợi nào. Ở lại với người thương. Chuông điểm. Trùng chu kỳ 7.\"&r"
+				""
+				"Chuông điểm ở Nhiệt 100% khi tha cả 7 cô và chọn ở lại bên cô có tổng Thân Thiết cao nhất."
 			]
 			icon: "abyssal:blood_seal_wax"
 			id: "32B456FCD8232473"
@@ -264,7 +308,7 @@
 					xp: 250
 				}
 			]
-			subtitle: "Lặp lại Chu kỳ 7 (Sereth / Rosa) → Sang Chu kỳ 9"
+			subtitle: "Trùng Chu kỳ 7 (Sereth / Rosa) → Sang Chu kỳ 9"
 			tasks: [
 				{
 					id: "5402F83FF4871F15"
@@ -275,12 +319,14 @@
 			]
 			title: "&cKết Cục: Bốn Mươi Mốt Ngày"
 			x: 2.0d
-			y: 0.0d
+			y: 0.75d
 		}
 		{
 			dependencies: ["35C031A3832255C9"]
 			description: [
-				"Chuông điểm ở Nhiệt 100% khi đã giết thật ít nhất 1 Vật Chứa nhưng chưa đủ cả bảy mảnh. Ai đã chết sẽ sống lại ở Chu kỳ 9."
+				"&o\"Có mảnh tắt dưới tay Vật Chứa. Không đủ bảy trong một chu kỳ. Chuông điểm. Các mảnh sẽ được dệt lại. Trùng chu kỳ 5.\"&r"
+				""
+				"Chuông điểm ở Nhiệt 100% khi đã giết thật ít nhất 1 Vật Chứa nhưng chưa đủ cả bảy."
 			]
 			icon: "abyssal:cycle5_note"
 			id: "19D9337F95C21A86"
@@ -293,7 +339,7 @@
 					xp: 300
 				}
 			]
-			subtitle: "Lặp lại Chu kỳ 5 (Trăng Non) → Sang Chu kỳ 9"
+			subtitle: "Trùng Chu kỳ 5 (Trăng Non) → Sang Chu kỳ 9"
 			tasks: [
 				{
 					id: "56CE076A51D71D54"
@@ -304,12 +350,14 @@
 			]
 			title: "&8Kết Cục: Sáu Sợi Dây"
 			x: 2.0d
-			y: 1.0d
+			y: 2.25d
 		}
 		{
 			dependencies: ["35C031A3832255C9"]
 			description: [
-				"Chuông điểm ở Nhiệt 100% khi không giết Vật Chứa nào nhưng đã đánh thức đủ cả 9 Tinh Linh Trăng Non."
+				"&o\"Chín đêm thức trong Vật Chứa. Không cắt sợi nào. Vật Chứa tan vào sculk. Trùng chu kỳ 6.\"&r"
+				""
+				"Chuông điểm ở Nhiệt 100% khi không giết Vật Chứa nào nhưng đã đánh thức đủ cả 9 Tinh Linh."
 			]
 			icon: "abyssal:dream_incense"
 			id: "3334455AFFA1EC4E"
@@ -322,7 +370,7 @@
 					xp: 300
 				}
 			]
-			subtitle: "Lặp lại Chu kỳ 6 (Kaelen / Yara) → Sang Chu kỳ 9"
+			subtitle: "Trùng Chu kỳ 6 (Kaelen / Yara) → Sang Chu kỳ 9"
 			tasks: [
 				{
 					id: "21448648B8F77DA0"
@@ -333,14 +381,14 @@
 			]
 			title: "&5Kết Cục: Giao Hưởng Rỗng"
 			x: 2.0d
-			y: 2.0d
+			y: 3.75d
 		}
 		{
 			dependencies: ["35C031A3832255C9"]
 			description: [
-				"Ngồi yên 10 giây vào &eỔ Trục Thứ Tám&r (`abyssal:eighth_axle`) sau khi đọc Sổ. Cỗ máy cân bằng mãi mãi, không còn chuông, đền luôn nhận lễ — và không ai còn được tự do."
+				"Ngồi yên 10 giây vào &eỔ Trục Thứ Tám&r sau khi đọc Sổ. Cỗ máy cân bằng vĩnh viễn, không còn chuông, đền luôn nhận lễ — đây chính là chiến thắng trọn vẹn của Thất Thần."
 				""
-				"Thế giới tiếp tục chơi tự do hậu cốt truyện, dưới vầng trăng bánh răng quay chậm lại."
+				"Thế giới tiếp tục sinh tồn tự do dưới vầng trăng bánh răng quay chậm lại. Đẹp, nhưng sai."
 			]
 			icon: "abyssal:ash_cog_offering"
 			id: "37BA709F304B409C"
@@ -354,7 +402,7 @@
 				}
 			]
 			shape: "diamond"
-			subtitle: "Cái bẫy hoàn hảo của Thất Thần — Thế giới ổn định vĩnh viễn"
+			subtitle: "\"Vật Chứa ngồi vào trục thứ tám. Sổ đóng. Cảm ơn ngươi.\""
 			tasks: [
 				{
 					id: "16EFF5B2BD34FFF5"
@@ -364,15 +412,15 @@
 				}
 			]
 			title: "&6Kết Cục: Ghế Thứ Tám"
-			x: 4.5d
-			y: -1.0d
+			x: 5.0d
+			y: -1.5d
 		}
 		{
 			dependencies: ["1B3E1E20F9F31924"]
 			description: [
 				"Khóa giọng Malyth vỡ tan. Lần đầu tiên và duy nhất trong toàn bộ câu chuyện, nhân vật chính cất tiếng gọi chính tên mình lên bầu trời lạnh giá."
 				""
-				"Không còn đền, chuông hay chu kỳ. Ngươi có thể tiếp tục sinh tồn tự do dưới vầng trăng tròn nguyên vẹn."
+				"&o\"Đó là cái tên Ael đặt cho ngươi, ở Nhà Trăng Non, trước khi có mặt trời giả. Không còn ai nghe nữa, ngoài nàng.\"&r"
 			]
 			icon: "abyssal:sky_memory"
 			id: "28BA1F294267D32A"
@@ -386,7 +434,7 @@
 			]
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "Lần đầu tiên sau nghìn năm, vầng trăng thật mọc lên"
+			subtitle: "Không ai viết trước được trang này"
 			tasks: [
 				{
 					id: "446FDC938A54FA39"
@@ -396,8 +444,8 @@
 				}
 			]
 			title: "&b&lTrang Sổ Trắng: \"Tên\""
-			x: 4.5d
-			y: 1.5d
+			x: 5.0d
+			y: 1.8d
 		}
 	]
 	title: "Hồi IV: Đêm Trăng Non & Tám Kết Cục"

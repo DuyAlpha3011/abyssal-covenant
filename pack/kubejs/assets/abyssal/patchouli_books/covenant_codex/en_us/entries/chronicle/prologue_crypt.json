@@ -7,7 +7,7 @@
     {
       "type": "patchouli:text",
       "title": "Tám Tiếng Chuông Đồng",
-      "text": "Màn đen khép lại sau $(#ddaa33)8 tiếng chuông$(). Ngươi tỉnh dậy trong quan tài đá ở giữa Hầm Mộ, mang trên người $(#ddaa33)Thẻ Đồng Khắc Vòng Rỗng$() (mà Giáo Hội quen gọi là \"Thẻ Số 0\").$(br2)Xung quanh là bảy quan tài đá mở nắp, trống trơn, khắc bảy pha trăng. Dưới chân có $(#44aaff)bảy hốc ngủ$(), trên tường khắc $(#ddaa33)bảy nhóm vạch đếm$()."
+      "text": "Màn đêm khép lại sau đúng $(#ddaa33)8 tiếng chuông$(). Ngươi tỉnh dậy trong quan tài đá giữa Hầm Mộ, mang theo $(#ddaa33)Thẻ Đồng Khắc Vòng Rỗng$() mà Giáo Hội quen gọi là \"Thẻ Số 0\".$(br2)Xung quanh là bảy quan tài mở nắp, bụi phủ dày, khắc bảy pha trăng. Dưới chân có $(#44aaff)bảy hốc ngủ$(), còn trên tường khắc $(#ddaa33)bảy nhóm vạch đếm$() bằng móng tay."
     },
     {
       "type": "patchouli:image",
@@ -16,12 +16,12 @@
         "abyssal:textures/gui/canon_v3/tomb_eight_coffins.png"
       ],
       "border": true,
-      "text": "Bảy quan tài xếp vòng theo đúng thứ tự pha trăng (0, 1, 2, 3, 5, 6, 7), bao quanh quan tài trung tâm của pha 4."
+      "text": "Bảy quan tài xếp vòng theo đúng thứ tự bảy pha trăng sáng, bao quanh quan tài trung tâm khắc vòng tròn rỗng."
     },
     {
       "type": "patchouli:text",
-      "title": "Lời Câm Lặng & Cổng Làng",
-      "text": "Người trông mộ $(#ddaa33)Elin$() dẫn ngươi tới Làng Đầu Tiên. Vừa bước qua cổng, chuông làng tự điểm một tiếng. Thánh nữ $(#ddaa33)Lucia$() đếm từ 1 đến 10 để thử lòng ngươi: quỳ (giữ Shift 3s), đứng yên, hay rút vũ khí.$(br2)Trong suốt hành trình, nhân vật của ngươi hoàn toàn im lặng — không một câu thoại nào thốt ra được."
+      "title": "Elin & Mười Tiếng Đếm Cổng Làng",
+      "text": "Người trông mộ $(#ddaa33)Elin$() nói như lần đầu gặp: $(o)\"Ngươi... tỉnh rồi à? Kẻ từ mộ lên mà không vào làng trước khi chuông tối điểm thì bị coi là quỷ. Đi với ta.\"$()$(br2)Vừa đặt chân tới cổng Làng Đầu Tiên, chuông làng tự điểm một tiếng dù không gió. Thánh nữ mù $(#ddaa33)Lucia$() đếm to từ Một đến Mười: quỳ (giữ ngồi 3 giây), đứng yên, hay rút vũ khí."
     }
   ]
 }

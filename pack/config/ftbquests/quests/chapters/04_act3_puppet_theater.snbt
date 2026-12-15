@@ -11,25 +11,34 @@
 		{
 			dependencies: ["5D98757C2639CD21"]
 			description: [
-				"Với Chân Tự Điển, mọi lời kinh của Giáo Hội lộ nguyên hình:"
-				"- &eaël&r không phải \"bình minh\", mà là &bAel — linh hồn của mặt trăng&r."
-				"- Ký hiệu trên thẻ đồng không phải \"số 0\", mà là &dVòng Tròn Rỗng của Đêm Trăng Non&r."
-				"- Thất Thần không cứu thế giới — họ chặt Ael làm 8 mảnh để chạy cỗ máy &6Vael-Khor&r."
+				"Khi Chân Tự Điển khai mở, mọi câu chữ của Giáo Hội đảo ngược hoàn toàn:"
+				"- &bAel&r không phải \"bình minh\", mà là &bSự Tỉnh Thức — linh hồn mặt trăng&r bị Thất Thần chặt làm 8 mảnh."
+				"- Ký hiệu trên thẻ đồng là &dVòng Tròn Rỗng của Đêm Trăng Non&r — pha của chính ngươi."
+				"- Giết boss và để lõi bay về đền không phải thánh chiến, mà là &6thay pin cho cỗ máy Vael-Khor&r."
 				""
-				"Hãy mở &bKinh Điển Patchouli&r để xem hồ sơ mật vừa khai mở, và quay lại đối chất với &eCha Sở Hollis&r nếu muốn nghe lời thú nhận của ông."
+				"Mở &bKinh Điển Giao Ước&r để đọc các hồ sơ mật vừa khai mở!"
 			]
 			icon: "abyssal:vessel_zero_tag"
 			id: "05E1E5D030D18387"
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_038"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "171E8962260DB292"
+					silent: true
+					title: "Mảnh ghi chép: Bức Thư Cười Cợt"
+					type: "command"
+				}
+				{
+					id: "311D282C5F1A69AD"
 					type: "xp"
-					xp: 120
+					xp: 130
 				}
 			]
 			shape: "hexagon"
 			size: 1.4d
-			subtitle: "Vòng tròn rỗng không phải số 0 — đó là Trăng Non (cael-oth)"
+			subtitle: "Vòng tròn rỗng không phải số 0 — đó là Trăng Non"
 			tasks: [
 				{
 					id: "1A79DCE82B575A44"
@@ -39,15 +48,53 @@
 				}
 			]
 			title: "&5Hồi III — Bức Màn Rơi Xuống"
-			x: -6.0d
+			x: -6.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["05E1E5D030D18387"]
 			description: [
-				"Đầu Hồi III, &eWren&r giao cho ngươi &6Bản Vẽ La Bàn Đồng&r (`abyssal:brass_compass_blueprint`)."
+				"Mang Chân Tự Điển quay lại nhà thờ làng đối chất với &eCha Sở Hollis&r."
 				""
-				"Vì đồng thau của xưởng cô được đúc từ cùng một lò với tám ổ trục, mũi kim sẽ luôn chỉ thẳng về &5Lõi Sống của Cỗ Máy&r dưới Thành Cổ Deep Dark (ngay dưới Hầm Mộ Mở Đầu)."
+				"Ông biết rõ về \"mùa thu hoạch\" mỗi chu kỳ — thậm chí từng ký giấy giao nộp chính con gái mình là Mira năm lên bảy để đổi lấy một mùa lúa tốt, và tự nhủ đó là thuế để nhân loại sống thêm vài thế kỷ."
+			]
+			icon: "minecraft:paper"
+			id: "2A8F0A7C8F301E16"
+			optional: true
+			rewards: [
+				{
+					command: "/abyssal grant_fragment @p frag_050"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "1AE749866EABC32C"
+					silent: true
+					title: "Mảnh ghi chép: Lời Thú Tội Viết Tay"
+					type: "command"
+				}
+				{
+					id: "6DB5BE05DF99ED32"
+					type: "xp"
+					xp: 110
+				}
+			]
+			subtitle: "\"Con đọc được chữ gốc rồi. Ngồi xuống. Ta sẽ không nói dối con thêm lần nào.\""
+			tasks: [
+				{
+					id: "347F71FAC2050121"
+					title: "Quay lại nhà thờ gặp Cha Sở Hollis sau khi mở Chân Tự Điển"
+					type: "checkmark"
+				}
+			]
+			title: "Lời Thú Tội Của Cha Sở Hollis"
+			x: -4.2d
+			y: -2.2d
+		}
+		{
+			dependencies: ["05E1E5D030D18387"]
+			description: [
+				"Đầu Hồi III, &eWren&r giao cho ngươi &6Bản Vẽ La Bàn Đồng&r."
+				""
+				"Kim la bàn sẽ bỏ qua mọi Thành Cổ trạm phụ nguội và chỉ thẳng tới &5Lõi Sống duy nhất&r nằm ngay bên dưới Hầm Mộ Mở Đầu."
 			]
 			icon: "abyssal:brass_compass_blueprint"
 			id: "7B0B58F2676BF6B9"
@@ -55,10 +102,10 @@
 				{
 					id: "1BB17CF0DCF7D382"
 					type: "xp"
-					xp: 100
+					xp: 110
 				}
 			]
-			subtitle: "Đồng thau đúc cùng lò với các trục quay dưới lòng đất"
+			subtitle: "\"Đồng thau đúc cùng lò với trục quay thì kim luôn chỉ về lõi. Tim tôi cũng vậy.\""
 			tasks: [
 				{
 					id: "4D45B22FC3D53478"
@@ -67,15 +114,15 @@
 				}
 			]
 			title: "Bản Vẽ La Bàn Đồng Của Wren"
-			x: -4.0d
+			x: -4.2d
 			y: 0.0d
 		}
 		{
 			dependencies: ["7B0B58F2676BF6B9"]
 			description: [
-				"Dùng dây chuyền &eMechanical Crafter (Create)&r để chế tạo &6La Bàn Đồng&r (`abyssal:brass_compass`)."
+				"Lắp ráp &6La Bàn Đồng&r bằng dây chuyền cơ khí rồi lần theo mũi kim đi sâu xuống Thành Cổ chứa khung tám ổ trục."
 				""
-				"Đi theo hướng kim chỉ xuống Thành Cổ Deep Dark duy nhất có &5Lõi Sống&r (các Thành Cổ khác chỉ là trạm phụ nguội không có ổ trục)."
+				"&7Mẹo sinh tồn:&r Mang theo Dầu Đèn Tĩnh Mịch và Bùa Lò Sưởi để tránh kinh hoàng tăng quá cao khi tiếp cận Cai Ngục Thành Cổ."
 			]
 			icon: "abyssal:brass_compass"
 			id: "29AE26F9E60F45A3"
@@ -88,11 +135,11 @@
 				{
 					id: "4C842E08A2E895CC"
 					type: "xp"
-					xp: 150
+					xp: 160
 				}
 			]
 			shape: "rsquare"
-			subtitle: "Lắp ráp bằng Create Mechanical Crafting"
+			subtitle: "Lắp ráp trên dàn Khung Chế Tạo Cơ Học"
 			tasks: [
 				{
 					id: "69D8939A0FADE958"
@@ -107,25 +154,34 @@
 		{
 			dependencies: ["29AE26F9E60F45A3"]
 			description: [
-				"Trước khung tám ổ trục dưới Thành Cổ là &eBàn Sổ Chu Kỳ&r (`abyssal:ledger_table`). Bảy kiếp trước đã được ghi chép đầy đủ, và cột &cChu kỳ 8&r viết sẵn bằng nét chữ của &dElin&r."
+				"Trên &eBàn Đá Sổ Chu Kỳ&r trước khung tám ổ trục là nét chữ khô ngắn của &dElin&r ghi đủ 7 kiếp trước — và cột Chu kỳ 8 đã viết sẵn bằng mực khô: &o\"Sẽ yêu Elin. Sẽ không giết. Sẽ tự nguyện ngồi vào trục thứ tám để giữ cô ấy.\"&r"
 				""
 				"&cNGAY KHI ĐỌC SỔ:&r"
-				"1. &dMảnh Trăng Non trong ngươi thức dậy&r — từ giờ cái chết của 7 cô dưới tay ngươi là &4CHẾT THẬT&r."
-				"2. &dElin trốn về Hầm Mộ&r và đóng chặt Cửa 6 Ấn."
-				"3. &cNhiệt Cỗ Máy (0–100%)&r bắt đầu tăng (+3%/ngày, +5% nhặt lõi/giết Vật Chứa, -5% trả lõi)."
+				"1. &dMảnh Trăng Non thức dậy&r — từ giờ tay ngươi giết một Vật Chứa là &4CHẾT THẬT&r."
+				"2. &dElin trốn về Hầm Mộ&r và niêm phong Cửa 6 Ấn."
+				"3. &cNhiệt Cỗ Máy (0–100%)&r bắt đầu tăng (+3%/ngày, +5% nhặt lõi hoặc giết Vật Chứa, -5% trả lõi)."
 			]
 			icon: "minecraft:writable_book"
 			id: "0DBCAB1E973170B1"
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_034"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "7D1C2CB557275AA1"
+					silent: true
+					title: "Mảnh ghi chép: Hồ Sơ Vòng Tròn Rỗng"
+					type: "command"
+				}
+				{
+					id: "04F1CAA99BA99222"
 					type: "xp"
-					xp: 250
+					xp: 260
 				}
 			]
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "Đọc Sổ trên Bàn Đá: Trăng Non thức dậy, Nhiệt bắt đầu tăng!"
+			subtitle: "Đọc Sổ trên Bàn Đá: Trăng Non thức dậy, Elin trốn về Hầm Mộ, Nhiệt bắt đầu tăng!"
 			tasks: [
 				{
 					id: "3EFECF6E6E43D51D"
@@ -141,23 +197,32 @@
 		{
 			dependencies: ["0DBCAB1E973170B1"]
 			description: [
-				"Chạm vào &eỔ Trục Thứ Tám Trống&r (`abyssal:eighth_axle`) lần đầu tiên để rút ra &dGhi Chú Chu Kỳ 5&r (`abyssal:cycle5_note`) — dòng chữ ngươi để lại trước khi bị xóa trí nhớ:"
-				""
+				"Chuột phải &eỔ Trục Thứ Tám Trống&r lần đầu để rút ra &dGhi Chú Chu Kỳ 5&r:"
 				"&o\"Giết nàng không phải là giết nàng. Là thả nàng. Bảy mảnh, một đêm trăng non.\"&r"
 				""
-				"&7Cảnh báo:&r Từ lần chạm thứ hai trở đi, ngồi yên 10 giây trong ổ trục thứ 8 sẽ kích hoạt kết cục &6Ghế Thứ Tám&r."
+				"Trước mặt ngươi là hai nét chữ: một của Elin, một của chính ngươi. Ngươi phải tự chọn tin nét nào."
+				"&cCảnh báo:&r Từ lần chuột phải thứ hai, ngồi yên 10 giây trong ổ trục thứ 8 sẽ kích hoạt kết cục &6Ghế Thứ Tám&r!"
 			]
 			icon: "abyssal:cycle5_note"
 			id: "3E19AE7DEE626420"
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_043"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "689004B30953D650"
+					silent: true
+					title: "Mảnh ghi chép: Bản Vẽ Trục Thứ Tám"
+					type: "command"
+				}
+				{
+					id: "233FD62C796FC120"
 					type: "xp"
-					xp: 180
+					xp: 190
 				}
 			]
 			shape: "diamond"
-			subtitle: "Nét chữ của chính ngươi viết bằng Vaelith gốc"
+			subtitle: "Nét chữ của chính ngươi viết bằng Vaelith gốc trước khi bị xóa"
 			tasks: [
 				{
 					id: "1811367D799D14A4"
@@ -167,18 +232,17 @@
 			]
 			title: "&dGhi Chú Chu Kỳ 5 (Ổ Trục Thứ Tám)"
 			x: 0.5d
-			y: -2.2d
+			y: -2.4d
 		}
 		{
 			dependencies: ["0DBCAB1E973170B1"]
 			description: [
-				"Sau khi Sổ Chu Kỳ được mở, cỗ máy mất cân bằng và nóng dần:"
+				"Sau khi Sổ Chu Kỳ được mở, cỗ máy mất cân bằng và nóng dần lên:"
 				"- &e50%:&r 1 tiếng chuông bình minh (trăng bắt đầu ửng đỏ khi không phải Trăng Non)."
-				"- &675%:&r 2 tiếng chuông bình minh (từ &e70%&r chuyển sang Hồi IV)."
-				"- &c90%:&r 3 tiếng chuông bình minh."
-				"- &4100%:&r 8 tiếng chuông điểm — chu kỳ kết thúc và xét kết cục theo thứ tự ưu tiên."
+				"- &670%:&r Chuyển sang Hồi IV · &675%:&r 2 tiếng chuông · &c90%:&r 3 tiếng chuông."
+				"- &4100%:&r 8 tiếng chuông điểm — chu kỳ chấm dứt và xét kết cục theo thứ tự."
 				""
-				"Khi kinh hoàng ≥ 60 (hoặc khi giữ Tinh Linh &dImre&r), &7bảy sợi chỉ&r từ lưng ngươi sẽ hiện ra."
+				"Khi &cKinh Hoàng đạt 60 trở lên&r (hoặc khi giữ Tinh Linh &dImre&r), &7bảy sợi chỉ&r mảnh nối từ lưng ngươi tới từng Vật Chứa còn sống sẽ hiện ra."
 			]
 			icon: "minecraft:bell"
 			id: "00A20C8A3AC73132"
@@ -186,10 +250,10 @@
 				{
 					id: "369397BE07BB6990"
 					type: "xp"
-					xp: 100
+					xp: 110
 				}
 			]
-			subtitle: "50% (1 tiếng) · 75% (2 tiếng) · 90% (3 tiếng) · 100% (8 tiếng kết thúc)"
+			subtitle: "Chuông bình minh: 50% (1 tiếng) · 75% (2) · 90% (3) · 100% (8 tiếng)"
 			tasks: [
 				{
 					id: "1A1D5655871FB43D"
@@ -197,16 +261,16 @@
 					type: "checkmark"
 				}
 			]
-			title: "&cNhiệt Cỗ Máy & Tiếng Chuông Bình Minh"
+			title: "&cNhiệt Cỗ Máy & Bảy Sợi Chỉ"
 			x: 0.5d
-			y: 2.2d
+			y: 2.4d
 		}
 		{
 			dependencies: ["0DBCAB1E973170B1"]
 			description: [
-				"Tại xưởng của Wren sau khi đọc Sổ, một khối &eCần Gạt Tim&r (`abyssal:heart_lever`) hiện ra cạnh cô. Không có chiến đấu — kéo cần là cắt sợi chỉ Hạ Huyền."
+				"Wren đã đoán ra từ lâu: cỗ máy dừng thì tim cô cũng dừng. Sau lời thoại, khối &eCần Gạt Tim&r hiện ra cạnh cô. Không có giao tranh — chuột phải kéo cần là cắt sợi chỉ Hạ Huyền."
 				""
-				"&7Hệ quả:&r Ấn Veyra vỡ, Đền Veyra tắt, tiếng bánh răng dưới lòng đất im bặt."
+				"&7Khi cô ra đi:&r &o\"Nghe này... yên quá.\"&r Ấn Veyra vỡ, Đền Veyra tắt, tiếng bánh răng dưới lòng đất im bặt."
 			]
 			icon: "abyssal:ash_cog_offering"
 			id: "3BDB8CF146890BA9"
@@ -216,7 +280,7 @@
 				{
 					id: "6C8CA09E628DC39C"
 					type: "xp"
-					xp: 60
+					xp: 70
 				}
 			]
 			subtitle: "\"Kéo đi. Tôi muốn nghe nó dừng một lần.\""
@@ -228,15 +292,15 @@
 				}
 			]
 			title: "&7Ấn Veyra — Xưởng Máy Của Wren"
-			x: 3.0d
-			y: -2.5d
+			x: 3.2d
+			y: -3.75d
 		}
 		{
 			dependencies: ["0DBCAB1E973170B1"]
 			description: [
-				"Trên boong tàu sau khi đọc Sổ, ra đòn trước sẽ mở trận đấu boss thực thụ với &bOda&r (300 máu). Nếu ngươi gục, cô sẽ quay lại boong chờ ngươi trở lại."
+				"Trên boong tàu sau khi đọc Sổ, ra đòn trước sẽ mở trận đấu tay đôi thực thụ với &bOda&r (300 máu). Nếu ngươi gục, cô chờ trên boong với thanh máu hồi đầy: &o\"Đứng dậy, lau mặt, quay lại.\"&r"
 				""
-				"&7Hệ quả:&r Ấn Thalor vỡ, Đền Thalor tắt, biển vĩnh viễn hết bão."
+				"&7Khi cô ra đi:&r Ấn Thalor vỡ, Đền Thalor tắt, biển vĩnh viễn hết bão."
 			]
 			icon: "abyssal:abyssal_pearl_offering"
 			id: "36096D1D9CD690FB"
@@ -246,10 +310,10 @@
 				{
 					id: "26A3722ACFEF5109"
 					type: "xp"
-					xp: 60
+					xp: 70
 				}
 			]
-			subtitle: "Trận đấu tay đôi như một nữ thuyền trưởng"
+			subtitle: "\"Đừng giết tôi trên cát. Làm trên boong. Như một thuyền trưởng.\""
 			tasks: [
 				{
 					id: "710785EAD07E0CFE"
@@ -258,15 +322,15 @@
 				}
 			]
 			title: "&7Ấn Thalor — Boong Tàu Của Oda"
-			x: 3.0d
-			y: -1.5d
+			x: 3.2d
+			y: -2.25d
 		}
 		{
 			dependencies: ["0DBCAB1E973170B1"]
 			description: [
-				"Khi Điểm Ác Quỷ của ngươi đạt &cBậc 5&r, Lucia thành thợ săn (25% xuất hiện mỗi đêm, 250 máu, thanh máu boss). Hạ cô sau khi đã đọc Sổ sẽ cắt đứt sợi chỉ Trăng Tròn."
+				"Từ &cBậc Ác Quỷ 5&r, Lucia thành thợ săn đêm (25% xuất hiện gần ngươi mỗi đêm, 250 máu, thanh máu boss): &o\"Ta không thấy ngươi. Nhưng bóng tối trong ngươi ồn ào lắm. Ra đây.\"&r"
 				""
-				"&7Hệ quả:&r Ấn Aureth vỡ, Đền Aureth tắt, ban ngày xám lạnh và sao hiện giữa trưa."
+				"&7Khi cô ra đi:&r &o\"Lạ thật. Tối thế này... mà ta thấy có sao.\"&r Ấn Aureth vỡ, Đền Aureth tắt, ban ngày xám lạnh."
 			]
 			icon: "abyssal:solar_cinder"
 			id: "72F77A2ABC2E5038"
@@ -276,10 +340,10 @@
 				{
 					id: "7A7B16D2AAD46F14"
 					type: "xp"
-					xp: 60
+					xp: 70
 				}
 			]
-			subtitle: "Từ Bậc Ác Quỷ 5, cô tự tìm tới ngươi trong bóng tối"
+			subtitle: "\"Nếu ta bỏ Ngài, ta mù vì chính ta. Ta chọn Ngài.\""
 			tasks: [
 				{
 					id: "58003CD733885B59"
@@ -288,15 +352,15 @@
 				}
 			]
 			title: "&7Ấn Aureth — Thợ Săn Đêm Lucia"
-			x: 3.0d
-			y: -0.5d
+			x: 3.2d
+			y: -0.75d
 		}
 		{
 			dependencies: ["0DBCAB1E973170B1"]
 			description: [
-				"Sau khi đọc Sổ, Ines trao cho ngươi &bKim Băng&r (`abyssal:ines_frost_needle`) — dụng cụ cô dùng để cho người khác ra đi êm ái. Đánh bằng kiếm cô sẽ lùi lại: &o\"Không phải thế.\"&r Chuột phải Kim Băng lên cô."
+				"Sau khi đọc Sổ, Ines trao &bKim Băng&r. Đánh bằng kiếm cô chỉ lùi lại: &o\"Không phải thế.\"&r Chuột phải Kim Băng lên cô để tiễn cô đúng cách cô vẫn tiễn người khác."
 				""
-				"&7Hệ quả:&r Ấn Nyxar vỡ, Đền Nyxar tắt, tuyết ngừng rơi quanh nhà cô."
+				"&7Khi cô ra đi:&r &o\"Ấm quá. Ta không biết nó ấm thế này.\"&r Ấn Nyxar vỡ, Đền Nyxar tắt, tuyết ngừng rơi quanh nhà cô."
 			]
 			icon: "abyssal:ines_frost_needle"
 			id: "42418BF806110C53"
@@ -306,10 +370,10 @@
 				{
 					id: "1191E41CFECDBE52"
 					type: "xp"
-					xp: 90
+					xp: 100
 				}
 			]
-			subtitle: "Vũ khí thường không hiệu quả — chỉ dùng Kim Băng cô trao"
+			subtitle: "\"Nếu ngươi phải làm, hãy làm bằng nó. Nhẹ thôi, như cách ta vẫn làm.\""
 			tasks: [
 				{
 					id: "5B138F226C4E2464"
@@ -318,18 +382,18 @@
 				}
 			]
 			title: "&7Ấn Nyxar — Kim Băng Của Ines"
-			x: 3.0d
-			y: 0.5d
+			x: 3.2d
+			y: 0.75d
 		}
 		{
 			dependencies: ["0DBCAB1E973170B1"]
 			description: [
-				"Sau khi đọc Sổ, Yara đặt 3 câu đố bằng hành động (mỗi câu đổi 1 sự thật về Elin):"
-				"1. Gặp cô vào &dĐêm Trăng Non&r (`moonPhase == 4`)."
-				"2. Chuột phải cô bằng &eThẻ Đồng Khắc Vòng Rỗng&r (`abyssal:vessel_zero_tag`)."
-				"3. &o\"Cái gì phải tối hết thì mới được sáng?\"&r — đáp bằng chính tay ngươi."
+				"Yara mặc cả bằng 3 câu đố hành động — mỗi câu đổi một sự thật xé lòng về Elin:"
+				"1. &o\"Đêm nào ta không có mặt?\"&r → gặp Yara đúng &dĐêm Trăng Non&r (đêm không có trăng trên trời)."
+				"2. &o\"Thứ gì ngươi mang từ lúc mở mắt mà chưa từng là của ngươi?\"&r → chuột phải cô bằng &eThẻ Đồng Khắc Vòng Rỗng&r."
+				"3. &o\"Cái gì phải tối hết thì mới được sáng?\"&r → &o\"Trả lời bằng tay ngươi.\"&r"
 				""
-				"&7Hệ quả:&r Ấn Kaelen vỡ, Đền Kaelen tắt, tiếng thì thầm ngừng hẳn."
+				"&7Khi cô ra đi:&r Ấn Kaelen vỡ, Đền Kaelen tắt, tiếng thì thầm im bặt."
 			]
 			icon: "abyssal:dream_incense"
 			id: "18910385DE89829B"
@@ -339,7 +403,7 @@
 				{
 					id: "1DADD10E080AC940"
 					type: "xp"
-					xp: 60
+					xp: 70
 				}
 			]
 			subtitle: "Đêm Trăng Non · Thẻ Vòng Rỗng · Đáp bằng chính tay ngươi"
@@ -351,15 +415,15 @@
 				}
 			]
 			title: "&7Ấn Kaelen — Ba Câu Đố Của Yara"
-			x: 3.0d
-			y: 1.5d
+			x: 3.2d
+			y: 2.25d
 		}
 		{
 			dependencies: ["0DBCAB1E973170B1"]
 			description: [
-				"Rosa là người duy nhất không biết sự thật. Không có cơ chế đặc biệt, không có lời nhắc, không có chống trả. Cô vẫn để đèn sáng chờ ngươi ngay cả khi cả làng trục xuất ngươi ở Bậc 7."
+				"Ngay cả khi cả làng trục xuất ngươi ở Bậc 7, Rosa vẫn mở cửa để đèn chờ. Cô không biết sự thật, nên cái chết của cô không có nghi lễ, không có chống trả, không có lời nhắc nào cả."
 				""
-				"&7Hệ quả:&r Ấn Sereth vỡ, Đền Sereth tắt, các cặp vợ chồng trong làng ly hôn."
+				"&7Khi cô ra đi:&r &o\"Bánh... còn trong lò...\"&r Ấn Sereth vỡ, Đền Sereth tắt, các cặp vợ chồng trong làng ly hôn."
 			]
 			icon: "abyssal:blood_seal_wax"
 			id: "4B57821D517B968B"
@@ -369,10 +433,10 @@
 				{
 					id: "0FDE570DB049FBD5"
 					type: "xp"
-					xp: 60
+					xp: 70
 				}
 			]
-			subtitle: "\"Anh về rồi à?\" — Cô không biết gì cả"
+			subtitle: "\"Anh về rồi à?\" — Cô không biết bất cứ điều gì"
 			tasks: [
 				{
 					id: "52BDB8765FC0BFDA"
@@ -381,27 +445,36 @@
 				}
 			]
 			title: "&7Ấn Sereth — Bếp Bánh Không Lời Nhắc"
-			x: 3.0d
-			y: 2.5d
+			x: 3.2d
+			y: 3.75d
 		}
 		{
 			dependencies: ["0DBCAB1E973170B1"]
 			description: [
-				"Khi &cNhiệt Cỗ Máy chạm 70%&r hoặc cả &46 ấn trên cửa Hầm Mộ&r đã vỡ, Hồi IV bắt đầu."
+				"Khi &cNhiệt Cỗ Máy chạm 70%&r hoặc cả &46 ấn trên cửa Hầm Mộ&r đã vỡ tan, Hồi IV bắt đầu."
 				""
-				"Đường tới Paimon, Orobas và cánh cửa cuối cùng của Hầm Mộ đang chờ ngươi."
+				"Cánh cổng tới The End, người gác cổng Paimon, chứng nhân bầu trời Orobas và cánh cửa cuối cùng của Hầm Mộ đang mở trước mắt ngươi."
 			]
 			icon: "abyssal:memory_vial"
 			id: "4EC89320C11995E5"
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_039"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "2DC860BACDF33C7E"
+					silent: true
+					title: "Mảnh ghi chép: Thư Của Lò Rèn"
+					type: "command"
+				}
+				{
+					id: "4D0D32F7D4B7D5AF"
 					type: "xp"
 					xp: 200
 				}
 			]
 			shape: "hexagon"
-			size: 1.3d
+			size: 1.35d
 			subtitle: "Nhiệt Cỗ Máy ≥ 70% hoặc vỡ đủ 6 ấn niêm phong Hầm Mộ"
 			tasks: [
 				{
@@ -412,7 +485,7 @@
 				}
 			]
 			title: "&4Ngưỡng Cửa Hồi IV"
-			x: 5.5d
+			x: 6.0d
 			y: 0.0d
 		}
 	]

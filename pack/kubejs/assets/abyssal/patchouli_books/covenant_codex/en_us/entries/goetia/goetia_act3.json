@@ -8,8 +8,18 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "title": "Sáu Lồng Hồi III",
-      "text": "- $(#dd8833)Bael$() (Ignis · Veyra · Đầu)$(br)- $(#dd8833)Belial$() (Netherite Monstrosity · Veyra · Đỉnh)$(br)- $(#dd8833)Malphas$() (Harbinger · Veyra · Cuối)$(br)- $(#88ddff)Astaroth$() (Wither · Nyxar · Đỉnh)$(br)- $(#aa55ff)Furcas$() (Warden · Malyth · Đầu — $(o)chỉ tính con đầu tiên$())$(br)- $(#aa55ff)Andras$() (Stalker · Malyth · Đỉnh)$(br2)$(7)[Dữ liệu giữ chỗ theo CONTRACT §18: lời thoại bậc 6 lấy từ boss_lines.json.]$()"
+      "title": "Ba Lồng Của Lò Rèn Veyra",
+      "text": "- $(#dd8833)Bael$() (Ignis · Đầu): Chiến binh lửa thật khinh bỉ bánh răng: $(o)\"Đừng để lửa ta về lò của bà ta.\"$()$(br)- $(#dd8833)Belial$() (Netherite Monstrosity · Đỉnh): Hàng trăm thợ rèn đình công bị nấu chảy làm một: $(o)\"Chỉ đừng nấu lại.\"$()$(br)- $(#dd8833)Malphas$() (Harbinger · Cuối): Kỹ sư trưởng giữ bảng tính hao hụt 14%/thế kỷ — thế giới không qua nổi vòng hai."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Nỗi Đau Băng Giá & Đáy Sâu Malyth",
+      "text": "- $(#88ddff)Astaroth$() (Wither · Nyxar · Đỉnh): Ba linh hồn bị khâu chung quanh ngôi sao giữa ngực: $(o)\"Tách bọn ta ra. Để mỗi người được chết riêng.\"$()$(br)- $(#aa55ff)Furcas$() (Warden đầu tiên · Malyth · Đầu): Hệ thống an ninh chỉ biết đếm nhịp tim.$(br)- $(#aa55ff)Andras$() (Stalker · Malyth · Đỉnh): Sinh ra từ những ký ức bị người trông mộ cắt bỏ khỏi ngươi."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Tiếng Van Ở Bậc Ác Quỷ 6",
+      "text": "Khi Tinh Linh thứ 6 ($(#aa55ff)Lhen$()) thức tỉnh ở bất kỳ ai trên server, toàn bộ 21 thủ lĩnh sẽ nói ra lời thật và lời van xin trước khi giao chiến — chứng minh họ chưa từng gào thét vì hung hãn, mà đang cầu xin đừng bị trả về lồng."
     }
   ]
 }

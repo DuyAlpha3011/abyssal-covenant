@@ -10,9 +10,9 @@
 	quests: [
 		{
 			description: [
-				"Chế tạo &eHợp Kim Andesite&r để khởi động dây chuyền cơ khí đầu tiên."
+				"Chế tạo &eHợp Kim Andesite&r để khởi động những trục quay đầu tiên."
 				""
-				"Trong CANON v3, Create gắn vào cốt truyện qua ba điểm then chốt: &6Bánh Răng Tro Tàn&r (đền Veyra), &aThuốc Giải Độc Sculk&r (dịch Rỗng Tim) và &eLa Bàn Đồng&r (dẫn xuống Lõi Cỗ Máy)."
+				"Công nghệ cơ khí gắn trực tiếp vào ba cột mốc sống còn của hành trình: ép &6Bánh Răng Tro Tàn&r (Đền Veyra), pha &aThuốc Giải Độc Sculk&r (Dịch Rỗng Tim Hồi II) và lắp &eLa Bàn Đồng&r (Hồi III)."
 			]
 			icon: "create:andesite_alloy"
 			id: "7696106587D1A524"
@@ -26,11 +26,11 @@
 				{
 					id: "15939D113AC61498"
 					type: "xp"
-					xp: 30
+					xp: 35
 				}
 			]
 			shape: "rsquare"
-			subtitle: "Công nghệ Kỷ Nguyên II — thứ bản thiết kế từng do chính tay ngươi vẽ"
+			subtitle: "Khởi đầu dây chuyền cơ khí trong xưởng đồng thau"
 			tasks: [
 				{
 					count: 8L
@@ -40,30 +40,41 @@
 				}
 			]
 			title: "Hợp Kim Khởi Nguyên"
-			x: -5.0d
+			x: -6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["7696106587D1A524"]
 			description: [
-				"Dựng guồng nước và bánh răng để cấp động lực xoay cho xưởng chế tác."
+				"Dựng guồng nước và bánh răng gỗ để tạo lực xoay ổn định cho dây chuyền chế tác."
+				""
+				"Học việc cũ của xưởng Wren từng ghi: &o\"Không bao giờ đặt hai bánh răng lớn quay ngược chiều nhau vào đêm trăng non. Chúng sẽ thì thầm bằng giọng đàn bà.\"&r"
 			]
 			icon: "create:water_wheel"
 			id: "4280783B6852F721"
 			rewards: [
 				{
-					count: 6
+					command: "/abyssal grant_fragment @p frag_005"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "53F034E247C6A54C"
+					silent: true
+					title: "Mảnh ghi chép: Sổ Tay Thợ Đồng Thau Thực Tập"
+					type: "command"
+				}
+				{
+					count: 6
+					id: "106EBBA580B2174C"
 					item: "create:andesite_alloy"
 					type: "item"
 				}
 				{
-					id: "106EBBA580B2174C"
+					id: "4785321DD711FE1E"
 					type: "xp"
-					xp: 40
+					xp: 45
 				}
 			]
-			subtitle: "Guồng nước và bánh răng gỗ"
+			subtitle: "Quy tắc xưởng Wren: đừng quay ngược hai bánh răng lớn đêm trăng non"
 			tasks: [
 				{
 					id: "157E8E3335826305"
@@ -78,13 +89,13 @@
 				}
 			]
 			title: "Lực Quay Đầu Tiên"
-			x: -3.0d
+			x: -3.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["4280783B6852F721"]
 			description: [
-				"Lắp đặt &6Máy Ép Cơ Học&r để cán tấm đồng/sắt và ép &6Bánh Răng Tro Tàn&r (`abyssal:ash_cog_offering`) cho Đền Veyra."
+				"Lắp &6Máy Ép Cơ Học&r để cán tấm kim loại và chuẩn bị phôi chế tạo &6Bánh Răng Tro Tàn&r dâng tại Đền Veyra."
 			]
 			icon: "create:mechanical_press"
 			id: "3E9CCED5E99D9BA4"
@@ -97,10 +108,10 @@
 				{
 					id: "5D3CE40B63050D1C"
 					type: "xp"
-					xp: 60
+					xp: 65
 				}
 			]
-			subtitle: "Cán tấm kim loại và ép Bánh Răng Tro Tàn"
+			subtitle: "Cán tấm đồng/sắt và rèn Bánh Răng Tro Tàn"
 			tasks: [
 				{
 					id: "249917D59B94C07A"
@@ -110,12 +121,12 @@
 			]
 			title: "Máy Ép Cơ Học & Lễ Vật Veyra"
 			x: -1.0d
-			y: -1.5d
+			y: -1.8d
 		}
 		{
 			dependencies: ["4280783B6852F721"]
 			description: [
-				"Lắp &eMáy Khuấy Cơ Học&r cùng &6Blaze Burner&r để nấu hợp kim &6Đồng Thau&r và pha &aThuốc Giải Độc Sculk&r (`abyssal:sculk_antidote`) nếu chọn cứu làng ở Hồi II."
+				"Lắp &eMáy Khuấy Cơ Học&r kèm &6Đầu Đốt Quỷ Lửa&r để hợp kim hóa đồng và kẽm thành &6Đồng Thau&r, đồng thời pha &aThuốc Giải Độc Sculk&r nếu ngươi chọn cứu dân làng trong Dịch Rỗng Tim."
 			]
 			icon: "create:mechanical_mixer"
 			id: "29E40BD3C8A41B40"
@@ -128,10 +139,10 @@
 				{
 					id: "0D8A32C607233FA2"
 					type: "xp"
-					xp: 80
+					xp: 85
 				}
 			]
-			subtitle: "Pha chế đồng thau và Thuốc Giải Độc Sculk"
+			subtitle: "Nấu đồng thau và pha Thuốc Giải Độc Sculk cứu làng"
 			tasks: [
 				{
 					id: "469B34F5B69F0CEA"
@@ -146,12 +157,12 @@
 			]
 			title: "Máy Khuấy & Đầu Đốt Quỷ Lửa"
 			x: -1.0d
-			y: 1.5d
+			y: 1.8d
 		}
 		{
 			dependencies: ["29E40BD3C8A41B40"]
 			description: [
-				"Đúc &6Thỏi Đồng Thau&r từ đồng và kẽm trên lửa Blaze. Đây là vật liệu nền cho Deployer, Mechanical Crafter và La Bàn Đồng ở Hồi III."
+				"Đúc ít nhất &68 Thỏi Đồng Thau&r trên lửa Quỷ Lửa. Đồng thau là vật liệu không thể thiếu cho Cánh Tay Lắp Ráp, Khung Chế Tạo Cơ Học, quà tặng Wren và La Bàn Đồng Hồi III."
 			]
 			icon: "create:brass_ingot"
 			id: "73652EC22CE183D1"
@@ -159,11 +170,11 @@
 				{
 					id: "216A6393F1433327"
 					type: "xp"
-					xp: 90
+					xp: 95
 				}
 			]
 			shape: "rsquare"
-			subtitle: "Quà yêu thích của Wren và lõi của La Bàn Đồng"
+			subtitle: "Kim loại trung thực — quà của Wren và lõi của La Bàn Đồng"
 			tasks: [
 				{
 					count: 8L
@@ -173,13 +184,13 @@
 				}
 			]
 			title: "Đồng Thau Của Lò Rèn Cổ"
-			x: 1.0d
-			y: 1.5d
+			x: 1.5d
+			y: 1.8d
 		}
 		{
 			dependencies: ["3E9CCED5E99D9BA4", "73652EC22CE183D1"]
 			description: [
-				"Chế tạo &6Deployer&r để lắp ráp các cơ cấu chính xác và tự động hóa dây chuyền xưởng máy."
+				"Chế tạo &6Cánh Tay Lắp Ráp&r để ép lắp các cơ cấu chính xác, chế tác &6Bánh Răng Tro Tàn&r và tự động hóa dây chuyền chế đồ sinh tồn."
 			]
 			icon: "create:deployer"
 			id: "591AC158E12723DF"
@@ -187,10 +198,10 @@
 				{
 					id: "5DBEC26F5810216A"
 					type: "xp"
-					xp: 100
+					xp: 105
 				}
 			]
-			subtitle: "Tự động hóa chế tác cơ khí tinh vi"
+			subtitle: "Đóng gói lễ vật Veyra và tự động hóa xưởng máy"
 			tasks: [
 				{
 					id: "46CF1F3799DD59E8"
@@ -198,16 +209,16 @@
 					type: "item"
 				}
 			]
-			title: "Cánh Tay Lắp Ráp (Deployer)"
-			x: 1.0d
-			y: -1.5d
+			title: "Cánh Tay Lắp Ráp"
+			x: 1.5d
+			y: -1.8d
 		}
 		{
 			dependencies: ["73652EC22CE183D1"]
 			description: [
-				"Dựng dàn &6Mechanical Crafter&r để sẵn sàng chế tạo &6La Bàn Đồng&r (`abyssal:brass_compass`) ngay khi Wren trao Bản Vẽ ở đầu Hồi III."
+				"Dựng dàn &6Khung Chế Tạo Cơ Học&r (9 ô) để sẵn sàng lắp ráp &6La Bàn Đồng&r ngay khi Wren trao Bản Vẽ ở đầu Hồi III."
 				""
-				"&7Ghi chú Kỷ Nguyên II:&r Máy móc giúp ngươi tìm ra Lõi Cỗ Máy và sống sót — nhưng &ckhông thể phá vỡ Lõi&r (Chu kỳ 3 đã chứng minh điều đó). Chỉ 9 Tinh Linh Trăng Non mới đủ sức phá lõi."
+				"&7Ghi chú kỹ thuật:&r Máy móc giúp ngươi sống sót và dò đường xuống lõi sâu — nhưng máy móc không thể phá vỡ lõi; đó là việc của sức mạnh khác."
 			]
 			icon: "create:mechanical_crafter"
 			id: "25658CFB721CE384"
@@ -221,12 +232,12 @@
 				{
 					id: "58640ADF8F55EAC4"
 					type: "xp"
-					xp: 140
+					xp: 150
 				}
 			]
 			shape: "hexagon"
-			size: 1.3d
-			subtitle: "Bắt buộc để lắp La Bàn Đồng dẫn xuống Lõi Cỗ Máy ở Hồi III"
+			size: 1.35d
+			subtitle: "Cần thiết để lắp La Bàn Đồng từ Bản Vẽ của Wren ở Hồi III"
 			tasks: [
 				{
 					count: 9L
@@ -236,13 +247,13 @@
 				}
 			]
 			title: "&6Khung Chế Tạo Cơ Học (La Bàn Đồng)"
-			x: 3.0d
+			x: 3.8d
 			y: 0.0d
 		}
 		{
 			dependencies: ["25658CFB721CE384"]
 			description: [
-				"Chế tạo cặp &eCrushing Wheel&r trên Mechanical Crafter để tinh luyện tài nguyên nhanh chóng."
+				"Chế tạo cặp &eBánh Nghiền Công Nghiệp&r để nghiền quặng, thu thêm nguyên liệu phụ và tăng tốc rèn giáp vũ khí."
 			]
 			icon: "create:crushing_wheel"
 			id: "180E273CE6583FA0"
@@ -251,10 +262,10 @@
 				{
 					id: "7FDE16EC825EB276"
 					type: "xp"
-					xp: 130
+					xp: 135
 				}
 			]
-			subtitle: "Tăng gấp đôi sản lượng quặng và nguyên liệu"
+			subtitle: "Tinh luyện quặng và nguyên liệu cho hành trình săn boss"
 			tasks: [
 				{
 					count: 2L
@@ -264,25 +275,34 @@
 				}
 			]
 			title: "Bánh Nghiền Công Nghiệp"
-			x: 5.0d
-			y: -1.5d
+			x: 6.2d
+			y: -1.8d
 		}
 		{
 			dependencies: ["25658CFB721CE384"]
 			description: [
-				"Dựng nồi hơi và &6Steam Engine&r để vận hành toàn bộ nhà máy không bao giờ thiếu Stress Unit."
+				"Dựng nồi hơi và &6Động Cơ Hơi Nước&r để cấp động lực dồi dào cho toàn xưởng máy. Kỹ sư Vorn từng ghi chép về những lò hồ quang khổng lồ đốt suốt 47 ngày Nhật Thực Thứ Nhất."
 			]
 			icon: "create:steam_engine"
 			id: "6AD025FA3E8FACC9"
 			optional: true
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_018"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "375C61FC933E3609"
+					silent: true
+					title: "Mảnh ghi chép: Sổ Công Trình Lò Hồ Quang Số 2"
+					type: "command"
+				}
+				{
+					id: "08A7A1B254E2FE69"
 					type: "xp"
-					xp: 150
+					xp: 155
 				}
 			]
-			subtitle: "Nguồn lực quay khổng lồ cho xưởng lớn"
+			subtitle: "Nguồn lực quay khổng lồ — gợi nhớ Lò Hồ Quang Số 2"
 			tasks: [
 				{
 					id: "33330ACB23691457"
@@ -291,13 +311,13 @@
 				}
 			]
 			title: "Động Cơ Hơi Nước"
-			x: 5.0d
+			x: 6.2d
 			y: 0.0d
 		}
 		{
 			dependencies: ["3E9CCED5E99D9BA4", "25658CFB721CE384"]
 			description: [
-				"Mở rộng xưởng với &eRolling Mill&r và &eAlternator&r để tạo điện năng từ trục quay cơ học."
+				"Mở rộng xưởng đồng thau với &eMáy Cán Dây&r và &eMáy Phát Điện&r để chuyển lực quay cơ học thành dòng điện cho thiết bị phụ trợ."
 			]
 			icon: "createaddition:alternator"
 			id: "6E17BA9E8A24FBBF"
@@ -312,10 +332,10 @@
 				{
 					id: "32060AC82C3017F3"
 					type: "xp"
-					xp: 160
+					xp: 165
 				}
 			]
-			subtitle: "Create Crafts & Additions — Rolling Mill & Alternator"
+			subtitle: "Mở rộng xưởng với Máy Cán Dây và Máy Phát Điện"
 			tasks: [
 				{
 					id: "04C8B94426CF1C8E"
@@ -329,8 +349,8 @@
 				}
 			]
 			title: "Điện Cơ & Máy Cán Dây"
-			x: 5.0d
-			y: 1.5d
+			x: 6.2d
+			y: 1.8d
 		}
 	]
 	title: "Máy Móc Kỷ Nguyên II (Create)"

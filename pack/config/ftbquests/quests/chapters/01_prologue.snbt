@@ -10,11 +10,11 @@
 	quests: [
 		{
 			description: [
-				"Màn đêm tan dần sau &e8 tiếng chuông đồng&r. Ngươi tỉnh dậy trong quan tài đá giữa Hầm Mộ, xung quanh là &7bảy quan tài trống khắc bảy pha trăng&r và bảy hốc ngủ dưới chân."
+				"Màn đêm tan dần sau đúng &e8 tiếng chuông đồng&r. Ngươi thức dậy trong quan tài đá giữa Hầm Mộ. Xung quanh là &7bảy quan tài mở nắp, trống trơn, khắc bảy pha trăng&r; dưới chân là bảy hốc ngủ im lìm, còn trên vách đá có &7bảy nhóm vạch đếm&r khắc bằng móng tay."
 				""
-				"Trên tường có &7bảy nhóm vạch đếm&r khắc bằng móng tay. Một cô gái trùm mũ đứng bên ánh đèn: &o\"Ngươi... tỉnh rồi à? Ta là Elin. Ta trông hầm mộ này cho Giáo Hội.\"&r"
+				"Một cô gái trùm mũ đứng bên ánh đèn: &o\"Ngươi... tỉnh rồi à? Ta là Elin. Ta trông hầm mộ này cho Giáo Hội. Kẻ từ mộ lên mà không vào làng trước khi chuông tối điểm thì bị coi là quỷ. Đi với ta.\"&r"
 				""
-				"Giọng ngươi im bặt — ngươi không thể cất lời. Hãy bước ra ngoài cùng Elin trước khi chuông tối điểm."
+				"Cổ họng ngươi câm lặng — ngươi không thể cất lời. Hãy bước theo Elin ra ánh sáng."
 			]
 			icon: "abyssal:vessel_zero_tag"
 			id: "687A935DC652BE27"
@@ -25,7 +25,13 @@
 					type: "item"
 				}
 				{
+					count: 8
 					id: "50596BFC1D283319"
+					item: "minecraft:torch"
+					type: "item"
+				}
+				{
+					id: "53FA71FE31D71475"
 					type: "xp"
 					xp: 25
 				}
@@ -41,15 +47,15 @@
 				}
 			]
 			title: "&6Tám Tiếng Chuông Trong Bóng Tối"
-			x: -5.0d
+			x: -6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["687A935DC652BE27"]
 			description: [
-				"Theo Giáo Hội, thế giới này tồn tại nhờ &eThất Thần Giao Ước&r canh giữ bảy pha trăng và khóa chặt bảy mươi hai Ma Vương dưới lòng đất."
+				"Giáo Hội Ánh Sáng Mù dạy rằng khi Vực Thẳm gầm thét nuốt chửng mặt đất, &eThất Thần Nhân Từ&r đã khóa bảy mươi hai Ma Vương xuống đáy sâu và thắp mặt trời cho kẻ trung thành."
 				""
-				"Dùng &6Kinh Thư Giao Ước&r để xem trạng thái hiện tại, và mở &bKinh Điển Giao Ước (Patchouli)&r để đọc các chương mới tự mở khóa theo từng Hồi."
+				"Chuột phải &6Kinh Thư Giao Ước&r để xem trạng thái của ngươi, và mở cuốn &bKinh Điển Giao Ước&r — các chương mới sẽ tự hiện ra khi ngươi tiến sâu vào từng Hồi."
 			]
 			icon: "minecraft:book"
 			id: "5D3F070284E7C49C"
@@ -71,17 +77,17 @@
 					icon: "abyssal:lore_tablet_fragment"
 					id: "5842DC365139BB43"
 					silent: true
-					title: "Nhận mảnh ghi chép mở đầu (frag_001)"
+					title: "Mảnh ghi chép: Kinh Khai Nguyên Giao Ước"
 					type: "command"
 				}
 				{
 					id: "1212FD8B0429D048"
 					type: "xp"
-					xp: 30
+					xp: 35
 				}
 			]
 			shape: "rsquare"
-			subtitle: "Nhận sách hướng dẫn về Thất Thần và cổ ngữ Vaelith"
+			subtitle: "Kinh Thư không bắt ngươi hiểu — chỉ bắt ngươi nhớ"
 			tasks: [
 				{
 					id: "6052A726F505962D"
@@ -90,26 +96,32 @@
 				}
 			]
 			title: "Kinh Thư & Biên Niên Sử"
-			x: -3.0d
+			x: -3.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["687A935DC652BE27"]
 			description: [
-				"Giáo Hội gọi ký hiệu khắc trên thẻ đồng của ngươi là &e\"số 0\"&r — dấu ấn của kẻ vô danh được hồi sinh từ hầm mộ."
+				"Giáo Hội đọc ký hiệu khắc trên thẻ đồng của ngươi là &e\"số 0\"&r — dấu của kẻ vô danh bước lên từ hầm mộ. Trong sổ kho nhà thờ đã ghi nhận tới bảy chiếc thẻ đồng giống hệt nhau nhặt được ngoài rừng."
 				""
-				"Hãy giữ kỹ miếng thẻ này bên mình. Sẽ có lúc ngươi cần đưa nó cho một người biết đọc ký hiệu cổ."
+				"Hãy cất giữ miếng thẻ này cẩn thận trong người; đừng bao giờ vứt bỏ nó."
 			]
 			icon: "abyssal:vessel_zero_tag"
 			id: "07B378BCC3E823C3"
 			rewards: [
 				{
+					count: 2
 					id: "39DE9D1040CFBE01"
+					item: "minecraft:lantern"
+					type: "item"
+				}
+				{
+					id: "3781CB1063EB94FE"
 					type: "xp"
-					xp: 30
+					xp: 35
 				}
 			]
-			subtitle: "Miếng đồng khắc vòng tròn rỗng đeo từ lúc tỉnh dậy"
+			subtitle: "Miếng đồng khắc vòng tròn rỗng đeo từ lúc mở mắt"
 			tasks: [
 				{
 					id: "65D67140B039B4A9"
@@ -118,15 +130,15 @@
 				}
 			]
 			title: "Thẻ Đồng \"Số 0\""
-			x: -3.0d
-			y: -2.0d
+			x: -3.5d
+			y: -2.2d
 		}
 		{
 			dependencies: ["687A935DC652BE27"]
 			description: [
-				"Bóng tối sâu và những tiếng thì thầm sau gáy làm chỉ số &cKinh Hoàng (Dread)&r tăng nhanh."
+				"Khi bóng tối kéo xuống hoặc khi đi sâu dưới lòng đất, chỉ số &cKinh Hoàng&r sẽ tăng dần, kéo theo nhịp tim dồn dập và những giọng nói gọi gần đúng tên ngươi rồi im bặt trước âm tiết cuối."
 				""
-				"Hãy giữ ánh sáng gần người và chuẩn bị &eBùa Lò Sưởi Ấm&r để xua tan cơn hoảng loạn trong những đêm đầu."
+				"Dựng lửa trại nghỉ chân và mang theo &eBùa Lò Sưởi Ấm&r để giữ đầu óc tỉnh táo."
 			]
 			icon: "abyssal:hearth_charm"
 			id: "196A06CAB11DA8E8"
@@ -139,10 +151,10 @@
 				{
 					id: "06D7F5C7B40D379B"
 					type: "xp"
-					xp: 35
+					xp: 40
 				}
 			]
-			subtitle: "Chống lại Nỗi Kinh Hoàng khi màn đêm buông xuống"
+			subtitle: "Xua tan Nỗi Kinh Hoàng và tiếng thì thầm sau vách đá"
 			tasks: [
 				{
 					id: "2741D9E355E17651"
@@ -157,25 +169,25 @@
 				}
 			]
 			title: "Ngọn Lửa Giữ Tâm Trí"
-			x: -3.0d
-			y: 2.0d
+			x: -3.5d
+			y: 2.2d
 		}
 		{
 			dependencies: ["5D3F070284E7C49C"]
 			description: [
-				"Vừa bước vào &eLàng Đầu Tiên&r, chiếc chuông đồng bỗng tự điểm một tiếng. Thánh nữ cầm kiếm &eLucia&r bước ra và đếm to từ 1 đến 10:"
-				"&o\"Kẻ từ mộ lên. Quỳ xuống trước ánh sáng.\"&r"
+				"Vừa bước tới cổng &eLàng Đầu Tiên&r, chiếc chuông đồng bỗng tự điểm một tiếng dù không có gió. Thánh nữ mù &eLucia&r rút kiếm bước ra và đếm to từ Một đến Mười:"
+				"&o\"Kẻ từ mộ lên. Quỳ xuống trước ánh sáng. Ta đếm tới mười.\"&r"
 				""
-				"Lựa chọn hoàn toàn bằng &6hành động&r (không bấm nút chat):"
-				"- &aQuỳ:&r giữ Shift liên tục 3 giây trong vòng 6 khối quanh Lucia (&a-3 Điểm Ác Quỷ&r)."
-				"- &7Đứng yên:&r chờ cô đếm xong mà không làm gì (&c+3 Điểm Ác Quỷ&r)."
+				"Mọi lựa chọn đều bằng &6hành động trực tiếp&r (không bấm nút chat):"
+				"- &aQuỳ:&r giữ phím ngồi liên tục 3 giây trong vòng 6 khối quanh Lucia (&a-3 Điểm Ác Quỷ&r)."
+				"- &7Đứng yên:&r nghe cô đếm hết mười tiếng mà không làm gì (&c+3 Điểm Ác Quỷ&r)."
 				"- &4Rút vũ khí:&r đánh Lucia hoặc dân làng trong lúc đếm (&4+6 Điểm Ác Quỷ&r)."
 			]
 			icon: "minecraft:bell"
 			id: "0BA55D3705BDF8F1"
 			rewards: [
 				{
-					count: 4
+					count: 6
 					id: "704A2C787F0A5C37"
 					item: "minecraft:bread"
 					type: "item"
@@ -183,12 +195,12 @@
 				{
 					id: "1D5A51EAF8554D0C"
 					type: "xp"
-					xp: 40
+					xp: 45
 				}
 			]
 			shape: "diamond"
-			size: 1.2d
-			subtitle: "Chuông làng tự điểm khi ngươi đặt chân tới"
+			size: 1.25d
+			subtitle: "Chuông làng tự điểm một tiếng khi ngươi đặt chân tới"
 			tasks: [
 				{
 					id: "2DDB4F917E31BD8A"
@@ -196,33 +208,42 @@
 					type: "checkmark"
 				}
 			]
-			title: "&eCổng Làng — Quỳ Hay Không"
+			title: "&eCổng Làng — Mười Tiếng Đếm"
 			x: -1.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["0BA55D3705BDF8F1"]
 			description: [
-				"Tại nhà thờ giữa làng, &eCha Sở Hollis&r là người truyền đạt mệnh lệnh của Thất Thần và giao các nhiệm vụ &6\"Thánh Chiến\"&r đầu tiên."
+				"Tại nhà thờ giữa làng, &eCha Sở Hollis&r là người giữ chuông đồng và truyền sắc lệnh của Thất Thần. Ông dặn dò: mỗi ác quỷ ngã xuống là một mùa bình yên cho ngôi làng."
 				""
-				"Ông khẳng định thanh trừng các Ma Vương là cách duy nhất để giữ ánh sáng mặt trời không tắt. Hãy lắng nghe ông — và ghi nhớ những gì không khớp."
+				"Ông cũng cảnh báo đừng xuống quá sâu dưới lòng đất — dưới đó có những thứ Giáo Hội không muốn ai tìm thấy."
 			]
 			icon: "abyssal:solar_cinder"
 			id: "26FC848F1ED0ED9C"
 			rewards: [
 				{
-					count: 4
+					command: "/abyssal grant_fragment @p frag_006"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "71AF30EF9D6F810C"
+					silent: true
+					title: "Mảnh ghi chép: Lời Khuyên Cho Người Mới Tới Làng"
+					type: "command"
+				}
+				{
+					count: 4
+					id: "04EDF426C838EED5"
 					item: "minecraft:emerald"
 					type: "item"
 				}
 				{
-					id: "04EDF426C838EED5"
+					id: "0C8FCE935A52EC7B"
 					type: "xp"
-					xp: 40
+					xp: 45
 				}
 			]
-			subtitle: "Tiếng nói của Giáo Hội và người giữ chuông đồng"
+			subtitle: "\"Ở làng này, ai cũng có việc của bàn tay. Việc của con là thánh chiến.\""
 			tasks: [
 				{
 					id: "55B56B0ACC14A8FA"
@@ -231,63 +252,81 @@
 				}
 			]
 			title: "Cha Sở Hollis & Nhà Thờ Làng"
-			x: 1.0d
-			y: -1.5d
+			x: 1.5d
+			y: -1.8d
 		}
 		{
 			dependencies: ["0BA55D3705BDF8F1"]
 			description: [
-				"Ngoài Elin và Lucia, còn hai cô gái khác sống ngay trong Làng Đầu Tiên:"
-				"- &eRosa&r ở tiệm bánh ấm áp, luôn để đèn sáng và đưa bánh mì cho người lạc lối."
-				"- &eWren&r trong xưởng máy đầy mùi đồng thau và muội than — thợ cơ khí ít nói của làng."
+				"Đi dọc con đường làng, ngươi sẽ gặp thêm hai cư dân đặc biệt:"
+				"- &eRosa&r bên bếp bánh luôn mở cửa sau: &o\"Anh không nói chuyện cũng được. Em nói đủ cho cả hai.\"&r"
+				"- &eWren&r trong xưởng đầy mùi đồng thau và muội than: &o\"Đồng thau là kim loại trung thực. Nó nóng là nó nóng, không giả vờ.\"&r"
 				""
-				"Dọc làng còn có một &7giếng đá cổ&r. Dân làng khuyên đừng bao giờ đào xuống đáy giếng."
+				"Dân làng hay hát một bài hát ru cũ về bảy tiếng chuông đêm — và nhắc nhau đừng đào sâu xuống giếng đá giữa làng."
 			]
 			icon: "create:cogwheel"
 			id: "1C47DCE103D9AC90"
 			rewards: [
 				{
-					count: 4
+					command: "/abyssal grant_fragment @p frag_010"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "5BDD14B791CCF931"
+					silent: true
+					title: "Mảnh ghi chép: Bài Hát Ru Của Các Bà Mẹ Làng"
+					type: "command"
+				}
+				{
+					count: 6
+					id: "0B13AD10203D98EB"
 					item: "minecraft:sugar"
 					type: "item"
 				}
 				{
-					id: "0B13AD10203D98EB"
+					id: "4516B4C10BA10BA7"
 					type: "xp"
-					xp: 40
+					xp: 45
 				}
 			]
-			subtitle: "Gặp Rosa ở tiệm bánh và Wren trong xưởng đồng thau"
+			subtitle: "Hai góc sáng ấm nhất của Làng Đầu Tiên"
 			tasks: [
 				{
 					id: "35C2D86DEDDB8992"
-					title: "Làm quen với Rosa và Wren trong làng"
+					title: "Ghé thăm tiệm bánh của Rosa và xưởng của Wren"
 					type: "checkmark"
 				}
 			]
-			title: "Bếp Bánh & Xưởng Máy"
-			x: 1.0d
-			y: 1.5d
+			title: "Bếp Bánh Rosa & Xưởng Máy Wren"
+			x: 1.5d
+			y: 1.8d
 		}
 		{
 			dependencies: ["0BA55D3705BDF8F1"]
 			description: [
-				"Khi màn đêm buông xuống ở rìa làng, một cô gái tóc rối hay cười khúc khích tên &dYara&r thường đứng nhìn lên mặt trăng."
+				"Khi màn đêm buông xuống ở rìa Làng Đầu Tiên, cô gái tóc rối hay cười khúc khích tên &dYara&r đứng lặng dưới những chiếc đèn lồng tắt ngúm, nhìn chằm chằm lên mặt trăng."
 				""
-				"Cô nói những câu nghe như mê sảng, rồi biến mất trước khi bình minh ló dạng. Hãy ghé thăm cô sau trận săn boss đầu tiên của ngươi."
+				"&o\"Ngươi nhìn trăng chưa? Nhìn kỹ vào. Kỹ hơn nữa.\"&r — Cô ngủ suốt ban ngày và biến mất ngay khi mặt trời mọc."
 			]
 			icon: "abyssal:dream_incense"
 			id: "2D0997EDC393E90D"
 			optional: true
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_009"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "7D4BA73F62EC4918"
+					silent: true
+					title: "Mảnh ghi chép: Chỉ Dẫn Ngọn Đèn Tắt"
+					type: "command"
+				}
+				{
+					id: "72AC1BF496BC7C42"
 					type: "xp"
-					xp: 50
+					xp: 55
 				}
 			]
-			subtitle: "Yara chỉ xuất hiện vào ban đêm và biến mất lúc bình minh"
+			subtitle: "Yara chỉ xuất hiện vào ban đêm và biến mất trước bình minh"
 			tasks: [
 				{
 					id: "570604A0AA5E8EB2"
@@ -295,8 +334,8 @@
 					type: "checkmark"
 				}
 			]
-			title: "Cô Gái Mộng Du Ở Rìa Làng"
-			x: 3.0d
+			title: "Đèn Lồng Tắt Ở Rìa Làng"
+			x: 4.0d
 			y: 0.0d
 		}
 	]

@@ -7,7 +7,19 @@
     {
       "type": "patchouli:spotlight",
       "item": "abyssal:dream_incense",
-      "text": "$(#ddaa33)Vaelith:$() kaelen-mir$(br)$(#ddaa33)Vật Chứa:$() Yara (Cô gái mộng du)$(br)$(#ddaa33)Đền Thờ:$() Ẩn ở rìa Làng Đầu Tiên$(br)$(#ddaa33)Ba Trụ Đêm:$() Stolas, Dantalion, Paimon$(br2)Thần của giấc mơ và mạng che — pha trăng sát ngay sau đêm Trăng Non."
+      "title": "Thần Giấc Mơ & Mạng Che (kaelen-mir)",
+      "text": "$(#ddaa33)Vật Chứa:$() Yara (Cô gái mộng du)$(br)$(#ddaa33)Đền Thờ:$() Ẩn kín ở rìa Làng Đầu Tiên$(br)$(#ddaa33)Lời nhận lễ:$() $(o)\"Hương thơm. Ngủ ngon nhé. Hoặc đừng, tùy ngươi.\"$()$(br2)Vị thần kỳ lạ nhất trong Thất Thần — đền thờ luôn phủ khói tím mờ và lời phán toàn là câu đố."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Ba Thủ Lĩnh & Hội Đèn Câm",
+      "text": "$(#aa55ff)Ba thủ lĩnh thuộc pha Lưỡi Liềm Đầu:$() Stolas (đầu pha), Dantalion (đỉnh pha), và Paimon (cuối pha).$(br2)Những mảnh cảnh báo không ký tên cài dưới đèn lồng tắt ở rìa làng dường như đều mang hơi hướng giễu cợt của Kaelen."
+    },
+    {
+      "type": "patchouli:text",
+      "advancement": "abyssal:lexicon_unlocked",
+      "title": "Bản Chất Thật: Vị Thần Duy Nhất Hối Hận",
+      "text": "Pha của Kaelen đứng sát ngay sau Trăng Non, nên Kaelen là kẻ duy nhất lén giúp ngươi — đặt Paimon bảo vệ đường tới Orobas và để Stolas giữ Chân Tự Điển: $(o)\"Ta chỉ đưa câu đố. Đừng bảo ta giúp ngươi, sáu kẻ kia nghe thấy đấy.\"$()$(br2)Khi Yara chết thật, khói hương đông cứng giữa không trung, và mọi giấc mơ cùng tiếng thì thầm tắt lịm."
     }
   ]
 }

@@ -9,13 +9,13 @@
     {
       "type": "patchouli:text",
       "title": "Paimon (Kaelen · Cuối · Khóa)",
-      "text": "Ender Guardian canh cổng The End không phải để tiêu diệt ngươi — Kaelen đặt Paimon ở đó để chờ kẻ tới giải thoát.$(br2)Nếu ngươi đã đọc Sổ Chu Kỳ, đạt $(#ddaa33)Bậc Ác Quỷ ≥ 7$(), và $(#44cc44)không đánh trước$(), Paimon sẽ đứng yên nhường đường."
+      "text": "Kaelen đặt Paimon chặn cổng The End cả nghìn năm để Veyra không lắp bánh răng lên bầu trời Hư Không.$(br2)Khi ngươi đã đọc Sổ Chu Kỳ, đạt $(#ddaa33)Bậc Ác Quỷ ≥ 7$() và $(#44cc44)không đánh trước$(), Paimon nói: $(o)\"Ngươi mang đủ người nhà theo. Kaelen bảo ta chờ ngươi. Vương miện này xin nhường bước.\"$()"
     },
     {
       "type": "patchouli:spotlight",
       "item": "abyssal:sky_memory",
       "title": "Orobas (Aureth · Cuối · Khóa)",
-      "text": "Ender Dragon là chứng nhân cuối cùng của bầu trời thật. Nếu tới khi 6 cô (trừ Elin) đã chết thật, Orobas trao thẳng $(#44aaff)Ký Ức Bầu Trời$(). Nếu lỡ giết sớm và trả lõi, hãy triệu hồi lại rồng bằng tinh thể End vanilla."
+      "text": "Chứng nhân cuối cùng của bầu trời thật. Nếu tới khi 6 cô (trừ Elin) đã chết thật, Orobas trao thẳng $(#44aaff)Ký Ức Bầu Trời$(): $(o)\"Sông sao, gió không mùi đồng, và mặt trăng không quay. Mang về cho nàng.\"$()$(br2)Nếu lỡ giết sớm và trả lõi, triệu hồi lại rồng bằng 4 tinh thể End như cách thường."
     }
   ]
 }

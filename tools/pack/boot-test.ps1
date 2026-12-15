@@ -4,7 +4,9 @@ param(
 
     [int]$TimeoutSec = 900,
 
-    [string]$JavaExe
+    [string]$JavaExe,
+
+    [string[]]$PostBootCommands = @()
 )
 
 $ErrorActionPreference = "Stop"
@@ -74,7 +76,16 @@ try {
                 $fs.Dispose()
                 if ($content -match "Done \([^)]+\)!") {
                     $doneReached = $true
-                    Write-Host "Server reached Done in $([int]$sw.Elapsed.TotalSeconds)s. Sending 'stop'..."
+                    Write-Host "Server reached Done in $([int]$sw.Elapsed.TotalSeconds)s."
+                    foreach ($cmd in $PostBootCommands) {
+                        if ($cmd) {
+                            Write-Host "Sending post-boot command: $cmd"
+                            $proc.StandardInput.WriteLine($cmd)
+                            $proc.StandardInput.Flush()
+                            Start-Sleep -Seconds 2
+                        }
+                    }
+                    Write-Host "Sending 'stop'..."
                     $proc.StandardInput.WriteLine("stop")
                     $proc.StandardInput.Flush()
                     $stopSent = $true

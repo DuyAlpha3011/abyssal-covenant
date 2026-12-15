@@ -8,8 +8,13 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "title": "Năm Tinh Linh Đầu Tiên",
-      "text": "1. $(#ddaa33)Uun$() (Đêm Trụ 1): Night Vision khi ánh sáng ≤ 4; thì thầm hiện nghĩa từng chữ.$(br)2. $(#ddaa33)Sael$() (Đêm 2): Thì thầm hiện nửa câu nghĩa thật.$(br)3. $(#ddaa33)Tiir$() (Đêm 3): Miễn hoàn toàn Darkness.$(br)4. $(#ddaa33)Wyth$() (Đêm 4): Ban đêm thấy quái Glowing trong 16 khối.$(br)5. $(#cc4444)Oru$() (Đêm Trụ 5): Nhận Strength I vào ban đêm."
+      "title": "Ba Đêm Đầu: Uun · Sael · Tiir",
+      "text": "1. $(#ddaa33)Uun, Người Mở Mắt$() (Đêm Trụ 1): $(o)\"Lâu rồi mới có người nhìn lại phía này.\"$() → Nhìn rõ nơi tối (ánh sáng ≤ 4); thì thầm hiện nghĩa từng chữ đầu.$(br2)2. $(#ddaa33)Sael, Kẻ Nghe$() (Đêm 2): $(o)\"Chúng ta vẫn gọi ngươi đấy.\"$() → Thì thầm hiện nửa câu nghĩa thật.$(br2)3. $(#ddaa33)Tiir, Bước Câm$() (Đêm 3): $(o)\"Sculk là người nhà ta.\"$() → Miễn hoàn toàn Darkness."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Đêm 4 & Đêm Trụ Đỉnh 5: Wyth · Oru",
+      "text": "4. $(#ddaa33)Wyth, Kẻ Đếm$() (Đêm 4): $(o)\"Chúng nó đếm nhịp tim ngươi. Giờ ngươi đếm lại chúng nó.\"$() → Ban đêm thấy quái thù địch phát sáng trong 16 khối.$(br2)5. $(#cc4444)Oru, Đỉnh Đêm$() (Đêm Trụ 5): $(o)\"Giờ họ sẽ gọi ngươi là quỷ. Họ nói đúng.\"$() → Nhận Strength I suốt ban đêm."
     }
   ]
 }

@@ -1,22 +1,28 @@
 {
-  "name": "21 Đêm Trụ & Lõi Tinh Linh",
+  "name": "21 Đại Ma Vương & Lõi Sáng",
   "icon": "minecraft:wither_skeleton_skull",
   "category": "abyssal:goetia",
   "sortnum": 0,
   "pages": [
     {
       "type": "patchouli:image",
-      "title": "Sơ Đồ Lồng Giam 7 × 3",
+      "title": "Sơ Đồ Hai Mươi Mốt Ấn Giam",
       "images": [
         "abyssal:textures/gui/patchouli/goetia_matrix.png"
       ],
       "border": true,
-      "text": "Mỗi pha trăng cũ có 9 đêm: 3 Đêm Trụ bị nhốt vào 21 boss (7 Thần × 3), 6 đêm còn lại (42 Tinh Linh) bị nghiền thành sculk."
+      "text": "Theo Giáo Hội, 21 Đại Ma Vương chia đều cho Thất Thần (mỗi vị Thần 3 kẻ: đầu, đỉnh và cuối pha). Không có kẻ thứ 22."
     },
     {
       "type": "patchouli:text",
-      "title": "20 Giây Của Lõi Boss",
-      "text": "Khi một trong 21 boss ngã xuống, $(#44aaff)Lõi Tinh Linh$() lơ lửng tại chỗ trong $(#ddaa33)20 giây$() rồi bay chậm về Đền của thần sở hữu:$(br)- $(#cc4444)Chạm để nhặt:$() +8 Điểm Ác Quỷ (+5 Nhiệt nếu đã đọc Sổ).$(br)- $(#44cc44)Để bay về đền / giữ Shift 2s:$() -2 Điểm Ác Quỷ (-5 Nhiệt).$(br2)Thế giới này có đúng 21 boss — không tồn tại boss thứ 22."
+      "title": "20 Giây Của Lõi Sáng",
+      "text": "Khi một thủ lĩnh ngã xuống, $(#44aaff)Lõi Sáng$() lơ lửng tại chỗ đúng $(#ddaa33)20 giây$() rồi bay chậm về Đền của thần sở hữu:$(br)- $(#44cc44)Để bay về đền / giữ phím ngồi 2s:$() -2 Điểm Ác Quỷ (lời dặn của Hollis).$(br)- $(#cc4444)Chạm tay nhặt lõi:$() +8 Điểm Ác Quỷ (+5 Nhiệt nếu đã đọc Sổ).$(br2)Elder Guardian và Warden chỉ tính con đầu tiên bị hạ trên toàn thế giới."
+    },
+    {
+      "type": "patchouli:text",
+      "advancement": "abyssal:lexicon_unlocked",
+      "title": "Sự Thật: 72 Người Canh Đêm",
+      "text": "Stolas thú nhận: $(o)\"Bọn ta không phải Ma Vương. Bọn ta là bảy mươi hai người canh đêm của tháng trăng.\"$()$(br2)Ba đêm trụ mỗi pha (7 × 3 = 21) quá mạnh nên bị đúc vào xác quái thú; 42 vị còn lại bị nghiền thành sculk. Giết boss rồi trả lõi về đền chính là $(#cc4444)thay pin cho cỗ máy Vael-Khor$()."
     }
   ]
 }

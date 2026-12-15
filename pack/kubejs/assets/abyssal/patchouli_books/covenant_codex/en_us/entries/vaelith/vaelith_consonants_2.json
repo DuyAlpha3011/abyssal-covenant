@@ -12,6 +12,11 @@
       ],
       "border": true,
       "text": "Mười phụ âm cuối: p, q, r, s, t, v, w, x, y, z."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Hậu Tố & Cụm Kinh Điển",
+      "text": "Nhóm phụ âm cuối tạo nên những từ then chốt trên đền thờ và hầm mộ:$(br)- $(o)sol-mir$() (ánh sáng + mạng che)$(br)- $(o)seth$() (kẻ phản loạn / nhân chứng)$(br)- $(o)vael$() (bóng tối / ký ức bị xóa) · $(o)wyr$() (đôi cánh / sợi dây)$(br)- Hậu tố $(o)-va$() chỉ sự đảo ngược hoặc phản bội (như $(o)khor-va$(), $(o)nai-va$())."
     }
   ]
 }

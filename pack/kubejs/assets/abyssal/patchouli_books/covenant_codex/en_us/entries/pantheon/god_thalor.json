@@ -7,7 +7,19 @@
     {
       "type": "patchouli:spotlight",
       "item": "abyssal:abyssal_pearl_offering",
-      "text": "$(#ddaa33)Vaelith:$() thalor-zul$(br)$(#ddaa33)Vật Chứa:$() Oda (Nữ thuyền trưởng)$(br)$(#ddaa33)Đền Thờ:$() Bến tàu của Oda$(br)$(#ddaa33)Ba Trụ Đêm:$() Forneus, Vepar, Sitri$(br2)Thần của thủy triều rút và biển sâu — nơi những thư viện cổ chìm dưới đáy đại dương."
+      "title": "Thần Biển Sâu (thalor-zul)",
+      "text": "$(#ddaa33)Vật Chứa:$() Oda (Nữ thuyền trưởng)$(br)$(#ddaa33)Đền Thờ:$() Bến tàu của Oda ngoài bờ biển$(br)$(#ddaa33)Lời nhận lễ:$() $(o)\"Ngọc trai. Nước mắt đã hóa đá. Ta thích những thứ đã thôi chảy.\"$()$(br2)Chúa tể của thủy triều rút và những bí mật bị chôn dưới áp suất đáy biển."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Ba Thủ Lĩnh & Thủy Thủ Đoàn Mất Tích",
+      "text": "$(#44aaff)Ba thủ lĩnh thuộc pha Khuyết Dần:$() Forneus (đầu pha), Vepar (đỉnh pha), và Sitri (cuối pha).$(br2)Những mảnh da dê thấm nước biển kể rằng Thuyền trưởng Cornelia không hề phản bội — bà chỉ chở người muốn rời khỏi Giao Ước trước khi mặt biển đổ ập xuống bịt miệng họ."
+    },
+    {
+      "type": "patchouli:text",
+      "advancement": "abyssal:lexicon_unlocked",
+      "title": "Bản Chất Thật: Kẻ Dìm Bằng Chứng",
+      "text": "Thalor thừa nhận: $(o)\"Ta dìm bia đá để các ngươi khỏi đọc. Oda không rời nước được. Đó là ân huệ của ta.\"$() Chính hắn đã nhấn chìm cả Chu kỳ 2 ngoài khơi khi ngươi cùng Oda bỏ trốn.$(br2)Khi Oda chết thật, nước trong chậu lễ phẳng lặng không còn tiếng sóng, và biển cả vĩnh viễn hết bão."
     }
   ]
 }

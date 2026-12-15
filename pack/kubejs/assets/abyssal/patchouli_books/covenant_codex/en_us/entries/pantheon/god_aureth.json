@@ -7,7 +7,19 @@
     {
       "type": "patchouli:spotlight",
       "item": "abyssal:solar_cinder",
-      "text": "$(#ddaa33)Vaelith:$() aureth-sol$(br)$(#ddaa33)Vật Chứa:$() Lucia (Thánh nữ cầm kiếm)$(br)$(#ddaa33)Đền Thờ:$() Làng Đầu Tiên$(br)$(#ddaa33)Ba Trụ Đêm:$() Phenex, Asmoday, Orobas$(br2)Thần của ánh sáng thanh tẩy — người được Giáo Hội tôn thờ cao nhất và đứng đầu vòng pha trăng."
+      "title": "Thần Ánh Sáng Mù (aureth-sol)",
+      "text": "$(#ddaa33)Vật Chứa:$() Lucia (Thánh nữ cầm kiếm)$(br)$(#ddaa33)Đền Thờ:$() Làng Đầu Tiên$(br)$(#ddaa33)Lời nhận lễ:$() $(o)\"Ánh sáng nhận lễ của kẻ biết cúi đầu. Đi săn tiếp.\"$()$(br2)Vị thần đứng đầu Giáo Hội Ánh Sáng Mù — được ca ngợi là Đấng đã giơ ngọn giáo vàng chấm dứt Nhật Thực Thứ Nhất."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Ba Thủ Lĩnh & Lời Đồn",
+      "text": "$(#ddaa33)Ba thủ lĩnh thuộc pha Trăng Tròn:$() Phenex (đầu pha), Asmoday (đỉnh pha), và Orobas (cuối pha).$(br2)Kinh sách viết Nhật Thực Thứ Nhất chỉ kéo dài ba ngày; nhưng sổ công trình của Kỹ sư Vorn lại ghi tới ngày thứ 47 họ vẫn phải đốt lò hồ quang làm ánh sáng giả."
+    },
+    {
+      "type": "patchouli:text",
+      "advancement": "abyssal:lexicon_unlocked",
+      "title": "Bản Chất Thật: Kẻ Khoác Ánh Ael",
+      "text": "Tên Aureth xuất phát từ $(o)ael-reth$() — \"kẻ khoác ánh sáng của Ael\". Hắn nói khi ngươi đọc chữ gốc: $(o)\"Ta là thứ giữ cho các ngươi khỏi chết cóng. Lucia vẫn tin ta. Ngươi định lấy cả đôi mắt của con bé sao?\"$()$(br2)Khi Lucia chết thật, đèn trên bệ tắt lịm, mặt trời giả yếu đi: ban ngày xám lạnh và sao hiện ra giữa trưa."
     }
   ]
 }

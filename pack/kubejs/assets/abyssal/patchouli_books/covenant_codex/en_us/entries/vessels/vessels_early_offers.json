@@ -9,12 +9,12 @@
       "type": "patchouli:spotlight",
       "item": "abyssal:ines_mercy_cup",
       "title": "Chén Thuốc Của Ines",
-      "text": "Từ Hồi II, mỗi lần ghé nhà tuyết, Ines đều đưa chén thuốc \"ra đi êm\". Uống chén thuốc này kích hoạt ngay kết cục $(#777777)Lòng Thương Xót$() (lặp lại Chu kỳ 4)."
+      "text": "$(o)\"Ta không biết ngươi là ai. Nhưng ta biết ngươi sẽ phải sống lại. Uống đi, lần này ngươi sẽ không phải biết.\"$()$(br2)Từ Hồi II, mỗi lần ghé nhà tuyết Ines đều mời chén thuốc này. Uống vào kích hoạt ngay kết cục $(#777777)Lòng Thương Xót$() (trùng Chu kỳ 4)."
     },
     {
       "type": "patchouli:text",
-      "title": "Con Tàu Của Oda",
-      "text": "Trong Hồi II–III, khi độ Thân Thiết với Oda đạt $(#ddaa33)≥ 60$(), cô sẽ mời: $(o)\"Đi với tôi. Biển không có đền.\"$()$(br2)Ngủ trên giường trong khoang tàu của cô sau lời mời đó sẽ đưa ngươi tới kết cục $(#44aaff)Biển Nuốt$() (lặp lại Chu kỳ 2)."
+      "title": "Khoang Tàu Của Oda",
+      "text": "Trong Hồi II–III, khi Thân Thiết với Oda đạt $(#ddaa33)≥ 60$(), cô sẽ mời: $(o)\"Đi với tôi. Biển không có đền. Không ai bắt cậu quỳ. Cứ ngủ ở khoang dưới, sáng mai mình nhổ neo.\"$()$(br2)Ngủ trên giường trong khoang tàu sau lời mời đó sẽ đưa ngươi tới kết cục $(#44aaff)Biển Nuốt$() (trùng Chu kỳ 2)."
     }
   ]
 }

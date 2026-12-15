@@ -16,7 +16,7 @@
     {
       "type": "patchouli:text",
       "title": "Quy Tắc Ghép Chữ",
-      "text": "Vaelith chỉ dùng chữ thường a-z, dấu ' (sở hữu cách) và dấu - (nối căn tự). Tên 9 Tinh Linh Trăng Non (uun, sael, tiir, wyth, oru, lhen, vosk, imre, zhaal) đều là âm tiết gốc của ngôn ngữ này."
+      "text": "Vaelith chỉ dùng chữ thường a-z, dấu ' (chỉ sở hữu hoặc nguồn gốc, ví dụ seth'ael) và dấu - (ghép gốc danh từ với tính chất hoặc hướng tác động).$(br2)Tương truyền bảy mươi hai âm tiết gốc của Vaelith từng là tên gọi thật của bảy mươi hai vị canh đêm."
     }
   ]
 }

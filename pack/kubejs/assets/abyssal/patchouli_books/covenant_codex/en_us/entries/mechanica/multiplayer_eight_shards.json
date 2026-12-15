@@ -6,8 +6,13 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "title": "Giới Hạn 8 Người & Chặn PvP",
-      "text": "Sau Chu kỳ 5, Malyth chặt linh hồn ngươi thành $(#aa55ff)8 mảnh$() — 1 quan tài trung tâm và 7 hốc ngủ. Vì vậy tối đa 8 người chơi có thể cùng tham gia (PvP tắt tuyệt đối: trăng non không nuốt được trăng non).$(br2)- $(#ddaa33)Của chung:$() 7 Vật Chứa, Dịch Rỗng Tim, Nhiệt, Hồi, và tổng 9 Tinh Linh (cộng bậc cả nhóm, tính cả người offline).$(br)- $(#44aaff)Của riêng:$() Quỳ, Điểm Ác Quỷ, nhặt/trả lõi, Thân Thiết, Kinh Hoàng và phản ứng làng/đền."
+      "title": "Vì Sao Tối Đa 8 Người?",
+      "text": "Sau cú thoát hụt ở Chu kỳ 5, Malyth chặt linh hồn kẻ mang Trăng Non thành $(#aa55ff)8 mảnh$() — 1 quan tài trung tâm và 7 hốc ngủ dưới chân. Người vào sau sẽ tỉnh dậy trong một hốc trống và nghe Elin khẽ hỏi: $(o)\"...thêm một người nữa à?\"$()$(br2)Sổ Chu Kỳ ghi riêng cho nhóm nhiều người: $(o)\"N mảnh tỉnh. Dự kiến: bất đồng.\"$() PvP bị khóa tuyệt đối vì trăng non không nuốt được trăng non."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Quy Tắc Của Chung & Của Riêng",
+      "text": "- $(#ddaa33)Của chung cả nhóm:$() 7 cô gái (ai ra tay cũng tính), lựa chọn Dịch Rỗng Tim (hướng đạt 3 trước chốt), Nhiệt Cỗ Máy, Hồi hiện tại, và quỹ chung đúng $(#aa55ff)9 Tinh Linh$() (cộng tổng bậc mọi người, tính cả người ngoại tuyến).$(br2)- $(#44aaff)Của riêng từng người:$() quỳ cổng làng, Điểm Ác Quỷ, nhặt/trả lõi boss, Thân Thiết, Kinh Hoàng và phản ứng của làng/đền. Ở kết cục thật, từng người chơi sẽ lần lượt gọi chính tên mình."
     }
   ]
 }

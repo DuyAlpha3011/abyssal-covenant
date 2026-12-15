@@ -1,27 +1,24 @@
 # Status: `@quests`
 
 - **Updated:** 2026-12-15
-- **Phase:** Phase B — CONTRACT v2.0.0 ("Tám Pha Trăng" / CANON v3)
+- **Phase:** Phase B Anti-Slop Overhaul — CONTRACT v2.0.0 ("Tám Pha Trăng" / CANON v3 + full `design/lore-data/*.json` sync)
 - **Done:**
-  - Rebuilt FTB Quests (`pack/config/ftbquests/quests/`): **3 chapter groups**, **9 chapters**, **117 quests**, **402 unique 16-hex IDs**, zero dangling deps, zero DAG cycles, UTF-8 without BOM:
-    - `01_prologue.snbt`: Crypt awakening (`coffin_new`, 7 empty moon coffins, 7 sleeping hollows, 7 tally marks), Elin, `covenant_codex` + Patchouli book, `vessel_zero_tag`, First Village bell self-tolling & Lucia 1–10 countdown (kneel/stand/draw), Hollis, Rosa, Wren, Yara at night.
-    - `02_act1_crusade.snbt`: Church-voice Act I (`abyssal_act_1`), 20s Boss Core law, early crusade bosses (`buer`, `gremory`, `phenex`, `dantalion`), `abyssal:old_almanac` (9 nights/phase vs 1 night/phase), `abyssal:lantern_oil_mute`, transition to Act II (`abyssal_act_2`, any 3 bosses slain).
-    - `03_act2_fracture.snbt`: Act II (`abyssal_act_2`), Oda (Coastal Dock) & Ines (Snowy Cabin), `abyssal:ines_mercy_cup`, Hollow Heart Plague 3 action paths (`purge` / `cure` via `abyssal:sculk_antidote` / `harvest` via `abyssal:core_extractor`), Wren's half-moon clockwork heart, Stolas (`abyssal_boss_stolas_slain`) & `abyssal:true_lexicon` (`abyssal_lexicon_unlocked`).
-    - `04_act3_puppet_theater.snbt`: Act III (`abyssal_act_3`), hollow circle reveal (`cael-oth`), `abyssal:brass_compass_blueprint` → `abyssal:brass_compass`, Cycle Ledger (`abyssal_ledger_seen`), `abyssal:cycle5_note` in 8th Axle, Machine Heat & Dawn Bells (50/75/90/100%), and `invisible: true` 6-Seal confrontation guides (`wren`, `oda`, `lucia`, `ines`/`ines_frost_needle`, `yara` 3 riddles, `rosa`) → Act IV (`abyssal_act_4`).
-    - `05_act4_new_moon.snbt`: Act IV (`abyssal_act_4`), Paimon yielding (tier ≥ 7 + ledger seen), Orobas & `abyssal:sky_memory`, Elin on New Moon (`moonPhase == 4`), breaking `machine_core` (9 awake spirits + Sky Memory), plus all **8 endings** (`mercy`, `sea`, `warden`, `forty_one_days`, `six_strings`, `hollow_symphony`, `eighth_seat`, `name`).
-    - `06_seven_vessels.snbt`: All 7 Vessel aid/gift quests per CONTRACT v2 §6.3 (rewarding `/abyssal add_bond @p <vesselId> 10`; MCA player marriage removed) + all 7 God Shrines in exact `moonPhase` order (`0, 1, 2, 3, 5, 6, 7`) with exact offerings.
-    - `07_create_industry.snbt`: Create Era II progression (`ash_cog_offering` pressing, `sculk_antidote` mixing, `brass_compass` mechanical crafting, plus Create Crafts & Additions; notes Create cannot shatter Vael-Khor).
-    - `08_goetia_bosses.snbt`: All **21 bosses** (7 Gods × 3 Pillar Nights) arranged in a clean 7×3 grid, all independently claimable via `abyssal_boss_<demonKey>_slain` (zero `*_spared`, zero `bosses_of_mass_destruction`).
-    - `09_nine_spirits_and_world.snbt`: All **9 Moon-Dark Spirits** (`abyssal_spirit_uun..zhaal`, independently claimable for 8-player co-op) with exact CONTRACT v2 §8 quotes/powers/world-reaction tiers + open-world survival, 7-layered Village Well, Deep Dark cold sub-stations, and The Otherside.
-  - Rebuilt Patchouli `covenant_codex` (`pack/kubejs/{data,assets}/abyssal/patchouli_books/covenant_codex/`): `book.json` + **7 categories** (`chronicle`, `pantheon`, `vessels`, `goetia`, `spirits`, `vaelith`, `mechanica`) + **35 entries**, UTF-8 without BOM:
-    - Spoiler plates (`hollow_circle_emblem.png`, `gear_vs_true_moon.png`) strictly gated behind `abyssal:lexicon_unlocked` (`secret: true`); Act III/IV, Ledger, 7 Strings, and Spirit entries gated behind `abyssal:act_3`, `abyssal:ledger_seen`, `abyssal:act_4`, `abyssal:spirit_uun`, `abyssal:spirit_lhen`.
-    - Uses structured placeholder notices per CONTRACT v2 §18 where `design/lore-data/*.json` full prose is pending.
-    - Confirmed all 8 GUI/Patchouli textures exist on disk (`vaelith_vowels`, `vaelith_consonants_1`, `vaelith_consonants_2`, `seven_gods_seal`, `goetia_matrix`, `tomb_eight_coffins`, `hollow_circle_emblem`, `gear_vs_true_moon`).
-  - Verified against `node tools/lint/lint.mjs` (CONTRACT v2.0.0): **0 errors / 0 warnings** across all `pack/config/ftbquests/**` (11 SNBT files) and `pack/kubejs/{data,assets}/abyssal/patchouli_books/**` (43 JSON files).
-- **In Progress:** None (standing by for Phase B server boot / QA feedback).
+  - **Anti-Slop Audit & Complete Rewrite (`#86`, `#91`):**
+    - Audited all 9 FTB Quests chapters and 35 Patchouli entries against `design/lore-data/{fragments,ledger,vessel_dialogue,npc_dialogue,boss_lines,whispers}.json` (read-only).
+    - **Eliminated all 4 leftover `[Dữ liệu giữ chỗ theo CONTRACT §18...]` placeholder notices** (`act1_crusade`, `truth_cycle_ledger`, `vessels_seven_strings`, `goetia_act3`) and replaced them with authentic canonical text (full `old_almanac`, Elin's exact `ledger.json` rows & `slip_vi` lines, all 7 Vessels' `vessel_dialogue.json` quotes with exact pronouns `ta/ngươi` vs `tôi/cậu` vs `em/anh`, and real `boss_lines.json` pleas).
+    - **Fixed Act I–II spoiler leaks:** Rewrote `08_goetia_bosses.snbt` (`boss_root` + 21 boss dossiers) and `patchouli/goetia/goetia_overview.json` (Pages 1–2) in authentic Church/expedition voice so Ael, the 8 shards, and the 42 sculk Spirits are never spoiled before `abyssal:lexicon_unlocked` (now gated on Page 3 of `goetia_overview.json` and Page 3 of all 7 `god_*.json` entries).
+    - **Stripped 100% of raw code IDs & backticks from player prose** across all 118 quests and 87 Patchouli pages (zero `` `mod:entity` ``, `moonPhase ==`, `abyssal_*`, `frag_###`, or `floor(...)` leaks in player-facing text).
+    - **Expanded ALL 16 formerly 1-page Patchouli stubs to 2–3 rich pages** (now **35 entries, 87 total pages, 0 1-page stubs**):
+      - All 7 God entries (`pantheon/god_{aureth,thalor,veyra,nyxar,kaelen,sereth,malyth}.json`): 3 pages each — Page 1 spotlight + Church dogma & `accept` quote, Page 2 3 Pillar bosses + folk rumors, Page 3 (`advancement: "abyssal:lexicon_unlocked"`) Architect truth (`act3`/`act4` quotes) & Vessel-death/shrine-dark consequence.
+      - Expanded `goetia_act1`, `goetia_act3`, `spirits_1_to_5`, `spirits_6_to_9`, `vaelith_{consonants_1,consonants_2,church_gloss,true_lexicon}`, and `multiplayer_eight_shards` to 2–3 pages each; documented the 7:3 False Treasure Room caution in `mechanica/dread_and_world.json`.
+    - **Upgraded FTB Quests (`pack/config/ftbquests/quests/`):** **3 chapter groups**, **9 chapters**, **118 quests** (added `act3_hollis_confession` awarding `frag_050`), **478 unique 16-hex IDs**, automated spacing check (`minDist >= 1.35`, zero overlaps), zero 1-line stubs, every single boss quest in `08_goetia_bosses.snbt` gives varied thematic items + canonical `fragments.json` rewards matched to their exact `location_hint` + XP (zero XP-only boss quests).
+  - **Verification:**
+    - `node tools/lint/lint.mjs`: `JSON/mcmeta checked: 205 | JS checked: 11 | SNBT checked: 11 | Warnings: 0 | Errors: 0 — PASS`.
+    - Automated audit across all 55 owned files: `BOM: 0 | Leaks: 0 | Overlaps: 0 | 1-page stubs: 0 | Placeholders: 0 | Raw code IDs: 0`.
+- **In Progress:** None (standing by for `@packdev` rebuild / `@editor` final gate).
 - **Known Problems / Blockers:** None.
 - **Key File Paths:**
   - `pack/config/ftbquests/quests/data.snbt`, `chapter_groups.snbt`, `chapters/01_prologue.snbt`..`09_nine_spirits_and_world.snbt`
   - `pack/kubejs/data/abyssal/patchouli_books/covenant_codex/book.json`
   - `pack/kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/categories/*.json` (7)
-  - `pack/kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/*/*.json` (35)
+  - `pack/kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/*/*.json` (35 entries, 87 pages)

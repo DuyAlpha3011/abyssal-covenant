@@ -1,5 +1,5 @@
 {
-  "name": "Hồi I: Bốn Lồng Đầu Tiên",
+  "name": "Hồi I: Bốn Thủ Lĩnh Đầu Tiên",
   "icon": "abyssal:solar_cinder",
   "category": "abyssal:goetia",
   "advancement": "abyssal:act_1",
@@ -7,8 +7,13 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "title": "Các Mục Tiêu Gợi Ý Hồi I",
-      "text": "- $(#ddaa33)Phenex$() (Umvuthi · Aureth · Đầu pha)$(br)- $(#ddaa33)Dantalion$() (Elder Guardian · Kaelen · Đỉnh pha — $(o)chỉ tính con đầu tiên$())$(br)- $(#ddaa33)Gremory$() (Lord Pumpkinhead · Sereth · Đỉnh pha)$(br)- $(#ddaa33)Buer$() (Ferrous Wroughtnaut · Sereth · Cuối pha)$(br2)Hạ bất kỳ 3 boss nào để kích hoạt Hồi II."
+      "title": "Bốn Mục Tiêu Thánh Chiến Hồi I",
+      "text": "- $(#ddaa33)Phenex$() (Aureth · Đầu pha): Chim mặt trời giữa thảo nguyên, hát chế giễu ánh lửa giả.$(br)- $(#cc6666)Buer$() (Sereth · Cuối pha): Vệ binh thép rỉ dưới hầm đá ngầm, đánh sau lưng khi rìu kẹt xuống đất.$(br)- $(#cc6666)Gremory$() (Sereth · Đỉnh pha): Hề bí ngô ngoài đồng đêm.$(br)- $(#aa55ff)Dantalion$() (Kaelen · Đỉnh pha): Con mắt dưới đền chìm (chỉ tính Elder Guardian đầu tiên)."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Lời Khuyên Chiến Đấu",
+      "text": "Hạ bất kỳ $(#ddaa33)3 thủ lĩnh nào$() trong tổng số 21 kẻ sẽ hoàn thành sắc lệnh đầu tiên của Hollis và mở Hồi II.$(br2)Đừng quên kiểm tra phần thưởng mảnh ghi chép sau mỗi trận săn — những báo cáo cũ của trinh sát và thợ lặn chứa nhiều chi tiết không khớp với kinh sách nhà thờ."
     }
   ]
 }

@@ -267,5 +267,45 @@ ServerEvents.commandRegistry(function (event) {
               })
           )
       )
+      .then(
+        Commands.literal('cleanup_npcs')
+          .requires(function (s) { return s.hasPermission(2); })
+          .executes(function (ctx) {
+            var server = ctx.source.server;
+            var res = global.AbyssalWorld.runNpcDeduplicationSweep(server);
+            if (global.AbyssalVessels) {
+              global.AbyssalVessels.ensureNearbyCanonicalNpcs(server);
+            }
+            ctx.source.sendSuccess(Text.of('§3[Abyssal] §fĐã dọn §e' + res.singletons + ' §fNPC trùng + §e' + res.crowds + ' §fNPC dồn đống trong ngục, và đồng bộ lại 1 bản duy nhất cho mỗi nhân vật.'), true);
+            return 1;
+          })
+      )
+      .then(
+        Commands.literal('tp_site')
+          .requires(function (s) { return s.hasPermission(2); })
+          .then(
+            Commands.argument('site', Arguments.STRING.create(event))
+              .suggests(function (ctx, builder) {
+                builder.suggest('crypt');
+                builder.suggest('core');
+                builder.suggest('village');
+                builder.suggest('dock');
+                builder.suggest('ines_hut');
+                return builder.buildFuture();
+              })
+              .executes(function (ctx) {
+                var p = ctx.source.playerOrException;
+                var key = String(Arguments.STRING.getResult(ctx, 'site')).toLowerCase();
+                var site = A.getSite(ctx.source.server, key);
+                if (!site) {
+                  ctx.source.sendFailure(Text.of('§cKhông có địa điểm: ' + key));
+                  return 0;
+                }
+                p.teleportTo(site.x + 0.5, site.y + 1, site.z + 0.5);
+                ctx.source.sendSuccess(Text.of('§3[Abyssal] §fĐã dịch chuyển tới §e' + key + ' §7(' + site.x + ', ' + site.y + ', ' + site.z + ')'), false);
+                return 1;
+              })
+          )
+      )
   );
 });

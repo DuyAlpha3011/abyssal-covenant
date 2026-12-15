@@ -9,7 +9,17 @@
     {
       "type": "patchouli:text",
       "title": "Bản Dịch Đảo Ngược",
-      "text": "- $(#44aaff)ael$() = Sự tỉnh thức — tên thật của $(#44aaff)Ael$(), linh hồn mặt trăng.$(br)- $(#ddaa33)aureth$() (ael-reth) = Kẻ khoác ánh sáng của Ael.$(br)- $(#cc4444)cael$() = Mặt trăng bánh răng / lưỡi liềm cắt ký ức.$(br)- $(#aa55ff)cael-oth$() = Đêm Trăng Non (vòng tròn rỗng).$(br)- $(#cc4444)wyr$() = Bảy sợi chỉ giật rối.$(br)- $(#ddaa33)vael-khor$() = Cỗ Máy lồng giam ký ức.$(br)- $(#44aaff)seth$() = Nhân chứng thật sự (72 Tinh Linh)."
+      "text": "- $(#44aaff)ael$() = Sự tỉnh thức — tên thật của nàng $(#44aaff)Ael$(), linh hồn mặt trăng.$(br)- $(#ddaa33)aureth$() (ael-reth) = Kẻ khoác ánh sáng của Ael.$(br)- $(#cc4444)cael$() = Mặt trăng bánh răng / lưỡi liềm cắt ký ức.$(br)- $(#aa55ff)cael-oth$() = Đêm Trăng Non (vòng tròn rỗng).$(br)- $(#cc4444)wyr$() = Bảy sợi chỉ giật rối.$(br)- $(#ddaa33)vael-khor$() = Cỗ Máy lồng giam ký ức.$(br)- $(#44aaff)seth$() = Nhân chứng thật sự (72 Tinh Linh)."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Giải Mã Các Bia Cổ",
+      "text": "- $(o)vael-khor seth'ael, sol-mir$() → \"Cỗ Máy lồng giam trói chặt nhân chứng; mặt trời chỉ là màn kịch.\"$(br2)- $(o)sept-du seth'on, sep khor-va$() → \"Bảy mươi hai nhân chứng buộc tội; bảy kẻ kia đã phản bội.\"$(br2)- $(o)cael-oth, ael harn$() → \"Trăng non: Ael vẫn đang chờ.\""
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Tiếng Gọi Trong Sculk",
+      "text": "Những dòng chữ Vaelith vọng lên từ đất sâu không phải lời nguyền — đó là tiếng của 42 Tinh Linh bị nghiền trong sculk:$(br)- $(o)veth, skul veth$() → \"Bọn ta nghe hết. Sculk là tai của bọn ta.\"$(br)- $(o)par ael, par$() → \"Họ chặt nàng làm tám.\"$(br)- $(o)zero kal$() → \"Nói tên ngươi đi.\""
     }
   ]
 }

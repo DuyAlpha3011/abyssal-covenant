@@ -8,19 +8,24 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "title": "Bảy Kiếp Đã Qua",
-      "text": "Bàn đá dưới Thành Cổ lưu giữ Sổ Chu Kỳ — do chính $(#ddaa33)Elin$() chép tay:$(br)- CK1 (Aureth/Lucia, 61 ngày): Người Canh Gác$(br)- CK2 (Thalor/Oda, 33 ngày): Biển Nuốt$(br)- CK3 (Veyra/Wren, 27 ngày): Máy quá tải, tim Wren dừng trước$(br)- CK4 (Nyxar/Ines, 19 ngày): Chén thuốc ra đi êm$(br)- $(#aa55ff)CK5 (Trăng Non, 88 ngày)$(): Không mồi; giết 6 cô, quỳ trước Elin$(br)- CK6 (Kaelen/Yara, 52 ngày): Tan vào sculk$(br)- CK7 (Sereth/Rosa, 41 ngày): Chuông điểm bên bếp bánh"
+      "title": "Bảy Kiếp Trong Nét Chữ Elin",
+      "text": "$(o)\"Sổ ghi việc bảo trì Vael-Khor. Người ghi: kẻ trông mộ.\"$()$(br)- CK1 (Aureth/Lucia, 61 ngày): Quỳ ngày đầu, trả đủ 21 lõi, đứng nhìn ghế không ngồi.$(br)- CK2 (Thalor/Oda, 33 ngày): Lên tàu cùng mồi; Thalor thu cả hai ngoài khơi.$(br)- CK3 (Veyra/Wren, 27 ngày): Cho máy quá tải; tim Wren dừng trước.$(br)- CK4 (Nyxar/Ines, 19 ngày): Nhận chén thuốc ngày 19."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Chu Kỳ 5, 6, 7 & Những Dòng Lỡ Tay",
+      "text": "- $(#aa55ff)CK5 (Trăng Non, 88 ngày):$() Không ai dựng được, không mồi. Sáu mảnh tắt; đến mảnh thứ bảy thì quỳ xuống. $(o)[Dòng lỡ tay: \"Tay run khi xóa. Lần đầu tiên.\"]$()$(br)- CK6 (Kaelen/Yara, 52 ngày): Chặt Vật Chứa làm 8 mảnh; tan vào sculk.$(br)- CK7 (Sereth/Rosa, 41 ngày): Ở yên trong bếp bánh. $(o)[Dòng lỡ tay: \"Bốn mươi mốt ngày. Anh ấy cười nhiều hơn mọi lần.\"]$()"
     },
     {
       "type": "patchouli:spotlight",
       "item": "abyssal:cycle5_note",
-      "title": "Ghi Chú Chu Kỳ 5",
-      "text": "Giấu trong $(#ddaa33)Ổ Trục Thứ Tám Trống$(), viết bằng Vaelith gốc của chính ngươi:$(br2)$(o)\"Giết nàng không phải là giết nàng. Là thả nàng. Bảy mảnh, một đêm trăng non.\"$()$(br2)$(7)[Dữ liệu giữ chỗ theo CONTRACT §18: toàn văn từng trang sổ sẽ đồng bộ từ ledger.json.]$()"
+      "title": "Hai Nét Chữ Trước Trục Thứ Tám",
+      "text": "Cột Chu kỳ 8 viết sẵn bằng mực khô của Elin: $(o)\"Sẽ yêu Elin. Sẽ không giết. Sẽ tự nguyện ngồi vào trục thứ tám... Lần này là ta.\"$()$(br2)Nhưng giấu trong Ổ Trục Thứ Tám là nét chữ Vaelith gốc của chính ngươi từ Chu kỳ 5: $(o)\"Giết nàng không phải là giết nàng. Là thả nàng. Bảy mảnh, một đêm trăng non.\"$()"
     },
     {
       "type": "patchouli:text",
       "title": "Nhiệt Cỗ Máy & Sáu Ấn",
-      "text": "Ngay khi Sổ Chu Kỳ được đọc: Trăng Non trong ngươi thức dậy, Elin trốn về Hầm Mộ khóa Cửa 6 Ấn, và $(#cc4444)Nhiệt Cỗ Máy$() bắt đầu tăng (+3%/ngày, +5% nhặt lõi hoặc giết Vật Chứa, -5% trả lõi).$(br2)Chuông làng báo lúc bình minh ở $(#ddaa33)50% (1 tiếng), 75% (2 tiếng), 90% (3 tiếng)$(). Chạm $(#cc4444)100%$(): 8 tiếng chuông điểm kết thúc chu kỳ."
+      "text": "Ngay khi Sổ được đọc: Trăng Non trong ngươi thức dậy, cái chết dưới tay ngươi thành thật, Elin trốn về Hầm Mộ khóa Cửa 6 Ấn, và $(#cc4444)Nhiệt Cỗ Máy$() bắt đầu tăng (+3%/ngày, +5% nhặt lõi hoặc giết Vật Chứa, -5% trả lõi).$(br2)Chuông bình minh báo ở $(#ddaa33)50% (1 tiếng), 75% (2 tiếng), 90% (3 tiếng)$(). Đủ $(#cc4444)100%$(): 8 tiếng chuông điểm kết thúc chu kỳ."
     }
   ]
 }

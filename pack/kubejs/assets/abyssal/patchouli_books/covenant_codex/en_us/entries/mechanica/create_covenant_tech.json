@@ -7,13 +7,13 @@
     {
       "type": "patchouli:text",
       "title": "Ba Điểm Gắn Kết Với Cốt Truyện",
-      "text": "Công nghệ Create là di sản của Kỷ Nguyên II — nơi bản thiết kế ban đầu xuất phát từ tay ngươi:$(br)1. $(#ddaa33)Máy Ép (Pressing):$() ép Bánh Răng Tro Tàn cho Đền Veyra.$(br)2. $(#44cc44)Máy Khuấy (Mixing):$() pha $(#44cc44)Thuốc Giải Độc Sculk$() cho Dịch Rỗng Tim.$(br)3. $(#ddaa33)Mechanical Crafting:$() lắp $(#ddaa33)La Bàn Đồng$() từ Bản Vẽ của Wren để tìm Lõi Sống.$(br2)Create $(#cc4444)không bắt buộc$() để phá lõi — chỉ 9 Tinh Linh mới làm được điều đó."
+      "text": "Công nghệ đồng thau là di sản của Kỷ Nguyên II — gắn liền với xưởng máy của Wren và ba cột mốc lớn:$(br)1. $(#ddaa33)Máy Ép Cơ Học:$() chế Bánh Răng Tro Tàn dâng Đền Veyra.$(br)2. $(#44cc44)Máy Khuấy Cơ Học:$() pha Thuốc Giải Độc Sculk cứu dân làng trong Dịch Rỗng Tim.$(br)3. $(#ddaa33)Khung Chế Tạo Cơ Học:$() lắp La Bàn Đồng từ Bản Vẽ của Wren để dò Lõi Sống.$(br2)Máy móc giúp ngươi tìm ra lõi, nhưng $(#cc4444)không thể phá lõi$()."
     },
     {
       "type": "patchouli:spotlight",
       "item": "abyssal:core_extractor",
       "title": "Dụng Cụ Rút Lõi & Bùa Hộ Mệnh",
-      "text": "Bên cạnh công nghệ đồng thau, $(#ddaa33)Bùa Lò Sưởi Ấm$() và $(#ddaa33)Dầu Đèn Tĩnh Mịch$() giúp giữ chỉ số Kinh Hoàng thấp. Riêng $(#cc4444)Dụng Cụ Rút Lõi$() (từ Đền Veyra) chỉ dành cho nhánh Thu Hoạch ở Dịch Rỗng Tim."
+      "text": "Bên cạnh công nghệ đồng thau, $(#ddaa33)Bùa Lò Sưởi Ấm$() và $(#ddaa33)Dầu Đèn Tĩnh Mịch$() giúp ổn định tâm trí trước Nỗi Kinh Hoàng. Riêng $(#cc4444)Dụng Cụ Rút Lõi$() (nhận từ Đền Veyra) chỉ dùng cho nhánh Thu Hoạch tàn nhẫn ở Dịch Rỗng Tim."
     }
   ]
 }

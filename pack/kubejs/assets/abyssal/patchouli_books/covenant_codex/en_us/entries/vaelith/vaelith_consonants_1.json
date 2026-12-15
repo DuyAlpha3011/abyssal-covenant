@@ -12,6 +12,11 @@
       ],
       "border": true,
       "text": "Mười một phụ âm đầu: b, c, d, f, g, h, j, k, l, m, n."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Các Căn Tự Thường Gặp",
+      "text": "Trong bia đá và kinh sách, nhóm phụ âm này xuất hiện ở các cặp từ cốt lõi:$(br)- $(o)cael$() (vầng trăng) · $(o)khor$() (trật tự / bánh răng)$(br)- $(o)mir$() (hào quang / mạng che) · $(o)nai$() (đức tin / xiềng xích)$(br)- Tiền tố phủ định $(o)na-$() biến đổi hoàn toàn nghĩa căn tự đứng sau (như $(o)na-vael$())."
     }
   ]
 }

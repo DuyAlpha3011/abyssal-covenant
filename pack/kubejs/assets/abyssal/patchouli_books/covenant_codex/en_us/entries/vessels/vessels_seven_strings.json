@@ -8,18 +8,18 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "title": "Luật Chết Thật vs Đầu Thai",
-      "text": "Trước khi Sổ Chu Kỳ được đọc (hoặc nếu chết vì quái/môi trường), bất kỳ cô nào ngã xuống cũng sẽ $(#44cc44)đầu thai lúc bình minh hôm sau$() mà không nhớ gì.$(br2)Chỉ sau khi đọc Sổ, bàn tay mang Trăng Non của ngươi mới cắt được sợi chỉ (+5 Điểm Ác Quỷ, +5 Nhiệt, vỡ 1 Ấn, tắt 1 Đền, biến đổi môi trường vĩnh viễn suốt chu kỳ)."
+      "title": "Luật Chết Thật vs Đầu Thai Lúc Bình Minh",
+      "text": "Cả bảy cô gái là bảy mảnh của một khuôn mặt duy nhất: nàng $(#44aaff)Ael$(). Trước khi Sổ Chu Kỳ được đọc (hoặc nếu chết vì quái/môi trường), họ luôn $(#44cc44)đầu thai lúc bình minh hôm sau$() và không nhớ gì.$(br2)Chỉ sau khi đọc Sổ, bàn tay mang Trăng Non của ngươi mới cắt đứt sợi chỉ (+5 Điểm Ác Quỷ, +5 Nhiệt, vỡ 1 Ấn, tắt 1 Đền, biến đổi môi trường vĩnh viễn suốt chu kỳ)."
     },
     {
       "type": "patchouli:text",
       "title": "Sáu Cảnh Chết (Thứ Tự Tự Do)",
-      "text": "- $(#ddaa33)Wren:$() kéo Cần Gạt Tim cạnh cô → tắt tiếng bánh răng dưới đất.$(br)- $(#44aaff)Oda:$() đấu tay đôi trên boong (300 máu) → biển hết bão.$(br)- $(#eecc44)Lucia:$() săn ngươi từ Bậc 5 (250 máu) → ngày xám, sao hiện giữa trưa.$(br)- $(#88ddff)Ines:$() dùng $(#88ddff)Kim Băng$() cô trao → tuyết ngừng rơi.$(br)- $(#aa55ff)Yara:$() 3 câu đố (Đêm Trăng Non, Thẻ Vòng Rỗng, tay ngươi) → hết thì thầm.$(br)- $(#cc6666)Rosa:$() không cơ chế, không chống trả → các cặp MCA ly hôn."
+      "text": "- $(#ddaa33)Wren:$() kéo Cần Gạt Tim cạnh cô — $(o)\"Kéo đi. Tôi muốn nghe nó dừng một lần.\"$()$(br)- $(#44aaff)Oda:$() đấu tay đôi trên boong (300 máu) như một thuyền trưởng.$(br)- $(#eecc44)Lucia:$() săn ngươi từ Bậc 5 (250 máu) — $(o)\"Lạ thật. Tối thế này... mà ta thấy có sao.\"$()$(br)- $(#88ddff)Ines:$() dùng $(#88ddff)Kim Băng$() cô trao (đánh vũ khí cô chỉ lùi lại).$(br)- $(#cc6666)Rosa:$() không cơ chế, không chống trả — $(o)\"Anh về rồi à?\"$()"
     },
     {
       "type": "patchouli:text",
-      "title": "Mảnh Thứ Bảy: Elin",
-      "text": "Khi 6 Ấn vỡ, cửa Hầm Mộ sụp xuống. Elin chỉ chết thật vào đúng $(#aa55ff)Đêm Trăng Non (moonPhase == 4)$() sau khi cả 6 cô kia đã chết thật.$(br2)Nếu cắt sợi của cô vào đêm khác, cô đầu thai lúc bình minh — và cô $(#cc4444)vẫn nhớ tất cả$().$(br2)$(7)[Dữ liệu giữ chỗ theo CONTRACT §18: thoại chi tiết đồng bộ từ vessel_dialogue.json.]$()"
+      "title": "Ba Câu Đố Yara & Mảnh Cuối Elin",
+      "text": "$(#aa55ff)Yara$() mặc cả bằng 3 câu đố (Đêm Trăng Non · Thẻ Vòng Rỗng · đáp bằng tay ngươi) đổi lấy 3 sự thật về Elin: Elin đã khắc từng nhóm vạch, đã cài hoa cho cả 6 cô dâu kia, và khóc ở Chu kỳ 5 khi ngươi không xuống tay.$(br2)Khi 6 Ấn vỡ, cửa Hầm Mộ mở. $(#ddaa33)Elin$() chỉ chết thật vào đúng $(#aa55ff)Đêm Trăng Non$() — chết đêm khác cô sẽ đầu thai lúc bình minh và nhớ hết."
     }
   ]
 }

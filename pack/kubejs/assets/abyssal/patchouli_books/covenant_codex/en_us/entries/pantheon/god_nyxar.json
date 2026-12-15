@@ -7,7 +7,19 @@
     {
       "type": "patchouli:spotlight",
       "item": "abyssal:frost_marrow_offering",
-      "text": "$(#ddaa33)Vaelith:$() nyxar-oth$(br)$(#ddaa33)Vật Chứa:$() Ines (Y sĩ vùng tuyết)$(br)$(#ddaa33)Đền Thờ:$() Nhà gỗ của Ines$(br)$(#ddaa33)Ba Trụ Đêm:$() Vassago, Astaroth, Focalor$(br2)Thần của băng giá và sự kết thúc êm ái — pha trăng sát ngay trước đêm Trăng Non."
+      "title": "Thần Cơn Đói & Băng Giá (nyxar-oth)",
+      "text": "$(#ddaa33)Vật Chứa:$() Ines (Y sĩ vùng tuyết)$(br)$(#ddaa33)Đền Thờ:$() Cạnh nhà gỗ của Ines$(br)$(#ddaa33)Lời nhận lễ:$() $(o)\"Lạnh là một kiểu yên. Ngươi sẽ hiểu.\"$()$(br2)Vị thần của pha Trăng Tàn — khoảnh khắc lặng lẽ ngay trước khi bóng tối nuốt trọn mặt trăng."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Ba Thủ Lĩnh & Hang Tuyết Phương Bắc",
+      "text": "$(#88ddff)Ba thủ lĩnh thuộc pha Trăng Tàn:$() Vassago (đầu pha), Astaroth (đỉnh pha), và Focalor (cuối pha).$(br2)Người hành hương phương Bắc từng nghe con quái thú băng nức nở ôm viên pha lê xanh, báo trước mùa đông lạnh cóng của chu kỳ thứ tám."
+    },
+    {
+      "type": "patchouli:text",
+      "advancement": "abyssal:lexicon_unlocked",
+      "title": "Bản Chất Thật: Sự Nhân Từ Của Cái Chết Lạnh",
+      "text": "Nyxar không giận dữ như Aureth hay Veyra; hắn tin sự tắt lịm là lòng tốt duy nhất còn lại: $(o)\"Ines đoán đúng. Chén thuốc vẫn ở đó. Uống đi.\"$()$(br2)Khi Ines ra đi dưới mũi Kim Băng, băng trên bệ lễ tan thành nước và tuyết quanh nhà gỗ ngừng rơi."
     }
   ]
 }

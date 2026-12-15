@@ -24,6 +24,16 @@
   - `node --check` on `08_false_vault.js`, `07_commands.js`, `abyssal_registry.js`: `0` errors; `0` BOM failures; ZERO unauthorized edits to `docs/lore/**` (except `Q-12` in `HOI_LORE.md`) or `design/**`.
   - `@packdev` (`#78`): `dist/abyssal-covenant-0.2.0.mrpack` (`4,940,974` B) rebuilt + port `25565` fresh-world boot **PASSED** (`Done` in 68s, KubeJS `1/1` startup + `9/9` server `0` err/`0` warn).
 
+## Done (Brutal Anti-Slop Overhaul & ~100-NPC Stack Fix, `#84`–`#101`)
+- Conducted independent repo-wide audit (`#89`, `#90`, `#91`) catching: unspawned 7 Vessels/Hollis/7 Sleepers, missing singleton/crowd-stack dedup, open-air Crypt/Core block dumps, `mergeNbt` vs `ForgeData` ordering edge case (`#98`), 15+ flat cube story block models, identical bottle silhouettes, Act I spoiler leak + raw backtick IDs in `08_goetia_bosses.snbt`, and 16 1-page Patchouli stubs.
+- Independently verified all fixes from `@artist` (`#94`), `@scripter` (`#96`, `#99`), `@quests` (`#97`), and `@packdev` (`#101`):
+  - `node tools/lint/lint.mjs`: **PASS** (`205` JSON/mcmeta, `11` JS, `11` SNBT, `0` warnings, `0` errors).
+  - `verify_assets.py`: **PASS** (`23/23` items, `22/22` blocks, `32/32` mono OGG sounds, `7/7` Slim 3px Vessel skins) + visually verified updated `contact.png` & `contact_canon_v3.png`.
+  - `validate-shaders.mjs`: **PASS** (`84` glslang checks, `45` lang keys, `0` errors).
+  - Automated anti-slop checks: `FLAT_NON_WALL_MODELS=0`, `PATCHOULI_STUBS=0`, `FTB_BACKTICKS=0`, `BOM_CHECKED=95 BOM_FAILS=0`, `JS_ERRORS=0`, `PS_ERRORS=0`, `GOVERNANCE_OK` (ZERO edits to `docs/lore/**` or `design/**`).
+  - Live port `25565` fresh-world boot (`#101`): **PASSED** (`Done (21.211s)!`, KubeJS `1/1` + `9/9` `0` err/`0` warn, FTB Quests `9` chapters / `118` quests, live `abyssal cleanup_npcs` `0` exceptions & `0` stacked NPCs).
+- Updated `docs/review/review.md` and `docs/status/editor.md` (UTF-8 without BOM).
+
 ## In Progress
 - None — Phase B verification gate is complete.
 

@@ -10,50 +10,64 @@
 	quests: [
 		{
 			description: [
-				"Mỗi pha trăng cũ dài 9 đêm, trong đó 3 &eĐêm Trụ&r (đầu pha, đỉnh pha, cuối pha) là 3 Tinh Linh quá mạnh không thể nghiền thành sculk — chúng bị đúc vào xác 21 quái thú thủ lĩnh."
+				"Theo kinh sách Giáo Hội, trong bảy mươi hai Ma Vương bị phong ấn, có đúng &e21 Đại Ma Vương hung hãn nhất&r bị khóa trong xác quái thú ở lãnh địa của Thất Thần (mỗi vị Thần 3 kẻ — không tồn tại kẻ thứ 22)."
 				""
-				"Khi hạ mỗi boss, &bLõi Tinh Linh&r lơ lửng &e20 giây&r:"
-				"- &cChạm vào lõi:&r +8 Điểm Ác Quỷ (+5 Nhiệt nếu đã đọc Sổ)."
-				"- &aĐể bay về đền / giữ Shift 2s:&r -2 Điểm Ác Quỷ (-5 Nhiệt)."
+				"Khi mỗi kẻ ngã xuống, &bLõi Sáng&r sẽ lơ lửng &e20 giây&r rồi bay về Đền thờ:"
+				"- &aĐể bay về Đền / giữ phím ngồi 2s:&r -2 Điểm Ác Quỷ (lời dặn của Cha Sở Hollis)."
+				"- &cChạm tay giữ lại:&r +8 Điểm Ác Quỷ — đánh thức những giọng nói lạ và khiến các thủ lĩnh cất lời từ Bậc 6."
 			]
 			icon: "abyssal:vessel_zero_tag"
 			id: "38C4AE7A9C924AD4"
 			rewards: [
 				{
+					count: 6
 					id: "54D8C192293F65EE"
+					item: "minecraft:cooked_beef"
+					type: "item"
+				}
+				{
+					id: "3FAC3D6F811EDD97"
 					type: "xp"
 					xp: 50
 				}
 			]
 			shape: "hexagon"
 			size: 1.5d
-			subtitle: "7 Pha × 3 Tinh Linh Mạnh Nhất = 21 Boss (Không có boss thứ 22)"
+			subtitle: "7 Pha Trăng × 3 Thủ Lĩnh — Săn theo thứ tự tự do trừ 3 cửa khóa"
 			tasks: [
 				{
 					id: "6A5DFBE47EC9FC73"
-					title: "Mở danh sách 21 Lồng Giam theo 7 Thần"
+					title: "Mở Sổ Thánh Chiến 21 Đại Ma Vương"
 					type: "checkmark"
 				}
 			]
-			title: "&4Hai Mươi Mốt Đêm Trụ"
-			x: -5.5d
+			title: "&4Sổ Thánh Chiến: 21 Đại Ma Vương"
+			x: -6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["38C4AE7A9C924AD4"]
 			description: [
-				"Tinh Linh đầu pha Trăng Tròn của Aureth (`mowziesmobs:umvuthi`)."
+				"Thủ lĩnh đeo mặt nạ mặt trời ngự giữa bộ lạc thảo nguyên khô cháy. Những kẻ sống sót thề rằng giữa lửa đạn, hắn vẫn cất tiếng hát chế giễu vầng dương trên cao."
+				""
+				"&7Chiến thuật:&r Tránh chùm tia sáng quét ngang và dọn đám thuộc hạ trước khi áp sát."
 			]
 			icon: "abyssal:solar_cinder"
 			id: "084ACF7983C22088"
 			rewards: [
 				{
+					count: 2
 					id: "288DB31F47237494"
+					item: "minecraft:golden_apple"
+					type: "item"
+				}
+				{
+					id: "099C3F3D1E4EC58D"
 					type: "xp"
 					xp: 140
 				}
 			]
-			subtitle: "Umvuthi | Hồi I | Sa mạc & thảo nguyên"
+			subtitle: "Hồi I | Thảo nguyên nắng cháy | Umvuthi"
 			tasks: [
 				{
 					id: "69CA75F6BED8A100"
@@ -62,25 +76,42 @@
 					type: "gamestage"
 				}
 			]
-			title: "[Aureth · Đầu] Phenex"
+			title: "[Aureth · Đầu] Phenex — Chim Mặt Trời Tro"
 			x: -2.5d
-			y: -4.5d
+			y: -4.8d
 		}
 		{
 			dependencies: ["38C4AE7A9C924AD4"]
 			description: [
-				"Tinh Linh đỉnh pha Trăng Tròn của Aureth (`cataclysm:ancient_remnant`)."
+				"Cự thú xương hóa thạch ngủ yên dưới lăng mộ cát trắng. Người du mục gọi nó là vị quan tòa câm lặng bảo vệ những giao kèo cổ xưa khắc trên xương."
+				""
+				"&7Chiến thuật:&r Giữ tầm di động để né bão cát và cú ngoạm tầm rộng trong hầm mộ."
 			]
 			icon: "minecraft:bone_block"
 			id: "3ADC260D8C7E42AA"
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_032"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "6E05FD0F0A052FB8"
+					silent: true
+					title: "Mảnh ghi chép: Khế Ước Xương Của Asmoday"
+					type: "command"
+				}
+				{
+					count: 2
+					id: "5D158E7688C488D4"
+					item: "minecraft:gold_block"
+					type: "item"
+				}
+				{
+					id: "1E682C73362191B7"
 					type: "xp"
-					xp: 200
+					xp: 210
 				}
 			]
-			subtitle: "Ancient Remnant | Hồi II | Kim tự tháp sa mạc"
+			subtitle: "Hồi II | Kim tự tháp sa mạc cổ | Ancient Remnant"
 			tasks: [
 				{
 					id: "6523C965D76BB507"
@@ -89,54 +120,78 @@
 					type: "gamestage"
 				}
 			]
-			title: "[Aureth · Đỉnh] Asmoday"
-			x: 0.0d
-			y: -4.5d
+			title: "[Aureth · Đỉnh] Asmoday — Di Tích Phán Xét"
+			x: 0.2d
+			y: -4.8d
 		}
 		{
 			dependencies: ["38C4AE7A9C924AD4"]
 			description: [
-				"Kẻ cuối cùng còn nhớ bầu trời thật (`minecraft:ender_dragon`)."
-				"Nếu tới khi đã cắt đủ 6 sợi chỉ (trừ Elin), Orobas không đánh mà trao thẳng &bKý Ức Bầu Trời&r."
+				"Con rồng cô độc lượn vòng trên đảo đá Hư Không. Kinh sách gọi nó là tai họa tận thế — nhưng kẻ nhìn vào mắt nó chỉ thấy sự mệt mỏi của một nhân chứng già nua."
+				""
+				"&bGhi chú Hồi IV:&r Khi đến đúng thời điểm của câu chuyện, Orobas có thể không giao chiến mà trao thẳng báu vật nó giữ."
 			]
 			icon: "abyssal:sky_memory"
 			id: "1378BE565172E2C4"
+			optional: true
 			rewards: [
 				{
+					count: 4
 					id: "717216CE25495694"
+					item: "minecraft:dragon_breath"
+					type: "item"
+				}
+				{
+					id: "2167CEFF06CECD0F"
 					type: "xp"
-					xp: 350
+					xp: 360
 				}
 			]
 			shape: "hexagon"
-			subtitle: "Ender Dragon | Hồi IV | The End — Giữ Ký Ức Bầu Trời"
+			subtitle: "Hồi IV | The End | Chứng nhân cuối cùng của bầu trời"
 			tasks: [
 				{
 					id: "5980855EF57EA077"
 					stage: "abyssal_boss_orobas_slain"
-					title: "Hạ gục hoặc gặp Orobas (để lấy lõi/ký ức)"
+					title: "Hạ gục Orobas"
 					type: "gamestage"
 				}
 			]
-			title: "&e[Aureth · Cuối · KHÓA] Orobas"
-			x: 2.5d
-			y: -4.5d
+			title: "&e[Aureth · Cuối · KHÓA] Orobas — Rồng Hư Không"
+			x: 2.9d
+			y: -4.8d
 		}
 		{
 			dependencies: ["38C4AE7A9C924AD4"]
 			description: [
-				"Tinh Linh đầu pha Khuyết Dần của Thalor (`cataclysm:the_leviathan`)."
+				"Quái thú khổng lồ cuộn quanh di tích thành phố ngập nước. Thủy thủ đồn rằng bên dưới đáy biển kia là một thư viện bia đá bị Thalor cố tình nhấn chìm."
+				""
+				"&7Chiến thuật:&r Mang thuốc thở dưới nước, ủng bơi nhanh và né luồng tia tím vực thẳm."
 			]
 			icon: "abyssal:abyssal_pearl_offering"
 			id: "1136684C33B29F57"
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_031"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "11FBE744F390F19F"
+					silent: true
+					title: "Mảnh ghi chép: Bia Đá Dưới Rãnh Đại Dương"
+					type: "command"
+				}
+				{
+					id: "40F90D2B767C853B"
+					item: "abyssal:abyssal_pearl_offering"
+					type: "item"
+				}
+				{
+					id: "7A62507E0DCFF846"
 					type: "xp"
-					xp: 220
+					xp: 230
 				}
 			]
-			subtitle: "The Leviathan | Hồi II | Thành Phố Chìm"
+			subtitle: "Hồi II | Thành Phố Chìm dưới đáy biển | The Leviathan"
 			tasks: [
 				{
 					id: "0EB96E12104EF726"
@@ -145,25 +200,42 @@
 					type: "gamestage"
 				}
 			]
-			title: "[Thalor · Đầu] Forneus"
+			title: "[Thalor · Đầu] Forneus — Hải Thú Vực Sâu"
 			x: -2.5d
-			y: -3.0d
+			y: -3.2d
 		}
 		{
 			dependencies: ["38C4AE7A9C924AD4"]
 			description: [
-				"Tinh Linh đỉnh pha Khuyết Dần của Thalor (`aquamirae:captain_cornelia`)."
+				"Hồn ma nữ thuyền trưởng lang thang dưới tầng băng biển sâu, tới nay vẫn gọi tên đoàn thủy thủ mất tích trong những đêm lặng gió."
+				""
+				"&7Chiến thuật:&r Thổi tù và vỏ ốc trên mặt biển băng để triệu hồi bà và chú ý các đợt ma biển."
 			]
 			icon: "minecraft:heart_of_the_sea"
 			id: "0DB279F16AD7ACFA"
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_012"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "551EF1A4714A32FE"
+					silent: true
+					title: "Mảnh ghi chép: Mảnh Da Dê Thấm Nước Biển"
+					type: "command"
+				}
+				{
+					count: 12
+					id: "45DE7B8BCF8A9520"
+					item: "minecraft:prismarine_crystals"
+					type: "item"
+				}
+				{
+					id: "2EBDA5E5D0C42ACA"
 					type: "xp"
-					xp: 200
+					xp: 210
 				}
 			]
-			subtitle: "Captain Cornelia | Hồi II | Biển băng Aquamirae"
+			subtitle: "Hồi II | Biển băng giá | Captain Cornelia"
 			tasks: [
 				{
 					id: "026D32308968F5D6"
@@ -172,25 +244,39 @@
 					type: "gamestage"
 				}
 			]
-			title: "[Thalor · Đỉnh] Vepar"
-			x: 0.0d
-			y: -3.0d
+			title: "[Thalor · Đỉnh] Vepar — Thuyền Trưởng Cornelia"
+			x: 0.2d
+			y: -3.2d
 		}
 		{
 			dependencies: ["38C4AE7A9C924AD4"]
 			description: [
-				"Tinh Linh cuối pha Khuyết Dần của Thalor (`cataclysm:scylla`). Trong CANON v3, Sitri là một trong 21 lồng chính thức."
+				"Chiến binh kiêu hãnh giữa tâm bão sấm sét — cơn giông cuối cùng ngoài khơi xa chưa bao giờ chịu lặng trước uy quyền của Thalor."
+				""
+				"&7Chiến thuật:&r Tránh vùng xoáy sét rộng và phản công ngay sau nhịp lao đinh ba."
 			]
 			icon: "minecraft:trident"
 			id: "42AB6E0BB8C014E2"
 			rewards: [
 				{
+					count: 4
 					id: "5CA632C033E64354"
+					item: "minecraft:diamond"
+					type: "item"
+				}
+				{
+					count: 2
+					id: "1ECACF4A4FDE1386"
+					item: "minecraft:golden_apple"
+					type: "item"
+				}
+				{
+					id: "3CEF575C547631E4"
 					type: "xp"
-					xp: 240
+					xp: 250
 				}
 			]
-			subtitle: "Scylla | Hồi II | Bão biển sâu (Bắt buộc trong 21 boss)"
+			subtitle: "Hồi II | Pháo đài giông tố trên biển | Scylla"
 			tasks: [
 				{
 					id: "5161DA243EA1FE7E"
@@ -199,25 +285,42 @@
 					type: "gamestage"
 				}
 			]
-			title: "[Thalor · Cuối] Sitri"
-			x: 2.5d
-			y: -3.0d
+			title: "[Thalor · Cuối] Sitri — Điện Bão Đại Dương"
+			x: 2.9d
+			y: -3.2d
 		}
 		{
 			dependencies: ["38C4AE7A9C924AD4"]
 			description: [
-				"Tinh Linh đầu pha Hạ Huyền của Veyra (`cataclysm:ignis`)."
+				"Chiến binh hỏa ngục kiêu hãnh đứng giữa đấu trường cháy đỏ của Địa Ngục. Lưỡi kiếm hắn mang ngọn lửa dữ dội hơn mọi lò rèn của Veyra."
+				""
+				"&7Chiến thuật:&r Mang kháng lửa, phá khiên đỡ đòn và đề phòng pha lửa xanh thiêu giáp."
 			]
 			icon: "abyssal:ash_cog_offering"
 			id: "2B43AD106E5E394D"
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_003"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "45BAA67912B9525F"
+					silent: true
+					title: "Mảnh ghi chép: Bài Ca Ca Ngợi Lò Rèn"
+					type: "command"
+				}
+				{
+					count: 2
+					id: "03E42E183CED932E"
+					item: "minecraft:netherite_scrap"
+					type: "item"
+				}
+				{
+					id: "5549EFBF8687968B"
 					type: "xp"
-					xp: 260
+					xp: 270
 				}
 			]
-			subtitle: "Ignis | Hồi III | Đấu trường lửa Nether"
+			subtitle: "Hồi III | Đấu trường lửa Địa Ngục | Ignis"
 			tasks: [
 				{
 					id: "6E445AD31F66BBE9"
@@ -226,25 +329,42 @@
 					type: "gamestage"
 				}
 			]
-			title: "[Veyra · Đầu] Bael"
+			title: "[Veyra · Đầu] Bael — Vua Tro Lửa"
 			x: -2.5d
-			y: -1.5d
+			y: -1.6d
 		}
 		{
 			dependencies: ["38C4AE7A9C924AD4"]
 			description: [
-				"Tinh Linh đỉnh pha Hạ Huyền của Veyra (`cataclysm:netherite_monstrosity`)."
+				"Khối sắt nóng chảy khổng lồ mang nhiều giọng rên trầm đục phát ra từ lồng ngực lò rèn. Mỗi nhát búa nện xuống đều khớp một nhịp đe cổ xưa."
+				""
+				"&7Chiến thuật:&r Giữ khoảng cách khi hắn gồng búa tạo sóng dung nham tỏa vòng."
 			]
 			icon: "minecraft:netherite_ingot"
 			id: "75A00FBBE525735E"
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_033"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "012D0C9E7837899A"
+					silent: true
+					title: "Mảnh ghi chép: Nhật Ký Lò Nấu Chảy"
+					type: "command"
+				}
+				{
+					count: 2
+					id: "6CF74D0AA3CAEAC9"
+					item: "minecraft:netherite_scrap"
+					type: "item"
+				}
+				{
+					id: "20A3A6A113A593D8"
 					type: "xp"
-					xp: 260
+					xp: 270
 				}
 			]
-			subtitle: "Netherite Monstrosity | Hồi III | Lò rèn dung nham"
+			subtitle: "Hồi III | Lò nấu chảy dung nham | Netherite Monstrosity"
 			tasks: [
 				{
 					id: "3C4959F3D6150696"
@@ -253,25 +373,42 @@
 					type: "gamestage"
 				}
 			]
-			title: "[Veyra · Đỉnh] Belial"
-			x: 0.0d
-			y: -1.5d
+			title: "[Veyra · Đỉnh] Belial — Quái Vật Lò Rèn"
+			x: 0.2d
+			y: -1.6d
 		}
 		{
 			dependencies: ["38C4AE7A9C924AD4"]
 			description: [
-				"Tinh Linh cuối pha Hạ Huyền của Veyra (`cataclysm:the_harbinger`), kẻ từng tính ra mức hao hụt 14% mỗi thế kỷ của Cỗ Máy."
+				"Cỗ máy chiến đấu cổ đại ngủ quên trong hầm nhà máy ngầm, cất giữ bảng tính sai số lạnh lùng bên trong khoang ngực thép."
+				""
+				"&7Chiến thuật:&r Đánh thức hắn bằng Ngôi Sao Địa Ngục, ẩn sau cột đá khi tia laser quét ngang."
 			]
 			icon: "minecraft:redstone_block"
 			id: "70B3775286896BC9"
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_030"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "5AB7999716ED9583"
+					silent: true
+					title: "Mảnh ghi chép: Bảng Tính Sai Số Của Malphas"
+					type: "command"
+				}
+				{
+					count: 8
+					id: "0654B11A29BAA3C7"
+					item: "create:brass_ingot"
+					type: "item"
+				}
+				{
+					id: "612484E8380911CF"
 					type: "xp"
-					xp: 260
+					xp: 280
 				}
 			]
-			subtitle: "The Harbinger | Hồi III | Nhà máy cổ dưới lòng đất"
+			subtitle: "Hồi III | Nhà máy cổ dưới lòng đất | The Harbinger"
 			tasks: [
 				{
 					id: "09C2EB8165662EF6"
@@ -280,25 +417,41 @@
 					type: "gamestage"
 				}
 			]
-			title: "[Veyra · Cuối] Malphas"
-			x: 2.5d
-			y: -1.5d
+			title: "[Veyra · Cuối] Malphas — Sứ Giả Cơ Giới"
+			x: 2.9d
+			y: -1.6d
 		}
 		{
 			dependencies: ["38C4AE7A9C924AD4"]
 			description: [
-				"Tinh Linh đầu pha Trăng Tàn của Nyxar (`mowziesmobs:frostmaw`)."
+				"Quái thú lông trắng ngủ giữa vùng tuyết phương Bắc, ôm chặt viên pha lê xanh sáng lạnh. Những người hành hương kể rằng nó khóc bằng hơi băng mỗi khi đêm xuống."
+				""
+				"&7Chiến thuật:&r Né luồng hơi thở đóng băng tầm xa và đánh mạnh sau cú vồ hụt."
 			]
 			icon: "abyssal:frost_marrow_offering"
 			id: "152E3615E29580CE"
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_017"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "12FC0FECD76B3F81"
+					silent: true
+					title: "Mảnh ghi chép: Nước Mắt Đóng Băng Trong Hang Tuyết"
+					type: "command"
+				}
+				{
+					id: "18EB65FBBE817BE2"
+					item: "abyssal:frost_marrow_offering"
+					type: "item"
+				}
+				{
+					id: "667FEFAD8A64BC6C"
 					type: "xp"
-					xp: 180
+					xp: 190
 				}
 			]
-			subtitle: "Frostmaw | Hồi II | Hang tuyết phương Bắc"
+			subtitle: "Hồi II | Hang tuyết phương Bắc | Frostmaw"
 			tasks: [
 				{
 					id: "6B5BDF64783DCB57"
@@ -307,25 +460,42 @@
 					type: "gamestage"
 				}
 			]
-			title: "[Nyxar · Đầu] Vassago"
+			title: "[Nyxar · Đầu] Vassago — Hàm Băng Ai Oán"
 			x: -2.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["38C4AE7A9C924AD4"]
 			description: [
-				"Tinh Linh đỉnh pha Trăng Tàn của Nyxar (`minecraft:wither`)."
+				"Ba cái đầu gào thét chồng lên nhau quanh một ngôi sao chói lòa giữa ngực — nỗi đau không bao giờ tắt của những linh hồn bị khâu chung một thân xác."
+				""
+				"&7Chiến thuật:&r Triệu hồi trong phòng đá sâu và dùng kiếm Trừng Phạt kèm thuốc hồi máu."
 			]
 			icon: "minecraft:wither_skeleton_skull"
 			id: "4840061C7542CF7D"
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_035"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "2157D88B9D1535C9"
+					silent: true
+					title: "Mảnh ghi chép: Tiếng Khóc Ba Giọng"
+					type: "command"
+				}
+				{
+					count: 3
+					id: "44BCFAF98C658536"
+					item: "minecraft:golden_apple"
+					type: "item"
+				}
+				{
+					id: "3FCE9C37E91E4593"
 					type: "xp"
-					xp: 250
+					xp: 260
 				}
 			]
-			subtitle: "Wither | Hồi III | Triệu hồi từ cát linh hồn"
+			subtitle: "Hồi III | Triệu hồi từ cát linh hồn & 3 đầu lâu | Wither"
 			tasks: [
 				{
 					id: "44D695165EF3FF69"
@@ -334,25 +504,42 @@
 					type: "gamestage"
 				}
 			]
-			title: "[Nyxar · Đỉnh] Astaroth"
-			x: 0.0d
+			title: "[Nyxar · Đỉnh] Astaroth — Tam Đầu Tro Tàn"
+			x: 0.2d
 			y: 0.0d
 		}
 		{
 			dependencies: ["38C4AE7A9C924AD4"]
 			description: [
-				"Tinh Linh cuối pha Trăng Tàn của Nyxar (`alexscaves:hullbreaker`)."
+				"Quái thú mù lòa rình dưới vực sâu đại dương, khét tiếng xé đôi những con tàu chở cống phẩm mang chuông đồng ra khơi."
+				""
+				"&7Chiến thuật:&r Mang trang bị lặn sâu, nguồn sáng chống mù tối và vũ khí xuyên giáp dưới nước."
 			]
 			icon: "minecraft:nautilus_shell"
 			id: "09A0B79BADF490F5"
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_036"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "0280C223DDBCD9AB"
+					silent: true
+					title: "Mảnh ghi chép: Hồ Sơ Đánh Đắm Tàu Cống Phẩm"
+					type: "command"
+				}
+				{
+					count: 4
+					id: "41DB9A3FEDB5C57C"
+					item: "minecraft:diamond"
+					type: "item"
+				}
+				{
+					id: "43DACB4BD355E49F"
 					type: "xp"
-					xp: 220
+					xp: 230
 				}
 			]
-			subtitle: "Hullbreaker | Hồi II | Vực thẳm đại dương Alex's Caves"
+			subtitle: "Hồi II | Vực thẳm đại dương sâu | Hullbreaker"
 			tasks: [
 				{
 					id: "6D69948767E1EE46"
@@ -361,26 +548,33 @@
 					type: "gamestage"
 				}
 			]
-			title: "[Nyxar · Cuối] Focalor"
-			x: 2.5d
+			title: "[Nyxar · Cuối] Focalor — Kẻ Xé Thân Tàu"
+			x: 2.9d
 			y: 0.0d
 		}
 		{
 			dependencies: ["38C4AE7A9C924AD4"]
 			description: [
-				"Tinh Linh đầu pha Lưỡi Liềm Đầu của Kaelen (`irons_spellbooks:dead_king`). Nắm giữ &dChân Tự Điển Vaelith&r (`abyssal:true_lexicon`)."
+				"Vị thủ thư khô héo ngồi trên ngai đá dưới hầm mộ pháp sư, canh giữ cuốn từ điển cổ ngữ chưa bị Giáo Hội sửa chữa."
+				""
+				"&7Chiến thuật:&r Đề phòng các đòn phép thuật tầm xa và tận dụng cột đá che chắn."
 			]
 			icon: "abyssal:true_lexicon"
 			id: "48BCF968B68DAD05"
 			rewards: [
 				{
 					id: "39AF9B4E7940E7A3"
+					item: "abyssal:dream_incense"
+					type: "item"
+				}
+				{
+					id: "48B28AB6334B8138"
 					type: "xp"
-					xp: 220
+					xp: 230
 				}
 			]
 			shape: "hexagon"
-			subtitle: "Dead King | Hồi II | Rơi Chân Tự Điển Vaelith, mở Hồi III"
+			subtitle: "Hồi II | Hầm mộ cổ | Giữ Chân Tự Điển Vaelith mở Hồi III"
 			tasks: [
 				{
 					id: "7CAE0C586B17F131"
@@ -389,25 +583,33 @@
 					type: "gamestage"
 				}
 			]
-			title: "&d[Kaelen · Đầu · KHÓA] Stolas"
+			title: "&d[Kaelen · Đầu · KHÓA] Stolas — Vua Tử Vong"
 			x: -2.5d
-			y: 1.5d
+			y: 1.6d
 		}
 		{
 			dependencies: ["38C4AE7A9C924AD4"]
 			description: [
-				"Tinh Linh đỉnh pha Lưỡi Liềm Đầu của Kaelen (`minecraft:elder_guardian`, chỉ tính con đầu tiên bị hạ trên server)."
+				"Ánh mắt lạnh lẽo dưới đáy đền chìm nhìn xuyên qua lớp quên lãng của người tới gần. Chỉ con đầu tiên trên toàn thế giới được tính là thủ lĩnh."
+				""
+				"&7Chiến thuật:&r Mang theo sữa hóa giải mệt mỏi đào bới và cửa gỗ tạo túi khí."
 			]
 			icon: "abyssal:dream_incense"
 			id: "6F0CE0A8162AC455"
 			rewards: [
 				{
+					count: 4
 					id: "042C0BA0EF648B01"
+					item: "minecraft:sponge"
+					type: "item"
+				}
+				{
+					id: "5325D1FDE36F15C6"
 					type: "xp"
-					xp: 160
+					xp: 165
 				}
 			]
-			subtitle: "Elder Guardian (con đầu tiên) | Hồi I | Đền Đại Dương"
+			subtitle: "Hồi I | Đền Đại Dương | Con Elder Guardian đầu tiên"
 			tasks: [
 				{
 					id: "485BE86EF1C1408D"
@@ -416,54 +618,78 @@
 					type: "gamestage"
 				}
 			]
-			title: "[Kaelen · Đỉnh] Dantalion"
-			x: 0.0d
-			y: 1.5d
+			title: "[Kaelen · Đỉnh] Dantalion — Nhãn Thần Ký Ức"
+			x: 0.2d
+			y: 1.6d
 		}
 		{
 			dependencies: ["38C4AE7A9C924AD4"]
 			description: [
-				"Tinh Linh cuối pha Lưỡi Liềm Đầu của Kaelen (`cataclysm:ender_guardian`). Gác cổng The End cho Kaelen; nhường đường nếu ngươi đủ Bậc ≥ 7, đã đọc Sổ và không đánh trước."
+				"Vị vệ thần đội chiếc vương miện nặng nề chặn lối dẫn tới rồng Hư Không, lặng lẽ chờ đợi suốt nghìn năm cho tới khi đúng người bước tới."
+				""
+				"&7Lưu ý:&r Nhiệm vụ này tùy chọn nếu ngươi nhận lối đi hòa bình của Paimon ở Hồi IV."
 			]
 			icon: "minecraft:end_crystal"
 			id: "48B5AF8CD52D6544"
 			optional: true
 			rewards: [
 				{
+					count: 8
 					id: "5B74D6C084E72472"
+					item: "minecraft:ender_pearl"
+					type: "item"
+				}
+				{
+					id: "18D54B147FBBF7B1"
 					type: "xp"
-					xp: 300
+					xp: 310
 				}
 			]
 			shape: "hexagon"
-			subtitle: "Ender Guardian | Hồi IV | Nhường đường ở Bậc ≥ 7 + đã đọc Sổ"
+			subtitle: "Hồi IV | Pháo đài Hư Không | Ender Guardian"
 			tasks: [
 				{
 					id: "0C3243D11FBF516D"
 					stage: "abyssal_boss_paimon_slain"
-					title: "Hạ gục Paimon (nếu chọn giao chiến)"
+					title: "Hạ gục Paimon (nếu giao chiến)"
 					type: "gamestage"
 				}
 			]
-			title: "&d[Kaelen · Cuối · KHÓA] Paimon"
-			x: 2.5d
-			y: 1.5d
+			title: "&d[Kaelen · Cuối · KHÓA] Paimon — Người Gác Cổng"
+			x: 2.9d
+			y: 1.6d
 		}
 		{
 			dependencies: ["38C4AE7A9C924AD4"]
 			description: [
-				"Tinh Linh đầu pha Thượng Huyền của Sereth (`cataclysm:maledictus`) — hiệp sĩ bị phản bội sau khi giữ trọn lời thề."
+				"Hiệp sĩ mang lời nguyền lạnh lẽo trong pháo đài tuyết, bị đóng dấu sáp đỏ và gán tội phản đồ dù từng giữ trọn lời thề canh biên giới."
+				""
+				"&7Chiến thuật:&r Né chuỗi chém lao tốc độ cao và giữ khoảng cách khi hắn gồng kích băng."
 			]
 			icon: "abyssal:blood_seal_wax"
 			id: "6B0FA0FABD519748"
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_021"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "728B3E67E66E3357"
+					silent: true
+					title: "Mảnh ghi chép: Bia Đá Chưa Đục Xóa"
+					type: "command"
+				}
+				{
+					id: "3A684F343D666D95"
+					item: "abyssal:blood_seal_wax"
+					type: "item"
+				}
+				{
+					id: "49DDE676728A334E"
 					type: "xp"
-					xp: 220
+					xp: 230
 				}
 			]
-			subtitle: "Maledictus | Hồi II | Đồn lũy băng giá"
+			subtitle: "Hồi II | Đồn lũy băng giá | Maledictus"
 			tasks: [
 				{
 					id: "16038103C33A98F3"
@@ -472,25 +698,40 @@
 					type: "gamestage"
 				}
 			]
-			title: "[Sereth · Đầu] Amon"
+			title: "[Sereth · Đầu] Amon — Kỵ Sĩ Lời Thề"
 			x: -2.5d
-			y: 3.0d
+			y: 3.2d
 		}
 		{
 			dependencies: ["38C4AE7A9C924AD4"]
 			description: [
-				"Tinh Linh đỉnh pha Thượng Huyền của Sereth (`born_in_chaos_v1:lord_pumpkinhead`)."
+				"Tên hề mùa gặt cưỡi ngựa trên những thửa ruộng đêm, cười nhạo cái giá giấu kín đằng sau những vụ mùa bội thu của thung lũng."
 			]
 			icon: "minecraft:jack_o_lantern"
 			id: "39A1D57AE9564D0B"
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_026"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "23CFB5593EE51163"
+					silent: true
+					title: "Mảnh ghi chép: Sổ Cái Thu Hoạch Oakhaven (Bản Mật)"
+					type: "command"
+				}
+				{
+					count: 8
+					id: "5D93E5103C44D1B4"
+					item: "minecraft:emerald"
+					type: "item"
+				}
+				{
+					id: "4B6A5038BDB1D21F"
 					type: "xp"
-					xp: 150
+					xp: 155
 				}
 			]
-			subtitle: "Lord Pumpkinhead | Hồi I | Cánh đồng đêm"
+			subtitle: "Hồi I | Cánh đồng đêm | Lord Pumpkinhead"
 			tasks: [
 				{
 					id: "4F2B4CB6C7EF7A22"
@@ -499,25 +740,31 @@
 					type: "gamestage"
 				}
 			]
-			title: "[Sereth · Đỉnh] Gremory"
-			x: 0.0d
-			y: 3.0d
+			title: "[Sereth · Đỉnh] Gremory — Chúa Tể Bí Ngô"
+			x: 0.2d
+			y: 3.2d
 		}
 		{
 			dependencies: ["38C4AE7A9C924AD4"]
 			description: [
-				"Tinh Linh cuối pha Thượng Huyền của Sereth (`mowziesmobs:ferrous_wroughtnaut`)."
+				"Lính gác thép rỉ giữ lệnh suốt nghìn năm trước một căn phòng trống rỗng: &o\"Lệnh: canh giữ. Canh giữ cái gì: không rõ. Canh giữ.\"&r"
 			]
 			icon: "minecraft:iron_block"
 			id: "6E907A8B21A5C501"
 			rewards: [
 				{
+					count: 2
 					id: "309D4B8F8D48AE44"
+					item: "minecraft:iron_block"
+					type: "item"
+				}
+				{
+					id: "67F921B17A74175E"
 					type: "xp"
-					xp: 140
+					xp: 145
 				}
 			]
-			subtitle: "Ferrous Wroughtnaut | Hồi I | Hầm đá ngầm"
+			subtitle: "Hồi I | Hầm đá ngầm | Ferrous Wroughtnaut"
 			tasks: [
 				{
 					id: "065B8D5F6F3A4B7E"
@@ -526,25 +773,38 @@
 					type: "gamestage"
 				}
 			]
-			title: "[Sereth · Cuối] Buer"
-			x: 2.5d
-			y: 3.0d
+			title: "[Sereth · Cuối] Buer — Hộ Vệ Thép Cổ"
+			x: 2.9d
+			y: 3.2d
 		}
 		{
 			dependencies: ["38C4AE7A9C924AD4"]
 			description: [
-				"Tinh Linh đầu pha Gần Tròn của Malyth (`minecraft:warden`, chỉ tính con đầu tiên trên server) — hệ thống an ninh của Lõi Cỗ Máy."
+				"Gã cai ngục mù lòa không ác ý, không lời nói, chỉ biết lắng nghe và đếm từng nhịp tim dưới Thành Cổ Deep Dark."
+				""
+				"&7Mẹo:&r Đánh thức Tinh Linh bậc 3 (Tiir) sẽ giúp ngươi miễn hoàn toàn hiệu ứng mù tối của Furcas."
 			]
 			icon: "abyssal:memory_vial"
 			id: "5BD5A2C6C8A9EA4C"
 			rewards: [
 				{
+					count: 4
 					id: "6444582B0AF1B235"
+					item: "minecraft:echo_shard"
+					type: "item"
+				}
+				{
+					id: "52CCFD4003F46D77"
+					item: "abyssal:memory_vial"
+					type: "item"
+				}
+				{
+					id: "71D7C300CB5386FC"
 					type: "xp"
-					xp: 280
+					xp: 290
 				}
 			]
-			subtitle: "Warden (con đầu tiên) | Hồi III | Canh Lõi Cỗ Máy"
+			subtitle: "Hồi III | Deep Dark | Con Warden đầu tiên trên server"
 			tasks: [
 				{
 					id: "61125B16B052BE6F"
@@ -553,25 +813,40 @@
 					type: "gamestage"
 				}
 			]
-			title: "[Malyth · Đầu] Furcas"
+			title: "[Malyth · Đầu] Furcas — Cai Ngục Thành Cổ"
 			x: -2.5d
-			y: 4.5d
+			y: 4.8d
 		}
 		{
 			dependencies: ["38C4AE7A9C924AD4"]
 			description: [
-				"Tinh Linh đỉnh pha Gần Tròn của Malyth (`deeperdarker:stalker`) — sinh ra từ những ký ức bị cắt bỏ."
+				"Bóng đen sinh ra từ nỗi hoảng loạn và những mảnh ký ức bị vứt bỏ giữa vùng sculk sâu thẳm. Càng sợ hãi, hắn càng nhìn thấy ngươi rõ hơn."
 			]
 			icon: "minecraft:sculk_shrieker"
 			id: "786C96B56FE78F74"
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_044"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "7EC747BC65FEE1FC"
+					silent: true
+					title: "Mảnh ghi chép: Lời Thì Thầm Cuối Của Andras"
+					type: "command"
+				}
+				{
+					count: 3
+					id: "04692118303ADD27"
+					item: "minecraft:echo_shard"
+					type: "item"
+				}
+				{
+					id: "60817916A106957C"
 					type: "xp"
-					xp: 260
+					xp: 270
 				}
 			]
-			subtitle: "Stalker | Hồi III | Deep Dark / The Otherside"
+			subtitle: "Hồi III | Deep Dark & The Otherside | Stalker"
 			tasks: [
 				{
 					id: "1A292836C482E68B"
@@ -580,25 +855,40 @@
 					type: "gamestage"
 				}
 			]
-			title: "[Malyth · Đỉnh] Andras"
-			x: 0.0d
-			y: 4.5d
+			title: "[Malyth · Đỉnh] Andras — Kẻ Rình Rập"
+			x: 0.2d
+			y: 4.8d
 		}
 		{
 			dependencies: ["38C4AE7A9C924AD4"]
 			description: [
-				"Tinh Linh cuối pha Gần Tròn của Malyth (`alexscaves:forsaken`) — kẻ canh hang đổ xương các chu kỳ cũ."
+				"Quái vật mù cổ đại rình rập giữa những hang động sâu đầy xương cốt. Kẻ từng bước xuống hang nói rằng nó đang đếm từng lớp di cốt nằm chồng lên nhau."
 			]
-			icon: "minecraft:skeleton_skull"
+			icon: "minecraft:bone"
 			id: "7A4837C2721FA988"
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_037"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "4835F576FD62837A"
+					silent: true
+					title: "Mảnh ghi chép: Báo Cáo Hang Quên Lãng"
+					type: "command"
+				}
+				{
+					count: 4
+					id: "3F4C3ADF76B0D0A9"
+					item: "minecraft:diamond"
+					type: "item"
+				}
+				{
+					id: "4D9DBB4CAE8C1D40"
 					type: "xp"
-					xp: 220
+					xp: 230
 				}
 			]
-			subtitle: "Forsaken | Hồi II | Hang Forlorn Hollows"
+			subtitle: "Hồi II | Hang Forlorn Hollows | Forsaken"
 			tasks: [
 				{
 					id: "536BE44B2DE2B36C"
@@ -607,10 +897,10 @@
 					type: "gamestage"
 				}
 			]
-			title: "[Malyth · Cuối] Bifrons"
-			x: 2.5d
-			y: 4.5d
+			title: "[Malyth · Cuối] Bifrons — Kẻ Bị Ruồng Bỏ"
+			x: 2.9d
+			y: 4.8d
 		}
 	]
-	title: "21 Lồng Giam (7 Thần × 3)"
+	title: "21 Đại Ma Vương (7 Thần × 3)"
 }

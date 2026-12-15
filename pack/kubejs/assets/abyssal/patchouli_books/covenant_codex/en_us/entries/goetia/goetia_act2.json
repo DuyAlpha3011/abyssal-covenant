@@ -1,5 +1,5 @@
 {
-  "name": "Hồi II: Tám Lồng & Stolas",
+  "name": "Hồi II: Tám Thủ Lĩnh & Stolas",
   "icon": "abyssal:true_lexicon",
   "category": "abyssal:goetia",
   "advancement": "abyssal:act_2",
@@ -7,13 +7,13 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "title": "Tám Lồng Mở Rộng Hồi II",
-      "text": "- $(#ddaa33)Asmoday$() (Ancient Remnant · Aureth · Đỉnh)$(br)- $(#44aaff)Forneus$() (Leviathan · Thalor · Đầu)$(br)- $(#44aaff)Vepar$() (Captain Cornelia · Thalor · Đỉnh)$(br)- $(#44aaff)Sitri$() (Scylla · Thalor · Cuối)$(br)- $(#88ddff)Vassago$() (Frostmaw · Nyxar · Đầu)$(br)- $(#88ddff)Focalor$() (Hullbreaker · Nyxar · Cuối)$(br)- $(#cc6666)Amon$() (Maledictus · Sereth · Đầu)$(br)- $(#aa55ff)Bifrons$() (Forsaken · Malyth · Cuối)"
+      "title": "Tám Thủ Lĩnh Ngoài Thung Lũng",
+      "text": "- $(#ddaa33)Asmoday$() (Aureth · Đỉnh): Di tích xương trong kim tự tháp sa mạc.$(br)- $(#44aaff)Forneus, Vepar, Sitri$() (Thalor · Đầu/Đỉnh/Cuối): Hải thú Thành Phố Chìm, Thuyền trưởng ma biển băng và Vũ công điện bão.$(br)- $(#88ddff)Vassago, Focalor$() (Nyxar · Đầu/Cuối): Hàm băng khóc pha lê và Kẻ xé tàu đáy vực.$(br)- $(#cc6666)Amon$() (Sereth · Đầu) & $(#aa55ff)Bifrons$() (Malyth · Cuối): Kỵ sĩ bị phản thề và Kẻ đếm xương hang sâu."
     },
     {
       "type": "patchouli:text",
-      "title": "Cửa Khóa Hồi III: Stolas",
-      "text": "$(#aa55ff)Stolas$() (Dead King · Kaelen · Đầu pha) là boss khóa cứng của Hồi II. Hạ gục Stolas để đoạt $(#aa55ff)Chân Tự Điển Vaelith$() và bước vào Hồi III."
+      "title": "Cửa Khóa Hồi III: Thủ Thư Stolas",
+      "text": "$(#aa55ff)Stolas$() (Kaelen · Đầu pha) là thủ lĩnh khóa cứng mở sang Hồi III. Sâu trong hầm mộ cổ, Tử Vương khô héo ấy vẫn giữ nguyên cuốn $(#aa55ff)Chân Tự Điển Vaelith$() chưa bị sửa chữa.$(br2)Hạ gục Stolas để đoạt cuốn sách và nghe lời trăn trối: $(o)\"Trang đầu... là chữ của ngươi đấy...\"$()"
     }
   ]
 }

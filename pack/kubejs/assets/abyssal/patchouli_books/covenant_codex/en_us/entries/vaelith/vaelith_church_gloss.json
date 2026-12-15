@@ -7,7 +7,12 @@
     {
       "type": "patchouli:text",
       "title": "Nghĩa Được Dạy Ở Hồi I–II",
-      "text": "Theo sách kinh của Giáo Hội:$(br)- $(o)ael$() = bình minh$(br)- $(o)cael$() = vầng trăng$(br)- $(o)khor$() = trật tự, sự cứu rỗi$(br)- $(o)vael$() = bóng tối cấm kỵ$(br)- $(o)seth$() = ma quỷ phản loạn$(br)- $(o)wyr$() = đôi cánh$(br)- $(o)nai$() = lòng trung thành$(br2)$(o)\"Hãy tin vào bản dịch chuẩn của Cha Sở Hollis.\"$()"
+      "text": "Theo bản dịch chuẩn do Giáo Hội Ánh Sáng Mù ban hành:$(br)- $(o)ael$() = bình minh, khởi nguyên$(br)- $(o)cael$() = vầng trăng$(br)- $(o)khor$() = trật tự, sự cứu rỗi$(br)- $(o)vael$() = bóng tối cấm kỵ$(br)- $(o)seth$() = ma quỷ phản loạn$(br)- $(o)wyr$() = đôi cánh$(br)- $(o)nai$() = lòng trung thành, đức tin"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Câu Kinh Trên Nhà Thờ",
+      "text": "Câu $(o)vael-khor seth'ael, sol-mir$() được Cha Sở Hollis giảng là: $(o)\"Ánh sáng Giao Ước bảo hộ kẻ trung thành.\"$()$(br2)Thế nhưng những kẻ mộng du ở rìa làng lại hay thì thầm rằng nếu $(o)khor$() và $(o)seth$() đổi nghĩa cho nhau, toàn bộ lịch sử nhân gian sẽ lộn ngược."
     }
   ]
 }

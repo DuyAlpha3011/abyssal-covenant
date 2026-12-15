@@ -1,27 +1,381 @@
 // priority: 45
-// Abyssal Covenant — 7 Vessels, Hollis, Action-Based Scenes, 7 Shrines, 8 Endings & Cycle 9+ (CONTRACT v2.0.0)
+// Abyssal Covenant — Singleton Easy NPC Manager (7 Vessels, Hollis, 7 Sleepers),
+// Action-Based Scenes, Oda 300 HP Duel, 7 Shrines, 8 Endings & Cycle 9+ (CONTRACT v2.0.0)
 
 (function () {
   var A = global.Abyssal;
   var CFG = global.AbyssalCfg;
 
-  // Active Lucia village-gate count sessions per player UUID
-  // { uuid: { player, ticksLeft, shiftTicks, luciaX, luciaY, luciaZ, done } }
   if (!global.AbyssalKneelSessions) global.AbyssalKneelSessions = {};
-  // Active Eighth Axle sitting sessions per player UUID: { uuid: { ticks, axleX, axleY, axleZ } }
   if (!global.AbyssalAxleSessions) global.AbyssalAxleSessions = {};
 
+  // =========================================================================
+  // 1. STRICT SINGLETON EASY NPC MANAGER (ZERO DUPLICATES, DISTINCT POSTS)
+  // =========================================================================
+  function getSingletonPost(server, singletonId) {
+    var crypt = A.getSite(server, 'crypt');
+    var village = A.getSite(server, 'village');
+    var dock = A.getSite(server, 'dock');
+    var hut = A.getSite(server, 'ines_hut');
+
+    if (singletonId === 'vessel_elin' && crypt) {
+      return { x: crypt.x + 2.5, y: crypt.y, z: crypt.z - 4.5, dim: crypt.dim };
+    }
+    if (singletonId.indexOf('clone_') === 0 && crypt) {
+      // Exact 7 recessed iron-barred sleeper alcoves along West wall (dz = -6, -4, -2, 0, 2, 4, 6) — NEVER stacked!
+      var slot = parseInt(singletonId.replace('clone_', ''), 10) || 1;
+      var alcoveZs = [-6, -4, -2, 0, 2, 4, 6];
+      var az = alcoveZs[Math.max(0, Math.min(6, slot - 1))];
+      return {
+        x: crypt.x - 7.5,
+        y: crypt.y + 0.5,
+        z: crypt.z + az + 0.5,
+        dim: crypt.dim
+      };
+    }
+    if (singletonId === 'npc_hollis' && village) {
+      return { x: village.x + 0.5, y: village.y, z: village.z - 9.5, dim: village.dim };
+    }
+    if (singletonId === 'vessel_lucia' && village) {
+      return { x: village.x - 2.5, y: village.y, z: village.z - 4.5, dim: village.dim };
+    }
+    if (singletonId === 'vessel_rosa' && village) {
+      return { x: village.x + 9.5, y: village.y, z: village.z + 5.5, dim: village.dim };
+    }
+    if (singletonId === 'vessel_wren' && village) {
+      return { x: village.x - 9.5, y: village.y, z: village.z + 9.5, dim: village.dim };
+    }
+    if (singletonId === 'vessel_yara' && village) {
+      return { x: village.x + 21.5, y: village.y, z: village.z + 13.5, dim: village.dim };
+    }
+    if (singletonId === 'vessel_oda' && dock) {
+      return { x: dock.x - 0.5, y: dock.y + 1, z: dock.z + 0.5, dim: dock.dim };
+    }
+    if (singletonId === 'vessel_ines' && hut) {
+      return { x: hut.x + 0.5, y: hut.y, z: hut.z + 0.5, dim: hut.dim };
+    }
+    return null;
+  }
+
+  var $UUID = Java.loadClass('java.util.UUID');
+
+  function inferSingletonIdFromName(entity) {
+    if (!entity || !entity.customName) return '';
+    var etype = String(entity.type);
+    if (etype.indexOf('easy_npc:') !== 0 && etype !== 'minecraft:vindicator') return '';
+    var raw = String(entity.customName.string).replace(/§./g, '').trim().toLowerCase();
+    if (raw === 'cha sở hollis' || raw === 'hollis') return 'npc_hollis';
+    if (raw === 'thuyền trưởng oda') return 'oda_duel';
+    for (var i = 0; i < CFG.VESSEL_IDS.length; i++) {
+      if (raw === CFG.VESSEL_IDS[i]) return 'vessel_' + CFG.VESSEL_IDS[i];
+    }
+    if (raw.indexOf('mảnh ngủ #') === 0) {
+      var num = parseInt(raw.replace('mảnh ngủ #', ''), 10);
+      if (num >= 1 && num <= 7) return 'clone_' + num;
+    }
+    return '';
+  }
+
+  function findExistingSingleton(level, cx, cy, cz, singletonId, radius) {
+    var r = radius || 72;
+    var box = AABB.of(cx - r, cy - 32, cz - r, cx + r, cy + 32, cz + r);
+    var ents = level.getEntitiesWithin(box);
+    var found = [];
+    for (var i = 0; i < ents.length; i++) {
+      var e = ents[i];
+      if (!e || !e.isAlive() || e.isPlayer()) continue;
+      var matched = false;
+      if (e.persistentData && e.persistentData.contains('abyssal_singleton_id') &&
+          String(e.persistentData.getString('abyssal_singleton_id')) === singletonId) {
+        matched = true;
+      } else if (inferSingletonIdFromName(e) === singletonId) {
+        matched = true;
+        // Re-tag ForgeData if missing
+        try { e.persistentData.putString('abyssal_singleton_id', singletonId); } catch (err) {}
+      }
+      if (matched) found.push(e);
+    }
+    if (found.length > 1) {
+      for (var d = 1; d < found.length; d++) {
+        try { found[d].discard(); } catch (err) {}
+      }
+    }
+    return found.length > 0 ? found[0] : null;
+  }
+
+  function isPersistedSingletonAlive(server, level, singletonId) {
+    var pdata = server.persistentData;
+    if (!pdata.contains('abyssal_npc_uuids')) return false;
+    var map = pdata.getCompound('abyssal_npc_uuids');
+    if (!map.contains(singletonId)) return false;
+    var savedUuid = String(map.getString(singletonId));
+    if (!savedUuid) return false;
+    try {
+      var existing = level.getEntity($UUID.fromString(savedUuid));
+      if (existing && existing.isAlive()) {
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function discardSingletonAround(server, singletonId, siteKey) {
+    var site = A.getSite(server, siteKey);
+    if (!site) return;
+    var level = server.getLevel(site.dim);
+    if (!level) return;
+    var box = AABB.of(site.x - 64, site.y - 24, site.z - 64, site.x + 64, site.y + 24, site.z + 64);
+    var ents = level.getEntitiesWithin(box);
+    for (var i = 0; i < ents.length; i++) {
+      var e = ents[i];
+      if (e && e.persistentData && e.persistentData.contains('abyssal_singleton_id') &&
+          String(e.persistentData.getString('abyssal_singleton_id')) === singletonId) {
+        try { e.discard(); } catch (err) {}
+      }
+    }
+  }
+
+  function spawnEasyNpcSingleton(server, level, post, opts) {
+    // Hard guard 1: persisted UUID alive anywhere in loaded dimension (even >72 blocks away!)
+    if (isPersistedSingletonAlive(server, level, opts.singletonId)) {
+      return null;
+    }
+    // Hard guard 2: spatial scan + exact name fallback
+    if (findExistingSingleton(level, post.x, post.y, post.z, opts.singletonId, 72)) {
+      return null;
+    }
+
+    var ent = null;
+    var hasEasyNpc = Platform.isLoaded('easy_npc');
+    if (hasEasyNpc) {
+      try {
+        ent = level.createEntity(opts.slim ? 'easy_npc:humanoid_slim' : 'easy_npc:humanoid');
+      } catch (e) {}
+    }
+    if (!ent) {
+      ent = level.createEntity('minecraft:villager');
+    }
+    if (!ent) return null;
+
+    ent.setPosition(post.x, post.y, post.z);
+
+    // Apply Easy NPC NBT BEFORE setting ForgeData & spawning (so Entity.load() NEVER wipes ForgeData!)
+    if (hasEasyNpc) {
+      var nbtPatch = {
+        PersistenceRequired: 1,
+        CanPickUpLoot: 0,
+        CustomNameVisible: 1,
+        EasyNPCVersion: 3
+      };
+      if (opts.slim) nbtPatch.VariantType = 'ALEX';
+      if (opts.skinTexture) {
+        nbtPatch.SkinData = {
+          Type: 'RESOURCE_LOCATION',
+          Texture: opts.skinTexture,
+          Name: opts.skinTexture
+        };
+      } else if (opts.playerSkinName) {
+        nbtPatch.SkinData = {
+          Type: 'PLAYER_SKIN',
+          Name: opts.playerSkinName
+        };
+      }
+      if (opts.sleeping) {
+        nbtPatch.NoAI = 1;
+        nbtPatch.Invulnerable = 1;
+      }
+      try { ent.mergeNbt(nbtPatch); } catch (e) {}
+    } else {
+      try { ent.mergeNbt({ PersistenceRequired: 1, NoAI: opts.sleeping ? 1 : 0 }); } catch (e) {}
+    }
+
+    ent.customName = Text.of(opts.displayName);
+    ent.customNameVisible = true;
+
+    if (opts.maxHp && opts.maxHp > 20) {
+      try {
+        ent.setAttributeBaseValue('minecraft:generic.max_health', opts.maxHp);
+        ent.health = opts.maxHp;
+      } catch (e) {}
+    }
+
+    ent.spawn();
+
+    // Stamp ForgeData AFTER mergeNbt() AND AFTER spawn() so Easy NPC load() can NEVER erase it!
+    ent.persistentData.putString('abyssal_singleton_id', opts.singletonId);
+    if (opts.vesselId) ent.persistentData.putString('abyssal_vessel_id', opts.vesselId);
+    if (opts.npcId) ent.persistentData.putString('abyssal_npc_id', opts.npcId);
+    if (opts.cloneSlot) ent.persistentData.putInt('abyssal_sleeper_slot', opts.cloneSlot);
+
+    // Persist UUID for world-wide singleton lookup
+    var pdata = server.persistentData;
+    if (!pdata.contains('abyssal_npc_uuids')) pdata.put('abyssal_npc_uuids', {});
+    var map = pdata.getCompound('abyssal_npc_uuids');
+    map.putString(opts.singletonId, String(ent.uuid));
+    pdata.put('abyssal_npc_uuids', map);
+
+    return ent;
+  }
+
+  // Called when a player is near Crypt / Village / Dock / Ines Hut to ensure EXACT 1 singleton of each NPC
+  function ensureNearbyCanonicalNpcs(server) {
+    var ow = server.overworld();
+    var players = server.players;
+    if (players.length === 0) return;
+
+    var act = A.getAct(server);
+    var isNight = ow.isNight();
+    var claimedShards = A.getInt(server.persistentData, 'abyssal_shard_count', 1);
+    var firstPlayerName = A.getString(server.persistentData, 'abyssal_first_player_name', String(players[0].username));
+
+    function anyPlayerNear(post, dist) {
+      if (!post) return false;
+      for (var i = 0; i < players.length; i++) {
+        var p = players[i];
+        if (String(p.level.dimension) !== post.dim) continue;
+        if (Math.abs(p.x - post.x) <= dist && Math.abs(p.z - post.z) <= dist) return true;
+      }
+      return false;
+    }
+
+    // 1. Crypt: Elin + 7 Sleeping Clones (for unclaimed multiplayer slots 1..7)
+    var elinPost = getSingletonPost(server, 'vessel_elin');
+    if (anyPlayerNear(elinPost, 56)) {
+      var elinState = A.getVesselState(server, 'elin');
+      if (elinState.alive === 1 && elinState.true_dead === 0) {
+        spawnEasyNpcSingleton(server, ow, elinPost, {
+          singletonId: 'vessel_elin',
+          vesselId: 'elin',
+          displayName: '§bElin',
+          slim: true,
+          skinTexture: 'abyssal:textures/entity/vessels/elin.png',
+          maxHp: 20
+        });
+      }
+      for (var slot = 1; slot <= 7; slot++) {
+        if (slot < claimedShards) continue; // Slot already claimed by a co-op player
+        var cPost = getSingletonPost(server, 'clone_' + slot);
+        if (cPost) {
+          spawnEasyNpcSingleton(server, ow, cPost, {
+            singletonId: 'clone_' + slot,
+            cloneSlot: slot,
+            displayName: '§8Mảnh Ngủ #' + slot,
+            slim: false,
+            playerSkinName: firstPlayerName,
+            sleeping: true
+          });
+        }
+      }
+    }
+
+    // 2. Village: Hollis, Lucia, Rosa, Wren, and Yara (night-only!)
+    var hollisPost = getSingletonPost(server, 'npc_hollis');
+    if (anyPlayerNear(hollisPost, 64)) {
+      spawnEasyNpcSingleton(server, ow, hollisPost, {
+        singletonId: 'npc_hollis',
+        npcId: 'hollis',
+        displayName: '§6Cha Sở Hollis',
+        slim: false
+      });
+
+      var villageVessels = ['lucia', 'rosa', 'wren'];
+      for (var v = 0; v < villageVessels.length; v++) {
+        var vid = villageVessels[v];
+        var vst = A.getVesselState(server, vid);
+        if (vst.alive === 1 && vst.true_dead === 0) {
+          var vPost = getSingletonPost(server, 'vessel_' + vid);
+          if (vPost) {
+            spawnEasyNpcSingleton(server, ow, vPost, {
+              singletonId: 'vessel_' + vid,
+              vesselId: vid,
+              displayName: '§e' + CFG.VESSELS[vid].nameVi,
+              slim: true,
+              skinTexture: 'abyssal:textures/entity/vessels/' + vid + '.png',
+              maxHp: CFG.VESSELS[vid].maxHp
+            });
+          }
+        }
+      }
+
+      // Yara appears at Village edge ONLY at night (§6.1)
+      var yaraState = A.getVesselState(server, 'yara');
+      var yaraPost = getSingletonPost(server, 'vessel_yara');
+      if (isNight && yaraState.alive === 1 && yaraState.true_dead === 0 && yaraPost) {
+        spawnEasyNpcSingleton(server, ow, yaraPost, {
+          singletonId: 'vessel_yara',
+          vesselId: 'yara',
+          displayName: '§dYara',
+          slim: true,
+          skinTexture: 'abyssal:textures/entity/vessels/yara.png',
+          maxHp: 20
+        });
+      }
+    }
+
+    // 3. Act II+ Sites: Oda (Dock) & Ines (Snowy Cabin)
+    if (act >= 2) {
+      var odaState = A.getVesselState(server, 'oda');
+      var odaPost = getSingletonPost(server, 'vessel_oda');
+      if (odaState.alive === 1 && odaState.true_dead === 0 && anyPlayerNear(odaPost, 64)) {
+        // Don't spawn calm Oda while Oda duel fighter is already active
+        if (!findExistingSingleton(ow, odaPost.x, odaPost.y, odaPost.z, 'oda_duel', 64)) {
+          spawnEasyNpcSingleton(server, ow, odaPost, {
+            singletonId: 'vessel_oda',
+            vesselId: 'oda',
+            displayName: '§bOda',
+            slim: true,
+            skinTexture: 'abyssal:textures/entity/vessels/oda.png',
+            maxHp: 300
+          });
+        }
+      }
+
+      var inesState = A.getVesselState(server, 'ines');
+      var inesPost = getSingletonPost(server, 'vessel_ines');
+      if (inesState.alive === 1 && inesState.true_dead === 0 && anyPlayerNear(inesPost, 64)) {
+        spawnEasyNpcSingleton(server, ow, inesPost, {
+          singletonId: 'vessel_ines',
+          vesselId: 'ines',
+          displayName: '§9Ines',
+          slim: true,
+          skinTexture: 'abyssal:textures/entity/vessels/ines.png',
+          maxHp: 40
+        });
+      }
+    }
+  }
+
+  function removeSleeperClone(server, slot) {
+    discardSingletonAround(server, 'clone_' + slot, 'crypt');
+  }
+
+  function onDawnCleanup(server) {
+    // Yara disappears at dawn (§6.1)
+    discardSingletonAround(server, 'vessel_yara', 'village');
+
+    // Clean up any lingering Lucia nightly hunter at dawn
+    var players = server.players;
+    for (var i = 0; i < players.length; i++) {
+      var p = players[i];
+      var box = AABB.of(p.x - 64, p.y - 24, p.z - 64, p.x + 64, p.y + 24, p.z + 64);
+      var ents = p.level.getEntitiesWithin(box);
+      for (var j = 0; j < ents.length; j++) {
+        var e = ents[j];
+        if (e && e.persistentData && e.persistentData.contains('abyssal_singleton_id') &&
+            String(e.persistentData.getString('abyssal_singleton_id')) === 'lucia_hunter') {
+          try { e.discard(); } catch (err) {}
+        }
+      }
+    }
+  }
+
+  // --- Helpers ---
   function getVesselIdFromEntity(entity) {
     if (!entity) return null;
     try {
       if (entity.persistentData && entity.persistentData.contains('abyssal_vessel_id')) {
         var vid = String(entity.persistentData.getString('abyssal_vessel_id')).toLowerCase();
         if (CFG.VESSELS[vid]) return vid;
-      }
-      var nm = entity.customName ? String(entity.customName.string).toLowerCase() : '';
-      for (var i = 0; i < CFG.VESSEL_IDS.length; i++) {
-        var id = CFG.VESSEL_IDS[i];
-        if (nm === id || nm.indexOf(id) !== -1) return id;
       }
     } catch (e) {}
     return null;
@@ -32,8 +386,6 @@
     try {
       if (entity.persistentData && entity.persistentData.contains('abyssal_npc_id') &&
           String(entity.persistentData.getString('abyssal_npc_id')) === 'hollis') return true;
-      var nm = entity.customName ? String(entity.customName.string).toLowerCase() : '';
-      return nm.indexOf('hollis') !== -1;
     } catch (e) {}
     return false;
   }
@@ -56,17 +408,15 @@
   }
 
   // --- Environmental Consequences of Each Vessel's True Death (§5) ---
-  function applyVesselTrueDeathWorldEffects(server, vesselId, killer) {
+  function applyVesselTrueDeathWorldEffects(server, vesselId) {
     var level = server.overworld();
     var players = server.players;
 
     if (vesselId === 'lucia') {
-      // False sun weakens: gray daytime sky reminder
       for (var i = 0; i < players.length; i++) {
         players[i].tell(Text.of('§7[Aureth] §oMặt trời giả mờ xám lại. Giữa ban ngày, những đốm sao lạnh lẽo bắt đầu hiện ra.'));
       }
     } else if (vesselId === 'oda') {
-      // Sea stops storming; sunken library rises
       try {
         server.runCommandSilent('gamerule doWeatherCycle false');
         server.runCommandSilent('weather clear 999999');
@@ -75,12 +425,10 @@
         players[j].tell(Text.of('§b[Thalor] §oCơn bão ngoài khơi tan biến hoàn toàn. Mặt biển phẳng lặng như gương chết.'));
       }
     } else if (vesselId === 'wren') {
-      // Underground gear sound silenced (checked in 03_horror_events.js)
       for (var k = 0; k < players.length; k++) {
         players[k].tell(Text.of('§6[Veyra] §oTiếng bánh răng nghiến dưới lòng đất bỗng im bặt.'));
       }
     } else if (vesselId === 'ines') {
-      // Snow stops falling around Ines's hut via /fillbiome
       var hut = A.getSite(server, 'ines_hut');
       if (hut) {
         try {
@@ -94,23 +442,18 @@
         players[m].tell(Text.of('§9[Nyxar] §oTuyết quanh căn nhà gỗ ngừng rơi hẳn.'));
       }
     } else if (vesselId === 'yara') {
-      // No more dreams, no more whispers (checked in 03_horror_events.js)
       for (var n = 0; n < players.length; n++) {
         players[n].tell(Text.of('§d[Kaelen] §oMọi tiếng thì thầm trong đầu tắt ngấm. Đêm nay không còn giấc mơ nào nữa.'));
       }
     } else if (vesselId === 'rosa') {
-      // Wedding rings in village crack (MCA divorces / narrative announcement)
       for (var r = 0; r < players.length; r++) {
         players[r].tell(Text.of('§4[Sereth] §oKhắp ngôi làng, từng chiếc nhẫn cưới đồng loạt nứt đôi.'));
       }
     } else if (vesselId === 'elin') {
-      // Memory Vial Chest shatters; voice lock breaks
       A.playSoundForAll(server, 'abyssal:memory_flood', 1.0, 1.0);
       var crypt = A.getSite(server, 'crypt');
       if (crypt) {
-        try {
-          level.getBlock(crypt.x + 4, crypt.y, crypt.z - 4).set('minecraft:air');
-        } catch (e) {}
+        try { level.getBlock(crypt.x + 7, crypt.y + 1, crypt.z - 2).set('minecraft:air'); } catch (e) {}
       }
       for (var e = 0; e < players.length; e++) {
         players[e].tell(Text.of('§3[Malyth] §fRương lọ ký ức vỡ tan! Bảy kiếp ùa về cùng một lúc — cả bảy khuôn mặt chỉ là một người: §b§lAel§f. Khóa trong cổ họng ngươi vừa vỡ.'));
@@ -123,14 +466,12 @@
     var vs = A.getVesselState(server, vesselId);
     if (vs.true_dead === 1) return false;
 
-    // Elin special check (§6.2): ONLY true_dead on New Moon night (moonPhase == 4, 13000..23000) AND 6 others true_dead
     if (vesselId === 'elin') {
       var ow = server.overworld();
       var phase = ow.moonPhase;
       var tod = Number(ow.dayTime) % 24000;
       var isNewMoonNight = (phase === 4) && (tod >= 13000 && tod <= 23000);
       if (!isNewMoonNight || A.countNonElinTrueDead(server) < 6) {
-        // Not true death -> respawn at dawn AND Elin remembers!
         A.updateVesselState(server, 'elin', { alive: 0, respawn_at_dawn: 1 });
         if (entityOptional) {
           try { entityOptional.discard(); } catch (e) {}
@@ -143,7 +484,6 @@
       }
     }
 
-    // Mark true dead
     A.updateVesselState(server, vesselId, {
       alive: 0,
       true_dead: 1,
@@ -156,7 +496,6 @@
       A.addDemonScore(killer, 5);
     }
 
-    // Audio: string_snap + seal_crack
     A.playSoundForAll(server, 'abyssal:string_snap', 1.0, 0.95);
     var vDef = CFG.VESSELS[vesselId];
     if (vDef && CFG.GODS[vDef.godId] && CFG.GODS[vDef.godId].hasSeal) {
@@ -168,13 +507,9 @@
       }
     }
 
-    // Heat +5 (§6.2 & §7)
     A.addHeat(server, 5);
+    applyVesselTrueDeathWorldEffects(server, vesselId);
 
-    // Apply permanent environmental effect (§5)
-    applyVesselTrueDeathWorldEffects(server, vesselId, killer);
-
-    // Check 6 non-Elin seals broken -> collapse seal_door & enter Act IV (§4, §12.4)
     if (A.countNonElinTrueDead(server) >= 6) {
       if (global.AbyssalWorld) {
         global.AbyssalWorld.setCryptDoorSealed(server, false);
@@ -188,7 +523,6 @@
       }
     }
 
-    // Check all 7 true dead (§6.2)
     if (A.countAllTrueDead(server) >= 7) {
       A.setByte(server.persistentData, 'abyssal_all_strings_cut', 1);
       var plist = server.players;
@@ -201,6 +535,47 @@
       try { entityOptional.discard(); } catch (e) {}
     }
     return true;
+  }
+
+  // --- Oda 300 HP Hostile Ship-Deck Duel (§6.2) ---
+  function startOdaBossDuel(server, calmEntity, attacker) {
+    var dock = A.getSite(server, 'dock');
+    var level = calmEntity.level;
+    var ox = calmEntity.x, oy = calmEntity.y, oz = calmEntity.z;
+    try { calmEntity.discard(); } catch (e) {}
+
+    var duelist = level.createEntity('minecraft:vindicator');
+    if (!duelist) return;
+    duelist.setPosition(ox, oy, oz);
+    try {
+      duelist.mergeNbt({ PersistenceRequired: 1, DeathLootTable: 'minecraft:empty' });
+      duelist.setAttributeBaseValue('minecraft:generic.max_health', 300.0);
+      duelist.health = 300.0;
+      duelist.setAttributeBaseValue('minecraft:generic.attack_damage', 7.5);
+      duelist.setAttributeBaseValue('minecraft:generic.armor', 6.0);
+    } catch (e) {}
+    duelist.customName = Text.of('§b§lThuyền Trưởng Oda');
+    duelist.customNameVisible = true;
+    duelist.spawn();
+    duelist.persistentData.putString('abyssal_singleton_id', 'oda_duel');
+    duelist.persistentData.putString('abyssal_vessel_id', 'oda');
+    duelist.persistentData.putByte('abyssal_oda_duel', 1);
+    if (attacker) {
+      try { duelist.setTarget(attacker); } catch (e) {}
+      tellVessel(attacker, 'oda', getVesselLine('oda', 'duel_start', 'Tốt! Đừng nương tay. Tôi không nương đâu.'));
+      A.playSoundForPlayer(attacker, 'abyssal:boss_awaken_tide', 0.95, 1.0, 0);
+    }
+  }
+
+  function onPlayerDiedCheckOdaDuel(server, deadPlayer) {
+    var dock = A.getSite(server, 'dock');
+    if (!dock) return;
+    var ow = server.overworld();
+    var duelist = findExistingSingleton(ow, dock.x, dock.y, dock.z, 'oda_duel', 64);
+    if (duelist) {
+      try { duelist.discard(); } catch (e) {}
+      tellVessel(deadPlayer, 'oda', getVesselLine('oda', 'duel_reset', 'Cậu ngã rồi. Đứng dậy, lau mặt, quay lại. Tôi chờ trên boong.'));
+    }
   }
 
   // --- Non-Vanilla Death Interception for All 7 Vessels (§6.1 & §6.2) ---
@@ -241,7 +616,15 @@
       return;
     }
 
-    // Lucia village-gate count: attacking Lucia or any villager -> `draw` (§11.1)
+    // Oda: hitting calm Oda after ledger read launches 300 HP duel (§6.2)
+    if (vid === 'oda' && ledgerRead && attacker &&
+        !(entity.persistentData && entity.persistentData.contains('abyssal_oda_duel'))) {
+      event.cancel();
+      startOdaBossDuel(server, entity, attacker);
+      return;
+    }
+
+    // Lucia village-gate count: attacking Lucia or villager -> `draw` (§11.1)
     if (attacker && global.AbyssalKneelSessions[String(attacker.uuid)]) {
       var ks = global.AbyssalKneelSessions[String(attacker.uuid)];
       if (!ks.done) {
@@ -253,13 +636,12 @@
       }
     }
 
-    // Check lethal hit interception (never vanilla death!)
+    // Intercept lethal damage (7 Vessels NEVER die vanilla)
     if (entity.health - event.damage <= 0.5) {
       event.cancel();
       if (attacker && ledgerRead) {
         executeVesselTrueDeath(server, vid, attacker, entity);
       } else {
-        // Non-true death -> disappears, respawns at dawn, forgets (§6.2)
         A.updateVesselState(server, vid, { alive: 0, respawn_at_dawn: 1 });
         if (attacker) {
           A.addBond(attacker, vid, -10);
@@ -270,15 +652,14 @@
       return;
     }
 
-    // Non-lethal hit reaction
     if (attacker && !ledgerRead) {
       A.addBond(attacker, vid, -10);
       tellVessel(attacker, vid, getVesselLine(vid, 'harm', '...'));
     }
   });
 
-  // --- Lucia Nightly Hunter Check (§6.2 & §9, Demon Tier >= 5) ---
-  function onNightfall(server, worldDay) {
+  // --- Lucia Nightly Hunter Check (§6.2 & §9, Demon Tier >= 5, STRICT SINGLETON!) ---
+  function onNightfall(server) {
     if (A.isCoreBroken(server)) return;
     if (A.getVesselState(server, 'lucia').true_dead === 1) return;
 
@@ -287,6 +668,9 @@
       var p = players[i];
       if (p.isCreative() || p.isSpectator()) continue;
       if (A.getDemonTier(p) >= 5 && Math.random() < 0.25) {
+        // Strict singleton check: never stack >1 Lucia Hunter
+        if (findExistingSingleton(p.level, p.x, p.y, p.z, 'lucia_hunter', 96)) continue;
+
         tellVessel(p, 'lucia', getVesselLine('lucia', 'hunt_start', 'Ta không thấy ngươi. Nhưng bóng tối trong ngươi ồn ào lắm. Ra đây.'));
         A.playSoundForPlayer(p, 'abyssal:dread_sting', 0.95, 0.85, 0);
         try {
@@ -294,30 +678,36 @@
           if (hunter) {
             var angle = Math.random() * Math.PI * 2;
             hunter.setPosition(p.x + Math.cos(angle) * 16, p.y + 1, p.z + Math.sin(angle) * 16);
+            hunter.mergeNbt({ DeathLootTable: 'minecraft:empty' });
             hunter.customName = Text.of('§eLucia');
             hunter.customNameVisible = true;
+            hunter.setAttributeBaseValue('minecraft:generic.max_health', 250.0);
+            hunter.health = 250.0;
+            hunter.spawn();
+            hunter.persistentData.putString('abyssal_singleton_id', 'lucia_hunter');
             hunter.persistentData.putString('abyssal_vessel_id', 'lucia');
             hunter.persistentData.putInt('abyssal_lucia_hunter', 1);
-            hunter.modifyAttribute('minecraft:generic.max_health', 'abyssal_lucia_hp', 226, 'addition');
-            hunter.health = 250;
-            hunter.spawn();
           }
         } catch (e) {}
+        break; // Max 1 hunter per night across server
       }
     }
   }
 
-  // --- Hollow Heart Plague (§11.2, Act II) ---
+  // --- Hollow Heart Plague (§11.2, Act II, STRICT ONE-TIME SPAWN GUARD!) ---
   function spawnHollowHeartInfected(server) {
     if (A.getString(server.persistentData, 'abyssal_choice_hollow_heart', '') !== '') return;
+    if (A.getByte(server.persistentData, 'abyssal_hollow_infected_spawned', 0) === 1) return;
     var village = A.getSite(server, 'village');
     if (!village) return;
+    A.setByte(server.persistentData, 'abyssal_hollow_infected_spawned', 1);
+
     var level = server.overworld();
     try {
       for (var i = 0; i < 5; i++) {
         var v = level.createEntity('minecraft:villager');
         if (v) {
-          v.setPosition(village.x + (i - 2) * 3, village.y + 1, village.z + 6);
+          v.setPosition(village.x + (i - 2) * 3.5, village.y + 1, village.z + 6.5);
           v.customName = Text.of('§3Dân Làng Nhiễm Rỗng Tim');
           v.customNameVisible = true;
           v.persistentData.putByte('abyssal_hollow_infected', 1);
@@ -341,7 +731,6 @@
     prog.putInt(mode, count);
     pdata.put('abyssal_hollow_progress', prog);
 
-    // First-time demon score changes (§9)
     if (mode === 'purge' && !player.persistentData.contains('abyssal_hh_purge_scored')) {
       player.persistentData.putByte('abyssal_hh_purge_scored', 1);
       A.addDemonScore(player, -5);
@@ -378,7 +767,6 @@
     }
   }
 
-  // Track killing infected villagers for `purge` (§11.2)
   EntityEvents.death(function (event) {
     var ent = event.entity;
     if (!ent || !ent.persistentData || !ent.persistentData.contains('abyssal_hollow_infected')) return;
@@ -442,7 +830,7 @@
       }
     }
 
-    // 2. Cha Sở Hollis (§12.5)
+    // 2. Cha Sở Hollis (§12.5, using real v2 npc_dialogue.json daily + crusade + confession)
     if (isHollisEntity(target)) {
       var nd = (CFG.npcDialogue && CFG.npcDialogue.hollis) || {};
       var actNum = A.getAct(server);
@@ -453,13 +841,15 @@
       } else if (player.stages.has('abyssal_lexicon_unlocked')) {
         if (!player.persistentData.contains('abyssal_hollis_confessed')) {
           player.persistentData.putByte('abyssal_hollis_confessed', 1);
-          player.tell(Text.of('§6[Cha Sở Hollis] §f"' + (nd.confession || nd.lexicon_confess || 'Con đọc được chữ gốc rồi...') + '"'));
+          player.tell(Text.of('§6[Cha Sở Hollis] §f"' + (nd.confession || 'Con đọc được chữ gốc rồi...') + '"'));
           A.giveFragmentToPlayer(player, 'frag_050');
         } else {
           player.tell(Text.of('§6[Cha Sở Hollis] §f"' + (nd.after_confession || 'Ta vẫn rung chuông mỗi sáng.') + '"'));
         }
       } else if (actNum >= 2) {
-        player.tell(Text.of('§6[Cha Sở Hollis] §f"' + (nd.after_crusades || nd.act2_sendoff || 'Đi đi. Ta sẽ rung chuông mỗi sáng.') + '"'));
+        var dailyArr = (nd.daily && nd.daily[String(actNum)]) || [];
+        var pick = dailyArr.length > 0 ? dailyArr[Math.floor(Math.random() * dailyArr.length)] : (nd.after_crusades || 'Đi đi.');
+        player.tell(Text.of('§6[Cha Sở Hollis] §f"' + pick + '"'));
       } else {
         var slainCount = A.getInt(server.persistentData, 'abyssal_bosses_slain', 0);
         var line = slainCount === 0 ? (nd.intro || nd.crusade_1)
@@ -524,7 +914,6 @@
         }
       }
 
-      // Special story dialogue & item handoffs per Vessel
       var act = A.getAct(server);
       if (vid === 'ines' && ledgerRead) {
         tellVessel(player, 'ines', getVesselLine('ines', 'needle_give', 'Đây là kim của ta. Nếu ngươi phải làm, hãy làm bằng nó.'));
@@ -547,6 +936,8 @@
             target.level.getBlock(hx, hy, hz).set('abyssal:heart_lever');
           }
         } catch (e) {}
+      } else if (vid === 'oda' && ledgerRead) {
+        tellVessel(player, 'oda', getVesselLine('oda', 'duel_offer', 'Đừng giết tôi trên cát. Làm trên boong. Rút kiếm đi.'));
       } else if (vid === 'oda' && act >= 2 && act <= 3 && A.getBond(player, 'oda') >= 60 && !ledgerRead) {
         player.persistentData.putByte('abyssal_oda_invited', 1);
         tellVessel(player, 'oda', getVesselLine('oda', 'invite', 'Đi với tôi. Biển không có đền. Cứ ngủ ở khoang dưới.'));
@@ -586,9 +977,10 @@
       return;
     }
 
-    // 4. Demon Tier >= 7 Village Exile (villagers refuse trade except Rosa) (§9)
+    // 4. Demon Tier >= 7 Village Exile (§9)
     var targetType = String(target.type);
-    if (targetType.indexOf('villager') !== -1 && targetType.indexOf('zombie') === -1) {
+    if ((targetType === 'minecraft:villager' || targetType.indexOf('mca:') === 0) &&
+        !(target.persistentData && target.persistentData.contains('abyssal_singleton_id'))) {
       if (A.getDemonTier(player) >= 7 && !A.isCoreBroken(server)) {
         player.tell(Text.of('§c[Dân Làng] §o"Tránh xa ra! Cha Sở Hollis đã đuổi ngươi khỏi làng rồi!"'));
         event.cancel();
@@ -604,7 +996,7 @@
     }
   });
 
-  // --- Block Right-Click Handlers: Shrines (§5), Heart Lever (§6.2), Ledger Table & Eighth Axle (§11.3), Machine Core (§15), Oda Bed (§11.5) ---
+  // --- Block Right-Click Handlers: Shrines, Heart Lever, Ledger Table, Eighth Axle, Machine Core, Oda Bed ---
   function matchShrineGod(block) {
     var bid = String(block.id);
     var godIds = CFG.GOD_IDS;
@@ -640,7 +1032,6 @@
     var held = player.mainHandItem;
     var heldId = held.empty ? '' : String(held.id);
 
-    // 1. Wren's Heart Lever (§6.2)
     if (bid === 'abyssal:heart_lever') {
       if (A.isLedgerRead(server) && A.getVesselState(server, 'wren').true_dead === 0) {
         event.block.set('minecraft:air');
@@ -652,7 +1043,6 @@
       return;
     }
 
-    // 2. Ledger Table (§11.3)
     if (bid === 'abyssal:ledger_table') {
       var wasRead = A.isLedgerRead(server);
       A.setByte(server.persistentData, 'abyssal_ledger_read', 1);
@@ -673,7 +1063,6 @@
       return;
     }
 
-    // 3. Eighth Axle (§11.3): 1st click gives cycle5_note; 2nd+ click after ledger_read -> sit 10s for `eighth_seat`
     if (bid === 'abyssal:eighth_axle') {
       if (!player.persistentData.contains('abyssal_axle_note_taken')) {
         player.persistentData.putByte('abyssal_axle_note_taken', 1);
@@ -695,7 +1084,6 @@
         return;
       }
 
-      // Start 10-second sit session on the Eighth Axle
       var uuid = String(player.uuid);
       player.teleportTo(event.block.x + 0.5, event.block.y + 1.0, event.block.z + 0.5);
       global.AbyssalAxleSessions[uuid] = {
@@ -711,7 +1099,6 @@
       return;
     }
 
-    // 4. Machine Core (§15): True Ending `name`
     if (bid === 'abyssal:machine_core') {
       if (A.isCoreBroken(server)) {
         event.cancel();
@@ -733,7 +1120,6 @@
       return;
     }
 
-    // 5. Oda's ship cabin bed -> `sea` ending (§11.5)
     if (event.block.hasTag('minecraft:beds')) {
       var dock = A.getSite(server, 'dock');
       if (dock && Math.abs(event.block.x - dock.x) <= 24 && Math.abs(event.block.z - dock.z) <= 24) {
@@ -745,7 +1131,6 @@
       }
     }
 
-    // 6. 7 God Shrines (§5)
     var isAbyssalItem = heldId.indexOf('abyssal:') === 0;
     if (!isAbyssalItem && !player.crouching) return;
     var god = matchShrineGod(event.block);
@@ -760,7 +1145,6 @@
       return;
     }
 
-    // Veyra shrine hands out Core Extractor in Act II for Hollow Heart harvest (§11.2)
     if (god.id === 'veyra' && held.empty && player.crouching && A.getAct(server) >= 2 &&
         A.getString(server.persistentData, 'abyssal_choice_hollow_heart', '') === '') {
       if (!player.inventory.contains(Item.of('abyssal:core_extractor'))) {
@@ -811,20 +1195,10 @@
   // --- Endings Engine (§15) ---
   function evaluateBellEndings(server) {
     if (A.isWorldLockedAfterEnding(server)) return null;
-
-    // Exact priority order (§15):
-    // 1. >=1 Vessel true_dead -> six_strings
-    // 2. 9 Spirits awake -> hollow_symphony
-    // 3. All players tier <= 2 -> warden
-    // 4. Else -> forty_one_days
     var endingId = 'forty_one_days';
-    if (A.countAllTrueDead(server) >= 1) {
-      endingId = 'six_strings';
-    } else if (A.countAwakeSpirits(server) >= 9) {
-      endingId = 'hollow_symphony';
-    } else if (A.allPlayersTierAtMost(server, 2)) {
-      endingId = 'warden';
-    }
+    if (A.countAllTrueDead(server) >= 1) endingId = 'six_strings';
+    else if (A.countAwakeSpirits(server) >= 9) endingId = 'hollow_symphony';
+    else if (A.allPlayersTierAtMost(server, 2)) endingId = 'warden';
     return triggerEnding(server, endingId, null);
   }
 
@@ -832,7 +1206,6 @@
     var vd = (CFG.vesselDialogue && CFG.vesselDialogue.true_ending) || {};
     var players = server.players;
 
-    // 1. Core breaks
     if (coreBlock) {
       try { coreBlock.set('minecraft:air'); } catch (e) {}
     }
@@ -844,7 +1217,6 @@
       players[i].tell(Text.of('§b§l' + (vd.core_break || 'Tám trục dừng cùng lúc.')));
     }
 
-    // 2. False sun turns off
     server.scheduleInTicks(40, function () {
       try {
         server.runCommandSilent('time set midnight');
@@ -859,7 +1231,6 @@
       }
     });
 
-    // 3. True moon rises
     server.scheduleInTicks(80, function () {
       A.playSoundForAll(server, 'abyssal:true_moon_rise', 1.0, 1.0);
       var plist = server.players;
@@ -868,11 +1239,8 @@
       }
     });
 
-    // 4. Each player speaks their own name sequentially, 2 seconds (40 ticks) apart (§15)
     var playerNames = [];
-    for (var n = 0; n < players.length; n++) {
-      playerNames.push(String(players[n].username));
-    }
+    for (var n = 0; n < players.length; n++) playerNames.push(String(players[n].username));
     for (var idx = 0; idx < playerNames.length; idx++) {
       (function (uname, delay) {
         server.scheduleInTicks(delay, function () {
@@ -884,7 +1252,6 @@
       })(playerNames[idx], 130 + idx * 40);
     }
 
-    // 5. Final closing line
     var endDelay = 130 + Math.max(1, playerNames.length) * 40 + 30;
     server.scheduleInTicks(endDelay, function () {
       var closing = vd.after_name ||
@@ -901,9 +1268,7 @@
   function triggerEnding(server, endingId, actorPlayer) {
     var def = CFG.ENDINGS[endingId];
     if (!def) return null;
-    if (endingId === 'name') {
-      return triggerTrueEndingName(server, actorPlayer, null);
-    }
+    if (endingId === 'name') return triggerTrueEndingName(server, actorPlayer, null);
 
     server.persistentData.putString('abyssal_ending', endingId);
     A.playSoundForAll(server, 'abyssal:ending_requiem', 1.0, 1.0);
@@ -915,7 +1280,6 @@
       p.tell(Text.of('§6§l===================================='));
       p.tell(Text.of('§e§lKẾT CỤC: ' + def.nameVi));
       p.tell(Text.of('§6§l===================================='));
-      // Open Sổ Chu Kỳ ending page (§15)
       p.give(A.buildLedgerBook(server, p, endingId));
     }
 
@@ -927,7 +1291,6 @@
         advanceToNewCycle(server);
       });
     } else if (endingId === 'eighth_seat') {
-      // World stabilizes forever, no more heat/bells (§15)
       server.persistentData.putInt('abyssal_heat', 0);
       var elinLine = getVesselLine('elin', 'after_eighth_seat', 'Cảm ơn ngươi. Giờ thì ta không phải đếm nữa.');
       for (var k = 0; k < players.length; k++) {
@@ -944,18 +1307,14 @@
     var nextCycle = A.getCycle(server) + 1;
     var crypt = A.getSite(server, 'crypt');
     var overworld = server.overworld();
-
-    // 1. Archive non-story player inventories into Relic Chest at Crypt (spawns vanilla chest beside if needed)
-    var relicBlock = crypt ? overworld.getBlock(crypt.x, crypt.y, crypt.z + 4) : null;
     var players = server.players;
 
     for (var i = 0; i < players.length; i++) {
       var p = players[i];
-      // Place a dedicated chest near relic_chest to preserve player gear safely without overflow loss
       if (crypt) {
         try {
           var cx = crypt.x + ((i % 4) - 1);
-          var cz = crypt.z + 5 + Math.floor(i / 4);
+          var cz = crypt.z + 5;
           overworld.getBlock(cx, crypt.y, cz).set('minecraft:chest');
           var chestInv = overworld.getBlock(cx, crypt.y, cz).inventory;
           if (chestInv) {
@@ -964,7 +1323,6 @@
               var st = pInv.getStackInSlot(slot);
               if (!st || st.empty) continue;
               var stId = String(st.id);
-              // Strip story items (§17.3)
               if (CFG.STORY_RESET_ITEMS.indexOf(stId) !== -1) continue;
               if (st.nbt && st.nbt.contains('abyssal_ledger_book')) continue;
               chestInv.insertItem(st.copy(), false);
@@ -972,10 +1330,7 @@
           }
         } catch (e) {}
       }
-      // Clear player inventory (wakes empty-handed, §17 / Q-7)
       p.inventory.clear();
-
-      // Reset per-player cycle state
       p.persistentData.putInt('abyssal_demon', 0);
       p.persistentData.putInt('abyssal_dread', 0);
       p.persistentData.putString('abyssal_kneel', '');
@@ -993,7 +1348,6 @@
       A.recordPlayerTier(server, p, 0);
     }
 
-    // 2. Increment cycle & update tally_wall (§17.5)
     pdata.putInt('abyssal_cycle', nextCycle);
     pdata.putInt('abyssal_act', 1);
     pdata.putInt('abyssal_bosses_slain', 0);
@@ -1003,6 +1357,7 @@
     pdata.putInt('abyssal_heat', 0);
     pdata.putInt('abyssal_bell_warned', 0);
     pdata.putString('abyssal_choice_hollow_heart', '');
+    pdata.putByte('abyssal_hollow_infected_spawned', 0);
     pdata.put('abyssal_hollow_progress', { purge: 0, cure: 0, harvest: 0 });
     pdata.putByte('abyssal_all_strings_cut', 0);
     pdata.putByte('abyssal_core_broken', 0);
@@ -1010,14 +1365,12 @@
     pdata.put('abyssal_bond_cache', {});
     pdata.put('abyssal_player_tiers', {});
 
-    // Reset all 9 spirits to asleep
     var asleep = [];
     for (var sp = 0; sp < CFG.SPIRITS.length; sp++) {
       asleep.push({ id: CFG.SPIRITS[sp].id, awake: 0, holder: '' });
     }
     A.saveSpiritsArray(server, asleep);
 
-    // Reset all 7 vessels & 6 crypt seals
     for (var vi = 0; vi < CFG.VESSEL_IDS.length; vi++) {
       A.updateVesselState(server, CFG.VESSEL_IDS[vi], {
         alive: 1,
@@ -1035,13 +1388,11 @@
       }
     }
 
-    // Re-enable weather/daylight rules
     try {
       server.runCommandSilent('gamerule doWeatherCycle true');
       server.runCommandSilent('gamerule doDaylightCycle true');
     } catch (e) {}
 
-    // 3. Teleport players back to Crypt & play Cycle 9+ opening
     var phaseIdx = (nextCycle - 1) % 8;
     var buildGodId = CFG.PHASE_TO_GOD[phaseIdx];
     var buildGodName = buildGodId && CFG.GODS[buildGodId] ? CFG.GODS[buildGodId].nameVi : 'Không ai';
@@ -1050,25 +1401,24 @@
       var pl = players[pi];
       A.syncPlayerActStages(pl, 1);
       A.syncPlayerSpiritStages(server, pl);
-      if (crypt) {
-        pl.teleportTo(crypt.x + 0.5, crypt.y, crypt.z + 0.5);
-      }
       pl.persistentData.putInt('abyssal_opened_cycle', nextCycle);
       if (global.AbyssalWorld) {
         global.AbyssalWorld.playOpeningForPlayer(server, pl);
       }
       pl.tell(Text.of('§3§l[Chu Kỳ ' + nextCycle + '] §7Pha ' + CFG.MOON_PHASES_VI[phaseIdx] + ' — Thần dựng: §e' + buildGodName + '§7. Di vật chu kỳ cũ nằm trong rương ở Hầm Mộ.'));
     }
+
+    server.scheduleInTicks(30, function () {
+      ensureNearbyCanonicalNpcs(server);
+    });
   }
 
-  // --- Periodic Tick for Lucia Count, Eighth Axle 10s Sit, Village Gate Trigger & Vessel Proximity Bond ---
+  // --- Periodic Tick for Lucia Count, Eighth Axle 10s Sit, Village Gate & Proximity Bond ---
   ServerEvents.tick(function (event) {
     var server = event.server;
     var tick = server.tickCount;
 
-    // 1. Every 20 ticks (1 second): Lucia 1..10 count & Eighth Axle 10s sit
     if (tick % 20 === 0) {
-      // Lucia count sessions
       var kKeys = Object.keys(global.AbyssalKneelSessions);
       var countWords = (CFG.vesselDialogue && CFG.vesselDialogue.lucia && CFG.vesselDialogue.lucia.count) ||
         ['Một.', 'Hai.', 'Ba.', 'Bốn.', 'Năm.', 'Sáu.', 'Bảy.', 'Tám.', 'Chín.', 'Mười.'];
@@ -1099,7 +1449,6 @@
           tellVessel(p, 'lucia', countWords[ks.step]);
           ks.step++;
         } else {
-          // Finished counting 1..10 -> stand
           ks.done = true;
           delete global.AbyssalKneelSessions[ku];
           p.persistentData.putString('abyssal_kneel', 'stand');
@@ -1108,7 +1457,6 @@
         }
       }
 
-      // Eighth Axle 10-second sit sessions
       var aKeys = Object.keys(global.AbyssalAxleSessions);
       for (var j = 0; j < aKeys.length; j++) {
         var au = aKeys[j];
@@ -1136,7 +1484,6 @@
       }
     }
 
-    // 2. Every 100 ticks: Village gate entry check for Lucia count & proximity bond (+1/day per 5 min = 6000 ticks)
     if (tick % 100 === 0) {
       var village = A.getSite(server, 'village');
       var worldDay = Math.floor(server.overworld().dayTime / 24000);
@@ -1146,7 +1493,6 @@
         var pl = players[pi];
         if (pl.isSpectator()) continue;
 
-        // First village entry -> Lucia count (§11.1)
         if (village && A.getString(pl.persistentData, 'abyssal_kneel', '') === '') {
           var vdx = pl.x - village.x;
           var vdz = pl.z - village.z;
@@ -1155,7 +1501,6 @@
           }
         }
 
-        // Proximity bond (+1/day if within 16 blocks of a living Vessel for 5 min) (§6.3)
         var box = AABB.of(pl.x - 16, pl.y - 6, pl.z - 16, pl.x + 16, pl.y + 6, pl.z + 16);
         var ents = pl.level.getEntitiesWithin(box);
         for (var e = 0; e < ents.length; e++) {
@@ -1178,17 +1523,22 @@
   });
 
   function onVesselDawnRespawn(server, vesselId) {
+    // Actually respawn the singleton Vessel entity at her home post (§6.2)
+    ensureNearbyCanonicalNpcs(server);
     var players = server.players;
     for (var i = 0; i < players.length; i++) {
       var p = players[i];
       if (A.getVesselState(server, vesselId).met === 1) {
-        // Subtle hint at dawn only if player already knew her
         p.displayClientMessage(Text.of('§7Bình minh lên... ' + CFG.VESSELS[vesselId].nameVi + ' lại đang ở chỗ quen thuộc.'), true);
       }
     }
   }
 
   global.AbyssalVessels = {
+    ensureNearbyCanonicalNpcs: ensureNearbyCanonicalNpcs,
+    removeSleeperClone: removeSleeperClone,
+    onDawnCleanup: onDawnCleanup,
+    onPlayerDiedCheckOdaDuel: onPlayerDiedCheckOdaDuel,
     executeVesselTrueDeath: executeVesselTrueDeath,
     onNightfall: onNightfall,
     onVesselDawnRespawn: onVesselDawnRespawn,

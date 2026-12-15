@@ -11,15 +11,26 @@
 		{
 			dependencies: ["0BA55D3705BDF8F1"]
 			description: [
-				"Cha Sở Hollis tuyên bố các phong ấn dưới lòng đất đang rò rỉ. Giáo Hội giao cho ngươi &eThánh Chiến Hồi I&r: tìm và hạ gục &63 thủ lĩnh Ma Vương bất kỳ&r để chứng tỏ lòng trung thành."
+				"Cha Sở Hollis giao sắc lệnh &eThánh Chiến Hồi I&r: tìm và hạ gục &63 thủ lĩnh Ma Vương bất kỳ&r để đẩy lùi bóng tối quanh thung lũng."
 				""
-				"Trước khi ngươi chạm vào bí mật lớn nhất, thế giới vẫn ổn định — hãy tự do khám phá, rèn trang bị và xây xưởng Create theo nhịp của riêng mình."
+				"&o\"Ác quỷ đầu tiên. Hạ nó, và để ánh sáng thu lại thứ nó để lại. Đừng nhặt.\"&r"
+				""
+				"Ở Hồi I chưa có bất kỳ hạn thời gian nào — ngươi có thể thong thả thám hiểm, rèn vũ khí và dựng xưởng cơ khí trước khi đi sâu hơn."
 			]
 			icon: "abyssal:solar_cinder"
 			id: "1F680E6A1D7C42E7"
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_007"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "28B42277FEB328AE"
+					silent: true
+					title: "Mảnh ghi chép: Truyền Thuyết Bảy Mươi Hai Ma Vương"
+					type: "command"
+				}
+				{
+					id: "35E04C6533815A47"
 					type: "xp"
 					xp: 50
 				}
@@ -36,28 +47,34 @@
 				}
 			]
 			title: "&6Hồi I — Ngọn Đèn Thánh Chiến"
-			x: -5.0d
+			x: -6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["1F680E6A1D7C42E7"]
 			description: [
-				"Khi một Ma Vương ngã xuống, một &bLõi Tinh Linh&r phát sáng sẽ lơ lửng tại chỗ trong &e20 giây&r rồi bay chậm về Đền của vị Thần tương ứng."
+				"Khi một Ma Vương ngã xuống, một &bLõi Sáng&r lơ lửng tại chỗ trong &e20 giây&r rồi chậm rãi bay về Đền của vị Thần tương ứng, để lại vệt sáng trên trời."
 				""
-				"- &aTrả lõi (Giáo Hội khuyên dùng):&r không chạm vào (hoặc giữ &eShift 2 giây&r cạnh lõi) → &a-2 Điểm Ác Quỷ&r."
-				"- &cNhặt lõi:&r chạm trực tiếp vào lõi để giữ lại sức mạnh bên mình → &c+8 Điểm Ác Quỷ&r (đánh thức các giọng nói bên trong ngươi)."
+				"- &aTrả lõi (lời dặn của Hollis):&r không chạm vào (hoặc giữ phím ngồi 2 giây cạnh lõi) để ánh sáng thu hồi → &a-2 Điểm Ác Quỷ&r."
+				"- &cNhặt lõi:&r bước chạm vào lõi (kể cả lúc lõi đang bay về đền) → &c+8 Điểm Ác Quỷ&r. Càng giữ nhiều lõi, những giọng nói lạ trong bóng tối càng vang rõ."
 			]
 			icon: "minecraft:ender_eye"
 			id: "1AD45F3B0F8333E3"
 			rewards: [
 				{
+					count: 8
 					id: "0ED8226EA137EB82"
+					item: "minecraft:cooked_beef"
+					type: "item"
+				}
+				{
+					id: "6DE186E2206E0B13"
 					type: "xp"
 					xp: 45
 				}
 			]
 			shape: "diamond"
-			subtitle: "20 giây lơ lửng — trả về Đền hay giữ lại cho mình?"
+			subtitle: "20 giây lơ lửng: để ánh sáng thu về hay chạm tay giữ lại?"
 			tasks: [
 				{
 					id: "40E44A7F0C8B2AB8"
@@ -66,13 +83,13 @@
 				}
 			]
 			title: "Lõi Sáng Sau Trận Chiến"
-			x: -3.0d
-			y: -2.0d
+			x: -3.5d
+			y: -2.2d
 		}
 		{
 			dependencies: ["1F680E6A1D7C42E7"]
 			description: [
-				"Trước khi tiến sâu vào các hầm ngục, hãy chế tạo &eDầu Đèn Tĩnh Mịch&r để hạn chế Nỗi Kinh Hoàng bùng phát khi thám hiểm ban đêm."
+				"Một số thợ săn vùng ven kể rằng dưới hầm sâu, ánh đuốc quá gắt đôi khi lại khiến tim đập mạnh hơn. Chế tạo &eDầu Đèn Tĩnh Mịch&r để làm dịu chỉ số Kinh Hoàng khi thám hiểm ban đêm."
 			]
 			icon: "abyssal:lantern_oil_mute"
 			id: "3D12AFB4B9E2F287"
@@ -89,7 +106,7 @@
 					xp: 60
 				}
 			]
-			subtitle: "Làm dịu tiếng động và nỗi kinh hoàng dưới hang sâu"
+			subtitle: "Ánh đèn dịu bớt nỗi hoảng loạn giữa hang sâu"
 			tasks: [
 				{
 					id: "30FB5D17DBD8946C"
@@ -98,31 +115,40 @@
 				}
 			]
 			title: "Dầu Đèn Tĩnh Mịch"
-			x: -3.0d
-			y: 2.0d
+			x: -3.5d
+			y: 2.2d
 		}
 		{
 			dependencies: ["1F680E6A1D7C42E7"]
 			description: [
-				"Kẻ gác thép cổ đại &eBuer&r (`mowziesmobs:ferrous_wroughtnaut`) ẩn náu trong các hầm đá ngầm dưới lòng đất, vẫn giữ trọn mệnh lệnh suốt hàng nghìn năm."
+				"Dưới những căn hầm đá tròn sâu trong lòng đất, vệ binh thép rỉ &eBuer&r vẫn đứng gác một căn phòng trống rỗng với một mệnh lệnh cũ kỹ: &o\"Canh giữ.\"&r"
 				""
-				"Hãy chờ cú bổ rìu kẹt xuống đất rồi đánh vào điểm yếu sau lưng hắn."
+				"Giáp của hắn miễn sát thương từ phía trước — hãy dụ hắn bổ rìu kẹt xuống đất rồi vòng ra sau đánh vào khe hở lưng."
 			]
 			icon: "minecraft:iron_axe"
 			id: "0B85FA88BDC7CE80"
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_016"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "0E721599F582349B"
+					silent: true
+					title: "Mảnh ghi chép: Báo Cáo Về Vệ Binh Sắt Gỉ"
+					type: "command"
+				}
+				{
+					id: "32D289A557FEC54C"
 					item: "abyssal:blood_seal_wax"
 					type: "item"
 				}
 				{
-					id: "32D289A557FEC54C"
+					id: "0C323F874D433A0C"
 					type: "xp"
-					xp: 120
+					xp: 130
 				}
 			]
-			subtitle: "Hộ Vệ Thép Cổ — Cuối pha Thượng Huyền"
+			subtitle: "Hầm đá ngầm sâu dưới mặt đất — Đánh vào lưng sau cú bổ rìu"
 			tasks: [
 				{
 					id: "6078173B10FBCA26"
@@ -131,33 +157,42 @@
 					type: "gamestage"
 				}
 			]
-			title: "Thánh Chiến I: Buer (Sereth)"
+			title: "Thánh Chiến I: Buer (Hộ Vệ Thép)"
 			x: -1.0d
-			y: -2.0d
+			y: -2.2d
 		}
 		{
 			dependencies: ["1F680E6A1D7C42E7"]
 			description: [
-				"Bóng ma mùa gặt &eGremory&r (`born_in_chaos_v1:lord_pumpkinhead`) lang thang trên những cánh đồng đêm, chế giễu các lễ hội giả tạo của làng mạc."
+				"Kẻ mang mặt nạ bí ngô &eGremory&r luôn chế nhạo những mùa màng bội thu của ngôi làng: &o\"Mặt nạ của ta rỗng. Mặt của làng ngươi cũng thế.\"&r"
 				""
-				"Chuẩn bị giáp chắc và vũ khí đánh tầm xa trước khi đối đầu."
+				"Chuẩn bị khiên chắn, cung tên và thuốc hồi máu trước khi giao chiến ngoài đồng trống."
 			]
 			icon: "minecraft:carved_pumpkin"
 			id: "3C9D5EECB58812EC"
 			rewards: [
 				{
-					count: 8
+					command: "/abyssal grant_fragment @p frag_019"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "15CC474CDDDBE514"
+					silent: true
+					title: "Mảnh ghi chép: Lời Khai Của Hề Bí Ngô"
+					type: "command"
+				}
+				{
+					count: 8
+					id: "5E5C31F554A73381"
 					item: "minecraft:emerald"
 					type: "item"
 				}
 				{
-					id: "5E5C31F554A73381"
+					id: "46CA691C42CADE9F"
 					type: "xp"
-					xp: 130
+					xp: 140
 				}
 			]
-			subtitle: "Chúa Tể Bí Ngô — Đỉnh pha Thượng Huyền"
+			subtitle: "Những cánh đồng hoang về đêm — Mặt nạ bí ngô giễu cợt"
 			tasks: [
 				{
 					id: "7248FA3F2E09351F"
@@ -166,30 +201,39 @@
 					type: "gamestage"
 				}
 			]
-			title: "Thánh Chiến II: Gremory (Sereth)"
+			title: "Thánh Chiến II: Gremory (Hề Mùa Gặt)"
 			x: -1.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["1F680E6A1D7C42E7"]
 			description: [
-				"Tại những thảo nguyên khô cháy, &ePhenex&r (`mowziesmobs:umvuthi`) vẫn hát khúc ca về một mặt trời đã tắt từ lâu dưới danh nghĩa ánh sáng của Aureth."
+				"Giữa thảo nguyên nắng gắt, &ePhenex&r vừa nhảy múa vừa hát bài ca mỉa mai ánh sáng của Aureth. Đừng coi thường các đòn tia lửa mặt trời và đám thuộc hạ mặt nạ của hắn."
 			]
 			icon: "abyssal:solar_cinder"
 			id: "428D3DC91F18AD99"
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_023"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "08C4E2ED663716E9"
+					silent: true
+					title: "Mảnh ghi chép: Đoạn Ca Ngợi Mặt Trời Bị Cắt"
+					type: "command"
+				}
+				{
+					id: "4A903FF23BE9CCBE"
 					item: "abyssal:solar_cinder"
 					type: "item"
 				}
 				{
-					id: "4A903FF23BE9CCBE"
+					id: "7185E3D78321291B"
 					type: "xp"
-					xp: 140
+					xp: 150
 				}
 			]
-			subtitle: "Chim Mặt Trời Tro — Đầu pha Trăng Tròn"
+			subtitle: "Thảo nguyên nắng cháy — Kẻ hát bài ca mỉa mai mặt trời"
 			tasks: [
 				{
 					id: "79706B34E733967A"
@@ -198,33 +242,42 @@
 					type: "gamestage"
 				}
 			]
-			title: "Thánh Chiến III: Phenex (Aureth)"
+			title: "Thánh Chiến III: Phenex (Chim Lửa Tro)"
 			x: -1.0d
-			y: 2.0d
+			y: 2.2d
 		}
 		{
 			dependencies: ["1F680E6A1D7C42E7"]
 			description: [
-				"Trong đền đại dương, con &eElder Guardian đầu tiên&r ngươi hạ gục chính là &dDantalion&r — kẻ canh giữ ký ức bị giấu của Kaelen."
+				"Thợ lặn sống sót kể rằng con mắt khổng lồ dưới đền chìm chiếu lại ký ức của người lạ trước khi ra đòn. Con &eVệ Binh Cổ Đại đầu tiên&r ngươi hạ gục chính là &dDantalion&r."
 				""
-				"&7Lưu ý:&r Chỉ con Elder Guardian đầu tiên trên server tính là boss và rơi Lõi Tinh Linh; các con sau là quái thường."
+				"&7Lưu ý:&r Chỉ con đầu tiên trên toàn thế giới tính là thủ lĩnh và rơi Lõi; các con sau là quái thường."
 			]
 			icon: "minecraft:prismarine_shard"
 			id: "38FF229B09F58EAE"
 			optional: true
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_024"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "27B0E4E8E8AFA1F2"
+					silent: true
+					title: "Mảnh ghi chép: Ghi Chép Dưới Đền Chìm"
+					type: "command"
+				}
+				{
+					id: "46E7568D5F71855E"
 					item: "abyssal:dream_incense"
 					type: "item"
 				}
 				{
-					id: "46E7568D5F71855E"
+					id: "34707EAC867D2577"
 					type: "xp"
-					xp: 150
+					xp: 160
 				}
 			]
-			subtitle: "Nhãn Thần Ký Ức — Đỉnh pha Lưỡi Liềm Đầu"
+			subtitle: "Đền Đại Dương — Chỉ tính con Elder Guardian đầu tiên trên server"
 			tasks: [
 				{
 					id: "0FF836EABF1BE89F"
@@ -233,16 +286,17 @@
 					type: "gamestage"
 				}
 			]
-			title: "Mục Tiêu Biển Sâu: Dantalion (Kaelen)"
-			x: 1.0d
-			y: -2.0d
+			title: "Con Mắt Dưới Đền Chìm: Dantalion"
+			x: 1.5d
+			y: -2.2d
 		}
 		{
 			dependencies: ["1F680E6A1D7C42E7"]
 			description: [
-				"Một cuốn &eLịch Nông Cũ&r sót lại từ thời trước Giáo Hội ghi rõ: &o\"Một tháng trăng dài 72 đêm — tám pha, mỗi pha kéo dài đúng chín đêm.\"&r"
+				"Cuốn &eLịch Nông Cũ&r sót lại từ thời rất xa xưa viết:"
+				"&o\"Gieo hạt khi trăng vào pha lưỡi liềm đầu. Mỗi pha trăng ở lại chín đêm. Đủ tám pha là một tháng trăng: bảy mươi hai đêm.\"&r"
 				""
-				"Ngẩng đầu nhìn bầu trời đêm nay: mặt trăng đang đổi pha &cmỗi một đêm&r. Có thứ gì đó đang quay bầu trời nhanh gấp chín lần."
+				"Nhưng hãy nhìn lên trời đêm nay: mặt trăng đổi pha sau &cmỗi một đêm&r. Có thứ gì đó đang quay bầu trời nhanh gấp chín lần."
 			]
 			icon: "abyssal:old_almanac"
 			id: "779BF6B9F379E383"
@@ -253,7 +307,7 @@
 					icon: "abyssal:lore_tablet_fragment"
 					id: "4CE9CC74F86D4A59"
 					silent: true
-					title: "Ghi nhận mảnh Lịch Nông Cũ"
+					title: "Mảnh ghi chép: Lịch Nông Cũ"
 					type: "command"
 				}
 				{
@@ -273,27 +327,34 @@
 			]
 			title: "&bLịch Nông Cũ — Bầu Trời Sai Nhịp"
 			x: 1.5d
-			y: 1.5d
+			y: 2.2d
 		}
 		{
 			dependencies: ["1F680E6A1D7C42E7"]
 			description: [
-				"Khi cả server đã hạ gục ít nhất &e3 boss bất kỳ&r, Cha Sở Hollis gọi ngươi đến cho nhiệm vụ mở rộng ra ngoài thung lũng."
+				"Khi cả thế giới đã hạ gục &e3 thủ lĩnh bất kỳ&r, Cha Sở Hollis giao sắc lệnh thứ ba:"
+				"&o\"Thánh chiến thứ ba. Sau lần này, con phải đi xa hơn làng. Biển và tuyết cũng có ác quỷ. Ta sẽ rung chuông mỗi sáng để con biết đường về.\"&r"
 				""
-				"Bến tàu ngoài biển của &bOda&r và căn nhà gỗ vùng tuyết của &bInes&r nay đã lộ dấu vết — nhưng một dịch bệnh kỳ lạ cũng bắt đầu rò rỉ ngay trong Làng Đầu Tiên."
+				"Ngoài bờ biển xuất hiện bến tàu của &bOda&r, vùng tuyết lộ ra nhà gỗ của &bInes&r — và ngay tại cuối làng, mấy hộ dân bắt đầu ho suốt đêm."
 			]
 			icon: "abyssal:abyssal_pearl_offering"
 			id: "528E3711E2859709"
 			rewards: [
 				{
+					count: 8
 					id: "2338472FB2131BD7"
+					item: "minecraft:emerald"
+					type: "item"
+				}
+				{
+					id: "78F84E69F7090EE9"
 					type: "xp"
-					xp: 120
+					xp: 140
 				}
 			]
 			shape: "hexagon"
-			size: 1.3d
-			subtitle: "Đủ 3 boss bất kỳ: Hollis phái ngươi ra biển và lên vùng tuyết"
+			size: 1.35d
+			subtitle: "Đủ 3 Ma Vương bất kỳ: Hollis phái ngươi ra biển và lên vùng tuyết"
 			tasks: [
 				{
 					id: "5A942B94857FD99A"
@@ -302,8 +363,8 @@
 					type: "gamestage"
 				}
 			]
-			title: "&6Rời Khỏi Làng — Khởi Đầu Hồi II"
-			x: 3.5d
+			title: "&6Rời Khỏi Thung Lũng — Sang Hồi II"
+			x: 4.0d
 			y: 0.0d
 		}
 	]

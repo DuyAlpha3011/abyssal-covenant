@@ -154,6 +154,25 @@ def verify_all() -> tuple[list[str], dict]:
                 errors.append(f"Missing block model for {bid}[{vkey}]: {mpath}")
                 continue
             mdata = check_no_bom_and_json(mpath)
+            # Verify multi-element 3D sculpted geometry on all non-wall story blocks (anti-slop gate)
+            if bid != "tally_wall":
+                elems = mdata.get("elements", [])
+                if len(elems) < 2:
+                    errors.append(f"Block model {mpath.name} must have >=2 sculpted 3D elements (got {len(elems)})")
+                for eidx, el in enumerate(elems):
+                    f_xyz, t_xyz = el.get("from", []), el.get("to", [])
+                    if len(f_xyz) != 3 or len(t_xyz) != 3 or any(v < -16 or v > 32 for v in f_xyz + t_xyz):
+                        errors.append(f"Block model {mpath.name} element {eidx} has out-of-bounds from/to")
+                    rot = el.get("rotation")
+                    if rot and rot.get("angle") not in (-45, -22.5, 0, 22.5, 45):
+                        errors.append(f"Block model {mpath.name} element {eidx} invalid Minecraft rotation angle {rot.get('angle')}")
+                    for fname, fdef in el.get("faces", {}).items():
+                        tref_key = fdef.get("texture", "")
+                        if tref_key.startswith("#") and tref_key[1:] not in mdata.get("textures", {}):
+                            errors.append(f"Block model {mpath.name} element {eidx} face {fname} unresolved texture {tref_key}")
+                        uv = fdef.get("uv")
+                        if uv and (len(uv) != 4 or any(u < 0 or u > 16 for u in uv)):
+                            errors.append(f"Block model {mpath.name} element {eidx} face {fname} UV out of [0..16]: {uv}")
             for tkey, tref in mdata.get("textures", {}).items():
                 if tref.startswith("abyssal:"):
                     trel = tref.split(":", 1)[1]

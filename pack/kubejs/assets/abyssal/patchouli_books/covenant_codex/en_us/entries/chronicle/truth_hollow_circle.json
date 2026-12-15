@@ -1,5 +1,5 @@
 {
-  "name": "Hồ Sơ Mật: Vòng Tròn Rỗng & Trăng Giả",
+  "name": "Hồ Sơ Mật: Vòng Rỗng & Trăng Giả",
   "icon": "abyssal:true_lexicon",
   "category": "abyssal:chronicle",
   "advancement": "abyssal:lexicon_unlocked",
@@ -13,7 +13,7 @@
         "abyssal:textures/gui/canon_v3/hollow_circle_emblem.png"
       ],
       "border": true,
-      "text": "Ký hiệu trên Thẻ Đồng không phải số 0. Đó là $(#aa55ff)Vòng Tròn Rỗng của Đêm Trăng Non$() — pha trăng thứ 4 bị xóa khỏi sổ sách Giáo Hội."
+      "text": "Ký hiệu trên Thẻ Đồng không phải số 0. Đó là $(#aa55ff)Vòng Tròn Rỗng của Đêm Trăng Non$() — dấu ấn của Nhà Trăng Non, kẻ thiết kế cỗ máy và là người duy nhất từ chối phản bội."
     },
     {
       "type": "patchouli:image",
@@ -22,7 +22,7 @@
         "abyssal:textures/gui/canon_v3/gear_vs_true_moon.png"
       ],
       "border": true,
-      "text": "Vầng trăng quay hằng đêm là bánh răng cơ khí có răng cưa mờ của cỗ máy $(#ddaa33)Vael-Khor$(). Trăng thật — linh hồn nàng $(#44aaff)Ael$() — tròn nguyên vẹn và không có răng cưa."
+      "text": "Vầng trăng quay nhanh gấp 9 lần hằng đêm là bánh răng cơ khí có răng cưa mờ của cỗ máy $(#ddaa33)Vael-Khor$(). Trăng thật — linh hồn nàng $(#44aaff)Ael$() — tròn nguyên vẹn, bất động và không răng cưa."
     }
   ]
 }

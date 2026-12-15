@@ -11,9 +11,9 @@
 		{
 			dependencies: ["528E3711E2859709"]
 			description: [
-				"Ba cuộc thánh chiến đầu tiên không làm thế giới yên bình hơn. Ngược lại, những vết nứt đầu tiên xuất hiện quanh Làng Đầu Tiên và ngoài biên giới."
+				"Hồi II mở ra khi những vết rạn trong lời dạy của Giáo Hội không còn che giấu được nữa. Dưới nền đất thỉnh thoảng vọng lên tiếng bánh răng dừng đúng lúc bước chân ngươi dừng."
 				""
-				"Hãy tìm gặp hai nhân chứng ở phương xa, giải quyết &5Dịch Rỗng Tim&r bằng hành động, và truy lùng manh mối về cuốn từ điển cổ do &dStolas&r nắm giữ."
+				"Hãy tìm gặp hai người phụ nữ sống ngoài rìa làng (&bOda&r và &bInes&r), đối mặt với &5Dịch Rỗng Tim&r bằng chính đôi tay ngươi, và truy tìm cuốn từ điển cổ chưa bị sửa trong hầm mộ của &dStolas&r."
 			]
 			icon: "abyssal:sculk_antidote"
 			id: "2F07671700D978BF"
@@ -21,12 +21,12 @@
 				{
 					id: "29DA79EC6ED39E60"
 					type: "xp"
-					xp: 75
+					xp: 80
 				}
 			]
 			shape: "hexagon"
 			size: 1.4d
-			subtitle: "Biển lạnh, tuyết rơi và dịch Rỗng Tim"
+			subtitle: "Biển muối, tuyết rơi không ngừng và Dịch Rỗng Tim"
 			tasks: [
 				{
 					id: "5E3C5462ECB559F1"
@@ -36,32 +36,41 @@
 				}
 			]
 			title: "&6Bước Vào Hồi II — Vết Nứt"
-			x: -5.5d
+			x: -6.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["2F07671700D978BF"]
 			description: [
-				"Tại bờ biển gần làng nhất có một bến tàu và con tàu gỗ của &bOda&r — gắn liền với đền thờ của &bThalor&r (Pha 1: Khuyết Dần)."
+				"Ở bờ biển gần làng nhất neo đậu con tàu của nữ thuyền trưởng &bOda&r — ngay cạnh đền thờ Thalor."
 				""
-				"Nếu thân thiết với Oda đạt &e≥ 60&r trong Hồi II–III, cô sẽ ngỏ lời: &o\"Đi với tôi. Biển không có đền.\"&r Ngủ trên giường trong khoang tàu sau lời mời đó sẽ đưa ngươi tới kết cục sớm &bBiển Nuốt&r."
+				"Cô ghét biển nhưng không thể rời mặt nước quá mười bước. Nếu độ Thân Thiết với Oda đạt &e≥ 60&r trong Hồi II–III, cô sẽ mời: &o\"Đi với tôi. Biển không có đền.\"&r Ngủ trên giường trong khoang tàu sau lời mời đó sẽ đưa ngươi tới kết cục sớm &bBiển Nuốt&r."
 			]
 			icon: "abyssal:abyssal_pearl_offering"
 			id: "2CD6C9592D51DC78"
 			rewards: [
 				{
-					count: 4
+					command: "/abyssal grant_fragment @p frag_047"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "72DF4757A335BC7D"
+					silent: true
+					title: "Mảnh ghi chép: Nhật Ký Hải Trình"
+					type: "command"
+				}
+				{
+					count: 6
+					id: "275430EDFEDBBA0B"
 					item: "minecraft:cooked_cod"
 					type: "item"
 				}
 				{
-					id: "275430EDFEDBBA0B"
+					id: "33FE5C35EB4B403D"
 					type: "xp"
-					xp: 80
+					xp: 85
 				}
 			]
-			subtitle: "Nữ thuyền trưởng không bao giờ rời được mặt nước"
+			subtitle: "\"Tôi lên bờ quá mười bước là phổi đầy nước biển.\""
 			tasks: [
 				{
 					id: "342AAEC02865DDDF"
@@ -71,31 +80,40 @@
 			]
 			title: "Bến Tàu Của Oda"
 			x: -3.5d
-			y: -2.0d
+			y: -2.2d
 		}
 		{
 			dependencies: ["2F07671700D978BF"]
 			description: [
-				"Tại vùng tuyết gần làng nhất là căn nhà gỗ của y sĩ &bInes&r — cạnh đền thờ của &bNyxar&r (Pha 3: Trăng Tàn)."
+				"Giữa vùng tuyết gần làng nhất là căn nhà gỗ của y sĩ &bInes&r, bên cạnh đền thờ Nyxar. Trong sổ tiễn người của cô có những cái tên xuất hiện hai lần với cùng một vết sẹo — dù họ chẳng nhớ gì về lần trước."
 				""
-				"Ines nói ít nhưng dường như đã tự đoán ra vòng lặp của thế giới này. Mỗi lần ngươi ghé qua, cô đều đặt sẵn một chén thuốc trên bàn."
+				"Mỗi lần ngươi ghé qua từ Hồi II trở đi, Ines đều đặt sẵn một chén thuốc trên bàn."
 			]
 			icon: "abyssal:frost_marrow_offering"
 			id: "6C1B7A4E18D705BA"
 			rewards: [
 				{
-					count: 4
+					command: "/abyssal grant_fragment @p frag_048"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "63A9AFD4E7838DBB"
+					silent: true
+					title: "Mảnh ghi chép: Sổ Tiễn Người"
+					type: "command"
+				}
+				{
+					count: 6
+					id: "627F57F894107EF2"
 					item: "minecraft:glow_berries"
 					type: "item"
 				}
 				{
-					id: "627F57F894107EF2"
+					id: "5923B289F0C2830A"
 					type: "xp"
-					xp: 80
+					xp: 85
 				}
 			]
-			subtitle: "Nữ y sĩ nhìn thấy kết thúc của mọi thứ"
+			subtitle: "\"Ta chữa những gì chữa được, và tiễn những gì không chữa được.\""
 			tasks: [
 				{
 					id: "618B1CFF8318F46E"
@@ -105,14 +123,14 @@
 			]
 			title: "Nhà Gỗ Vùng Tuyết Của Ines"
 			x: -3.5d
-			y: 2.0d
+			y: 2.2d
 		}
 		{
 			dependencies: ["6C1B7A4E18D705BA"]
 			description: [
-				"&eChén Thuốc Của Ines&r (`abyssal:ines_mercy_cup`) là lời đề nghị nhân từ nhất — và cũng là lối thoát sớm nhất."
+				"Ines nói: &o\"Ta không biết ngươi là ai. Nhưng ta biết ngươi sẽ phải sống lại. Uống đi, lần này ngươi sẽ không phải biết.\"&r"
 				""
-				"&cCảnh báo:&r Uống chén thuốc này sẽ kết thúc ngay Chu kỳ 8 bằng kết cục &7Lòng Thương Xót&r và đưa ngươi sang Chu kỳ 9."
+				"&cCảnh báo:&r Uống &eChén Thuốc Của Ines&r sẽ kết thúc ngay Chu kỳ 8 bằng kết cục &7Lòng Thương Xót&r và đưa ngươi sang Chu kỳ 9."
 			]
 			icon: "abyssal:ines_mercy_cup"
 			id: "549059042B536806"
@@ -121,7 +139,7 @@
 				{
 					id: "0BCB2050DFC80BE9"
 					type: "xp"
-					xp: 60
+					xp: 65
 				}
 			]
 			subtitle: "\"Uống đi, lần này ngươi sẽ không phải biết.\""
@@ -133,58 +151,75 @@
 				}
 			]
 			title: "&7Chén Thuốc \"Ra Đi Êm\""
-			x: -1.5d
-			y: 3.0d
+			x: -1.0d
+			y: 3.2d
 		}
 		{
 			dependencies: ["2F07671700D978BF"]
 			description: [
-				"Năm dân làng MCA quanh Làng Đầu Tiên đã bị nhiễm &5Dịch Rỗng Tim&r (hạt sculk bay quanh người, mang hiệu ứng Weakness)."
+				"Năm dân làng cuối làng bị nhiễm &5Dịch Rỗng Tim&r (hạt sculk bay quanh người, suy nhược). Wren ghi trong sổ: &o\"Thứ bám vào tim họ không phải độc tố — nó là dây dẫn nối xuống mạng sculk.\"&r"
 				""
-				"Không có nút bấm hội thoại — hướng nào đạt &e3 lần hành động&r trước sẽ chốt toàn server:"
-				"1. &6Thanh Trừng (Purge):&r giết 3 người nhiễm (&a-5 Điểm Ác Quỷ&r, Lucia hài lòng, Rosa & Wren -20 thân thiết)."
-				"2. &aChế Thuốc Giải (Cure):&r dùng &aThuốc Giải Độc Sculk&r chế bằng Create lên 3 người nhiễm (Rosa & Wren +15 thân thiết)."
-				"3. &4Thu Hoạch Lõi (Harvest):&r dùng &cDụng Cụ Rút Lõi&r (từ đền Veyra) lên 3 người nhiễm (&4+10 Điểm Ác Quỷ&r, cả làng mất thiện cảm)."
+				"Chọn hoàn toàn bằng &6hành động&r (đủ 3 người thì chốt):"
+				"1. &6Thanh Trừng:&r giết 3 người nhiễm (&a-5 Điểm Ác Quỷ&r, Lucia +10, Rosa & Wren -20)."
+				"2. &aChế Thuốc Giải:&r chuột phải &aThuốc Giải Độc Sculk&r lên 3 người nhiễm (Rosa & Wren +15)."
+				"3. &4Thu Hoạch Lõi:&r chuột phải &cDụng Cụ Rút Lõi&r (từ Đền Veyra) lên 3 người nhiễm (&4+10 Điểm Ác Quỷ&r, mọi cô -10 trừ Ines)."
 			]
 			icon: "minecraft:sculk_vein"
 			id: "36D967EC393884CB"
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_020"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "450DBC3CD577165A"
+					silent: true
+					title: "Mảnh ghi chép: Sổ Tay Dịch Rỗng Tim"
+					type: "command"
+				}
+				{
+					id: "3166E72FD41ADB64"
 					type: "xp"
-					xp: 70
+					xp: 75
 				}
 			]
 			shape: "diamond"
-			size: 1.2d
-			subtitle: "Năm dân làng nhiễm sculk — hành động thứ 3 sẽ chốt định mệnh"
+			size: 1.25d
+			subtitle: "Năm dân làng nhiễm sculk — hướng nào đạt 3 lần trước sẽ chốt toàn thế giới"
 			tasks: [
 				{
 					id: "2B6039B72836E8EC"
-					title: "Hiểu ba hướng hành động của Dịch Rỗng Tim"
+					title: "Tiếp cận 5 dân làng nhiễm Dịch Rỗng Tim"
 					type: "checkmark"
 				}
 			]
-			title: "&5Dịch Rỗng Tim Tại Làng"
-			x: -1.5d
+			title: "&5Dịch Rỗng Tim Tại Làng Đầu Tiên"
+			x: -1.2d
 			y: 0.0d
 		}
 		{
 			dependencies: ["36D967EC393884CB"]
 			description: [
-				"Chế tạo &aThuốc Giải Độc Sculk&r (`abyssal:sculk_antidote`) bằng công nghệ Create rồi chuột phải lên 3 dân làng nhiễm bệnh để cứu họ."
+				"Dùng Máy Khuấy Cơ Học pha chế &aThuốc Giải Độc Sculk&r để cắt dây dẫn sculk khỏi tim dân làng nhiễm bệnh."
+				""
+				"Rosa sẽ mỉm cười: &o\"Anh cứu được họ rồi. Em biết anh là người như vậy.\"&r"
 			]
 			icon: "abyssal:sculk_antidote"
 			id: "5D46F60C148B742A"
 			optional: true
 			rewards: [
 				{
+					count: 2
 					id: "41362DC06170DCC9"
+					item: "minecraft:golden_apple"
+					type: "item"
+				}
+				{
+					id: "496B0B9019BFDFFF"
 					type: "xp"
-					xp: 110
+					xp: 120
 				}
 			]
-			subtitle: "Pha chế bằng Máy Khuấy Cơ Học Create"
+			subtitle: "Pha chế bằng hơi đồng thau trong Máy Khuấy cơ học"
 			tasks: [
 				{
 					id: "7D1A416DD7117E70"
@@ -193,13 +228,13 @@
 				}
 			]
 			title: "&aHướng Chế Thuốc: Thuốc Giải Độc Sculk"
-			x: 0.5d
-			y: -1.5d
+			x: 1.2d
+			y: -1.8d
 		}
 		{
 			dependencies: ["36D967EC393884CB"]
 			description: [
-				"Mang &cDụng Cụ Rút Lõi&r (`abyssal:core_extractor`) nhận từ Đền Veyra và dùng lên dân làng nhiễm bệnh nếu ngươi chọn con đường tàn nhẫn nhất (+10 Điểm Ác Quỷ)."
+				"Nhận &cDụng Cụ Rút Lõi&r từ Đền Veyra và dùng lên người nhiễm bệnh nếu ngươi chọn rút thẳng tinh chất (+10 Điểm Ác Quỷ lần đầu; cả làng căm ghét ngươi)."
 			]
 			icon: "abyssal:core_extractor"
 			id: "1FF5265F997959CD"
@@ -208,10 +243,10 @@
 				{
 					id: "444B0050814D3ABE"
 					type: "xp"
-					xp: 110
+					xp: 120
 				}
 			]
-			subtitle: "Nhận tại Đền Veyra để rút tinh chất từ người nhiễm"
+			subtitle: "\"Ngươi cũng làm giống ta. Chỉ là không nhẹ tay.\" — Ines"
 			tasks: [
 				{
 					id: "28DC228F1DE16F19"
@@ -220,66 +255,75 @@
 				}
 			]
 			title: "&4Hướng Thu Hoạch: Dụng Cụ Rút Lõi"
-			x: 0.5d
-			y: 1.5d
+			x: 1.2d
+			y: 1.8d
 		}
 		{
 			dependencies: ["36D967EC393884CB"]
 			description: [
-				"Cuối Hồi II, Wren lên cơn đau tim trong xưởng máy và để lộ lồng ngực cơ khí bằng đồng thau."
+				"Cuối Hồi II, Wren lên cơn đau tim trong xưởng và cởi cổ áo để lộ trái tim đồng thau đang đập: &o\"Nửa vầng trăng. Bà ấy khắc lên đấy. Tôi chưa bao giờ hiểu vì sao.\"&r"
 				""
-				"Trên vỏ trái tim đồng khắc đúng &ehình trăng Hạ Huyền&r — trùng khớp tuyệt đối với một trong bảy nắp quan tài đá ở Hầm Mộ phút đầu tiên."
+				"Hình khắc trên lồng ngực Wren trùng khớp từng nét với một trong bảy nắp quan tài đá ngươi thấy lúc vừa mở mắt."
 			]
 			icon: "abyssal:ash_cog_offering"
 			id: "562B263FF8836521"
 			rewards: [
 				{
-					command: "/abyssal grant_fragment @p frag_002"
+					command: "/abyssal grant_fragment @p frag_025"
 					elevate_perms: true
 					icon: "abyssal:lore_tablet_fragment"
 					id: "37D985F59BBED423"
 					silent: true
-					title: "Nhận mảnh ghi chép xưởng đúc (frag_002)"
+					title: "Mảnh ghi chép: Manh Mối Về Hai Bảng Từ Điển"
 					type: "command"
 				}
 				{
 					id: "17912617B46E88A3"
 					type: "xp"
-					xp: 100
+					xp: 110
 				}
 			]
 			shape: "rsquare"
-			subtitle: "Trên vỏ đồng khắc hình nửa vầng trăng... giống hệt nắp quan tài"
+			subtitle: "\"Năm chín tuổi tôi chết trong Lò Tro. Veyra gắn cho tôi cái này.\""
 			tasks: [
 				{
 					id: "63A5EEB4A3328150"
-					title: "Ghi nhớ dấu ấn nửa vầng trăng trên tim đồng của Wren"
+					title: "Chứng kiến dấu nửa vầng trăng trên tim đồng của Wren"
 					type: "checkmark"
 				}
 			]
-			title: "&eTrái Tim Đồng Của Wren"
-			x: 2.5d
-			y: -1.0d
+			title: "&eNửa Vầng Trăng Trên Tim Đồng"
+			x: 3.4d
+			y: -1.5d
 		}
 		{
 			dependencies: ["36D967EC393884CB"]
 			description: [
-				"Trong hầm mộ cổ của Iron's Spells, &5Stolas&r (`irons_spellbooks:dead_king`) — thủ thư bị Kaelen giam giữ — đang giữ bản sao duy nhất của &dChân Tự Điển Vaelith&r."
+				"Sâu dưới hầm mộ cổ của các pháp sư chết, Tử Vương &5Stolas&r vẫn giữ cuốn từ điển Vaelith nguyên bản: &o\"Ta giữ cuốn từ điển chưa bị sửa. Ta chờ đúng người. Ngươi có phải người đó không?\"&r"
 				""
-				"Đánh bại Stolas để đoạt lấy sự thật bị Giáo Hội chôn giấu suốt tám chu kỳ."
+				"Đánh bại Stolas để đoạt lấy &dChân Tự Điển Vaelith&r và lật ngược toàn bộ lịch sử Giáo Hội dạy ngươi."
 			]
 			icon: "minecraft:skeleton_skull"
 			id: "24390D13416F9BAA"
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_028"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "2B66E52EB7048692"
+					silent: true
+					title: "Mảnh ghi chép: Bản Tự Thú Của Tử Vương Stolas"
+					type: "command"
+				}
+				{
+					id: "06730517CB406E51"
 					type: "xp"
-					xp: 200
+					xp: 220
 				}
 			]
 			shape: "hexagon"
-			size: 1.3d
-			subtitle: "Vua Tử Vong (Dead King) — Đầu pha Lưỡi Liềm Đầu (Kaelen)"
+			size: 1.35d
+			subtitle: "Tử Vương dưới hầm cổ — Giữ cuốn từ điển chưa bị Giáo Hội sửa"
 			tasks: [
 				{
 					id: "5DD56D38E18164A7"
@@ -288,29 +332,38 @@
 					type: "gamestage"
 				}
 			]
-			title: "&5Cửa Vào Hồi III: Thủ Thư Stolas"
-			x: 2.5d
-			y: 1.0d
+			title: "&5Cửa Khóa Hồi III: Thủ Thư Stolas"
+			x: 3.4d
+			y: 1.5d
 		}
 		{
 			dependencies: ["24390D13416F9BAA"]
 			description: [
-				"Cầm &dChân Tự Điển Vaelith&r (`abyssal:true_lexicon`) rơi từ Stolas và sử dụng nó để mở khóa nghĩa gốc của cổ ngữ Vaelith (+5 Điểm Ác Quỷ cho mỗi người mở lần đầu)."
+				"Sử dụng &dChân Tự Điển Vaelith&r rơi từ Stolas để mở khóa nghĩa gốc của cổ ngữ Vaelith (&c+5 Điểm Ác Quỷ&r lần đầu mỗi người)."
 				""
-				"Kể từ khoảnh khắc này, &6Hồi III: Nhà Hát Rối&r chính thức bắt đầu và các trang mật trong Kinh Điển Patchouli sẽ tự mở."
+				"Toàn bộ bản dịch bề mặt của Giáo Hội lập tức sụp đổ, &6Hồi III: Nhà Hát Rối&r bắt đầu, và các trang mật trong Kinh Điển sẽ mở ra."
 			]
 			icon: "abyssal:true_lexicon"
 			id: "5D98757C2639CD21"
 			rewards: [
 				{
+					command: "/abyssal grant_fragment @p frag_029"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
 					id: "03EBB6EAC5C2F969"
+					silent: true
+					title: "Mảnh ghi chép: Trang Đầu Của Từ Điển Thật"
+					type: "command"
+				}
+				{
+					id: "3B4A3F028997D1EA"
 					type: "xp"
-					xp: 220
+					xp: 240
 				}
 			]
 			shape: "hexagon"
-			size: 1.4d
-			subtitle: "Mở cuốn tự điển để lật ngược toàn bộ giáo lý của Thất Thần"
+			size: 1.45d
+			subtitle: "\"Trang đầu... là chữ của ngươi đấy...\""
 			tasks: [
 				{
 					id: "62F4D803897D322E"
@@ -325,7 +378,7 @@
 				}
 			]
 			title: "&dChân Tự Điển Vaelith"
-			x: 5.0d
+			x: 6.0d
 			y: 0.0d
 		}
 	]

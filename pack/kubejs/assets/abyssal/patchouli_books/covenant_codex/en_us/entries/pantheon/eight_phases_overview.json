@@ -11,12 +11,12 @@
         "abyssal:textures/gui/patchouli/seven_gods_seal.png"
       ],
       "border": true,
-      "text": "Bảy vị Thần tương ứng bảy pha trăng sáng (0, 1, 2, 3, 5, 6, 7). Pha 4 (Trăng Non) không có đền thờ."
+      "text": "Bảy vị Thần tương ứng với bảy pha trăng sáng trong vòng xoay tám đêm. Riêng đêm không trăng (Trăng Non) không có đền thờ."
     },
     {
       "type": "patchouli:text",
       "title": "Luật Đền Thờ & Dâng Lễ",
-      "text": "Thất Thần không hiện thân trực tiếp — họ chỉ nói qua Đền Thờ và Vật Chứa của mình. Không có thanh thiện cảm riêng với từng thần.$(br2)- Dâng đúng lễ vật tại Đền: $(#44cc44)-3 Điểm Ác Quỷ$() (1 lần/ngày Minecraft/đền).$(br)- Từ $(#cc4444)Bậc Ác Quỷ 4$(): mọi Đền từ chối lễ vật.$(br)- Khi Vật Chứa của vị thần đó chết thật: Đền $(#777777)tắt hẳn$()."
+      "text": "Thất Thần không hiện thân bằng xương thịt — họ chỉ nói qua Đền Thờ và Vật Chứa của mình. Không tồn tại thanh thiện cảm riêng với từng thần.$(br2)- Dâng đúng lễ vật tại Đền: $(#44cc44)-3 Điểm Ác Quỷ$() (tối đa 1 lần mỗi ngày tại mỗi đền).$(br)- Từ $(#cc4444)Bậc Ác Quỷ 4$(): mọi Đền Thờ đồng loạt từ chối lễ vật.$(br)- Khi Vật Chứa của thần đó chết thật: Đền $(#777777)tắt hẳn$()."
     }
   ]
 }

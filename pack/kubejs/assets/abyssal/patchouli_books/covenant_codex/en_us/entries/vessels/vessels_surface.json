@@ -6,13 +6,13 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "title": "Gặp Ở Đâu & Quà Thích",
-      "text": "Bảy cô gái đều có mái tóc bạc ánh xám và đôi mắt xám nhạt, chỉ khác dấu ấn của từng vùng đất:$(br)- $(#ddaa33)Elin$() (Hầm Mộ, Hồi I): Sách & Bút Lông$(br)- $(#ddaa33)Lucia$() (Làng, Hồi I): Hoa bất kỳ$(br)- $(#ddaa33)Rosa$() (Làng, Hồi I): Đường$(br)- $(#ddaa33)Wren$() (Làng, Hồi I): Thỏi Đồng Thau$(br)- $(#ddaa33)Yara$() (Rìa làng, chỉ ban đêm): Thạch Anh Tím$(br)- $(#44aaff)Oda$() (Bến tàu, Hồi II): Cá Tuyết Nướng$(br)- $(#44aaff)Ines$() (Nhà tuyết, Hồi II): Quả Mọng Phát Sáng"
+      "title": "Những Gương Mặt Tóc Bạc",
+      "text": "Cả bảy cô gái quanh thung lũng và ngoài biên giới đều có mái tóc bạc ánh xám cùng đôi mắt xám nhạt, chỉ khác dấu ấn nơi họ sống:$(br)- $(#ddaa33)Elin$() (Hầm Mộ, Hồi I): thích Sách & Bút Lông$(br)- $(#ddaa33)Lucia$() (Nhà thờ làng, Hồi I): thích Hoa bất kỳ$(br)- $(#ddaa33)Rosa$() (Tiệm bánh, Hồi I): thích Đường$(br)- $(#ddaa33)Wren$() (Xưởng đồng, Hồi I): thích Thỏi Đồng Thau$(br)- $(#ddaa33)Yara$() (Rìa làng, chỉ ban đêm): thích Thạch Anh Tím$(br)- $(#44aaff)Oda$() (Bến tàu biển, Hồi II): thích Cá Tuyết Nướng$(br)- $(#44aaff)Ines$() (Nhà tuyết, Hồi II): thích Quả Mọng Phát Sáng"
     },
     {
       "type": "patchouli:text",
       "title": "Thân Thiết & Cha Sở Hollis",
-      "text": "Cưới hỏi dân làng MCA thường đã tắt. Độ $(#aa55ff)Thân Thiết (0–100)$() tăng khi ở cạnh (+1/ngày), tặng quà thích (+5/ngày), hoặc hoàn thành nhiệm vụ FTB Quests (+10).$(br2)$(#ddaa33)Cha Sở Hollis$() giữ chuông nhà thờ làng — giao 3 thánh chiến đầu tiên, thú nhận nếu ngươi mang Chân Tự Điển quay lại gặp ông, và cầm đầu trục xuất ở Bậc 7."
+      "text": "Cưới hỏi dân làng thường đã tắt. Độ $(#aa55ff)Thân Thiết (0–100)$() tăng khi ở cạnh (+1/ngày), tặng quà thích (+5/ngày), hoặc hoàn thành nhiệm vụ FTB Quests (+10).$(br2)$(#ddaa33)Cha Sở Hollis$() là người giữ chuông nhà thờ làng — giao 3 thánh chiến đầu tiên, thú nhận tội lỗi nếu ngươi mang Chân Tự Điển quay lại gặp ông, và cầm đầu trục xuất ngươi ở Bậc 7."
     }
   ]
 }

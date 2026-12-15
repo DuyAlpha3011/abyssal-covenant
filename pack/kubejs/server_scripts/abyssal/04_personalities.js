@@ -372,7 +372,10 @@
             mob.potionEffects.add('minecraft:slowness', 80, 10, false, false);
             if (!mob.persistentData.contains('abyssal_paimon_yielded')) {
               mob.persistentData.putInt('abyssal_paimon_yielded', 1);
-              p.tell(Text.of('§d[Paimon] §f"Ngươi mang đủ bóng tối của Nhà Trăng Non và đã đọc Sổ. Ta không chặn ngươi. Đường tới Orobas mở sẵn."'));
+              var paiEntry = findBossLineEntry('paimon');
+              var paiPeace = extractBossLine(paiEntry, 'peaceful') || extractBossLine(paiEntry, 'intro');
+              var paiText = (paiPeace && paiPeace.vi) ? paiPeace.vi : 'Ngươi mang đủ bóng tối của Nhà Trăng Non và đã đọc Sổ. Đường tới Orobas mở sẵn.';
+              p.tell(Text.of('§d[Paimon] §f"' + paiText + '"'));
               A.playSoundForPlayer(p, 'abyssal:shrine_accept', 0.9, 0.85, 0);
             }
           }

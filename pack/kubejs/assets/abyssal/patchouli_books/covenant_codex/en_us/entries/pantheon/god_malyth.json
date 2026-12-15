@@ -7,7 +7,19 @@
     {
       "type": "patchouli:spotlight",
       "item": "abyssal:memory_vial",
-      "text": "$(#ddaa33)Vaelith:$() malyth-vael$(br)$(#ddaa33)Vật Chứa:$() Elin (Người trông mộ)$(br)$(#ddaa33)Đền Thờ:$() Tiền sảnh Hầm Mộ Mở Đầu$(br)$(#ddaa33)Ba Trụ Đêm:$() Furcas, Andras, Bifrons$(br2)Thần của ký ức và sự im lặng — người dựng sân khấu Chu kỳ 8 và khóa giọng nói của ngươi."
+      "title": "Thần Ký Ức & Bóng Tối Lặng (malyth-vael)",
+      "text": "$(#ddaa33)Vật Chứa:$() Elin (Người trông mộ)$(br)$(#ddaa33)Đền Thờ:$() Tiền sảnh Hầm Mộ Mở Đầu$(br)$(#ddaa33)Lời nhận lễ:$() $(o)\"Một lọ ký ức. Ta cất giữ. Ta luôn cất giữ.\"$()$(br2)Vị thần cuối cùng trong vòng xoay tám pha, cai quản sự lãng quên và vùng đá sâu câm lặng."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Ba Thủ Lĩnh & Lòng Đất Im Lặng",
+      "text": "$(#aa55ff)Ba thủ lĩnh thuộc pha Gần Tròn:$() Furcas (đầu pha), Andras (đỉnh pha), và Bifrons (cuối pha).$(br2)Trong kho nhà thờ làng đã tích trữ tới bảy chiếc thẻ đồng giống hệt nhau — và không ai nhớ chúng từng thuộc về xác nào."
+    },
+    {
+      "type": "patchouli:text",
+      "advancement": "abyssal:lexicon_unlocked",
+      "title": "Bản Chất Thật: Kẻ Khóa Giọng & Xóa Tên",
+      "text": "Malyth là kẻ cẩn thận nhất: bà dựng Chu kỳ 8 bằng Sổ Chu Kỳ viết sẵn, khóa giọng nói để ngươi không gọi được tên thật, và chặt linh hồn ngươi làm 8 mảnh sau cú thoát hụt ở Chu kỳ 5.$(br2)Khi Elin chết thật vào Đêm Trăng Non, tượng không mắt trên bệ nứt giữa trán như đang khóc — khóa giọng vỡ tan."
     }
   ]
 }

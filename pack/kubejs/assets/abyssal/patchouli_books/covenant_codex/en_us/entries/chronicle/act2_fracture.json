@@ -7,13 +7,18 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "title": "Ra Khỏi Thung Lũng",
-      "text": "Sau 3 boss đầu, Hollis cử ngươi đi xa hơn. Bến tàu ngoài biển của $(#44aaff)Oda$() và nhà gỗ vùng tuyết của $(#44aaff)Ines$() xuất hiện.$(br2)Cùng lúc đó, $(#aa55ff)Dịch Rỗng Tim$() bùng lên ở Làng Đầu Tiên trên 5 dân làng MCA. Hướng hành động nào đạt $(#ddaa33)3 lần$() trước sẽ chốt toàn server: Thanh Trừng (giết), Chế Thuốc Giải (Create), hoặc Thu Hoạch Lõi (Dụng Cụ Rút Lõi từ đền Veyra)."
+      "title": "Biển Muối, Tuyết Lạnh & Dịch Bệnh",
+      "text": "Sau 3 thủ lĩnh đầu, Hollis cử ngươi rời thung lũng. Ngoài bờ biển xuất hiện bến tàu của $(#44aaff)Oda$(); trên vùng tuyết lộ ra nhà gỗ của y sĩ $(#44aaff)Ines$().$(br2)Cùng lúc đó, 5 dân làng cuối làng đổ bệnh ho suốt đêm — $(#aa55ff)Dịch Rỗng Tim$(). Wren ghi kín trong sổ tay rằng thứ bám vào tim họ không phải độc tố, mà là dây dẫn nối xuống mạng sculk bên dưới."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Ba Hướng Hành Động",
+      "text": "Không có nút bấm hội thoại — hướng nào đạt $(#ddaa33)3 người nhiễm$() trước sẽ chốt toàn thế giới:$(br)- $(#ddaa33)Thanh Trừng:$() giết người nhiễm (-5 Điểm Ác Quỷ; Lucia hài lòng, Rosa và Wren lạnh nhạt).$(br)- $(#44cc44)Chế Thuốc Giải:$() pha Thuốc Giải Độc Sculk bằng Create (Rosa và Wren +15 thân thiết).$(br)- $(#cc4444)Thu Hoạch Lõi:$() dùng Dụng Cụ Rút Lõi từ Đền Veyra (+10 Điểm Ác Quỷ; cả làng căm ghét)."
     },
     {
       "type": "patchouli:text",
       "title": "Nửa Vầng Trăng Đồng Thau",
-      "text": "Cuối Hồi II, thợ máy $(#ddaa33)Wren$() lên cơn đau tim và để lộ trái tim cơ khí bằng đồng thau khắc hình trăng Hạ Huyền — giống hệt nắp quan tài đá ở phút đầu tiên.$(br2)Muốn biết sự thật, hãy đánh bại thủ thư $(#aa55ff)Stolas$() (Dead King) để đoạt lấy $(#aa55ff)Chân Tự Điển Vaelith$()."
+      "text": "Cuối Hồi II, Wren lên cơn đau tim trong xưởng và để lộ lồng ngực cơ khí: $(o)\"Năm chín tuổi tôi chết trong Lò Tro. Veyra gắn cho tôi cái này. Nửa vầng trăng. Tôi chưa bao giờ hiểu vì sao.\"$()$(br2)Hình khắc ấy giống hệt nắp quan tài đá ở phút đầu tiên. Hãy tìm hạ $(#aa55ff)Stolas$() dưới hầm cổ để đoạt $(#aa55ff)Chân Tự Điển Vaelith$()."
     }
   ]
 }
