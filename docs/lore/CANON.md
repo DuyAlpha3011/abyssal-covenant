@@ -15,7 +15,7 @@ Bản này thay hoàn toàn lore cũ. Yêu cầu: **không có gì ngẫu nhiên
 - Ngày xưa một **tháng trăng dài 72 đêm**: 8 pha, mỗi pha 9 đêm. Đó là hằng số tự nhiên của thế giới ấy, giống như tháng của chúng ta dài 29 ngày rưỡi.
 - **Mỗi đêm có một Tinh Linh canh giữ.** 72 đêm nên có **72 Tinh Linh**. Họ chính là những âm tiết gốc của tiếng Vaelith: gọi đúng tên một Tinh Linh là chạm được vào người đó.
 - Loài người chia thành **8 Nhà**, mỗi Nhà sinh ra dưới một pha trăng. Mỗi Nhà cử một người ký **Lời Hứa Đầu Tiên** với 72 Tinh Linh. Tám người ký đó về sau là **tám Kiến Tạo Sư**.
-- Linh hồn của chính mặt trăng là một Tinh Linh đặc biệt, không thuộc đêm nào vì nàng là cả tháng: **Ael**. Trong tiếng Vaelith gốc, *ael* nghĩa là "lặng". Người con trai của Nhà Trăng Non (nhà của những người sinh ra trong đêm không trăng) yêu nàng. Đó là **ngươi**.
+- Linh hồn của chính mặt trăng là một Tinh Linh đặc biệt, không thuộc đêm nào vì nàng là cả tháng: **Ael**. Trong tiếng Vaelith, *ael* nghĩa gốc là "sự tỉnh thức": nàng là kẻ thức canh suốt đêm. Giáo Hội dịch thành "bình minh" để Aureth chiếm lấy tên nàng (từ điển `01`, từ số 1). Người con trai của Nhà Trăng Non (nhà của những người sinh ra trong đêm không trăng) yêu nàng. Đó là **ngươi**.
 
 ### Tội ác
 1. **Mặt trời thật đang chết.** Đó là cái chết tự nhiên của một ngôi sao, không phải lỗi của ai. Thế giới sắp đóng băng.

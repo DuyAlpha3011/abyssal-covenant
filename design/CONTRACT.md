@@ -471,15 +471,15 @@ Sau đó: đền, chuông, Nhiệt, Lucia săn, thì thầm đều tắt hẳn. 
 
 ## 18. Dữ liệu chữ (`design/lore-data/`)
 
-Người giữ lore sẽ viết lại các file dưới đây. **Trong lúc chờ, cứ code theo cấu trúc đã định và dùng chữ giữ chỗ.**
+**Đã viết xong (2026-12-15).** Mỗi file có khóa `_schema` mô tả cách dùng. Chữ trong các file là của người giữ lore: muốn sửa câu chữ thì hỏi qua `HOI_LORE.md`.
 | File | Trạng thái | Cấu trúc chính |
 |---|---|---|
-| `fragments.json` | Viết lại | Giữ cấu trúc v1.1 (`frag_###`, `title`, `author`, `true_author`, `act`, `location_hint`, `pages[]` gồm `text_vi`, `vaelith`, `vaelith_surface_gloss`, `vaelith_true_meaning`). Thêm `old_almanac`. |
-| `whispers.json` | Viết lại | Thêm trường `min_tier` (bậc ác quỷ mới hiện nghĩa) và biến `{name_cut}` (tên người chơi bỏ chữ cái cuối). |
-| `boss_lines.json` | Viết lại | Khóa theo `demonKey` (mục 10): `intro`, `taunt`, `death`, `plea` (câu xin tha ở bậc 6), `core_taken`, `core_returned`. |
-| `vessel_dialogue.json` | **Mới** | Khóa theo `vesselId` → cảnh (`intro`, `daily`, `gift`, `act2`, `ledger`, `death`, `dawn_return`…). Có `yara.truth_1..3` và `elin.cycle9`. |
-| `ledger.json` | **Mới** | Trang Sổ Chu Kỳ: 7 kiếp cũ, cột chu kỳ hiện tại, câu theo số mảnh, trang cho từng kết cục. |
-| `npc_dialogue.json` | Viết lại | Hollis, 7 đền (`accept`, `reject`, `dark`). |
+| `fragments.json` | Đã viết (`frag_001..050` + `old_almanac`) | Giữ cấu trúc v1.1 (`frag_###`, `title`, `author`, `true_author`, `act`, `location_hint`, `pages[]` gồm `text_vi`, `vaelith`, `vaelith_surface_gloss`, `vaelith_true_meaning`). Thêm `old_almanac`. |
+| `whispers.json` | Đã viết | Hai loại: `murmurs` (tiếng Việt, lọc theo `act`, `min_dread`, có biến `{name_cut}`) và `voices` (42 Tinh Linh trong sculk, nói Vaelith; nghĩa `true_vi` hiện dần: Uun vài chữ, Sael nửa câu, Lhen cả câu). |
+| `boss_lines.json` | Đã viết | Khóa theo `demonKey` (mục 10): `intro`, `taunt`, `death`, `plea`, `core_taken`, `core_returned`; Paimon và Orobas có thêm `peaceful`. |
+| `vessel_dialogue.json` | **Mới**, đã viết | Khóa theo `vesselId` → cảnh (`intro`, `daily`, `gift`, `act2`, `ledger`, `death`, `dawn_return`…). Có `yara.truth_1..3` và `elin.cycle9`. |
+| `ledger.json` | **Mới**, đã viết | Trang Sổ Chu Kỳ: 7 kiếp cũ, cột chu kỳ hiện tại, câu theo số mảnh, trang cho từng kết cục. |
+| `npc_dialogue.json` | Đã viết | Hollis, 7 đền (`accept`, `reject`, `dark`). |
 | `monster_lines.json` | Giữ | Sáu khí chất của v1.1 vẫn đúng. |
 
 ---

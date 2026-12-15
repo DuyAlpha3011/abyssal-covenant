@@ -1,0 +1,206 @@
+{
+  "version": "2.0.0",
+  "_schema": {
+    "note": "Thoại 7 Vật Chứa (CONTRACT v2 mục 6, 11). Nhân vật chính KHÔNG BAO GIỜ trả lời; mọi câu được viết để nói với một người im lặng.",
+    "keys": "Mỗi cô là một object. Khóa thường gặp: intro, daily (mảng, chọn ngẫu nhiên), gift (quà thích), gift_other (quà khác), act2, act3 (sau khi có Từ Điển Thật), ledger (lần gặp đầu sau khi Sổ được đọc), harm (bị đánh mà không chết thật), dawn_return (sáng hôm sau đầu thai, không nhớ), death_before (ngay trước cái chết thật), death_last (câu cuối). Khóa riêng của từng cô ghi kèm mô tả.",
+    "address": "Elin, Lucia, Ines, Yara xưng ta, gọi ngươi. Wren, Oda xưng tôi, gọi cậu. Rosa xưng em, gọi anh.",
+    "placeholders": "{name_cut} = tên tài khoản người chơi bỏ chữ cái cuối. Không cô nào được nói tên đầy đủ."
+  },
+  "elin": {
+    "crypt_opening": "Ngươi... tỉnh rồi à? Ta là Elin. Ta trông hầm mộ này cho Giáo Hội.",
+    "crypt_urgent": "Kẻ từ mộ lên mà không vào làng trước khi chuông tối điểm thì bị coi là quỷ. Họ sẽ đốt ngươi. Đi với ta.",
+    "crypt_tally_glance": "Đừng nhìn tường. Chỉ là vết của người trông mộ trước. Đi thôi.",
+    "late_shard": "...thêm một người nữa à?",
+    "road": [
+      "Cây kia là liễu tro. Lá nó đắng, nhưng nhai thì đỡ khát.",
+      "Ngươi đi nhanh quá. Như thể ngươi biết đường.",
+      "Ngươi không nói được à? Không sao. Ta quen với im lặng rồi."
+    ],
+    "village_gate": "Nghe ta: khi Lucia bảo quỳ, ngươi làm gì cũng được. Chỉ đừng nhìn vào mắt cô ấy lâu quá.",
+    "daily": [
+      "Ta để phần ngươi ít bánh. Rosa nướng nhiều quá.",
+      "Đêm nay trăng gần tròn. Ta thích đêm như vậy nhất. Đừng hỏi vì sao.",
+      "Ngươi nhìn ta lâu thế. Có gì trên mặt ta à?",
+      "Ta ghi lại mọi thứ. Thói quen của người trông mộ.",
+      "Nếu ngươi quên đường về, cứ đi theo tiếng chuông. Nó luôn biết ngươi ở đâu."
+    ],
+    "gift": "Sổ trắng à? Ngươi biết ta thích ghi chép. Ngươi... biết nhiều thứ quá.",
+    "gift_other": "Cảm ơn. Ta sẽ cất nó đi.",
+    "act2": "Ngươi đi xa hơn ta tưởng. Mọi lần... ý ta là, người như ngươi thường không đi xa thế.",
+    "act3": "Ngươi đọc được chữ gốc rồi. Vậy thì đừng đọc những gì ta viết.",
+    "ledger": "Ta không xin ngươi tha thứ. Ta chỉ xin ngươi đừng đi xuống hầm mộ. Ở đó không có gì cho ngươi ngoài ta.",
+    "harm": "Ngươi đánh ta cũng được. Mọi lần ngươi đều nhẹ tay hơn thế.",
+    "dawn_return": "Ngươi về rồi. Ta đã nghĩ ngươi sẽ không về nữa.",
+    "dawn_return_remembers": "Ngươi giết ta không đúng đêm. Ta vẫn nhớ. Ta luôn nhớ. Đó là việc của ta.",
+    "sealed_door": "Đừng đếm ấn. Ta cũng đang đếm.",
+    "final": [
+      "Ngươi đến đúng đêm. Lần nào ngươi cũng giỏi chọn đêm.",
+      "Để ta xóa lần nữa. Lần này ngươi sẽ được hạnh phúc. Ta thề.",
+      "Lần này... là ta."
+    ],
+    "death_last": "Tám nhóm vạch. Ta không phải khắc nhóm thứ tám nữa rồi.",
+    "cycle9_opening": "Ngươi... tỉnh rồi à? Ta là Elin. Ta... trông hầm mộ này cho Giáo Hội.",
+    "after_eighth_seat": "Cảm ơn ngươi. Giờ thì ta không phải đếm nữa."
+  },
+  "lucia": {
+    "count_intro": "Kẻ từ mộ lên. Quỳ xuống trước ánh sáng. Ta đếm tới mười.",
+    "count": ["Một.", "Hai.", "Ba.", "Bốn.", "Năm.", "Sáu.", "Bảy.", "Tám.", "Chín.", "Mười."],
+    "kneel": "Tốt. Ánh sáng nhớ những ai biết cúi đầu. Vào đi.",
+    "stand": "Ngươi không quỳ. Ta không thấy mặt ngươi, nhưng ta nghe được ngươi đang đứng thẳng. Ta sẽ nhớ.",
+    "draw": "Vậy là ngươi chọn bóng tối ngay từ ngày đầu. Aureth sẽ không quên. Ta cũng vậy.",
+    "intro_after": "Ta là Lucia. Ta không nhìn thấy, đừng tỏ ra thương hại. Dưới ánh Aureth, ta thấy rõ hơn ngươi.",
+    "daily": [
+      "Hôm nay nắng đẹp. Ta biết vì da ta ấm.",
+      "Hollis có việc cho ngươi. Quái trong lồng không tự chết.",
+      "Ban đêm ta không ra ngoài. Không có ánh sáng, ta mù thật sự.",
+      "Mỗi con ác quỷ ngươi hạ là một ngày bình yên cho làng này. Nhớ lấy."
+    ],
+    "gift": "Hoa à? Ta không thấy màu, nhưng mùi này... là hoa dại sau mưa. Cảm ơn.",
+    "gift_other": "Ta không cần thứ này. Nhưng ta nhận.",
+    "act2": "Đêm nào ta cũng nghe tiếng bánh răng dưới đất. Hollis bảo đó là tiếng thánh đường đang thở.",
+    "act3": "Ngươi cầm thứ chữ bị nguyền. Ta ngửi thấy mùi tro trên tay ngươi.",
+    "ledger": "Ta biết rồi. Không phải từ ngươi. Từ Aureth. Ngài bảo ta mù vì Ngài. Nếu ta bỏ Ngài, ta mù vì chính ta. Ta chọn Ngài.",
+    "hunt_start": "Ta không thấy ngươi. Nhưng bóng tối trong ngươi ồn ào lắm. Ra đây.",
+    "hunt_retreat": "Chưa phải đêm nay.",
+    "harm": "Ngươi đánh người mù. Đó là tất cả những gì ngươi có à?",
+    "dawn_return": "Ta vừa có một giấc mơ rất tối. Bỏ đi. Hôm nay có việc.",
+    "death_before": "Ánh sáng ơi, con vẫn tin. Dù Ngài có giả, con vẫn tin.",
+    "death_last": "Lạ thật. Tối thế này... mà ta thấy có sao."
+  },
+  "rosa": {
+    "intro": "Anh là người từ mộ lên đấy à? Trông anh đói lắm. Cầm lấy, bánh còn nóng.",
+    "daily": [
+      "Hôm nay em làm bánh mật. Lần đầu em làm mà sao tay em nhớ cách.",
+      "Anh không nói chuyện cũng được. Em nói đủ cho cả hai.",
+      "Đêm qua em mơ thấy một cái chuông. Lạ ghê, nó điểm mãi không dừng.",
+      "Anh về muộn thì để cửa sau. Em không khóa đâu.",
+      "Bà em bảo, người im lặng là người đang nghe. Em thích người biết nghe."
+    ],
+    "gift": "Đường à! Anh định bắt em làm thêm bánh phải không. Được thôi.",
+    "gift_other": "Cho em à? Em để trên bệ cửa sổ nhé.",
+    "ring": "Nhẫn này bà Sereth ở đền cho em. Bảo là đến ngày cưới thì nó sẽ vừa tay. Em chưa đeo bao giờ.",
+    "act2": "Mấy nhà cuối làng ho suốt. Anh có cách gì không? Wren bảo anh giỏi việc tay chân.",
+    "hollow_cure": "Anh cứu được họ rồi. Em biết mà. Em biết anh là người như vậy.",
+    "hollow_purge": "Họ là hàng xóm của em. Anh biết không? Họ là hàng xóm của em.",
+    "hollow_harvest": "Đừng vào nhà em. Làm ơn. Hôm nay thôi.",
+    "act3": "Dạo này anh hay đứng ngoài cửa nhìn em làm bánh. Vào đi chứ, đứng đó lạnh.",
+    "exiled": "Họ đóng cửa với anh hết rồi. Nhà em thì không. Đèn em để sáng đấy.",
+    "ledger": "Anh sao thế? Mặt anh trắng bệch. Ngồi xuống, em hâm lại bánh cho.",
+    "harm": "Ơ... anh? Anh làm em đau.",
+    "dawn_return": "Sáng rồi à? Em ngủ quên ở bếp. Anh ăn gì chưa?",
+    "death_before": "Anh về rồi à?",
+    "death_last": "Bánh... còn trong lò..."
+  },
+  "wren": {
+    "intro": "Đừng đứng chắn ánh sáng. Người từ mộ lên à? Tay có chai không? Tốt. Cầm cái cờ lê kia.",
+    "daily": [
+      "Bánh răng lớn không được quay ngược nhau đêm trăng non. Đừng hỏi, cứ làm theo.",
+      "Tôi không thích đền. Thần nào cũng muốn máy chạy, chẳng thần nào chịu tra dầu.",
+      "Cậu im lặng giỏi đấy. Tôi ghét người nói nhiều trong xưởng.",
+      "Đồng thau là kim loại trung thực. Nó nóng là nó nóng, không giả vờ."
+    ],
+    "gift": "Đồng thau xịn. Cậu lấy đâu ra? Thôi khỏi nói, cậu có nói được đâu.",
+    "gift_other": "Thứ này không gắn vào máy được. Nhưng... cảm ơn.",
+    "heart_reveal": [
+      "Đứng yên. Đừng gọi ai. Chỉ là... tim tôi. Nó hay thế này.",
+      "Nhìn đi. Cậu tò mò mà. Năm chín tuổi tôi chết trong Lò Tro. Veyra gắn cho tôi cái này.",
+      "Nửa vầng trăng. Bà ấy khắc lên đấy. Tôi chưa bao giờ hiểu vì sao."
+    ],
+    "act2": "Cỗ máy dưới chân làng này hút hơi ấm của người. Tôi nghe được nhịp nó. Nó giống nhịp tim tôi.",
+    "act3_blueprint": "Cầm lấy. Bản vẽ la bàn. Đồng thau đúc cùng lò với trục quay thì kim luôn chỉ về lõi. Tôi biết vì tim tôi cũng vậy.",
+    "ledger": "Tôi đoán ra từ lâu rồi. Cỗ máy dừng thì tôi dừng. Không sao. Tôi chỉ muốn nó dừng.",
+    "lever": "Kéo đi. Tôi muốn nghe nó dừng một lần.",
+    "lever_wait": "Cậu chần chừ à? Tôi đợi được. Tôi đợi cả đời rồi.",
+    "harm": "Này! Cậu điên à? Đánh thợ máy là hết người sửa đồ cho cậu đấy.",
+    "dawn_return": "Tôi ngủ gục trên bàn à? Cờ lê đâu rồi...",
+    "death_last": "Nghe này... yên quá."
+  },
+  "oda": {
+    "intro": "Người đất liền! Lên boong đi, đừng đứng dưới mưa. Tôi là Oda. Trà gừng không? Không à? Cậu không nói gì à? Hay đấy.",
+    "daily": [
+      "Tôi lên bờ quá mười bước là phổi đầy nước biển. Nên đừng rủ tôi đi chợ.",
+      "Biển đẹp lắm. Tôi ghét nó. Hai chuyện đó không mâu thuẫn.",
+      "Thalor ở dưới kia. Tôi cảm được hắn nhìn lên mỗi khi tôi cười to.",
+      "Thủy thủ đoàn của Vepar vẫn gọi nhau dưới đáy. Đêm lặng gió là nghe được."
+    ],
+    "gift": "Cá nướng! Cậu đúng là người tử tế nhất từng lên tàu tôi.",
+    "gift_other": "Tôi treo nó lên cột buồm nhé. Cho may mắn.",
+    "invite": "Đi với tôi. Biển không có đền. Không ai bắt cậu quỳ. Cứ ngủ ở khoang dưới, sáng mai mình nhổ neo.",
+    "invite_declined": "Thôi được. Lời mời vẫn còn đó.",
+    "ledger": "Cậu biết rồi à. Tôi thấy trong mắt cậu. Tôi cũng biết lâu rồi: tôi không bao giờ rời được mặt nước.",
+    "duel_offer": "Đừng giết tôi trên cát. Nếu cậu định làm, làm trên boong. Như một thuyền trưởng. Rút kiếm đi.",
+    "duel_start": "Tốt! Đừng nương tay. Tôi không nương đâu.",
+    "duel_reset": "Cậu ngã rồi. Đứng dậy, lau mặt, quay lại. Tôi chờ trên boong.",
+    "harm": "Đánh lén trên tàu tôi à? Lần sau báo trước đi.",
+    "dawn_return": "Sóng đánh tôi tỉnh. Tôi mơ thấy mình ngã khỏi boong. Buồn cười thật.",
+    "death_last": "Thả tôi xuống nước nhé... à mà thôi. Đừng. Để tôi ở trên này."
+  },
+  "ines": {
+    "intro": "Vào đi, ngoài kia lạnh. Ta là Ines. Ta chữa những gì chữa được, và tiễn những gì không chữa được.",
+    "daily": [
+      "Người ta gọi ta là y sĩ. Một nửa việc của y sĩ là biết lúc nào nên dừng.",
+      "Ta ghi lại tên những người ta đã tiễn. Có tên xuất hiện hai lần. Ngươi hiểu nghĩa là gì không?",
+      "Tuyết không bao giờ ngừng ở đây. Ta quen rồi.",
+      "Ngươi ngồi im như người bệnh nặng. Ta nhận ra kiểu im đó."
+    ],
+    "gift": "Quả phát sáng. Ta dùng nó soi họng người bệnh. Ngươi để ý thật.",
+    "gift_other": "Ta cất vào hộp thuốc. Sẽ có lúc dùng.",
+    "cup_offer": "Ta không biết ngươi là ai. Nhưng ta biết ngươi sẽ phải sống lại. Uống đi, lần này ngươi sẽ không phải biết.",
+    "cup_decline": "Không sao. Chén vẫn ở đây. Lần sau ngươi ghé.",
+    "cup_drink": "Ngủ ngon. Ta sẽ rửa chén.",
+    "hollow_harvest": "Ngươi cũng làm giống ta. Chỉ là không nhẹ tay.",
+    "ledger": "Vậy là ta đoán đúng. Ta ước gì ta đoán sai một lần.",
+    "needle_give": "Đây là kim của ta. Ta dùng nó cho người khác suốt bao năm. Nếu ngươi phải làm, hãy làm bằng nó. Nhẹ thôi, như cách ta vẫn làm.",
+    "weapon_refuse": "Không phải thế.",
+    "harm": "Ngươi giận à? Ngồi xuống. Giận cũng là một kiểu sốt.",
+    "dawn_return": "Ta ngủ quên bên lò. Lạ thật, ta không nhớ đã nằm xuống.",
+    "death_last": "Ấm quá. Ta không biết nó ấm thế này."
+  },
+  "yara": {
+    "night_intro": "Ngươi vừa thay pin cho một cái máy đấy. Đừng lo. Lần nào ngươi cũng giỏi việc đó lắm.",
+    "daily": [
+      "Đố ngươi: cái gì càng quay càng nóng mà không bao giờ đi đâu? Hì. Ngươi biết mà.",
+      "Ta ngủ ban ngày. Ban đêm ta viết. Chữ tự chảy ra tay ta.",
+      "Ngươi nhìn trăng chưa? Nhìn kỹ vào. Kỹ hơn nữa.",
+      "Có người trong đầu ta thích ngươi lắm. Ta thì chưa quyết."
+    ],
+    "gift": "Thạch anh tím! Ngủ với nó dưới gối thì mơ thấy chuyện thật. Ngươi muốn mơ thấy chuyện thật không?",
+    "gift_other": "Ta sẽ chôn nó. Đồ ngươi cho thì nên chôn.",
+    "act2": "Ngươi đi xa rồi. Ines kể với ngươi chưa? Ines đoán giỏi lắm. Ta thì không cần đoán.",
+    "ledger": "À. Ngươi đọc rồi. Ta vỗ tay được không? Kaelen bảo ta vỗ tay.",
+    "riddle_1": "Ta có tám khuôn mặt, đêm nào cũng đổi một cái. Đêm nào ta không có mặt?",
+    "riddle_1_answer": "Đúng đêm rồi đấy. Không có ta trên trời, chỉ có ngươi dưới đất.",
+    "riddle_2": "Thứ gì ngươi mang theo từ lúc mở mắt mà chưa bao giờ là của ngươi?",
+    "riddle_2_answer": "Cái vòng rỗng. Người ta bảo nó là số không. Nó không phải số. Trả ngươi này.",
+    "riddle_3": "Cái gì phải tối hết thì mới được sáng?",
+    "riddle_3_answer": "Trả lời bằng tay ngươi.",
+    "truth_1": "Elin đếm. Trên tường hầm mộ có vạch. Mỗi nhóm vạch là một lần cô ấy gặp ngươi lần đầu.",
+    "truth_2": "Ngươi đã cưới sáu đứa bọn ta. Chưa bao giờ cưới cô ấy. Cả sáu lần, cô ấy là người cài hoa cho cô dâu.",
+    "truth_3": "Lần trước ngươi quỳ trước cô ấy, cô ấy đã nhắm mắt chờ. Ngươi không làm. Cô ấy khóc vì mừng. Rồi khóc vì biết mình phải xóa ngươi.",
+    "harm": "Hì. Đau. Làm lại đi.",
+    "dawn_return": "Ta vừa mơ thấy mình chết. Mơ hay lắm. Kể ngươi nghe không? Thôi, ta quên rồi.",
+    "death_last": "Kaelen ơi... xin lỗi. Ta trả lời đúng rồi đấy."
+  },
+  "sereth_demand": {
+    "_note": "Đền Sereth nói khi Hồi IV bắt đầu và Rosa còn sống.",
+    "line": "Người thương của ngươi đang đeo nhẫn của ta. Ngươi đã ăn bánh của nó, ngủ dưới mái nhà nó. Nợ thì phải trả. Ngồi vào ghế thứ tám, và nó sống trọn đời trong bếp lửa ấy."
+  },
+  "spirits_wake": {
+    "_note": "Câu thức của 9 Tinh Linh Trăng Non (CONTRACT v2 mục 8). Hiện cho người vừa đánh thức.",
+    "uun": "Lâu rồi mới có người nhìn lại phía này.",
+    "sael": "Chúng ta vẫn gọi ngươi đấy. Giờ thì ngươi nghe rồi.",
+    "tiir": "Đi nhẹ thôi. Sculk là người nhà ta.",
+    "wyth": "Chúng nó đếm nhịp tim ngươi. Giờ ngươi đếm lại chúng nó.",
+    "oru": "Giờ họ sẽ gọi ngươi là quỷ. Họ nói đúng.",
+    "lhen": "Để ta dịch cho. Chúng nó không gào đâu, chúng nó đang van.",
+    "vosk": "Bảy mươi hai cái tên. Giờ có thêm tên ngươi.",
+    "imre": "Ngươi muốn thấy chúng không? Bảy sợi. Lúc nào cũng có.",
+    "zhaal": "Chín đêm đủ rồi. Đi tắt cái mặt trăng giả ấy đi."
+  },
+  "true_ending": {
+    "_note": "Kết cục 'name' (CONTRACT v2 mục 15). Thứ tự: lõi vỡ, mặt trời giả tắt, trăng thật mọc, dòng chat tên người chơi, rồi dòng kết.",
+    "core_break": "Tám trục dừng cùng lúc.",
+    "moon_rise": "Trên trời không còn bánh răng nào quay.",
+    "after_name": "Đó là cái tên Ael đặt cho ngươi, ở Nhà Trăng Non, trước khi có mặt trời giả. Không còn ai nghe nữa, ngoài nàng."
+  }
+}

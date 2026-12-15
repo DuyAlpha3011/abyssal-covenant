@@ -22,7 +22,7 @@
 | Phần | Lệch ở đâu | Ai làm |
 |---|---|---|
 | `design/CONTRACT.md` | **Đã xong v2** (2026-12-15) | — |
-| `design/lore-data/*.json` (mảnh ghi chép, thì thầm, thoại boss, thoại NPC) | Dựa trên truyện cũ: chu kỳ 7, Seraphina, Kaelith, Vaelen | Người giữ lore viết lại |
+| `design/lore-data/*.json` | **Đã viết lại v2** (2026-12-15), thêm `vessel_dialogue.json`, `ledger.json` | — (`@scripter` cập nhật `sync-lore.mjs` theo cấu trúc mới) |
 | `pack/kubejs/server_scripts/abyssal/*` | Lựa chọn bấm chat, 5 kết cục cũ, karma/corruption | `@scripter`, theo CONTRACT v2 |
 | `pack/config/ftbquests/**`, Patchouli | Chương cũ, kết cục cũ | `@quests`, theo CONTRACT v2 |
 | Skin 7 nhân vật nữ, trăng bánh răng | Đã có bản đầu, nhưng 7 màu tóc khác nhau và răng trăng lộ quá | `@artist`, theo CONTRACT v2 mục 6.1 và 14 |

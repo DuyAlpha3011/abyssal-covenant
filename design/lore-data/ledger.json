@@ -1,0 +1,164 @@
+{
+  "version": "2.0.0",
+  "_schema": {
+    "note": "Sổ Chu Kỳ, đặt trên abyssal:ledger_table (CONTRACT v2 mục 11.3). Toàn bộ là nét chữ của Elin: khô, ngắn, như sổ sách thư lại. Không có câu nào xưng 'tôi' hay 'ta', trừ những chỗ cô sơ ý (đánh dấu 'slip': true).",
+    "past_cycles": "7 dòng kiếp cũ. Luôn hiện đủ cả 7 dòng.",
+    "current_cycle": "Cột chu kỳ hiện tại, ghép từ các mảnh theo trạng thái thật của thế giới. Thiếu dữ liệu nào thì bỏ dòng đó.",
+    "prophecy": "Các dòng 'đã viết sẵn', hiện ngay sau cột chu kỳ hiện tại. Mực khô, viết trước cả khi người chơi làm.",
+    "ending_pages": "Trang mở ra khi đạt kết cục. 'row' là dòng được ghi thêm vào past_cycles ở chu kỳ sau.",
+    "placeholders": "{cycle} số chu kỳ; {n} số mảnh tỉnh; {beloved} tên người thương; {day} ngày Minecraft hiện tại; {phase_vi} tên pha của chu kỳ; {god_vi} tên thần dựng; {bait} tên mồi"
+  },
+  "title_vi": "Sổ Chu Kỳ",
+  "cover_vi": "Sổ ghi việc bảo trì Vael-Khor. Người ghi: kẻ trông mộ. Không được mang ra khỏi phòng trục.",
+  "past_cycles": [
+    {
+      "cycle": 1,
+      "moon_phase": 0,
+      "god": "aureth",
+      "bait": "lucia",
+      "days": 61,
+      "ending": "warden",
+      "row_vi": "Chu kỳ 1. Trăng tròn. Aureth dựng. Mồi: Lucia, thành. Vật Chứa quỳ ngay ngày đầu. Bảo trì đủ hai mươi mốt lồng, trả đủ hai mươi mốt lõi. Thành Người Canh Gác. Đến trước ghế, đứng nhìn, không ngồi. Chuông ngày 61."
+    },
+    {
+      "cycle": 2,
+      "moon_phase": 1,
+      "god": "thalor",
+      "bait": "oda",
+      "days": 33,
+      "ending": "sea",
+      "row_vi": "Chu kỳ 2. Khuyết dần. Thalor dựng. Mồi: Oda, thành, quá mức. Vật Chứa bỏ dở bảo trì ở lồng thứ chín, lên tàu cùng mồi. Thalor thu cả hai ngoài khơi. Chuông ngày 33."
+    },
+    {
+      "cycle": 3,
+      "moon_phase": 2,
+      "god": "veyra",
+      "bait": "wren",
+      "days": 27,
+      "ending": null,
+      "row_vi": "Chu kỳ 3. Hạ huyền. Veyra dựng. Mồi: Wren, thành. Vật Chứa cùng mồi cho cỗ máy quá tải ở trục hạ huyền. Tim mồi dừng trước. Bảy trục còn lại giữ được. Chuông ngày 27.",
+      "ending_note": "Không có kết cục tương ứng trong game (chỉ có trong lịch sử)."
+    },
+    {
+      "cycle": 4,
+      "moon_phase": 3,
+      "god": "nyxar",
+      "bait": "ines",
+      "days": 19,
+      "ending": "mercy",
+      "row_vi": "Chu kỳ 4. Trăng tàn. Nyxar dựng. Mồi: Ines, thành. Vật Chứa nhận chén thuốc ngày 19. Không bảo trì được gì. Chuông ngày 19."
+    },
+    {
+      "cycle": 5,
+      "moon_phase": 4,
+      "god": null,
+      "bait": null,
+      "days": 88,
+      "ending": "six_strings",
+      "row_vi": "Chu kỳ 5. Trăng non. Không ai dựng được. Mồi: không có. Vật Chứa không quỳ. Đọc sổ này ngày 30. Sáu mảnh tắt dưới tay Vật Chứa. Đến mảnh thứ bảy thì quỳ xuống, không xuống tay. Chuông ngày 88.",
+      "slip_vi": "Tay run khi xóa. Lần đầu tiên.",
+      "slip": true
+    },
+    {
+      "cycle": 6,
+      "moon_phase": 5,
+      "god": "kaelen",
+      "bait": "yara",
+      "days": 52,
+      "ending": "hollow_symphony",
+      "row_vi": "Chu kỳ 6. Lưỡi liềm đầu. Kaelen dựng. Mồi: Yara, thành. Từ chu kỳ này chặt Vật Chứa làm tám mảnh trước khi thả. Tỉnh: 1. Kaelen cho thấy quá nhiều, quá sớm. Vật Chứa tan vào sculk ngày 52. Chuông ngày 52."
+    },
+    {
+      "cycle": 7,
+      "moon_phase": 6,
+      "god": "sereth",
+      "bait": "rosa",
+      "days": 41,
+      "ending": "forty_one_days",
+      "row_vi": "Chu kỳ 7. Thượng huyền. Sereth dựng. Mồi: Rosa, thành. Vật Chứa ở yên trong bếp của mồi. Không bảo trì. Không ngồi ghế. Cỗ máy quá nhiệt. Chuông ngày 41.",
+      "slip_vi": "Bốn mươi mốt ngày. Anh ấy cười nhiều hơn mọi lần.",
+      "slip": true
+    }
+  ],
+  "current_cycle": {
+    "header": {
+      "8": "Chu kỳ 8. Gần tròn. Malyth dựng. Mồi: Elin.",
+      "default": "Chu kỳ {cycle}. {phase_vi}. {god_vi} dựng. Mồi: {bait}."
+    },
+    "shards": {
+      "solo": "1 mảnh tỉnh. Kẻ cô độc không có ai để cãi nhau. Theo dõi.",
+      "multi": "{n} mảnh tỉnh. Dự kiến: bất đồng."
+    },
+    "awake": "Tỉnh trong quan tài giữa. Mồi đứng sẵn bên cạnh, cầm đèn. Đưa về làng trước chuông tối.",
+    "kneel": {
+      "kneel": "Ở cổng làng: quỳ. Như chu kỳ 1.",
+      "stand": "Ở cổng làng: đứng yên đến hết mười tiếng đếm. Như chu kỳ 5.",
+      "draw": "Ở cổng làng: rút vũ khí. Chưa từng có. Theo dõi."
+    },
+    "maintenance": {
+      "mostly_returned": "Bảo trì: trả lõi về đền. Đúng việc.",
+      "mostly_taken": "Bảo trì: giữ lõi lại trong người. Như chu kỳ 5.",
+      "mixed": "Bảo trì: lúc trả, lúc giữ. Chưa quyết."
+    },
+    "hollow_heart": {
+      "purge": "Dịch Rỗng Tim: thanh trừng. Aureth hài lòng.",
+      "cure": "Dịch Rỗng Tim: chế thuốc cứu. Như mọi lần anh ấy được tự chọn.",
+      "harvest": "Dịch Rỗng Tim: rút lõi người sống. Chưa từng có. Ines đã thấy."
+    },
+    "lexicon": "Lấy Từ Điển Thật từ tay Stolas. Đọc được chữ gốc.",
+    "ledger": "Tìm tới phòng trục. Đọc sổ này."
+  },
+  "prophecy": [
+    "Sau khi đọc sổ: sẽ đứng rất lâu trước trục thứ tám.",
+    "Sẽ không tin nét chữ trong trục thứ tám.",
+    "Sẽ yêu Elin.",
+    "Sẽ không giết.",
+    "Sẽ tự nguyện ngồi vào trục thứ tám để giữ cô ấy.",
+    "Chu kỳ khép lại vĩnh viễn."
+  ],
+  "prophecy_slip_vi": "Lần này là ta.",
+  "ending_pages": {
+    "warden": {
+      "matches_cycle": 1,
+      "page_vi": "Bảo trì đủ. Đứng trước ghế, không ngồi. Chuông điểm. Trùng chu kỳ 1, từng việc một.",
+      "row_vi": "Chu kỳ {cycle}. {phase_vi}. {god_vi} dựng. Mồi: {bait}. Thành Người Canh Gác. Trùng chu kỳ 1. Chuông ngày {day}."
+    },
+    "sea": {
+      "matches_cycle": 2,
+      "page_vi": "Lên tàu cùng Oda. Thalor thu cả hai ngoài khơi. Trùng chu kỳ 2. Biển không có đền, nhưng biển là của Thalor.",
+      "row_vi": "Chu kỳ {cycle}. {phase_vi}. {god_vi} dựng. Mồi: {bait}. Lên tàu cùng Oda. Trùng chu kỳ 2. Chuông ngày {day}."
+    },
+    "mercy": {
+      "matches_cycle": 4,
+      "page_vi": "Nhận chén thuốc. Ngủ. Trùng chu kỳ 4. Ines rửa chén, cất lên kệ, chờ.",
+      "row_vi": "Chu kỳ {cycle}. {phase_vi}. {god_vi} dựng. Mồi: {bait}. Nhận chén thuốc của Ines. Trùng chu kỳ 4. Chuông ngày {day}."
+    },
+    "six_strings": {
+      "matches_cycle": 5,
+      "page_vi": "Có mảnh tắt dưới tay Vật Chứa. Không đủ bảy trong một chu kỳ. Chuông điểm. Các mảnh sẽ được dệt lại. Trùng chu kỳ 5.",
+      "row_vi": "Chu kỳ {cycle}. {phase_vi}. {god_vi} dựng. Mồi: {bait}. Cắt được một phần dây, không đủ. Trùng chu kỳ 5. Chuông ngày {day}."
+    },
+    "hollow_symphony": {
+      "matches_cycle": 6,
+      "page_vi": "Chín đêm thức trong Vật Chứa. Không cắt sợi nào. Vật Chứa tan vào sculk. Trùng chu kỳ 6.",
+      "row_vi": "Chu kỳ {cycle}. {phase_vi}. {god_vi} dựng. Mồi: {bait}. Tan vào sculk. Trùng chu kỳ 6. Chuông ngày {day}."
+    },
+    "forty_one_days": {
+      "matches_cycle": 7,
+      "page_vi": "Không cắt sợi nào. Ở lại với {beloved}. Chuông điểm. Trùng chu kỳ 7.",
+      "row_vi": "Chu kỳ {cycle}. {phase_vi}. {god_vi} dựng. Mồi: {bait}. Ở lại với {beloved}. Trùng chu kỳ 7. Chuông ngày {day}."
+    },
+    "eighth_seat": {
+      "matches_cycle": null,
+      "page_vi": "Vật Chứa ngồi vào trục thứ tám. Tám trục cân bằng. Cỗ máy không còn nóng. Không còn chuông. Không còn chu kỳ. Sổ đóng.",
+      "closing_slip_vi": "Cảm ơn ngươi.",
+      "row_vi": null
+    },
+    "name": {
+      "matches_cycle": null,
+      "page_vi": "",
+      "row_vi": null,
+      "note": "Trang trắng. Không có chữ nào. Đây là cố ý: không ai viết trước được trang này."
+    }
+  }
+}

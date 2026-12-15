@@ -1,4 +1,4 @@
-> **Vẫn dùng được** (ngữ pháp và từ điển Vaelith), trừ chỗ trái với [`CANON.md`](CANON.md). Mới thêm theo CANON: *ael* = "lặng", tên nàng Ael; *Aureth* bắt nguồn từ *ael-reth* = "kẻ khoác ánh sáng của Ael"; ký hiệu "số 0" thật ra là vòng tròn rỗng của Trăng Non.
+> **Vẫn dùng được** (ngữ pháp và từ điển Vaelith), trừ chỗ trái với [`CANON.md`](CANON.md). Mới thêm theo CANON: *ael* (nghĩa gốc "sự tỉnh thức") là tên nàng Ael, linh hồn mặt trăng; *cael* (vầng trăng / lưỡi liềm cắt ký ức) là mặt trăng bánh răng; *cael-oth* = Trăng Non; *wyr* (sợi dây giật rối) = bảy sợi chỉ; *Aureth* bắt nguồn từ *ael-reth* = "kẻ khoác ánh sáng của Ael"; ký hiệu "số 0" thật ra là vòng tròn rỗng của Trăng Non.
 
 # Ngôn Ngữ Cổ Vaelith — Ngữ Pháp & Từ Điển Song Nghĩa
 
