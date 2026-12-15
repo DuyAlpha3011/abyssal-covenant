@@ -1,28 +1,35 @@
-// priority: 30
-// Abyssal Covenant — Custom Item Actions, Create & Fallback Recipes, LootJS Fragment Injection
+// priority: 40
+// Abyssal Covenant — CONTRACT v2 Custom Item Actions, Create & Fallback Recipes, LootJS & Enhanced Celestials Data
 
 (function () {
-  const A = global.Abyssal;
-  const CFG = global.AbyssalCfg;
+  var A = global.Abyssal;
+  var CFG = global.AbyssalCfg;
 
-  // Map sigil items -> target boss entity ID & awaken sound
-  const SIGIL_SUMMONS = {
-    'abyssal:sigil_of_bael': { entity: 'cataclysm:ignis', name: 'Bael', sound: 'abyssal:boss_awaken_fire', minAct: 3 },
-    'abyssal:sigil_of_malphas': { entity: 'cataclysm:the_harbinger', name: 'Malphas', sound: 'abyssal:engine_overload', minAct: 3 },
-    'abyssal:sigil_of_stolas': { entity: 'irons_spellbooks:dead_king', name: 'Stolas', sound: 'abyssal:boss_awaken_void', minAct: 3 },
-    'abyssal:sigil_of_andras': { entity: 'deeperdarker:stalker', name: 'Andras', sound: 'abyssal:boss_awaken_void', minAct: 3 }
-  };
+  // Disable random Enhanced Celestials lunar events so ONLY our Heat >= 50 dusk controller triggers red moon (§14)
+  if (Platform.isLoaded('enhancedcelestials')) {
+    ServerEvents.highPriorityData(function (event) {
+      event.addJson('minecraft:enhancedcelestials/lunar/dimension_settings/overworld.json', {
+        day_length: 24000,
+        default: 'enhancedcelestials:default',
+        max_days_between_all_events: 999999,
+        min_days_between_all_events: 999999,
+        requires_clear_skies: true,
+        tracked_past_events_max_count: 100,
+        year_length_in_days: 100
+      });
+    });
+  }
 
   function pickUnreadFragmentForAct(player, currentAct) {
-    const allFrags = (CFG.fragments && CFG.fragments.fragments) || [];
+    var allFrags = (CFG.fragments && CFG.fragments.fragments) || [];
     if (allFrags.length === 0) return null;
-    const pdata = player.persistentData;
-    const seen = pdata.contains('abyssal_seen_frags') ? pdata.getCompound('abyssal_seen_frags') : null;
+    var pdata = player.persistentData;
+    var seen = pdata.contains('abyssal_seen_frags') ? pdata.getCompound('abyssal_seen_frags') : null;
 
-    const unreadInAct = [];
-    const anyInAct = [];
-    for (let i = 0; i < allFrags.length; i++) {
-      const f = allFrags[i];
+    var unreadInAct = [];
+    var anyInAct = [];
+    for (var i = 0; i < allFrags.length; i++) {
+      var f = allFrags[i];
       if ((f.act || 1) <= currentAct) {
         anyInAct.push(f);
         if (!seen || !seen.contains(f.id)) {
@@ -30,29 +37,37 @@
         }
       }
     }
-    const pool = unreadInAct.length > 0 ? unreadInAct : anyInAct;
+    var pool = unreadInAct.length > 0 ? unreadInAct : anyInAct;
     if (pool.length === 0) return allFrags[0];
     return pool[Math.floor(Math.random() * pool.length)];
   }
 
-  // Right-click item handlers
-  ItemEvents.rightClicked(event => {
-    const player = event.player;
+  // Prevent players from ever keeping `abyssal:boss_core` display item in inventory (§12.3)
+  PlayerEvents.inventoryChanged('abyssal:boss_core', function (event) {
+    var p = event.player;
+    if (!p || p.isCreative()) return;
+    p.inventory.clear('abyssal:boss_core');
+  });
+
+  // Right-click handlers for CONTRACT v2 items
+  ItemEvents.rightClicked(function (event) {
+    var player = event.player;
     if (!player || player.level.isClientSide()) return;
     if (String(event.hand) !== 'MAIN_HAND') return;
 
-    const item = event.item;
+    var item = event.item;
     if (!item || item.empty) return;
-    const id = String(item.id);
-    const server = player.server;
-    const act = A.getCurrentAct(server);
+    var id = String(item.id);
+    var server = player.server;
+    var act = A.getAct(server);
 
+    // 1. Lore Tablet Fragment
     if (id === 'abyssal:lore_tablet_fragment') {
-      const frag = pickUnreadFragmentForAct(player, act);
+      var frag = pickUnreadFragmentForAct(player, act);
       if (frag) {
         item.count -= 1;
         A.giveFragmentToPlayer(player, frag.id);
-        player.tell(Text.of('§3[Mảnh Bia Cổ] §fNgươi giải mã được mảnh ký ức: §e' + frag.title));
+        player.tell(Text.of('§3[Mảnh Bia Cổ] §fNgươi giải mã được: §e' + frag.title));
       } else {
         player.tell(Text.of('§7Mảnh đá này mờ nhạt, chưa thể đọc được lúc này.'));
       }
@@ -60,69 +75,151 @@
       return;
     }
 
-    if (id === 'abyssal:ash_memory_scroll') {
-      item.count -= 1;
-      const actFrags = ['frag_018', 'frag_026', 'frag_034', 'frag_040'];
-      const pick = actFrags[Math.min(act - 1, actFrags.length - 1)];
-      if (!A.giveFragmentToPlayer(player, pick)) {
-        const f = pickUnreadFragmentForAct(player, act);
-        if (f) A.giveFragmentToPlayer(player, f.id);
+    // 2. Old Almanac (§12.3 & §18)
+    if (id === 'abyssal:old_almanac') {
+      if (!A.giveFragmentToPlayer(player, 'old_almanac')) {
+        player.tell(Text.of('§e[Lịch Nông Cũ] §f"Một tháng trăng dài bảy mươi hai đêm: tám pha, mỗi pha chín đêm." §7(Nhưng ngoài kia trăng đổi pha mỗi đêm...)'));
       }
-      player.tell(Text.of('§7[Cuộn Tro Ký Ức] §fLớp tro rơi xuống, để lộ dòng thú tội cháy dở.'));
       event.cancel();
       return;
     }
 
+    // 3. Covenant Codex (Church status book — NO old chat choice buttons!)
     if (id === 'abyssal:covenant_codex') {
-      const day = A.getEffectiveDay(server);
-      const karma = A.getKarma(player);
-      const corr = A.getCorruption(player);
-      const dread = A.getDread(player);
-      const frags = A.getInt(player.persistentData, 'abyssal_fragments_read', 0);
-      player.tell(Text.of('§6§l=== Kinh Thư Giao Ước ==='));
-      player.tell(Text.of('§7Hồi: §e' + act + ' §7| Ngày Hiệu Lực: §e' + day + ' §7| Mảnh Lore: §b' + frags));
-      player.tell(Text.of('§7Karma: §a' + karma + ' §7| Tha Hóa: §5' + corr + '% §7| Kinh Hoàng: §c' + dread + '%'));
+      var cycle = A.getCycle(server);
+      var phase = server.overworld().moonPhase;
+      var phaseVi = CFG.MOON_PHASES_VI[phase] || String(phase);
+      var demon = A.getDemonScore(player);
+      var tier = A.getDemonTier(player);
+      var dread = A.getDread(player);
+      var awake = A.countAwakeSpirits(server);
+      var bosses = A.getInt(server.persistentData, 'abyssal_bosses_slain', 0);
+      var frags = A.getInt(player.persistentData, 'abyssal_fragments_read', 0);
 
-      // Offer Act I Covenant Oath if not yet chosen
-      const hasOath = CFG.CHOICES.covenant_oath.some(o => player.stages.has('abyssal_choice_covenant_oath_' + o));
-      if (!hasOath && global.AbyssalChoices) {
-        global.AbyssalChoices.sendChoicePrompt(player, 'covenant_oath', 'Khi mở Kinh Thư lần đầu, ngươi tuyên thệ với Giao Ước như thế nào?', [
-          { opt: 'sworn', label: 'Tuyên Thệ Trung Thành', color: 'gold', desc: '+15 Favor Thất Thần, +10 Karma' },
-          { opt: 'skeptic', label: 'Giữ Thái Độ Hoài Nghi', color: 'gray', desc: 'Trung lập, tự tìm mảnh ghép thật' },
-          { opt: 'profane', label: 'Phỉ Báng Giao Ước', color: 'dark_red', desc: '-25 Favor Aureth/Sereth, +20 Tha Hóa, +15 Kinh Hoàng' }
-        ]);
+      player.tell(Text.of('§6§l=== Kinh Thư Giáo Hội ==='));
+      player.tell(Text.of('§7Chu Kỳ: §e' + cycle + ' §7| Hồi: §e' + act + ' §7| Pha Trăng: §b' + phaseVi + ' (' + phase + ')'));
+      player.tell(Text.of('§7Điểm Ác Quỷ: §5' + demon + '/90 (Bậc ' + tier + ') §7| Tinh Linh: §3' + awake + '/9'));
+      player.tell(Text.of('§7Kinh Hoàng: §c' + dread + '% §7| Boss Đã Hạ: §e' + bosses + '/21 §7| Mảnh Lore: §b' + frags));
+      if (A.isLedgerRead(server)) {
+        player.tell(Text.of('§cNhiệt Cỗ Máy: §e' + A.getHeat(server) + '% §7| Vật Chứa Đã Cắt Dây: §c' + A.countAllTrueDead(server) + '/7'));
       }
       event.cancel();
       return;
     }
 
+    // 4. True Lexicon (§4, §9, §12.1): unlocks Vaelith true meaning, +5 Demon Score first time per player, Act II -> III
     if (id === 'abyssal:true_lexicon') {
       A.grantStageAndAdv(player, 'abyssal_lexicon_unlocked', 'lexicon_unlocked');
-      A.playSoundForPlayer(player, 'abyssal:lexicon_unlock', 0.9, 1.0, 0);
-      const hasLexChoice = CFG.CHOICES.true_lexicon.some(o => player.stages.has('abyssal_choice_true_lexicon_' + o));
-      if (!hasLexChoice && global.AbyssalChoices) {
-        global.AbyssalChoices.sendChoicePrompt(player, 'true_lexicon', 'Chân Tự Điển hé lộ ý nghĩa thật của chữ Vaelith. Ngươi xử lý cuốn sách ra sao?', [
-          { opt: 'publish', label: 'Công Bố Cho Nhân Gian', color: 'aqua', desc: 'Mở khóa sự thật toàn thế giới, +20 Karma, -40 Favor Malyth/Sereth' },
-          { opt: 'hoard', label: 'Giữ Làm Bí Mật Riêng', color: 'light_purple', desc: '+15 Favor Kaelen, -10 Karma' },
-          { opt: 'burn', label: 'Thiêu Hủy Để Giữ Yên Ổn', color: 'gold', desc: '+25 Favor Aureth/Malyth, khóa kết cục Giải Ấn' }
-        ]);
+      A.setByte(server.persistentData, 'abyssal_lexicon_found', 1);
+      A.playSoundForPlayer(player, 'abyssal:lexicon_unlock', 0.95, 1.0, 0);
+
+      if (!player.persistentData.contains('abyssal_lexicon_scored')) {
+        player.persistentData.putByte('abyssal_lexicon_scored', 1);
+        A.addDemonScore(player, 5);
+        player.tell(Text.of('§b[Từ Điển Thật Vaelith] §fNghĩa gốc của tiếng Vaelith vừa mở ra trước mắt ngươi §7(+5 Điểm Ác Quỷ). §fVòng tròn rỗng trên thẻ đồng không phải số 0 — đó là ký hiệu Đêm Trăng Non.'));
       } else {
-        player.tell(Text.of('§b[Chân Tự Điển] §fMọi ký tự Vaelith giờ đây không còn che giấu được ngươi nữa.'));
+        player.tell(Text.of('§b[Từ Điển Thật Vaelith] §fMọi ký tự Vaelith cổ giờ đây hiện rõ nghĩa thật.'));
+      }
+
+      if (act < 3 && global.AbyssalWorld) {
+        global.AbyssalWorld.setAct(server, 3);
       }
       event.cancel();
       return;
     }
 
+    // 5. Cycle 5 Note (§12.3): Vaelith runes before lexicon; readable Vietnamese after `abyssal_lexicon_unlocked`
+    if (id === 'abyssal:cycle5_note') {
+      if (player.stages.has('abyssal_lexicon_unlocked')) {
+        var noteBook = Item.of('minecraft:written_book', {
+          title: 'Ghi Chú Chu Kỳ 5',
+          author: 'Chính Ngươi (Chu Kỳ 5)',
+          resolved: 1,
+          pages: [
+            JSON.stringify([
+              { text: 'par ael, na-par ael\n\n', font: 'abyssal:vaelith', color: 'dark_aqua' },
+              { text: '"Giết nàng không phải là giết nàng. Là thả nàng. Bảy mảnh, một đêm trăng non."\n\n', color: 'dark_red', bold: true },
+              { text: '(Nét chữ giống hệt nét tay của ngươi, viết vội trước khi bị xóa ở chu kỳ 5.)', color: 'dark_gray', italic: true }
+            ])
+          ]
+        });
+        player.give(noteBook);
+        player.tell(Text.of('§b[Ghi Chú Chu Kỳ 5] §fNgươi đọc được nét chữ Vaelith gốc của chính mình từ chu kỳ 5.'));
+      } else {
+        player.tell(Text.of('par ael na-par ael sep wyr cael-oth').font('abyssal:vaelith').color('dark_aqua'));
+        player.tell(Text.of('§7(Toàn là chữ Vaelith gốc. Cần mở Từ Điển Thật mới đọc được.)'));
+      }
+      event.cancel();
+      return;
+    }
+
+    // 6. Brass Compass Blueprint (§12.3)
+    if (id === 'abyssal:brass_compass_blueprint') {
+      player.tell(Text.of('§6[Bản Vẽ La Bàn Đồng] §fChế tạo §eLa Bàn Đồng §fbằng §6Create Mechanical Crafting (3x3)§f: Bản Vẽ ở giữa, Đồng Thau (Brass Ingot) bốn góc, Mảnh Vọng Âm (Echo Shard) và La Bàn xung quanh.'));
+      event.cancel();
+      return;
+    }
+
+    // 7. Brass Compass (§12.3): points toward `abyssal_sites.core`
+    if (id === 'abyssal:brass_compass') {
+      var core = A.getSite(server, 'core');
+      if (!core) {
+        player.displayClientMessage(Text.of('§7Kim đồng thau quay cuồng, chưa bắt được nhịp lõi...'), true);
+      } else {
+        var dx = core.x - player.x;
+        var dz = core.z - player.z;
+        var dist = Math.round(Math.sqrt(dx * dx + dz * dz));
+        var dirVi = '';
+        if (Math.abs(dz) > Math.abs(dx) * 0.4) dirVi += (dz < 0 ? 'Bắc' : 'Nam');
+        if (Math.abs(dx) > Math.abs(dz) * 0.4) dirVi += (dirVi ? '-' : '') + (dx > 0 ? 'Đông' : 'Tây');
+        if (!dirVi) dirVi = 'Ngay dưới chân';
+        player.displayClientMessage(
+          Text.of('§6[La Bàn Đồng] §eLõi Cỗ Máy: §f' + dirVi + ' §7(~' + dist + ' khối, độ cao Y=' + core.y + ')'),
+          true
+        );
+        // Subtle directional spark
+        var len = Math.max(0.5, Math.sqrt(dx * dx + dz * dz));
+        for (var s = 1; s <= 3; s++) {
+          var px = player.x + (dx / len) * (s * 1.3);
+          var pz = player.z + (dz / len) * (s * 1.3);
+          server.runCommandSilent('particle minecraft:flame ' + px.toFixed(2) + ' ' + (player.y + 1.2).toFixed(2) + ' ' + pz.toFixed(2) + ' 0 0 0 0 1 force ' + player.username);
+        }
+        A.playSoundForPlayer(player, 'abyssal:engine_tick', 0.5, 1.2, 0);
+      }
+      event.cancel();
+      return;
+    }
+
+    // 8. Ines Mercy Cup (§11.5 & §15): drink -> `mercy` ending
+    if (id === 'abyssal:ines_mercy_cup') {
+      if (A.isWorldLockedAfterEnding(server)) {
+        event.cancel();
+        return;
+      }
+      item.count -= 1;
+      var drinkLine = (CFG.vesselDialogue && CFG.vesselDialogue.ines && CFG.vesselDialogue.ines.cup_drink) ||
+        'Ngủ ngon. Ta sẽ rửa chén.';
+      player.tell(Text.of('§9[Ines] §f"' + drinkLine + '"'));
+      player.potionEffects.add('minecraft:blindness', 120, 0, false, false);
+      if (global.AbyssalEndings) {
+        global.AbyssalEndings.triggerEnding(server, 'mercy', player);
+      }
+      event.cancel();
+      return;
+    }
+
+    // 9. Hearth Charm
     if (id === 'abyssal:hearth_charm') {
       item.count -= 1;
       A.addDread(player, -25);
       player.potionEffects.add('minecraft:regeneration', 160, 0, false, false);
       A.playSoundForPlayer(player, 'abyssal:shrine_accept', 0.75, 1.2, 0);
-      player.tell(Text.of('§e[Bùa Lò Sưởi] §fHơi ấm quen thuộc xua tan bóng tối trong tâm trí (-25 Kinh Hoàng).'));
+      player.tell(Text.of('§e[Bùa Lò Sưởi] §fHơi ấm quen thuộc xua tan nỗi kinh hoàng (-25 Kinh Hoàng).'));
       event.cancel();
       return;
     }
 
+    // 10. Muted Lantern Oil
     if (id === 'abyssal:lantern_oil_mute') {
       item.count -= 1;
       player.persistentData.putInt('abyssal_mute_oil_until', server.tickCount + 6000);
@@ -132,116 +229,39 @@
       return;
     }
 
+    // 11. Sculk Antidote (self use; curing Hollow Heart villager is handled in 05_choices_shrines_dialogue.js)
     if (id === 'abyssal:sculk_antidote') {
       item.count -= 1;
-      A.addCorruption(player, -5);
       player.removeEffect('minecraft:darkness');
       player.removeEffect('minecraft:poison');
       player.removeEffect('minecraft:wither');
+      player.removeEffect('minecraft:weakness');
       A.playSoundForPlayer(player, 'abyssal:shrine_accept', 0.75, 1.0, 0);
-      player.tell(Text.of('§a[Thuốc Giải Sculk] §fMáu trong huyết quản trở lại trong sạch (-5 Tha Hóa).'));
+      player.tell(Text.of('§a[Thuốc Giải Rỗng Tim] §fHơi thở trở lại sạch sẽ.'));
       event.cancel();
       return;
-    }
-
-    if (id === 'abyssal:unbinding_key' || id === 'abyssal:architect_signet') {
-      const hasEngine = CFG.CHOICES.architect_engine.some(o => player.stages.has('abyssal_choice_architect_engine_' + o));
-      if (!hasEngine && act >= 3 && global.AbyssalChoices) {
-        global.AbyssalChoices.sendChoicePrompt(player, 'architect_engine', 'Cỗ Máy Thực Tại đang ở ngay trước ngưỡng. Ngươi định làm gì với lõi vận hành?', [
-          { opt: 'fuel', label: 'Tiếp Nhiên Liệu Bảo Trì', color: 'gold', desc: '+30 Favor Veyra, tăng tốc chu kỳ' },
-          { opt: 'sabotage', label: 'Phá Hủy Trục Chính', color: 'aqua', desc: '-50 Favor Veyra/Aureth, mở đường Giải Ấn' },
-          { opt: 'hijack', label: 'Chiếm Quyền Kiến Tạo Sư', color: 'dark_purple', desc: '+25 Tha Hóa, mở đường Kiến Tạo Sư Thứ Tám' }
-        ]);
-        event.cancel();
-        return;
-      }
-    }
-
-    if (id === 'abyssal:sigil_of_orobas') {
-      const hasVerdict = CFG.CHOICES.orobas_verdict.some(o => player.stages.has('abyssal_choice_orobas_verdict_' + o));
-      if (!hasVerdict && act >= 4 && global.AbyssalChoices) {
-        A.playSoundForPlayer(player, 'abyssal:boss_awaken_void', 0.9, 0.9, 0);
-        global.AbyssalChoices.sendChoicePrompt(player, 'orobas_verdict', 'Orobas ngước nhìn ngươi từ đỉnh Hư Không. Phán quyết cuối cùng của ngươi là gì?', [
-          { opt: 'seal', label: 'Niêm Phong Giao Ước', color: 'gold', desc: 'Giữ trật tự hiện tại' },
-          { opt: 'unmake', label: 'Gỡ Ấn Vực Thẳm', color: 'aqua', desc: 'Phá vỡ Cỗ Máy Thực Tại' },
-          { opt: 'ascend', label: 'Bước Lên Ngai Thứ Tám', color: 'dark_purple', desc: 'Trở thành Kiến Tạo Sư mới' }
-        ]);
-      } else {
-        player.tell(Text.of('§5[Ấn Triệu Hồi Orobas] §7Ấn ký này chỉ thức tỉnh ở Hồi IV (Ngày Hiệu Lực 46+).'));
-      }
-      event.cancel();
-      return;
-    }
-
-    const summonDef = SIGIL_SUMMONS[id];
-    if (summonDef) {
-      if (act < summonDef.minAct) {
-        player.tell(Text.of('§7Ấn ký rung khẽ rồi tắt lịm. Cần đạt Hồi ' + summonDef.minAct + ' để đánh thức ' + summonDef.name + '.'));
-        event.cancel();
-        return;
-      }
-      const spawnX = Math.floor(player.x + 4);
-      const spawnY = Math.floor(player.y + 1);
-      const spawnZ = Math.floor(player.z + 4);
-      const ent = player.level.createEntity(summonDef.entity);
-      if (ent) {
-        ent.setPosition(spawnX, spawnY, spawnZ);
-        ent.spawn();
-        item.count -= 1;
-        A.playSoundForPlayer(player, summonDef.sound, 1.0, 0.9, 0);
-        player.tell(Text.of('§4[Nghi Lễ Goetia] §fẤn ký rách toạc! §e' + summonDef.name + ' §fđã hiện hình gần ngươi!'));
-      } else {
-        player.tell(Text.of('§cKhông thể triệu hồi ' + summonDef.entity + ' tại đây.'));
-      }
-      event.cancel();
     }
   });
 
-  // Recipes (Create integration via event.custom + crafting fallbacks)
-  ServerEvents.recipes(event => {
-    const hasCreate = Platform.isLoaded('create');
+  // --- CONTRACT v2 Recipes (ZERO v1.1 removed items!) ---
+  ServerEvents.recipes(function (event) {
+    var hasCreate = Platform.isLoaded('create');
 
     if (hasCreate) {
-      // Blank Goetia Sigil via Mechanical Press
+      // Brass Compass via Create Mechanical Crafting (CONTRACT v2 §12.3 & Q-9)
       event.custom({
-        type: 'create:pressing',
-        ingredients: [{ item: 'minecraft:paper' }],
-        results: [{ item: 'abyssal:goetia_sigil_blank' }]
-      }).id('abyssal:create_pressing_sigil_blank');
+        type: 'create:mechanical_crafting',
+        pattern: ['BEB', 'BCB', 'BPB'],
+        key: {
+          B: { item: 'create:brass_ingot' },
+          E: { item: 'minecraft:echo_shard' },
+          C: { item: 'minecraft:compass' },
+          P: { item: 'abyssal:brass_compass_blueprint' }
+        },
+        result: { item: 'abyssal:brass_compass' }
+      }).id('abyssal:create_mech_brass_compass');
 
-      // Brass Resonance Key via Deploying
-      event.custom({
-        type: 'create:deploying',
-        ingredients: [
-          { item: 'create:brass_ingot' },
-          { item: 'minecraft:echo_shard' }
-        ],
-        results: [{ item: 'abyssal:brass_resonance_key' }]
-      }).id('abyssal:create_deploying_brass_key');
-
-      // Ash Cog Offering via Deploying
-      event.custom({
-        type: 'create:deploying',
-        ingredients: [
-          { item: 'create:cogwheel' },
-          { item: 'minecraft:charcoal' }
-        ],
-        results: [{ item: 'abyssal:ash_cog_offering' }]
-      }).id('abyssal:create_deploying_ash_cog');
-
-      // Memory Vial via Heated Mixing
-      event.custom({
-        type: 'create:mixing',
-        heatRequirement: 'heated',
-        ingredients: [
-          { item: 'minecraft:echo_shard' },
-          { item: 'minecraft:glass_bottle' },
-          { fluid: 'minecraft:water', amount: 250 }
-        ],
-        results: [{ item: 'abyssal:memory_vial' }]
-      }).id('abyssal:create_mixing_memory_vial');
-
-      // Sculk Antidote via Heated Mixing
+      // Hollow-Heart Antidote via Create Heated Mixing (Q-9)
       event.custom({
         type: 'create:mixing',
         heatRequirement: 'heated',
@@ -253,73 +273,53 @@
         results: [{ item: 'abyssal:sculk_antidote' }]
       }).id('abyssal:create_mixing_sculk_antidote');
 
-      // Unbinding Key & Architect Signet via Mechanical Crafting
-      event.custom({
-        type: 'create:mechanical_crafting',
-        pattern: [' S ', 'SLS', ' S '],
-        key: {
-          S: { item: 'abyssal:abyssal_seal_shard' },
-          L: { item: 'abyssal:true_lexicon' }
-        },
-        result: { item: 'abyssal:unbinding_key' }
-      }).id('abyssal:create_mech_unbinding_key');
-
-      event.custom({
-        type: 'create:mechanical_crafting',
-        pattern: [' B ', 'BVB', ' S '],
-        key: {
-          B: { item: 'create:brass_ingot' },
-          V: { item: 'abyssal:vessel_zero_tag' },
-          S: { item: 'abyssal:abyssal_seal_shard' }
-        },
-        result: { item: 'abyssal:architect_signet' }
-      }).id('abyssal:create_mech_architect_signet');
-
+      // Veyra Ash Cog Offering via Create Deploying (Q-9)
       event.custom({
         type: 'create:deploying',
         ingredients: [
-          { item: 'create:brass_ingot' },
-          { item: 'abyssal:abyssal_seal_shard' }
+          { item: 'create:cogwheel' },
+          { item: 'minecraft:charcoal' }
         ],
-        results: [{ item: 'abyssal:vessel_zero_tag' }]
-      }).id('abyssal:create_deploying_vessel_zero_tag');
+        results: [{ item: 'abyssal:ash_cog_offering' }]
+      }).id('abyssal:create_deploying_ash_cog');
+
+      // Malyth Memory Vial via Create Heated Mixing
+      event.custom({
+        type: 'create:mixing',
+        heatRequirement: 'heated',
+        ingredients: [
+          { item: 'minecraft:echo_shard' },
+          { item: 'minecraft:glass_bottle' },
+          { fluid: 'minecraft:water', amount: 250 }
+        ],
+        results: [{ item: 'abyssal:memory_vial' }]
+      }).id('abyssal:create_mixing_memory_vial');
     } else {
-      // Fallbacks if Create is not present
-      event.shapeless('abyssal:goetia_sigil_blank', ['minecraft:paper', 'minecraft:copper_ingot']).id('abyssal:fallback_sigil_blank');
-      event.shapeless('abyssal:brass_resonance_key', ['minecraft:gold_ingot', 'minecraft:echo_shard']).id('abyssal:fallback_brass_key');
+      event.shaped('abyssal:brass_compass', ['GEG', 'GCG', 'GPG'], {
+        G: 'minecraft:gold_ingot',
+        E: 'minecraft:echo_shard',
+        C: 'minecraft:compass',
+        P: 'abyssal:brass_compass_blueprint'
+      }).id('abyssal:fallback_brass_compass');
+      event.shapeless('abyssal:sculk_antidote', ['minecraft:sculk', 'minecraft:golden_apple', 'minecraft:glass_bottle']).id('abyssal:fallback_sculk_antidote');
       event.shapeless('abyssal:ash_cog_offering', ['minecraft:iron_ingot', 'minecraft:charcoal']).id('abyssal:fallback_ash_cog');
       event.shapeless('abyssal:memory_vial', ['minecraft:echo_shard', 'minecraft:glass_bottle']).id('abyssal:fallback_memory_vial');
-      event.shapeless('abyssal:sculk_antidote', ['minecraft:sculk', 'minecraft:golden_apple', 'minecraft:glass_bottle']).id('abyssal:fallback_sculk_antidote');
-      event.shaped('abyssal:unbinding_key', [' S ', 'SLS', ' S '], { S: 'abyssal:abyssal_seal_shard', L: 'abyssal:true_lexicon' }).id('abyssal:fallback_unbinding_key');
-      event.shaped('abyssal:architect_signet', [' G ', 'GVG', ' S '], { G: 'minecraft:gold_ingot', V: 'abyssal:vessel_zero_tag', S: 'abyssal:abyssal_seal_shard' }).id('abyssal:fallback_architect_signet');
-      event.shapeless('abyssal:vessel_zero_tag', ['minecraft:gold_ingot', 'abyssal:abyssal_seal_shard', 'minecraft:name_tag']).id('abyssal:fallback_vessel_zero_tag');
     }
 
-    // Standard crafting recipes for story backups, offerings, charms, keys, and Goetia sigils
+    // Standard crafting recipes for kept offerings & utility items
     event.shapeless('abyssal:covenant_codex', ['minecraft:book', 'minecraft:copper_ingot', 'minecraft:torch']).id('abyssal:covenant_codex');
-    event.shapeless('abyssal:ash_memory_scroll', ['minecraft:paper', 'minecraft:charcoal', 'abyssal:lore_tablet_fragment']).id('abyssal:ash_memory_scroll');
-    event.shaped('abyssal:true_lexicon', [' S ', 'KBF', ' S '], { S: 'abyssal:abyssal_seal_shard', K: 'abyssal:sculk_ward_key', B: 'minecraft:book', F: 'abyssal:lore_tablet_fragment' }).id('abyssal:true_lexicon');
-    event.shaped('abyssal:sculk_ward_key', [' E ', 'EDE', ' C '], { E: 'minecraft:echo_shard', D: 'minecraft:deepslate', C: 'minecraft:copper_ingot' }).id('abyssal:sculk_ward_key');
     event.shapeless('abyssal:blood_seal_wax', ['minecraft:honeycomb', 'minecraft:redstone', 'minecraft:nether_wart']).id('abyssal:blood_seal_wax');
     event.shapeless('abyssal:abyssal_pearl_offering', ['minecraft:ender_pearl', 'minecraft:prismarine_crystals']).id('abyssal:abyssal_pearl_offering');
     event.shapeless('abyssal:solar_cinder', ['minecraft:blaze_powder', 'minecraft:gold_nugget', 'minecraft:glowstone_dust']).id('abyssal:solar_cinder');
     event.shapeless('abyssal:frost_marrow_offering', ['minecraft:packed_ice', 'minecraft:bone']).id('abyssal:frost_marrow_offering');
     event.shapeless('abyssal:dream_incense', ['minecraft:amethyst_shard', 'minecraft:poppy', 'minecraft:charcoal']).id('abyssal:dream_incense');
-
     event.shaped('abyssal:hearth_charm', [' C ', 'CLC', ' W '], { C: 'minecraft:copper_ingot', L: 'minecraft:lantern', W: 'minecraft:oak_planks' }).id('abyssal:hearth_charm');
-    event.shaped('abyssal:oath_ring', [' G ', 'GNG', ' G '], { G: 'minecraft:gold_ingot', N: 'minecraft:amethyst_shard' }).id('abyssal:oath_ring');
     event.shapeless('abyssal:lantern_oil_mute', ['minecraft:glass_bottle', 'minecraft:glow_ink_sac', 'minecraft:charcoal']).id('abyssal:lantern_oil_mute');
-
-    event.shaped('abyssal:sigil_of_bael', [' B ', 'SGS', ' B '], { B: 'minecraft:blaze_rod', S: 'abyssal:abyssal_seal_shard', G: 'abyssal:goetia_sigil_blank' }).id('abyssal:sigil_of_bael');
-    event.shaped('abyssal:sigil_of_malphas', [' R ', 'SGS', ' R '], { R: 'minecraft:redstone_block', S: 'abyssal:abyssal_seal_shard', G: 'abyssal:goetia_sigil_blank' }).id('abyssal:sigil_of_malphas');
-    event.shaped('abyssal:sigil_of_stolas', [' A ', 'SGS', ' A '], { A: 'minecraft:amethyst_shard', S: 'abyssal:abyssal_seal_shard', G: 'abyssal:goetia_sigil_blank' }).id('abyssal:sigil_of_stolas');
-    event.shaped('abyssal:sigil_of_andras', [' E ', 'SGS', ' E '], { E: 'minecraft:echo_shard', S: 'abyssal:abyssal_seal_shard', G: 'abyssal:goetia_sigil_blank' }).id('abyssal:sigil_of_andras');
-    event.shaped('abyssal:sigil_of_orobas', [' P ', 'SGS', ' P '], { P: 'minecraft:ender_eye', S: 'abyssal:abyssal_seal_shard', G: 'abyssal:goetia_sigil_blank' }).id('abyssal:sigil_of_orobas');
   });
 
-  // LootJS chest fragment injection (act-gated when opened via lore_tablet_fragment)
+  // --- LootJS Injection (only v2 items!) ---
   if (typeof LootJS !== 'undefined') {
-    LootJS.modifiers(event => {
+    LootJS.modifiers(function (event) {
       event
         .addLootTypeModifier(LootType.CHEST)
         .randomChance(0.24)
@@ -327,18 +327,8 @@
 
       event
         .addLootTypeModifier(LootType.CHEST)
-        .randomChance(0.10)
-        .addLoot('abyssal:goetia_sigil_blank');
-
-      event
-        .addLootTypeModifier(LootType.CHEST)
-        .randomChance(0.12)
-        .addLoot('abyssal:ash_memory_scroll');
-
-      event
-        .addLootTableModifier('minecraft:chests/ancient_city')
-        .randomChance(0.35)
-        .addLoot('abyssal:vessel_zero_tag');
+        .randomChance(0.06)
+        .addLoot('abyssal:old_almanac');
     });
   }
 })();

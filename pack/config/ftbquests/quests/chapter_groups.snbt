@@ -1,7 +1,7 @@
 {
 	chapter_groups: [
-		{ id: "1406631451EE86F6", title: "&6Cốt Truyện Chính (Hồi I – IV)" }
-		{ id: "BFDC799CF6961510", title: "&bCông Nghệ, Trái Tim \& Nghi Thức" }
-		{ id: "115ABF8EAC03C53C", title: "&4Bảy Mươi Hai Ấn \& Khám Phá" }
+		{ id: "64879C830080EA29", title: "&6Cốt Truyện Chính — Tám Pha Trăng" }
+		{ id: "176BCB9643792BBE", title: "&bBảy Vật Chứa, Đền Thờ \& Cơ Khí" }
+		{ id: "6EDA72C38E108196", title: "&421 Lồng Giam \& Chín Tinh Linh" }
 	]
 }

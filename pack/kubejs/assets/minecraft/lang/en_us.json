@@ -1,6 +1,6 @@
 {
-  "entity.minecraft.warden": "Furcas — Silence Jailer (Warden)",
-  "entity.minecraft.wither": "Astaroth — Tri-Voiced Ash (Wither)",
-  "entity.minecraft.ender_dragon": "Orobas — Last Sky-Witness (Ender Dragon)",
-  "entity.minecraft.elder_guardian": "Dantalion — Mind-Gazer (Elder Guardian)"
+  "entity.minecraft.ender_dragon": "Orobas — Sky Witness (Ender Dragon)",
+  "entity.minecraft.wither": "Astaroth — Cold-Ash Wither (Wither)",
+  "entity.minecraft.elder_guardian": "Dantalion — Memory Gazer (Elder Guardian)",
+  "entity.minecraft.warden": "Furcas — Core Warden (Warden)"
 }

@@ -1,23 +1,28 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "_schema": {
+    "note": "Mảnh ghi chép (CONTRACT v2 mục 18). Giữ cấu trúc v1.1. 'author' là tên ghi trên trang, có thể sai; 'true_author' chỉ dùng nội bộ, KHÔNG hiện cho người chơi. 'vaelith_true_meaning' chỉ hiện khi người chơi có stage abyssal_lexicon_unlocked.",
+    "spoiler_rule": "Hồi I (act 1) không được nói thẳng: Ael, 8 mảnh, Vật Chứa là con gái, ghế thứ tám, thay pin. Chỉ gợi.",
+    "ids": "frag_001..frag_050 và old_almanac (cũng là vật phẩm abyssal:old_almanac)."
+  },
   "fragments": [
     {
       "id": "frag_001",
       "title": "Kinh Khai Nguyên Giao Ước",
       "author": "Thánh Ký Giả Malakor",
-      "true_author": "Giáo Hội Ánh Sáng Mù (Biên tập)",
+      "true_author": "Giáo Hội Ánh Sáng Mù (biên tập)",
       "act": 1,
-      "location_hint": "Nhiệm vụ khởi đầu / Nhà thờ làng",
+      "location_hint": "Hollis trao cùng Kinh Thư, nhà thờ làng đầu tiên",
       "contradicts": "frag_029",
       "pages": [
         {
-          "text_vi": "Khi Vực Thẳm gầm thét nuốt chửng mặt đất, Bảy Đấng Nhân Từ đã rèn nên Cỗ Máy Cân Bằng để khóa bảy mươi hai Ma Vương xuống tận đáy sâu.",
-          "vaelith": "vael-khor seth'ael sol-mir",
+          "text_vi": "Khi Vực Thẳm gầm thét nuốt chửng mặt đất, Bảy Đấng Nhân Từ đã rèn nên Cỗ Máy Cân Bằng, khóa bảy mươi hai Ma Vương xuống đáy sâu, và thắp mặt trời cho kẻ trung thành.",
+          "vaelith": "vael-khor seth'ael, sol-mir",
           "vaelith_surface_gloss": "Ánh sáng Giao Ước bảo hộ kẻ trung thành.",
           "vaelith_true_meaning": "Cỗ Máy lồng giam trói chặt nhân chứng; mặt trời chỉ là màn kịch."
         },
         {
-          "text_vi": "Hỡi người thức tỉnh không tên, đừng tìm lại quá khứ đau thương. Hãy dâng lễ tại đền thờ và giữ lòng biết ơn trước ánh sáng ban ngày."
+          "text_vi": "Hỡi người tỉnh dậy không tên, đừng đi tìm quá khứ. Hãy dâng lễ, giữ lòng biết ơn trước ánh sáng ban ngày, và làm việc của bàn tay."
         }
       ]
     },
@@ -27,17 +32,14 @@
       "author": "Đội Trưởng Thợ Mỏ Halrik",
       "true_author": "Đội Trưởng Thợ Mỏ Halrik",
       "act": 1,
-      "location_hint": "Rương hầm mỏ bỏ hoang (Mineshaft)",
+      "location_hint": "Rương trong hầm mỏ bỏ hoang",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Ngày 6 ở tầng đá âm hai mươi tám. Cúp sắt hôm nay gõ vào lớp đá phát ra tiếng ngân giống hệt đồng thau chứ không phải đá vôi.",
-          "vaelith": "brin dros na-dhur",
-          "vaelith_surface_gloss": "Mạch khoáng thánh ẩn trong lòng đất.",
-          "vaelith_true_meaning": "Lớp vỏ đồng thau không phải cột đá tự nhiên."
+          "text_vi": "Ngày 6, tầng đá âm hai mươi tám. Cúp gõ vào vách ngân lên như đồng thau chứ không phải đá."
         },
         {
-          "text_vi": "Thằng nhóc đào phụ cứ khăng khăng nghe thấy tiếng ai đếm nhịp ba-hai-một phía sau bức vách. Ta bảo nó tắt bớt đèn dầu để khỏi hoa mắt."
+          "text_vi": "Thằng phụ việc cứ nghe ai đếm sau vách. Từ một đến tám, rồi lại từ một. Không bao giờ quá tám. Ta bảo nó tắt bớt đèn cho đỡ hoa mắt."
         }
       ]
     },
@@ -45,19 +47,16 @@
       "id": "frag_003",
       "title": "Bài Ca Ca Ngợi Lò Rèn",
       "author": "Thánh Ký Giả Malakor",
-      "true_author": "Bael (khắc ngược mỉa mai)",
+      "true_author": "Bael (khắc ngược để chế nhạo)",
       "act": 1,
-      "location_hint": "Tàn tích Nether Portal hỏng",
+      "location_hint": "Loot tàn tích Nether hoặc đền Veyra",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Phúc thay cho thanh sắt chịu nằm yên trong lò nung của Veyra. Ngọn lửa không bao giờ nhớ tên những thanh củi đã giúp mình cháy sáng suốt mùa đông.",
-          "vaelith": "veyra ash-khor khel",
-          "vaelith_surface_gloss": "Veyra dùng tro xây dựng sự sống.",
-          "vaelith_true_meaning": "Veyra khóa tro tàn trong lò phản ứng."
+          "text_vi": "Phúc thay thanh sắt chịu nằm yên trong lò của Veyra. Ngọn lửa không bao giờ nhớ tên những thanh củi đã giúp nó cháy suốt mùa đông."
         },
         {
-          "text_vi": "(Bên dưới trang giấy có vết cháy xém hình vương miện vỡ, nét chữ viết trái tay đầy giận dữ mà giáo hội đã bỏ sót khi sao chép.)"
+          "text_vi": "(Cuối trang có vết cháy hình vương miện vỡ, và một dòng chữ viết trái tay, nét giận dữ, mà người chép kinh đã bỏ sót: \"Ta nhớ tên từng thanh củi.\")"
         }
       ]
     },
@@ -65,61 +64,64 @@
       "id": "frag_004",
       "title": "Biên Niên Nhật Thực Thứ Nhất",
       "author": "Học Giả Aurelius",
-      "true_author": "Tu Sĩ Giáo Hội",
+      "true_author": "Tu sĩ Giáo Hội",
       "act": 1,
-      "location_hint": "Thư viện làng",
+      "location_hint": "Thư viện làng, giá sách nhà thờ",
       "contradicts": "frag_018",
       "pages": [
         {
-          "text_vi": "Nhật Thực Thứ Nhất chỉ kéo dài đúng ba ngày. Vào bình minh ngày thứ tư, Thần Aureth giơ cao ngọn giáo vàng, xua tan bóng tối và trả lại bầu trời rực nắng.",
-          "vaelith": "aureth shael tri chrom",
-          "vaelith_surface_gloss": "Aureth chiếu sáng sau ba ngày đêm.",
-          "vaelith_true_meaning": "Aureth làm mù mắt suốt ba chu kỳ thời gian."
+          "text_vi": "Nhật Thực Thứ Nhất chỉ kéo dài đúng ba ngày. Bình minh ngày thứ tư, Aureth giơ cao ngọn giáo vàng, xua tan bóng tối và trả lại bầu trời rực nắng."
         }
       ]
     },
     {
       "id": "frag_005",
       "title": "Sổ Tay Thợ Đồng Thau Thực Tập",
-      "author": "Vô Danh",
-      "true_author": "Thợ Máy Chu Kỳ 6",
+      "author": "Vô danh",
+      "true_author": "Học việc của xưởng Wren, chu kỳ trước",
       "act": 1,
-      "location_hint": "Xưởng rèn làng / Create loot",
+      "location_hint": "Xưởng Wren, ngăn kéo bàn cũ",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Quy tắc vàng khi lắp bánh răng Create tại đây: không bao giờ đặt hai bánh răng lớn quay ngược chiều vào đêm trăng non. Chúng tự phát ra tiếng thì thầm bằng giọng đàn bà."
+          "text_vi": "Quy tắc vàng khi lắp bánh răng ở đây: không bao giờ đặt hai bánh răng lớn quay ngược chiều nhau vào đêm trăng non. Chúng sẽ thì thầm bằng giọng đàn bà."
+        },
+        {
+          "text_vi": "Cô Wren bảo đó là chuyện bịa để dọa học việc. Nhưng chính cô ấy cũng không bao giờ làm."
         }
       ]
     },
     {
       "id": "frag_006",
-      "title": "Lời Khuyên Cho Kẻ Khảo Cổ Đền Thờ",
-      "author": "Cha Sở Vaelen",
-      "true_author": "Cha Sở Vaelen",
+      "title": "Lời Khuyên Cho Người Mới Tới Làng",
+      "author": "Cha Sở Hollis",
+      "true_author": "Cha Sở Hollis",
       "act": 1,
-      "location_hint": "Phần thưởng nhiệm vụ Hồi I",
-      "contradicts": null,
+      "location_hint": "Hollis trao sau cảnh quỳ",
+      "contradicts": "frag_009",
       "pages": [
         {
-          "text_vi": "Bảy Đền Thờ luôn mở cửa cho người hữu duyên. Nếu con nghe thấy tiếng thì thầm từ dưới hang, hãy mau quay về bên bếp lửa và dâng lễ vật nhỏ để giữ tâm trí thanh tịnh.",
-          "vaelith": "vorn nai'on hearth",
-          "vaelith_surface_gloss": "Đền thờ gìn giữ bình an cho bếp lửa.",
-          "vaelith_true_meaning": "Trạm thu thuế trói buộc vùng an toàn."
+          "text_vi": "Bảy đền luôn mở cửa. Nếu con nghe tiếng thì thầm dưới hang, hãy quay về bên bếp lửa và dâng một lễ nhỏ. Tâm trí con sẽ yên."
+        },
+        {
+          "text_vi": "Và hãy đi săn. Mỗi ác quỷ ngã xuống là một mùa bình yên. Đó là thánh chiến của bàn tay con."
         }
       ]
     },
     {
       "id": "frag_007",
-      "title": "Truyền Thuyết Bảy Mươi Hai Con Quỷ",
+      "title": "Truyền Thuyết Bảy Mươi Hai Ma Vương",
       "author": "Thánh Ký Giả Malakor",
       "true_author": "Giáo Hội Ánh Sáng Mù",
       "act": 1,
-      "location_hint": "Rương hầm ngục (Dungeon)",
-      "contradicts": "frag_031",
+      "location_hint": "Nhà thờ làng, sách kinh",
+      "contradicts": "frag_028",
       "pages": [
         {
-          "text_vi": "Từ vua Bael lửa địa ngục tới Orobas rồng tận thế, lũ Ars Goetia sinh ra chỉ biết phá hoại. Kẻ nào hạ gục được chúng sẽ được ghi tên vào hàng thánh vệ."
+          "text_vi": "Bảy mươi hai Ma Vương sinh ra chỉ để phá hoại. Hai mươi mốt kẻ hung bạo nhất được khóa trong xác thú dữ; số còn lại bị nghiền thành bụi đen dưới đất sâu."
+        },
+        {
+          "text_vi": "Kẻ nào hạ được một Ma Vương sẽ được ghi tên vào hàng thánh vệ. Đừng nhặt thứ gì chúng để lại. Hãy để ánh sáng thu về."
         }
       ]
     },
@@ -129,28 +131,25 @@
       "author": "Garrick",
       "true_author": "Garrick",
       "act": 1,
-      "location_hint": "Tiền đồn Pillager / Tàn tích",
+      "location_hint": "Trên xác lính gác gần làng",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Mẹ ơi, hôm qua con thấy một con zombie dân làng đứng khóc trước cửa chuồng bò. Nó không tấn công con. Nó chỉ lấy tay che mặt trước ánh đuốc và nói xin đừng đốt ký ức của nó."
+          "text_vi": "Mẹ ơi, hôm qua con thấy một con zombie dân làng đứng khóc trước chuồng bò. Nó không đánh con. Nó lấy tay che mặt trước ánh đuốc và xin đừng đốt ký ức của nó."
         }
       ]
     },
     {
       "id": "frag_009",
       "title": "Chỉ Dẫn Ngọn Đèn Tắt",
-      "author": "Nữ Tu Seraphina",
-      "true_author": "Hội Đèn Câm (Ngụy trang)",
+      "author": "Một người của Hội Đèn Câm",
+      "true_author": "Yara (chữ viết lúc mộng du)",
       "act": 1,
-      "location_hint": "Góc khuất nhà thờ / Rương hang động",
+      "location_hint": "Kẹp dưới đèn lồng tắt ở rìa làng",
       "contradicts": "frag_006",
       "pages": [
         {
-          "text_vi": "Nếu ngươi thấy đuốc sáng khiến tim đập nhanh hơn thay vì an tâm, hãy thử tắt lửa đi. Đôi khi thứ rình rập ngươi chỉ nhìn thấy kẻ đứng trong ánh đèn chói.",
-          "vaelith": "lam-sil umbr ward",
-          "vaelith_surface_gloss": "Ngọn đèn câm che giấu trong bóng râm.",
-          "vaelith_true_meaning": "Đèn câm làm kết giới tránh mắt máy quét."
+          "text_vi": "Nếu đuốc sáng khiến tim ngươi đập nhanh hơn thay vì yên, hãy thử tắt lửa đi. Có những thứ chỉ nhìn thấy kẻ đứng trong ánh đèn."
         }
       ]
     },
@@ -158,13 +157,13 @@
       "id": "frag_010",
       "title": "Bài Hát Ru Của Các Bà Mẹ Làng",
       "author": "Dân gian",
-      "true_author": "Ký ức còn sót của Chu Kỳ 4",
+      "true_author": "Ký ức còn sót trong xương làng cũ",
       "act": 1,
-      "location_hint": "Nhà dân làng MCA",
+      "location_hint": "Nghe từ dân làng MCA ban đêm, hoặc rương nhà Rosa",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Ngủ đi con, đừng đếm tiếng chuông đêm. Sáu lần chuông reo là sáu lần đổi tên. Đến lần thứ bảy, cả làng đều nằm im dưới cỏ xanh."
+          "text_vi": "Ngủ đi con, đừng đếm tiếng chuông đêm. Bảy lần chuông là bảy lần đổi tên. Đến lần thứ tám, cả làng nằm im dưới cỏ xanh."
         }
       ]
     },
@@ -174,25 +173,25 @@
       "author": "Thầy Tế Oren",
       "true_author": "Thầy Tế Oren",
       "act": 1,
-      "location_hint": "Rương Đền Rừng / Thảo nguyên",
+      "location_hint": "Đền Sereth",
       "contradicts": "frag_026",
       "pages": [
         {
-          "text_vi": "Khi dịch bệnh quét qua thung lũng Oakhaven, Nữ Thần Sereth đã thu nhận lời thề của cả trăm hộ dân, che chở họ khỏi nanh vuốt bóng tối suốt ba đời."
+          "text_vi": "Khi dịch bệnh quét qua thung lũng Oakhaven, Sereth đã nhận lời thề của cả trăm hộ dân và che chở họ khỏi bóng tối suốt ba đời."
         }
       ]
     },
     {
       "id": "frag_012",
       "title": "Mảnh Da Dê Thấm Nước Biển",
-      "author": "Thủy Thủ Vô Danh",
+      "author": "Thủy thủ vô danh",
       "true_author": "Thủy thủ đoàn của Vepar",
       "act": 1,
-      "location_hint": "Xác tàu đắm (Shipwreck)",
+      "location_hint": "Xác tàu đắm ven biển",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Thuyền trưởng Cornelia không hề phản bội! Chúng tôi tìm thấy khoang sách không bị Giáo Hội đóng dấu... rồi bầu trời đổ ập xuống mặt biển như thể Thalor nổi giận bịt miệng nhân chứng!"
+          "text_vi": "Thuyền trưởng Cornelia không hề phản bội! Chúng tôi chỉ chở người muốn đi. Rồi bầu trời đổ ập xuống mặt biển, như thể biển muốn bịt miệng chúng tôi."
         }
       ]
     },
@@ -202,28 +201,25 @@
       "author": "Thợ Săn Bran",
       "true_author": "Thợ Săn Bran",
       "act": 1,
-      "location_hint": "Lều phù thủy / Rừng tối",
+      "location_hint": "Chòi thợ săn trong rừng",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Lũ bóng đen cao lêu nghêu từ Hư Không dạo này kỳ lắm. Hôm qua một con đứng ngoài mưa suốt hai phút, không đánh tôi, chỉ nghiêng đầu nhìn mặt tôi như cố nhớ xem tôi từng là ai."
+          "text_vi": "Lũ bóng đen cao lêu nghêu dạo này kỳ lắm. Hôm qua một con đứng ngoài mưa hai phút, không đánh tôi, chỉ nghiêng đầu nhìn mặt tôi như cố nhớ tôi từng là ai."
         }
       ]
     },
     {
       "id": "frag_014",
       "title": "Bức Thư Cảnh Báo Bị Xé Nửa",
-      "author": "Nữ Tu Seraphina",
-      "true_author": "Kaelen (mượn tay Seraphina)",
+      "author": "Không ký tên",
+      "true_author": "Kaelen, mượn tay Yara",
       "act": 1,
-      "location_hint": "Mỏ sâu / Ruined Portal",
+      "location_hint": "Viết bằng phấn trên tường ngoài nhà Yara",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Đừng quá tin vào giọng nói an ủi của Malyth. Kẻ chuyên giữ ký ức người khác thực chất có thể lấy bớt vài trang mà chủ nhân không hề hay biết.",
-          "vaelith": "malyth qor na-vael",
-          "vaelith_surface_gloss": "Malyth trông nom kẻ ngây thơ.",
-          "vaelith_true_meaning": "Malyth giám sát kẻ bị tẩy não."
+          "text_vi": "Đừng tin giọng nói dịu dàng nhất. Kẻ giữ ký ức của người khác có thể lấy bớt vài trang mà chủ nhân không bao giờ hay biết."
         }
       ]
     },
@@ -233,11 +229,31 @@
       "author": "Thủ Kho Làng",
       "true_author": "Thủ Kho Làng",
       "act": 1,
-      "location_hint": "Rương làng / Stronghold ngoài",
+      "location_hint": "Kho nhà thờ",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Tháng này đã nộp đủ 40 thỏi đồng thau, 12 bình sáp đỏ và 1 thẻ đồng không rõ chủ cũ. Cha sở bảo đừng hỏi thẻ đồng số 0 lấy từ cái xác nào ngoài rừng."
+          "text_vi": "Tháng này nộp đủ bốn mươi thỏi đồng thau, mười hai bình sáp đỏ, và một thẻ đồng khắc số không, nhặt ngoài rừng."
+        },
+        {
+          "text_vi": "Đây là cái thẻ số không thứ bảy trong sổ kho. Cha sở bảo đừng hỏi lấy từ xác nào. Lạ là cái nào cũng giống hệt cái nào."
+        }
+      ]
+    },
+    {
+      "id": "old_almanac",
+      "title": "Lịch Nông Cũ",
+      "author": "Không rõ",
+      "true_author": "Nông dân Kỷ Nguyên I",
+      "act": 1,
+      "location_hint": "Gác xép một nhà bỏ hoang trong làng; cũng là vật phẩm abyssal:old_almanac",
+      "contradicts": null,
+      "pages": [
+        {
+          "text_vi": "Gieo hạt khi trăng vào pha lưỡi liềm đầu. Mỗi pha trăng ở lại chín đêm. Đủ tám pha là một tháng trăng: bảy mươi hai đêm."
+        },
+        {
+          "text_vi": "Mỗi đêm có một vị canh. Đêm không trăng thì người Nhà Trăng Non thắp đèn thay. Đừng bao giờ quên tên vị canh đêm."
         }
       ]
     },
@@ -245,27 +261,27 @@
       "id": "frag_016",
       "title": "Báo Cáo Về Vệ Binh Sắt Gỉ",
       "author": "Kỵ Sĩ Tĩnh Lặng",
-      "true_author": "Trinh sát Nghiệp Đoàn",
-      "act": 2,
-      "location_hint": "Gần Ferrous Wroughtnaut (Mowzie's Mobs)",
+      "true_author": "Trinh sát làng",
+      "act": 1,
+      "location_hint": "Gần hang của Buer",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Tên hiệp sĩ sắt khổng lồ dưới lòng đất (Buer) không canh giữ kho vàng nào cả. Phía sau chiếc rìu của hắn chỉ là một căn phòng rỗng với dòng chữ: Đừng thả chúng đi tay không."
+          "text_vi": "Tên hiệp sĩ sắt dưới lòng đất không canh kho vàng nào. Sau lưng hắn chỉ là một căn phòng rỗng, trên tường có dòng chữ: \"Đừng thả chúng đi tay không.\""
         }
       ]
     },
     {
       "id": "frag_017",
       "title": "Nước Mắt Đóng Băng Trong Hang Tuyết",
-      "author": "Hành Hương Phương Bắc",
-      "true_author": "Tín đồ Nyxar đào tẩu",
+      "author": "Hành hương phương Bắc",
+      "true_author": "Tín đồ Nyxar bỏ trốn",
       "act": 2,
-      "location_hint": "Vùng tuyết / Hang Frostmaw",
+      "location_hint": "Đường lên hang Vassago",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Con quái thú băng (Vassago) không gầm lên vì hung dữ. Tôi đứng từ xa nghe thấy rõ tiếng nó nức nở khi ôm viên pha lê xanh, liên tục lặp lại câu: Chu kỳ thứ bảy sắp lạnh cóng rồi."
+          "text_vi": "Con quái thú băng không gầm vì hung dữ. Tôi đứng xa vẫn nghe nó nức nở, ôm viên pha lê xanh, lặp đi lặp lại: \"Chu kỳ thứ tám sắp lạnh cóng rồi.\""
         }
       ]
     },
@@ -275,42 +291,45 @@
       "author": "Kỹ Sư Trưởng Vorn",
       "true_author": "Kỹ Sư Trưởng Vorn",
       "act": 2,
-      "location_hint": "Di tích công nghiệp / Create loot",
+      "location_hint": "Di tích công nghiệp, loot Create",
       "contradicts": "frag_004",
       "pages": [
         {
-          "text_vi": "Ngày thứ 47 của Nhật Thực Thứ Nhất! Bọn thầy tu nói dối trắng trợn khi viết rằng mặt trời mọc lại sau ba ngày! Chính chúng tôi phải đốt ba trăm tấn than linh hồn cho Veyra thắp đèn hồ quang giả làm ban ngày!",
+          "text_vi": "Ngày thứ bốn mươi bảy của Nhật Thực Thứ Nhất! Bọn thầy tu nói dối khi viết mặt trời mọc lại sau ba ngày. Chính chúng tôi đốt ba trăm tấn than linh hồn để thắp đèn giả làm ban ngày.",
           "vaelith": "sol-mir ash-khor fals",
           "vaelith_surface_gloss": "Ánh sáng lò rèn xua tan bóng đêm.",
-          "vaelith_true_meaning": "Bầu trời giả từ lò thiêu xác là dối trá."
+          "vaelith_true_meaning": "Bầu trời giả đốt từ lò thiêu linh hồn là dối trá."
         }
       ]
     },
     {
       "id": "frag_019",
       "title": "Lời Khai Của Hề Bí Ngô",
-      "author": "Vô Danh",
+      "author": "Vô danh",
       "true_author": "Gremory",
-      "act": 2,
-      "location_hint": "Drop / Sự kiện Born in Chaos",
+      "act": 1,
+      "location_hint": "Rơi gần nơi Gremory xuất hiện",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Mùa thu hoạch năm ngoái, ngôi làng đẹp đẽ của ngươi mất đúng một kẻ lang thang, đổi lại lúa mì chín vàng rực. Đừng tỏ vẻ kinh tởm khi nhìn chiếc mặt nạ bí ngô của ta!"
+          "text_vi": "Mùa gặt năm ngoái, ngôi làng xinh đẹp của ngươi mất đúng một kẻ lang thang, đổi lại lúa chín vàng. Đừng làm mặt ghê tởm khi nhìn chiếc mặt nạ bí ngô của ta."
         }
       ]
     },
     {
       "id": "frag_020",
-      "title": "Sổ Tay Dịch Bệnh Rỗng Tim",
-      "author": "Thợ Máy Kaelith",
-      "true_author": "Thợ Máy Kaelith",
+      "title": "Sổ Tay Dịch Rỗng Tim",
+      "author": "Wren",
+      "true_author": "Wren",
       "act": 2,
-      "location_hint": "Nhiệm vụ Hồi II (hollow_village)",
+      "location_hint": "Bàn làm việc trong xưởng Wren, khi dịch bắt đầu",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Thứ bám vào tim dân làng không phải độc tố tự nhiên. Nó là dây dẫn ký ức đang cố nối họ xuống mạng sculk bên dưới. Nếu pha được Thuốc Giải từ hơi nước đồng thau, ta cứu được họ!"
+          "text_vi": "Thứ bám vào tim người trong làng không phải độc tố. Nó là dây dẫn, đang cố nối họ xuống mạng sculk bên dưới. Pha được thuốc từ hơi đồng thau thì cắt được dây."
+        },
+        {
+          "text_vi": "Ghi chú: nhịp của dây dẫn trùng nhịp tim tôi. Không ghi chuyện này vào báo cáo cho Hollis."
         }
       ]
     },
@@ -318,30 +337,30 @@
       "id": "frag_021",
       "title": "Bia Đá Chưa Đục Xóa",
       "author": "Không rõ",
-      "true_author": "Amon (trước khi bị nguyền)",
+      "true_author": "Amon, trước khi bị nguyền",
       "act": 2,
-      "location_hint": "Mộ cổ / Lăng tẩm băng",
+      "location_hint": "Khu vực của Maledictus",
       "contradicts": "frag_011",
       "pages": [
         {
-          "text_vi": "Ta đã hoàn thành lời thề bảo hộ biên giới cho Sereth. Đổi lại, bà ta dùng sáp đỏ khóa tên ta vào bản án phản nghịch để lấy lý do đúc giáp băng cho Cỗ Máy.",
-          "vaelith": "sereth nai-va amon",
-          "vaelith_surface_gloss": "Sereth trừng phạt kẻ phản bội Amon.",
-          "vaelith_true_meaning": "Sereth phản bội lời thề với Amon."
+          "text_vi": "Ta đã giữ trọn lời thề canh biên giới cho Sereth. Đổi lại, bà ta dùng sáp đỏ khóa tên ta vào bản án phản nghịch, để có cớ đúc ta thành lồng."
         }
       ]
     },
     {
       "id": "frag_022",
-      "title": "Bản Đồ Đo Đạc Làng Oakhaven",
+      "title": "Bản Đo Đạc Giếng Làng",
       "author": "Kiến Trúc Sư Lưu Đày",
       "true_author": "Kiến Trúc Sư Lưu Đày",
       "act": 2,
-      "location_hint": "Hầm bí mật dưới làng / Stronghold",
+      "location_hint": "Đáy lớp giếng thứ ba dưới làng đầu tiên",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Tôi đào xuống bảy mét dưới giếng nước làng để sửa đường ống. Bên dưới có một giếng nước y hệt của ngôi làng cũ, và bên dưới nữa là một giếng nước thứ ba. Cả ba đều chất đầy xương người mặc áo giống hệt nhau."
+          "text_vi": "Tôi đào xuống bảy khối dưới giếng làng để sửa ống. Bên dưới có một giếng y hệt. Bên dưới nữa, thêm một cái. Cả ba đều đầy xương mặc áo giống nhau."
+        },
+        {
+          "text_vi": "Tôi dừng ở giếng thứ ba. Bên dưới vẫn còn tiếng nước. Tôi không đủ can đảm đào tiếp."
         }
       ]
     },
@@ -350,40 +369,43 @@
       "title": "Đoạn Ca Ngợi Mặt Trời Bị Cắt",
       "author": "Thánh Ký Giả Malakor",
       "true_author": "Phenex",
-      "act": 2,
-      "location_hint": "Gần Umvuthi / Thảo nguyên",
+      "act": 1,
+      "location_hint": "Rơi gần Umvuthi",
       "contradicts": "frag_004",
       "pages": [
         {
-          "text_vi": "Mặt trời thật không cần dây đồng thau để tỏa sáng. Ngọn đèn của Aureth chỉ là cái lồng nhốt những con thiêu thân tưởng mình đang bay lên thiên đường."
+          "text_vi": "Mặt trời thật không cần dây đồng thau để tỏa sáng. Ngọn đèn của Aureth là cái lồng nhốt những con thiêu thân tưởng mình đang bay lên trời."
         }
       ]
     },
     {
       "id": "frag_024",
-      "title": "Ghi Chép Đọc Ý Nghĩ Dưới Đền Chìm",
+      "title": "Ghi Chép Dưới Đền Chìm",
       "author": "Thợ Lặn Tàn Phế",
       "true_author": "Nạn nhân của Dantalion",
-      "act": 2,
-      "location_hint": "Ocean Monument",
+      "act": 1,
+      "location_hint": "Đền dưới biển của Elder Guardian",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Con mắt khổng lồ dưới đáy đền không bắn tia chết ngay. Nó chiếu lại cho ta thấy một gương mặt—chính là ta—đang giết người bạn thân nhất ở chu kỳ trước."
+          "text_vi": "Con mắt khổng lồ dưới đáy đền không giết ngay. Nó chiếu lại cho tôi xem một khuôn mặt. Không phải mặt tôi. Mặt một người lạ, tay cầm dao, đứng trước một cô gái tóc bạc."
+        },
+        {
+          "text_vi": "Cô gái không chạy. Cô ấy chỉ nói: \"Lần này cũng thế à?\""
         }
       ]
     },
     {
       "id": "frag_025",
       "title": "Manh Mối Về Hai Bảng Từ Điển",
-      "author": "Nữ Tu Seraphina",
-      "true_author": "Hội Đèn Câm",
+      "author": "Một người của Hội Đèn Câm",
+      "true_author": "Yara",
       "act": 2,
-      "location_hint": "Nhiệm vụ cuối Hồi II",
+      "location_hint": "Đèn lồng tắt trên đường tới hầm Stolas",
       "contradicts": "frag_001",
       "pages": [
         {
-          "text_vi": "Nghe đồn Tử Vương Stolas dưới hầm cổ vẫn giữ cuốn từ điển Vaelith chưa bị Giáo Hội sửa chữ. Nếu hai chữ seth và khor đảo nghĩa cho nhau, toàn bộ lịch sử ta học đều lộn ngược!"
+          "text_vi": "Tử Vương dưới hầm cổ vẫn giữ cuốn từ điển chưa bị Giáo Hội sửa. Nếu khor và seth đổi nghĩa cho nhau, thì cả lịch sử ta học đều lộn ngược."
         }
       ]
     },
@@ -393,25 +415,28 @@
       "author": "Thầy Tế Oren",
       "true_author": "Thầy Tế Oren",
       "act": 2,
-      "location_hint": "Rương ẩn sau bàn thờ Sereth",
+      "location_hint": "Ngăn bí mật trong đền Sereth",
       "contradicts": "frag_011",
       "pages": [
         {
-          "text_vi": "Ghi chú riêng gửi Đền Chính: Một trăm hộ dân Oakhaven không hề qua khỏi dịch bệnh. Chúng tôi đã chôn sống toàn bộ dưới nền móng mới theo đúng tỷ lệ máu thề của Sereth."
+          "text_vi": "Ghi chú riêng gửi Đền Chính: một trăm hộ Oakhaven không qua khỏi dịch bệnh. Chúng tôi đã chôn họ dưới nền móng mới, đúng tỷ lệ máu thề Sereth yêu cầu."
         }
       ]
     },
     {
       "id": "frag_027",
-      "title": "Cảm Biến Thành Cổ",
+      "title": "Hướng Dẫn Bảo Trì Trạm Phụ",
       "author": "Không rõ",
-      "true_author": "Bản hướng dẫn bảo trì của Veyra",
+      "true_author": "Veyra",
       "act": 2,
-      "location_hint": "Ancient City",
+      "location_hint": "Một Thành Cổ trạm phụ",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Đơn vị canh gác Furcas hoạt động ổn định. Tuy nhiên khi phát hiện mẫu vật mang dấu Vật Chứa Số 0, đề nghị xóa nhịp tim ngay lập tức để tránh kích hoạt ký ức lõi đồng."
+          "text_vi": "Trạm phụ chỉ tản nhiệt. Không tìm lõi ở đây. Đơn vị canh gác hoạt động ổn định."
+        },
+        {
+          "text_vi": "Nếu phát hiện mẫu vật mang dấu vòng tròn rỗng: KHÔNG xóa nhịp tim. Mẫu vật đó cần cho bảo trì. Dẫn nó đi săn."
         }
       ]
     },
@@ -420,52 +445,55 @@
       "title": "Bản Tự Thú Của Tử Vương Stolas",
       "author": "Tử Vương Stolas",
       "true_author": "Stolas",
-      "act": 3,
-      "location_hint": "Thư viện hầm ngục (Iron's Spells Dead King)",
+      "act": 2,
+      "location_hint": "Rơi cùng Từ Điển Thật khi Stolas chết",
       "contradicts": "frag_007",
       "pages": [
         {
-          "text_vi": "Bọn ta không phải Ma Vương xâm lược. Bọn ta là bảy mươi hai Tinh Linh Nguyên Thủy từng ký Lời Hứa Đầu Tiên cùng nhân loại.",
-          "vaelith": "sept-du seth'on sep khor-va",
-          "vaelith_surface_gloss": "Bảy mươi hai ác quỷ chống lại trật tự.",
-          "vaelith_true_meaning": "Bảy mươi hai nhân chứng buộc tội bảy kẻ phản bội."
+          "text_vi": "Bọn ta không phải Ma Vương. Bọn ta là bảy mươi hai người canh đêm, mỗi người một đêm của tháng trăng. Bọn ta đã ký Lời Hứa Đầu Tiên cùng tám Nhà của loài người."
         },
         {
-          "text_vi": "Khi Bảy Đại Công Tượng tạo ra Cỗ Máy Vael-Khor, họ trói bọn ta vào những bộ xương, lò lửa và quái vật để làm bình tản nhiệt cho sự bất tử của chính mình."
+          "text_vi": "Bảy kẻ trong tám Nhà đã trói bọn ta vào lò, vào xương, vào xác thú, làm nhiên liệu cho sự bất tử của chính họ. Kẻ thứ tám thì không. Ta vẫn nhớ mặt hắn.",
+          "vaelith": "sept-du seth'on, sep khor-va",
+          "vaelith_surface_gloss": "Bảy mươi hai kẻ dị giáo đã bị bảy đấng thánh trừng phạt.",
+          "vaelith_true_meaning": "Bảy mươi hai nhân chứng buộc tội; bảy kẻ kia đã phản bội."
         }
       ]
     },
     {
       "id": "frag_029",
       "title": "Trang Đầu Của Từ Điển Thật",
-      "author": "Kiến Tạo Sư Thứ Tám",
-      "true_author": "Kiến Tạo Sư Thứ Tám (Người chơi quá khứ)",
+      "author": "Không ký tên",
+      "true_author": "Kiến Tạo Sư Thứ Tám, trước khi bị xóa lần đầu",
       "act": 3,
-      "location_hint": "Đi kèm abyssal:true_lexicon",
+      "location_hint": "Trang đầu của abyssal:true_lexicon",
       "contradicts": "frag_001",
       "pages": [
         {
-          "text_vi": "Nếu ngươi đang đọc dòng này, nghĩa là ta đã thất bại thêm một lần nữa và bị xóa ký ức thành Vật Chứa Số 0.",
-          "vaelith": "na-vael zhan-or vael-zero",
-          "vaelith_surface_gloss": "Kẻ lạc lối cầu xin sự bình an.",
-          "vaelith_true_meaning": "Kẻ mất ký ức hãy thức tỉnh, Vật Chứa Số 0."
+          "text_vi": "Ta viết cuốn này trước khi họ đóng cửa xưởng. Nếu chữ trong đây ngược với chữ trên đền, hãy tin chữ trong đây."
         },
         {
-          "text_vi": "Mỗi con boss ngươi giết theo lệnh đền thờ sẽ tự động bơm năng lượng về cho Bảy kẻ phản bội. Đừng săn mù quáng nữa—hãy tìm Chìa Khóa Gỡ Ấn."
+          "text_vi": "Mỗi Ma Vương ngươi giết theo lệnh đền, lõi của nó bay về nạp cho Bảy kẻ kia. Họ không cần ngươi tin họ. Họ chỉ cần tay ngươi.",
+          "vaelith": "khor-nai, fyr-khor zero",
+          "vaelith_surface_gloss": "Giao ước thiêng ban công cụ cho kẻ lạc lối.",
+          "vaelith_true_meaning": "Hợp đồng nô dịch: kẻ mang vòng rỗng là cái móc của cỗ máy."
         }
       ]
     },
     {
       "id": "frag_030",
-      "title": "Bảng Đo Sai Số Của Malphas",
+      "title": "Bảng Tính Sai Số Của Malphas",
       "author": "Kỹ Sư Malphas",
-      "true_author": "Malphas (Cataclysm Harbinger)",
+      "true_author": "Malphas",
       "act": 3,
-      "location_hint": "Ancient Factory / Harbinger",
+      "location_hint": "Rơi khi The Harbinger chết",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Tính toán vòng lặp chu kỳ 7: Tỷ lệ hao hụt linh hồn vượt 14 phần trăm mỗi thế kỷ. Kết luận: Cỗ Máy Vael-Khor không thể cứu thế giới—nó chỉ kéo dài cơn hấp hối bằng cách ăn thịt chính dân cư của nó."
+          "text_vi": "Vòng lặp hiện tại: chu kỳ tám. Hao hụt linh hồn vượt mười bốn phần trăm mỗi thế kỷ. Thần cuối cùng của vòng pha là Malyth."
+        },
+        {
+          "text_vi": "Kết luận: thế giới không chịu nổi vòng thứ hai. Cỗ máy không cứu ai. Nó chỉ kéo dài cơn hấp hối bằng cách ăn dân của chính nó."
         }
       ]
     },
@@ -473,16 +501,13 @@
       "id": "frag_031",
       "title": "Bia Đá Dưới Rãnh Đại Dương",
       "author": "Forneus",
-      "true_author": "Forneus (Leviathan)",
-      "act": 3,
-      "location_hint": "Sunken City / Abyssal Chasm",
+      "true_author": "Forneus",
+      "act": 2,
+      "location_hint": "Gần Leviathan",
       "contradicts": "frag_007",
       "pages": [
         {
-          "text_vi": "Thalor dìm hòn đảo học giả xuống đáy biển không phải vì lũ quỷ nổi loạn. Ngài ta sợ người phàm học lại cách đọc tên thật của các Tinh Linh và phá bỏ xiềng xích.",
-          "vaelith": "forneus-zul vael-tor",
-          "vaelith_surface_gloss": "Quái thú biển bảo vệ bóng tối.",
-          "vaelith_true_meaning": "Forneus gìn giữ sự thật dưới đáy biển."
+          "text_vi": "Thalor nhấn chìm đảo học giả không phải vì quỷ nổi loạn. Hắn sợ người phàm học lại cách gọi tên thật của người canh đêm. Gọi đúng tên là chạm được vào họ."
         }
       ]
     },
@@ -490,55 +515,61 @@
       "id": "frag_032",
       "title": "Khế Ước Xương Của Asmoday",
       "author": "Quan Tòa Asmoday",
-      "true_author": "Asmoday (Ancient Remnant)",
-      "act": 3,
-      "location_hint": "Cursed Pyramid / Desert ruins",
+      "true_author": "Asmoday",
+      "act": 2,
+      "location_hint": "Rơi khi Ancient Remnant chết",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Điều khoản I của Lời Hứa Đầu Tiên: Không một Kiến Tạo Sư nào được phép dùng linh hồn người sống làm nhiên liệu. Kẻ ký tên vi phạm đầu tiên: Veyra-Khor và Sereth-Nai."
+          "text_vi": "Lời Hứa Đầu Tiên, điều khoản I: không Nhà nào được dùng linh hồn người sống làm nhiên liệu. Ký: bảy mươi hai người canh đêm và tám Nhà."
+        },
+        {
+          "text_vi": "Kẻ vi phạm đầu tiên: Nhà Hạ Huyền và Nhà Thượng Huyền. Tên ghi bên lề: Veyra. Sereth."
         }
       ]
     },
     {
       "id": "frag_033",
-      "title": "Nhật Ký Lò Nấu Chảy Của Belial",
-      "author": "Hợp Thể Thợ Rèn",
+      "title": "Nhật Ký Lò Nấu Chảy",
+      "author": "Hợp thể thợ rèn",
       "true_author": "Belial",
       "act": 3,
-      "location_hint": "Soul Black Smith / Nether",
+      "location_hint": "Rơi khi Netherite Monstrosity chết",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Khi chúng tôi đình công từ chối đúc thêm lồng giam cho 72 Tinh Linh, Veyra khóa cửa xưởng và tăng nhiệt độ lò lên gấp mười lần. Chúng tôi không chết hẳn—chúng tôi tan chảy vào nhau."
+          "text_vi": "Khi chúng tôi đình công, không chịu đúc thêm lồng, Veyra khóa cửa xưởng và tăng nhiệt mười lần. Chúng tôi không chết hẳn. Chúng tôi tan vào nhau."
         }
       ]
     },
     {
       "id": "frag_034",
-      "title": "Thẻ Đồng Số 0 — Hồ Sơ Tẩy Não",
-      "author": "Malyth-Vael",
+      "title": "Hồ Sơ Vòng Tròn Rỗng",
+      "author": "Không ký tên",
       "true_author": "Malyth",
       "act": 3,
-      "location_hint": "Đi kèm abyssal:vessel_zero_tag",
+      "location_hint": "Ngăn kéo dưới bàn đá phòng trục",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Đối tượng: Kiến Tạo Sư Thứ Tám. Trạng thái: Xóa sạch ký ức lần thứ 7. Cho thả vào khu vực làng khởi đầu để tự thu thập lại lõi Ma Vương giúp hệ thống."
+          "text_vi": "Đối tượng: Kiến Tạo Sư Thứ Tám, Nhà Trăng Non. Ký hiệu: vòng tròn rỗng (Giáo Hội đọc nhầm thành số không). Trạng thái: xóa ký ức lần thứ bảy. Khóa giọng: còn hiệu lực."
+        },
+        {
+          "text_vi": "Mục đích: bảo trì hai mươi mốt lồng. Mục tiêu dài hạn: tự nguyện ngồi vào trục thứ tám. Không được ép. Ép thì khóa an toàn của chính hắn từ chối."
         }
       ]
     },
     {
       "id": "frag_035",
-      "title": "Tiếng Khóc Ba Giọng Của Astaroth",
-      "author": "Ba Nạn Nhân Vô Danh",
+      "title": "Tiếng Khóc Ba Giọng",
+      "author": "Ba nạn nhân vô danh",
       "true_author": "Astaroth",
       "act": 3,
-      "location_hint": "Tàn tích Wither / Nether Fortress",
+      "location_hint": "Rơi khi Wither chết",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Ngôi sao ở giữa ngực bọn ta phát sáng rực rỡ lắm đúng không? Thật ra nó là một bánh răng thu nhỏ mà Thất Thần dùng để giữ ba cái đầu không tách rời khỏi nỗi đau."
+          "text_vi": "Ngôi sao giữa ngực bọn ta sáng lắm đúng không? Nó là một bánh răng nhỏ, giữ ba cái đầu không tách khỏi nỗi đau."
         }
       ]
     },
@@ -546,13 +577,13 @@
       "id": "frag_036",
       "title": "Hồ Sơ Đánh Đắm Tàu Cống Phẩm",
       "author": "Thuyền Trưởng Focalor",
-      "true_author": "Focalor (Hullbreaker)",
-      "act": 3,
-      "location_hint": "Abyssal Chasm (Alex's Caves)",
+      "true_author": "Focalor",
+      "act": 2,
+      "location_hint": "Rơi khi Hullbreaker chết",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Mỗi con tàu chở chuông đồng và tro linh hồn tới đền Thalor đều bị ta xé làm đôi. Không phải vì khát máu—mà vì trong khoang tàu toàn là dân làng bị đánh thuốc ngủ."
+          "text_vi": "Mỗi con tàu chở chuông đồng và tro tới đền Thalor đều bị ta xé đôi. Không phải vì đói. Trong khoang toàn là người bị đánh thuốc ngủ."
         }
       ]
     },
@@ -560,69 +591,72 @@
       "id": "frag_037",
       "title": "Báo Cáo Hang Quên Lãng",
       "author": "Bifrons",
-      "true_author": "Bifrons (Forsaken)",
-      "act": 3,
-      "location_hint": "Forlorn Hollows (Alex's Caves)",
-      "contradicts": null,
+      "true_author": "Bifrons",
+      "act": 2,
+      "location_hint": "Rơi khi Forsaken chết",
+      "contradicts": "frag_022",
       "pages": [
         {
-          "text_vi": "Mỗi khi Cỗ Máy khởi động lại một chu kỳ, dân làng cũ không được lên thiên đường. Họ bị đổ xuống tầng hang này, phủ một lớp đất mới lên trên và mọc ra một ngôi làng y hệt."
+          "text_vi": "Kẻ đo đạc dừng ở giếng thứ ba. Ta thì đếm hết. Bảy lớp làng. Mỗi lần chuông điểm, người cũ bị đổ xuống đây, phủ đất, và một ngôi làng y hệt mọc lên."
         }
       ]
     },
     {
       "id": "frag_038",
-      "title": "Bức Thư Cười Cợt Của Kaelen",
-      "author": "Vô Danh",
-      "true_author": "Kaelen (Thần Giấc Mơ)",
+      "title": "Bức Thư Cười Cợt",
+      "author": "Không ký tên",
+      "true_author": "Kaelen",
       "act": 3,
-      "location_hint": "Đền Thờ Kaelen / Mảnh vỡ ẩn",
+      "location_hint": "Đền Kaelen ở rìa làng, sau khi có Từ Điển Thật",
       "contradicts": "frag_001",
       "pages": [
         {
-          "text_vi": "Ánh sáng đầu tiên không sinh ra để sưởi ấm thế gian. Nó được thắp lên để che giấu vết máu trên bánh răng. Chúc mừng nhé Vật Chứa Số 0, cuối cùng ngươi cũng bắt kịp câu đố của ta!"
+          "text_vi": "Ánh sáng đầu tiên không sinh ra để sưởi ấm. Nó được thắp lên để che vết máu trên bánh răng. Chúc mừng nhé, kẻ mang vòng rỗng. Cuối cùng ngươi cũng đuổi kịp câu đố của ta."
+        },
+        {
+          "text_vi": "Gợi ý cuối, miễn phí: mặt trăng ngươi nhìn mỗi đêm có răng."
         }
       ]
     },
     {
       "id": "frag_039",
-      "title": "Tối Hậu Thư Từ Lò Rèn Veyra",
-      "author": "Veyra-Khor",
+      "title": "Thư Của Lò Rèn",
+      "author": "Veyra",
       "true_author": "Veyra",
       "act": 4,
-      "location_hint": "Đền Veyra ở Hồi IV",
+      "location_hint": "Đền Veyra, Hồi IV",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Ngươi nghĩ phá hủy Cỗ Máy là nhân đạo sao? Nếu van xả mở toang, hàng trăm năm năng lượng tích tụ sẽ dội ngược lại mặt đất. Hãy chọn tiếp tục nạp lõi để cứu lấy phần còn lại."
+          "text_vi": "Ngươi muốn phá cỗ máy ngươi vẽ ra à? Mở van thì nhiệt tích tụ trăm năm sẽ dội lên mặt đất. Có một cách tử tế hơn: trục thứ tám vẫn để trống cho ngươi."
         }
       ]
     },
     {
       "id": "frag_040",
-      "title": "Lệnh Đòi Nợ Cuối Cùng Của Sereth",
-      "author": "Sereth-Nai",
+      "title": "Lệnh Đòi Nợ",
+      "author": "Sereth",
       "true_author": "Sereth",
       "act": 4,
-      "location_hint": "Nhiệm vụ beloved_fate",
+      "location_hint": "Đền Sereth, Hồi IV",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Chu kỳ cần một mỏ neo cảm xúc để ổn định pha cuối. Người thương của ngươi đang mang nhẫn của ta. Hoặc đưa linh hồn họ làm mỏ neo, hoặc tự gánh lời nguyền—nếu không ngươi có đủ Nhẫn Thề để bẻ khóa?"
+          "text_vi": "Chu kỳ cần một mỏ neo. Người thương của ngươi đang giữ nhẫn của ta. Ngồi vào ghế, và nó sống trọn đời trong bếp lửa ấy. Không ngồi, thì chuông vẫn điểm."
         }
       ]
     },
     {
       "id": "frag_041",
-      "title": "Lời Nhắn Của Người Gác Cổng Hư Không",
-      "author": "Vua Paimon",
-      "true_author": "Paimon (Ender Guardian)",
+      "title": "Lời Nhắn Của Người Gác Cổng",
+      "author": "Paimon",
+      "true_author": "Paimon",
       "act": 4,
-      "location_hint": "End City / Trước End Portal",
+      "location_hint": "Gần Ender Guardian",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Ta khóa đường tới Orobas suốt nghìn năm chỉ để ngăn Veyra lắp bánh răng vào bầu trời The End. Nếu ngươi tới để giải thoát, vương miện này xin nhường bước."
+          "text_vi": "Ta khóa đường tới Orobas cả nghìn năm, để Veyra không lắp được bánh răng lên bầu trời The End. Kaelen dặn ta chờ một người. Nếu ngươi tới để thả, vương miện này xin nhường bước."
         }
       ]
     },
@@ -630,27 +664,30 @@
       "id": "frag_042",
       "title": "Ký Ức Về Bầu Trời Thật",
       "author": "Orobas",
-      "true_author": "Orobas (Ender Dragon)",
+      "true_author": "Orobas",
       "act": 4,
-      "location_hint": "The End / Nhiệm vụ cuối",
+      "location_hint": "Kèm abyssal:sky_memory",
       "contradicts": "frag_004",
       "pages": [
         {
-          "text_vi": "Trước khi Aureth dựng Màn Đèn Giả (sol-mir), bầu trời đêm có dải ngân hà tự nhiên và gió không hề có mùi đồng thau cháy. Ta vẫn giữ ký ức đó trong lồng ngực để trao lại cho ngươi."
+          "text_vi": "Trước mặt trời giả, bầu trời đêm có dải sông sao, và gió không có mùi đồng cháy. Mặt trăng không quay. Nàng chỉ thức."
+        },
+        {
+          "text_vi": "Ta giữ ký ức đó trong lồng ngực bao lâu nay, để trả cho người của Nhà Trăng Non."
         }
       ]
     },
     {
       "id": "frag_043",
-      "title": "Bản Thiết Kế Bánh Răng Thứ Tám",
-      "author": "Kiến Tạo Sư Thứ Tám",
-      "true_author": "Kiến Tạo Sư Thứ Tám (Quá khứ)",
-      "act": 4,
-      "location_hint": "Chế tạo architect_signet / unbinding_key",
-      "contradicts": null,
+      "title": "Bản Vẽ Trục Thứ Tám",
+      "author": "Không ký tên",
+      "true_author": "Kiến Tạo Sư Thứ Tám, thời Kỷ Nguyên II",
+      "act": 3,
+      "location_hint": "Ngăn đá cạnh trục thứ tám",
+      "contradicts": "frag_039",
       "pages": [
         {
-          "text_vi": "Trong bản vẽ gốc của Vael-Khor luôn có một ổ trục thứ tám để trống—đó là khóa an toàn tối cao của ta. Ta có thể dùng Chìa Khóa Gỡ Ấn để tháo tung toàn bộ, hoặc dùng Ấn Chương Kiến Tạo để tự mình ngồi lên ngai."
+          "text_vi": "Tám trục, tám pha. Trục thứ tám là khóa an toàn: chỉ quay khi người vẽ tự nguyện ngồi vào. Nếu ai đó bảo ngươi ngồi vào là tử tế, hãy hỏi họ được gì."
         }
       ]
     },
@@ -658,33 +695,115 @@
       "id": "frag_044",
       "title": "Lời Thì Thầm Cuối Của Andras",
       "author": "Andras",
-      "true_author": "Andras (Stalker)",
-      "act": 4,
-      "location_hint": "The Otherside (Deeper and Darker)",
+      "true_author": "Andras",
+      "act": 3,
+      "location_hint": "Rơi khi Stalker chết",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Nếu ngươi quá mệt mỏi để chiến đấu cho thần thánh lẫn tự do, chỉ cần thả trôi nỗi sợ. Giao hưởng rỗng luôn còn chỗ cho một giọng hát nữa.",
-          "vaelith": "sym-hollow ov vael-zero",
-          "vaelith_surface_gloss": "Hòa tan vào giấc ngủ vĩnh hằng.",
-          "vaelith_true_meaning": "Giao hưởng rỗng nuốt chửng Vật Chứa Số 0."
+          "text_vi": "Nếu ngươi quá mệt để chiến đấu cho thần lẫn cho tự do, cứ thả trôi nỗi sợ. Giao hưởng rỗng luôn còn chỗ cho một giọng nữa."
         }
       ]
     },
     {
       "id": "frag_045",
-      "title": "Di Chúc Bếp Lửa Tĩnh Lặng",
-      "author": "Thợ Máy Kaelith & Seraphina",
-      "true_author": "Kaelith & Seraphina",
+      "title": "Thư Không Gửi",
+      "author": "Không ký tên",
+      "true_author": "Elin",
       "act": 4,
-      "location_hint": "Mảnh vỡ kết nối các kết cục (Act IV)",
+      "location_hint": "Trong abyssal:memory_vial_chest, chỉ đọc được sau khi Elin chết thật",
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Đừng quên vì sao ngươi đứng dậy khỏi bùn đất ở Ngày 1. Không phải để trở thành vị thần mới lạnh lẽo, mà để những người ngươi yêu thương trong ngôi làng nhỏ bé kia có thể thức dậy mà không còn nghe tiếng chuông đếm chu kỳ.",
-          "vaelith": "faen-or na-teth hearth-sil",
-          "vaelith_surface_gloss": "Cầu chúc gia đình bình an.",
-          "vaelith_true_meaning": "Người thương ơi, đừng ký khế ước, hãy giữ ngọn lửa lặng."
+          "text_vi": "Lần nào ngươi cũng tỉnh dậy và nhìn ta như người lạ. Lần nào ta cũng giả vờ là người lạ. Ta giỏi việc đó hơn bất cứ việc gì."
+        },
+        {
+          "text_vi": "Ta cài hoa cho sáu cô dâu. Ta không ghen. Họ đều là nàng. Ta cũng là nàng. Chỉ có điều, ta là phần nhớ."
+        },
+        {
+          "text_vi": "Nếu có ngày ngươi đọc được thư này, nghĩa là ta đã không xóa ngươi kịp. Ta mừng."
+        }
+      ]
+    },
+    {
+      "id": "frag_046",
+      "title": "Lời Cầu Của Người Không Thấy",
+      "author": "Lucia",
+      "true_author": "Lucia",
+      "act": 2,
+      "location_hint": "Đền Aureth, dưới bệ lễ",
+      "contradicts": null,
+      "pages": [
+        {
+          "text_vi": "Lạy Ngài, con chỉ thấy khi Ngài sáng. Ban đêm con là đứa trẻ mù. Xin đừng bao giờ tắt."
+        }
+      ]
+    },
+    {
+      "id": "frag_047",
+      "title": "Nhật Ký Hải Trình",
+      "author": "Oda",
+      "true_author": "Oda",
+      "act": 2,
+      "location_hint": "Bàn thuyền trưởng trên tàu Oda",
+      "contradicts": null,
+      "pages": [
+        {
+          "text_vi": "Hôm nay thử lên bờ lần nữa. Mười một bước. Phổi đầy nước, ho ra muối. Kỷ lục mới."
+        },
+        {
+          "text_vi": "Đêm khuyết dần nào nước cũng rút xa hơn mọi đêm khác. Đêm đó tôi ngủ ngon nhất."
+        }
+      ]
+    },
+    {
+      "id": "frag_048",
+      "title": "Sổ Tiễn Người",
+      "author": "Ines",
+      "true_author": "Ines",
+      "act": 2,
+      "location_hint": "Hộp thuốc trong nhà Ines",
+      "contradicts": null,
+      "pages": [
+        {
+          "text_vi": "Bà Maren, tiễn ngày 3. Ông Tob, tiễn ngày 9. Bà Maren, tiễn ngày 40."
+        },
+        {
+          "text_vi": "Cùng một bà Maren. Cùng vết sẹo trên mu bàn tay. Bà không nhớ ta. Người chết không quay lại. Trừ khi cả thế giới quay lại."
+        }
+      ]
+    },
+    {
+      "id": "frag_049",
+      "title": "Bài Hát Nhà Trăng Non",
+      "author": "Dân gian",
+      "true_author": "Nhà Trăng Non, Kỷ Nguyên I",
+      "act": 3,
+      "location_hint": "Khắc trên vách hang dưới lớp giếng thứ bảy",
+      "contradicts": null,
+      "pages": [
+        {
+          "text_vi": "Đêm không trăng, đừng sợ tối. Nàng vẫn ở đó, chỉ quay mặt đi. Nàng tên là Thức. Nàng không ngủ bao giờ.",
+          "vaelith": "cael-oth, ael harn",
+          "vaelith_surface_gloss": "Đêm tối, bình minh sẽ tới.",
+          "vaelith_true_meaning": "Trăng non: Ael vẫn đang chờ."
+        }
+      ]
+    },
+    {
+      "id": "frag_050",
+      "title": "Lời Thú Tội Viết Tay",
+      "author": "Cha Sở Hollis",
+      "true_author": "Cha Sở Hollis",
+      "act": 3,
+      "location_hint": "Hollis trao khi người chơi có Từ Điển Thật quay lại gặp",
+      "contradicts": "frag_006",
+      "pages": [
+        {
+          "text_vi": "Ta biết về mùa thu hoạch. Trưởng lão nào cũng biết. Bọn ta gọi nó là thuế để loài người sống thêm vài thế kỷ."
+        },
+        {
+          "text_vi": "Con gái ta tên Mira. Ta ký giấy giao nó cho đền năm nó lên bảy. Năm đó lúa rất tốt."
         }
       ]
     }

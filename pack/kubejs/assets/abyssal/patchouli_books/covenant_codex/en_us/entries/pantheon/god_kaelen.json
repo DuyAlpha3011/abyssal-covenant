@@ -1,0 +1,13 @@
+{
+  "name": "Pha 5 (Lưỡi Liềm Đầu): Kaelen",
+  "icon": "abyssal:dream_incense",
+  "category": "abyssal:pantheon",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "abyssal:dream_incense",
+      "text": "$(#ddaa33)Vaelith:$() kaelen-mir$(br)$(#ddaa33)Vật Chứa:$() Yara (Cô gái mộng du)$(br)$(#ddaa33)Đền Thờ:$() Ẩn ở rìa Làng Đầu Tiên$(br)$(#ddaa33)Ba Trụ Đêm:$() Stolas, Dantalion, Paimon$(br2)Thần của giấc mơ và mạng che — pha trăng sát ngay sau đêm Trăng Non."
+    }
+  ]
+}

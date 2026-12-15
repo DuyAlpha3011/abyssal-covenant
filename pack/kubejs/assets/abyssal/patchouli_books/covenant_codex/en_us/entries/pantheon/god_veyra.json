@@ -1,18 +1,13 @@
 {
-  "name": "Veyra — Tro Tàn & Lò Rèn",
+  "name": "Pha 2 (Hạ Huyền): Veyra",
   "icon": "abyssal:ash_cog_offering",
   "category": "abyssal:pantheon",
-  "sortnum": 1,
+  "sortnum": 3,
   "pages": [
     {
       "type": "patchouli:spotlight",
       "item": "abyssal:ash_cog_offering",
-      "text": "$(#ddaa33)Tên Vaelith:$() veyra-khor$(br)$(#ddaa33)Lĩnh vực:$() Công nghiệp đồng thau, bánh răng, lò hơi.$(br)$(#ddaa33)Đền Thờ:$() Khối Đồng Thau + Bánh Răng / Lửa Trại Linh Hồn.$(br2)Giáo hội ca ngợi Veyra là Mẹ Lò Rèn ban hơi ấm cho mọi cối xay và xưởng rèn."
-    },
-    {
-      "type": "patchouli:text",
-      "title": "Ghi Chú Quan Sát",
-      "text": "Người hành hương tới đền Veyra thường khen ngọn lửa xanh cháy không cần than đá — nhưng đôi khi trong tiếng bánh răng quay đều, người ta nghe thấy nhịp thở rất nhỏ của con người."
+      "text": "$(#ddaa33)Vaelith:$() veyra-khor$(br)$(#ddaa33)Vật Chứa:$() Wren (Thợ máy)$(br)$(#ddaa33)Đền Thờ:$() Làng Đầu Tiên$(br)$(#ddaa33)Ba Trụ Đêm:$() Bael, Belial, Malphas$(br2)Thần của lò rèn, đồng thau và bánh răng. Chính bản vẽ của Veyra dựng lại hình dáng ngôi làng sau mỗi chu kỳ."
     }
   ]
 }

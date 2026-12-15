@@ -1,0 +1,26 @@
+{
+  "name": "Sổ Chu Kỳ & Ghi Chú Chu Kỳ 5",
+  "icon": "abyssal:cycle5_note",
+  "category": "abyssal:chronicle",
+  "advancement": "abyssal:ledger_seen",
+  "secret": true,
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Bảy Kiếp Đã Qua",
+      "text": "Bàn đá dưới Thành Cổ lưu giữ Sổ Chu Kỳ — do chính $(#ddaa33)Elin$() chép tay:$(br)- CK1 (Aureth/Lucia, 61 ngày): Người Canh Gác$(br)- CK2 (Thalor/Oda, 33 ngày): Biển Nuốt$(br)- CK3 (Veyra/Wren, 27 ngày): Máy quá tải, tim Wren dừng trước$(br)- CK4 (Nyxar/Ines, 19 ngày): Chén thuốc ra đi êm$(br)- $(#aa55ff)CK5 (Trăng Non, 88 ngày)$(): Không mồi; giết 6 cô, quỳ trước Elin$(br)- CK6 (Kaelen/Yara, 52 ngày): Tan vào sculk$(br)- CK7 (Sereth/Rosa, 41 ngày): Chuông điểm bên bếp bánh"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "abyssal:cycle5_note",
+      "title": "Ghi Chú Chu Kỳ 5",
+      "text": "Giấu trong $(#ddaa33)Ổ Trục Thứ Tám Trống$(), viết bằng Vaelith gốc của chính ngươi:$(br2)$(o)\"Giết nàng không phải là giết nàng. Là thả nàng. Bảy mảnh, một đêm trăng non.\"$()$(br2)$(7)[Dữ liệu giữ chỗ theo CONTRACT §18: toàn văn từng trang sổ sẽ đồng bộ từ ledger.json.]$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Nhiệt Cỗ Máy & Sáu Ấn",
+      "text": "Ngay khi Sổ Chu Kỳ được đọc: Trăng Non trong ngươi thức dậy, Elin trốn về Hầm Mộ khóa Cửa 6 Ấn, và $(#cc4444)Nhiệt Cỗ Máy$() bắt đầu tăng (+3%/ngày, +5% nhặt lõi hoặc giết Vật Chứa, -5% trả lõi).$(br2)Chuông làng báo lúc bình minh ở $(#ddaa33)50% (1 tiếng), 75% (2 tiếng), 90% (3 tiếng)$(). Chạm $(#cc4444)100%$(): 8 tiếng chuông điểm kết thúc chu kỳ."
+    }
+  ]
+}

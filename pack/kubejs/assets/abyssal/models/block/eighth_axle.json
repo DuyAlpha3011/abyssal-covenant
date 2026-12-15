@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "abyssal:block/eighth_axle_top",
+    "side": "abyssal:block/eighth_axle_side",
+    "bottom": "abyssal:block/eighth_axle_side"
+  }
+}

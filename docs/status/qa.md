@@ -9,45 +9,35 @@ Last updated: 2026-12-15
 - **Java 17:** `C:\Users\Phamn\AppData\Roaming\PrismLauncher\java\java-runtime-gamma\bin\java.exe` (`javaw.exe`), OpenJDK `17.0.15` LTS (Microsoft-11369865).
 - **PrismLauncher:** `D:\Game\Minecaft\PrismLauncher\prismlauncher.exe` (non-portable; data/instances root at `C:\Users\Phamn\AppData\Roaming\PrismLauncher`, offline profile configured).
 
-## Done (Phase A)
+## Done (Phase B — `0.2.0` / CONTRACT v2.0.0 Verification)
 
-### 1. Portability & Reliability Fixes (`tools/qa/`)
-- **`tools/qa/install-mrpack.mjs`:**
-  - Replaced hardcoded `C:\Users\duyhi\...` `ROOT` with dynamic `fileURLToPath(import.meta.url)` + `path.resolve(__dirname, '..', '..')`.
-  - Added dynamic PrismLauncher data dir (`PRISM_DATA_DIR` / `%APPDATA%\PrismLauncher`) and dynamic Java 17 discovery (`--java`, `ABYSSAL_JAVA17`, `JAVA17_HOME`, PrismLauncher `java/*`, `JAVA_HOME`, standard Windows JDK folders, `PATH`) with live `-version` major-17 check.
-  - Added `--dry-run`, `--prism-data-dir`, `--help`, `try/finally` cleanup for `.tmp-mrpack`, and `session.lock` exclusion when copying `--world-src`.
-- **`tools/qa/run-client-test.ps1`** (PowerShell 5.1 compatible):
-  - Replaced hardcoded `C:\Users\duyhi\...` `$ScreensDir` default with dynamic `$RepoRoot` via `$PSScriptRoot` (`<repo>\test\screens`).
-  - Added dynamic `Find-PrismLauncher` (`-PrismExe`, `PRISM_LAUNCHER_EXE`, `PRISM_LAUNCHER_DIR`, `PATH`, standard Windows paths, and Windows Uninstall registry keys), `Resolve-PrismDataDir` (with `portable.txt` check), `Find-Java17`, `-DryRun`, and optional `-ServerAddress`.
-  - Hardened screenshot capture (`WinCaptureV2` with `PrintWindow` fallback + `try/catch`), wrapped the launch loop in `try/finally` so `AbyssalCovenantQA` `javaw.exe` is always terminated cleanly, refined in-world detection, and added dedicated log checks for `AbyssalVeil`/Oculus, `AbyssalCovenantRP`, FTB Quests, and Patchouli.
-- **Verification:** `node --check`, PowerShell AST parser (`0` errors), `0` leftover `duyhi` references in `tools/qa/`, and both `--dry-run` / `-DryRun` succeeded against this PC.
+### Part A — Fresh-World QA Server Boot (`test/qa-server`, port `25568`) — **PASSED**
+- **Sync (`tools/pack/new-test-server.ps1 -Dest test\qa-server -Port 25568`):**
+  - Stale v0.1.0 `test/qa-server/world` deleted before test.
+  - `packwiz-installer-bootstrap` confirmed **92 mods** (78 server synced, 14 client-only skipped): deleted `BOMD-Forge-1.20.1-1.1.2.jar` and `CerbonsAPI-Forge-1.20.1-1.1.0.jar`; downloaded `easy_npc-forge-1.20.1-7.22.2.jar`, `easy_npc_bundle-forge-1.20.1-7.22.2.jar`, `easy_npc_config_ui-forge-1.20.1-7.22.2.jar`; kept `Enhanced-Celestials-forge-1.20.1-5.0.3.3.jar`.
+- **Configs & Server Properties verified on `test/qa-server`:**
+  - `server.properties`: `server-port=25568`, `pvp=false`, `max-players=8`.
+  - `config/mca.json`: `"allowPlayerMarriage": false`, `"launchIntoDestiny": false`.
+  - `config/citadel-common.toml`: `"Skip Datapack Warnings" = false`.
+- **Boot (`tools/pack/boot-test.ps1 -ServerDir test\qa-server -TimeoutSec 600`):** **PASSED** (`0` fatal errors, `0` crash reports, `0` datapack parse errors):
+  - Reached `Done (139.590s)!` (275s wall-clock including fresh worldgen; server stopped cleanly after `Done`).
+  - **KubeJS Startup:** `Loaded 1/1 KubeJS startup scripts in 6.697 s with 0 errors and 0 warnings` (23 v2 items, 22 v2 blocks, 30 v2 sounds).
+  - **KubeJS Server:** `Loaded 8/8 KubeJS server scripts in 2.024 s with 0 errors and 0 warnings`; `Added 12 recipes, removed 0 recipes, modified 0 recipes, with 0 failed recipes in 643.2 ms`.
+  - **Enhanced Celestials (`5.0.3.3`):** Overworld lunar events loaded with `0` `RegistryDataLoader` errors (confirming `#58` `overworld.json` schema fix).
+  - **Easy NPC (`7.22.2`):** Core + Config UI initialized cleanly (`741` supported entity types).
+  - **FTB Quests:** `Loaded 4 chapter groups, 9 chapters, 117 quests, 0 reward tables` (`0` errors).
+  - **Patchouli:** `Sending reload packet to clients` (`0` errors).
+- **Installer Dry-Run:** `node tools/qa/install-mrpack.mjs --dry-run` auto-resolved `dist\abyssal-covenant-0.2.0.mrpack`.
 
-### 2. Part A — QA Server Boot Check (`test/qa-server`, port `25568`)
-- `tools/pack/new-test-server.ps1 -Dest test\qa-server -Port 25568`: **PASSED** (Forge `1.20.1-47.4.29`, 77 server mods synced, 14 client-only skipped).
-- `tools/pack/boot-test.ps1 -ServerDir test\qa-server -TimeoutSec 600`: **PASSED** (`0` fatal errors, `0` crash reports):
-  - Cold boot reached `Done (89.677s)!` (196s wall-clock incl. initial worldgen; subsequent warm boots 102–135s).
-  - **KubeJS Startup:** `1/1` script loaded, `0` errors, `0` warnings.
-  - **KubeJS Server:** `8/8` scripts loaded, `0` errors, `0` warnings (prior `00_config.js#7` bug confirmed fixed), `Added 25 recipes, 0 failed`.
-  - **FTB Quests:** `Loaded 4 chapter groups, 9 chapters, 105 quests, 0 reward tables`, `0` errors.
-  - **Patchouli:** `Sending reload packet to clients`, `0` errors.
+## Done (Phase A — `0.1.0` Portability & Baseline Client/Shader Gate)
+- **Portability (`tools/qa/`):** Removed all hardcoded `C:\Users\duyhi\...` paths from `tools/qa/install-mrpack.mjs` and `tools/qa/run-client-test.ps1` (PS 5.1 compatible); dynamic repo root, Java 17, and PrismLauncher discovery verified via `node --check`, PS AST parse (`0` errors), and dry-runs.
+- **Part B Baseline Client Boot (`AbyssalCovenantQA`, `0.1.0`, RTX 2060 SUPER):**
+  - Oculus `1.8.0` loaded `AbyssalVeil` (`Profile: LOW`, `Creating pipeline for dimension minecraft:overworld`) with **0 GLSL compile/link errors**.
+  - `AbyssalCovenantRP` loaded with **0 missing `abyssal:` textures/sounds**; KubeJS (`1/1` startup, `1/1` client, `8/8` server) and Patchouli (`733` preloaded JSONs) loaded cleanly.
+  - Confirmed `"Skip Datapack Warnings" = false` in `citadel-common.toml` fixed the Forge QuickPlay `DirectoryLock` `IOException` (now shipped in `pack/config/citadel-common.toml` for `0.2.0`).
 
-### 3. Part B — Client Install & Boot Verification (`AbyssalCovenantQA`)
-- `node tools/qa/install-mrpack.mjs --mrpack dist/abyssal-covenant-0.1.0.mrpack --world-src test/qa-server/world`: **PASSED**
-  - Installed rebuilt v0.1.0 `.mrpack` (4.64 MB, including +24 CANON v3 PNGs): `84` client jars verified/cached, `297` overrides copied, `QAWorld` staged (`33` files), `instance.cfg` (Java `17.0.15`, 6 GB max RAM, Aikar GC flags) + `mmc-pack.json` written.
-- **Client Boot (`PrismLauncher` -> `AbyssalCovenantQA`, `100.864s` startup, `0` crash reports):**
-  - **Oculus + `AbyssalVeil`:** Oculus `1.8.0` detected OpenGL 4.5 DSA on RTX 2060 SUPER, loaded `Profile: LOW`, `Using shaderpack: AbyssalVeil`, ran `Creating pipeline for dimension minecraft:overworld` and `Starting custom uniform resolving` with **0 GLSL compile/link errors**. (`colorwheel_patcher` logged informational `Could not find patch for AbyssalVeil`.)
-  - **`AbyssalCovenantRP`:** Active in `ReloadableResourceManager` (`vanilla, mod_resources, file/AbyssalCovenantRP, generated/fragmentum_layer, KubeJS Resource Pack [assets]`); **0 missing `abyssal:` textures or `abyssal:` sound events**.
-  - **KubeJS:** Startup `1/1` (`0` errors/`0` warnings), Client `1/1` (`0` errors/`0` warnings), Server `8/8` (`0` errors/`0` warnings, `Added 25 recipes, 0 failed`).
-  - **FTB Quests:** KubeJS integration + KubeJS Stages provider + JEI recipe helper initialized (`0` errors); server-side quest book confirmed `9 chapters / 105 quests`.
-  - **Patchouli:** `BookContentResourceListenerLoader preloaded 733 jsons` (`0` errors).
-
-## Known Issues & Honest Verification Gaps
-1. **Citadel `"Skip Datapack Warnings" = true` + `--quickPlaySingleplayer` `DirectoryLock` bug (recommend `@packdev` investigate):**
-   - During `--world QAWorld` QuickPlay, Forge opens `createWorldConfirmationScreen` inside `WorldOpenFlows.doLoadLevel` before releasing `DirectoryLock` (`session.lock`). Citadel 2.6.3 (`citadel-common.toml`: `"Skip Datapack Warnings" = true`) intercepts `ScreenEvent.Opening` and synchronously re-enters `WorldOpenFlows.doLoadLevel`, throwing `java.io.IOException: The process cannot access the file because another process has locked a portion of the file` and returning to the title screen.
-   - Recommend testing `"Skip Datapack Warnings" = false` in `pack/config/citadel-common.toml` (or verifying manual Singleplayer entry).
-2. **In-World Visual Screenshots / Live FPS Check Not Yet Captured Automatically:**
-   - First run hit `Win32Exception: The handle is invalid` in `CopyFromScreen` (now hardened with `WinCaptureV2` + `PrintWindow` fallback). Because `--world QAWorld` bounced on the Citadel `DirectoryLock` bug and this PrismLauncher build did not launch on `--server`, automated in-world screenshots and live in-world FPS numbers were not captured yet.
-   - **Manual check needed by Kenji:** Launch `AbyssalCovenantQA` in PrismLauncher, open Singleplayer -> `QAWorld` to visually confirm in-world `AbyssalVeil` rendering, Vaelith font, FTB Quests UI, Patchouli codex, and FPS.
+## Honest Verification Gaps (Manual Checks for Kenji)
+- **v0.2.0 Live Client Visual / Audio Spot-Check:** Automated headless GUI screenshot capture was stopped per Kenji's direction (`#34`–`#36`) because background agent sessions cannot click Forge's experimental-world confirmation dialog on a non-interactive desktop. To visually verify v0.2.0 (`0.2.0` `.mrpack` with updated `AbyssalVeil` 8-moon-phase grading, subtle gear-tooth moon, 7 unified-face Vessel skins, 22 new blocks, 117 FTB Quests, and 35 Patchouli entries), install `dist/abyssal-covenant-0.2.0.mrpack` via PrismLauncher (or `node tools/qa/install-mrpack.mjs`) and inspect in-world manually.
 
 ## Key File Paths
 - `tools/qa/install-mrpack.mjs`

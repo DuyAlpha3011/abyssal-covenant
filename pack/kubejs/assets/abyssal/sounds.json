@@ -208,5 +208,77 @@
         "name": "abyssal:horror/distant_bell"
       }
     ]
+  },
+  "bell_opening": {
+    "subtitle": "subtitles.abyssal.bell_opening",
+    "sounds": [
+      {
+        "name": "abyssal:bell/opening"
+      }
+    ]
+  },
+  "bell_self_toll": {
+    "subtitle": "subtitles.abyssal.bell_self_toll",
+    "sounds": [
+      {
+        "name": "abyssal:bell/self_toll"
+      }
+    ]
+  },
+  "bell_heat_toll": {
+    "subtitle": "subtitles.abyssal.bell_heat_toll",
+    "sounds": [
+      {
+        "name": "abyssal:bell/heat_toll"
+      }
+    ]
+  },
+  "bell_reset": {
+    "subtitle": "subtitles.abyssal.bell_reset",
+    "sounds": [
+      {
+        "name": "abyssal:bell/reset"
+      }
+    ]
+  },
+  "string_snap": {
+    "subtitle": "subtitles.abyssal.string_snap",
+    "sounds": [
+      {
+        "name": "abyssal:ritual/string_snap"
+      }
+    ]
+  },
+  "seal_crack": {
+    "subtitle": "subtitles.abyssal.seal_crack",
+    "sounds": [
+      {
+        "name": "abyssal:ritual/seal_crack"
+      }
+    ]
+  },
+  "spirit_wake": {
+    "subtitle": "subtitles.abyssal.spirit_wake",
+    "sounds": [
+      {
+        "name": "abyssal:ritual/spirit_wake"
+      }
+    ]
+  },
+  "memory_flood": {
+    "subtitle": "subtitles.abyssal.memory_flood",
+    "sounds": [
+      {
+        "name": "abyssal:ritual/memory_flood"
+      }
+    ]
+  },
+  "true_moon_rise": {
+    "subtitle": "subtitles.abyssal.true_moon_rise",
+    "sounds": [
+      {
+        "name": "abyssal:ritual/true_moon_rise"
+      }
+    ]
   }
 }

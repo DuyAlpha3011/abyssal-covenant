@@ -1,18 +1,13 @@
 {
-  "name": "Malyth — Ký Ức & Bóng Lặng",
+  "name": "Pha 7 (Gần Tròn): Malyth",
   "icon": "abyssal:memory_vial",
   "category": "abyssal:pantheon",
-  "sortnum": 2,
+  "sortnum": 7,
   "pages": [
     {
       "type": "patchouli:spotlight",
       "item": "abyssal:memory_vial",
-      "text": "$(#ddaa33)Tên Vaelith:$() malyth-vael$(br)$(#ddaa33)Lĩnh vực:$() Ký ức, mô vang, thư khố bị xóa.$(br)$(#ddaa33)Đền Thờ:$() Đá Phiến Sâu Chạm Khắc + Đèn Lồng Linh Hồn.$(br2)Tín đồ tin rằng Malyth giúp kẻ đau khổ quên đi cơn ác mộng sau mỗi chu kỳ."
-    },
-    {
-      "type": "patchouli:text",
-      "title": "Ghi Chú Quan Sát",
-      "text": "Mọi tượng đá của Malyth đều không có mắt. Tu sĩ giải thích đó là biểu tượng của sự bao dung — nhưng cũng có kẻ thì thầm rằng Malyth không dám nhìn thẳng vào người mang thẻ $(o)vael-zero$()."
+      "text": "$(#ddaa33)Vaelith:$() malyth-vael$(br)$(#ddaa33)Vật Chứa:$() Elin (Người trông mộ)$(br)$(#ddaa33)Đền Thờ:$() Tiền sảnh Hầm Mộ Mở Đầu$(br)$(#ddaa33)Ba Trụ Đêm:$() Furcas, Andras, Bifrons$(br2)Thần của ký ức và sự im lặng — người dựng sân khấu Chu kỳ 8 và khóa giọng nói của ngươi."
     }
   ]
 }

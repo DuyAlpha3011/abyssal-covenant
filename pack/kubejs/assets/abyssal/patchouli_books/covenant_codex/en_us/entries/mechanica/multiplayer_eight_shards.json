@@ -1,0 +1,13 @@
+{
+  "name": "Tám Mảnh Linh Hồn (Chơi Nhiều Người)",
+  "icon": "abyssal:covenant_codex",
+  "category": "abyssal:mechanica",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Giới Hạn 8 Người & Chặn PvP",
+      "text": "Sau Chu kỳ 5, Malyth chặt linh hồn ngươi thành $(#aa55ff)8 mảnh$() — 1 quan tài trung tâm và 7 hốc ngủ. Vì vậy tối đa 8 người chơi có thể cùng tham gia (PvP tắt tuyệt đối: trăng non không nuốt được trăng non).$(br2)- $(#ddaa33)Của chung:$() 7 Vật Chứa, Dịch Rỗng Tim, Nhiệt, Hồi, và tổng 9 Tinh Linh (cộng bậc cả nhóm, tính cả người offline).$(br)- $(#44aaff)Của riêng:$() Quỳ, Điểm Ác Quỷ, nhặt/trả lõi, Thân Thiết, Kinh Hoàng và phản ứng làng/đền."
+    }
+  ]
+}

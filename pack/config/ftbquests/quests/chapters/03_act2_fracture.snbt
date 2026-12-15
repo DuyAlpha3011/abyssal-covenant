@@ -2,467 +2,332 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "circle"
 	filename: "03_act2_fracture"
-	group: "1406631451EE86F6"
-	icon: "abyssal:sculk_ward_key"
-	id: "1367AFAA740C484F"
+	group: "64879C830080EA29"
+	icon: "abyssal:true_lexicon"
+	id: "71702D8F6AF58F89"
 	order_index: 2
 	quest_links: [ ]
 	quests: [
 		{
+			dependencies: ["528E3711E2859709"]
 			description: [
-				"Đêm tối bắt đầu kéo dài và nặng nề hơn. Những thủ lĩnh tầm trung thức giấc, còn các bản ghi chép lịch sử bắt đầu mâu thuẫn lẫn nhau."
+				"Ba cuộc thánh chiến đầu tiên không làm thế giới yên bình hơn. Ngược lại, những vết nứt đầu tiên xuất hiện quanh Làng Đầu Tiên và ngoài biên giới."
+				""
+				"Hãy tìm gặp hai nhân chứng ở phương xa, giải quyết &5Dịch Rỗng Tim&r bằng hành động, và truy lùng manh mối về cuốn từ điển cổ do &dStolas&r nắm giữ."
 			]
-			icon: "abyssal:sculk_ward_key"
-			id: "51D97E37F1F2B0DD"
+			icon: "abyssal:sculk_antidote"
+			id: "2F07671700D978BF"
 			rewards: [
 				{
-					command: "/abyssal grant_fragment @p frag_018"
-					elevate_perms: true
-					icon: "abyssal:lore_tablet_fragment"
-					id: "6D58F6768A8128CE"
-					silent: true
-					title: "Nhận: Sổ Công Trình Lò Hồ Quang Số 2"
-					type: "command"
-				}
-				{
-					id: "51A094F8AB27F6F2"
+					id: "29DA79EC6ED39E60"
 					type: "xp"
-					xp: 100
+					xp: 75
 				}
 			]
 			shape: "hexagon"
-			size: 1.3d
-			subtitle: "Ngày Hiệu Lực 11 – 25"
+			size: 1.4d
+			subtitle: "Biển lạnh, tuyết rơi và dịch Rỗng Tim"
 			tasks: [
 				{
-					id: "775DBEB25D2649EA"
+					id: "5E3C5462ECB559F1"
 					stage: "abyssal_act_2"
-					title: "Đạt Hồi II"
+					title: "Đang ở Hồi II"
 					type: "gamestage"
 				}
 			]
-			title: "Bước Vào Hồi II: Vết Nứt"
-			x: -4.5d
+			title: "&6Bước Vào Hồi II — Vết Nứt"
+			x: -5.5d
 			y: 0.0d
 		}
 		{
-			dependencies: ["51D97E37F1F2B0DD"]
+			dependencies: ["2F07671700D978BF"]
 			description: [
-				"Chế tạo &3Chìa Khóa Ấn Sculk&r từ mảnh vọng âm và đá phiến sâu để đối phó với màn sương dưới lòng đất."
+				"Tại bờ biển gần làng nhất có một bến tàu và con tàu gỗ của &bOda&r — gắn liền với đền thờ của &bThalor&r (Pha 1: Khuyết Dần)."
+				""
+				"Nếu thân thiết với Oda đạt &e≥ 60&r trong Hồi II–III, cô sẽ ngỏ lời: &o\"Đi với tôi. Biển không có đền.\"&r Ngủ trên giường trong khoang tàu sau lời mời đó sẽ đưa ngươi tới kết cục sớm &bBiển Nuốt&r."
 			]
-			icon: "abyssal:sculk_ward_key"
-			id: "B9DBD6A01B991642"
+			icon: "abyssal:abyssal_pearl_offering"
+			id: "2CD6C9592D51DC78"
 			rewards: [
 				{
-					command: "/abyssal grant_fragment @p frag_027"
-					elevate_perms: true
-					icon: "abyssal:lore_tablet_fragment"
-					id: "ACC7C9FEA802CF80"
-					silent: true
-					title: "Nhận: Cảm Biến Thành Cổ"
-					type: "command"
+					count: 4
+					id: "72DF4757A335BC7D"
+					item: "minecraft:cooked_cod"
+					type: "item"
 				}
 				{
-					id: "5C0C1E08DB675327"
+					id: "275430EDFEDBBA0B"
 					type: "xp"
-					xp: 90
+					xp: 80
 				}
 			]
-			subtitle: "Mở đường vào những tầng hầm bị niêm phong"
+			subtitle: "Nữ thuyền trưởng không bao giờ rời được mặt nước"
 			tasks: [
 				{
-					id: "E0D54D4E900B1483"
-					item: "abyssal:sculk_ward_key"
+					id: "342AAEC02865DDDF"
+					title: "Tìm tới bến tàu của Oda ngoài bờ biển"
+					type: "checkmark"
+				}
+			]
+			title: "Bến Tàu Của Oda"
+			x: -3.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["2F07671700D978BF"]
+			description: [
+				"Tại vùng tuyết gần làng nhất là căn nhà gỗ của y sĩ &bInes&r — cạnh đền thờ của &bNyxar&r (Pha 3: Trăng Tàn)."
+				""
+				"Ines nói ít nhưng dường như đã tự đoán ra vòng lặp của thế giới này. Mỗi lần ngươi ghé qua, cô đều đặt sẵn một chén thuốc trên bàn."
+			]
+			icon: "abyssal:frost_marrow_offering"
+			id: "6C1B7A4E18D705BA"
+			rewards: [
+				{
+					count: 4
+					id: "63A9AFD4E7838DBB"
+					item: "minecraft:glow_berries"
+					type: "item"
+				}
+				{
+					id: "627F57F894107EF2"
+					type: "xp"
+					xp: 80
+				}
+			]
+			subtitle: "Nữ y sĩ nhìn thấy kết thúc của mọi thứ"
+			tasks: [
+				{
+					id: "618B1CFF8318F46E"
+					title: "Tìm tới căn nhà gỗ vùng tuyết của Ines"
+					type: "checkmark"
+				}
+			]
+			title: "Nhà Gỗ Vùng Tuyết Của Ines"
+			x: -3.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6C1B7A4E18D705BA"]
+			description: [
+				"&eChén Thuốc Của Ines&r (`abyssal:ines_mercy_cup`) là lời đề nghị nhân từ nhất — và cũng là lối thoát sớm nhất."
+				""
+				"&cCảnh báo:&r Uống chén thuốc này sẽ kết thúc ngay Chu kỳ 8 bằng kết cục &7Lòng Thương Xót&r và đưa ngươi sang Chu kỳ 9."
+			]
+			icon: "abyssal:ines_mercy_cup"
+			id: "549059042B536806"
+			optional: true
+			rewards: [
+				{
+					id: "0BCB2050DFC80BE9"
+					type: "xp"
+					xp: 60
+				}
+			]
+			subtitle: "\"Uống đi, lần này ngươi sẽ không phải biết.\""
+			tasks: [
+				{
+					id: "1FA7A322026CF896"
+					item: "abyssal:ines_mercy_cup"
 					type: "item"
 				}
 			]
-			title: "Chìa Khóa Ấn Sculk"
-			x: -2.5d
-			y: -1.5d
+			title: "&7Chén Thuốc \"Ra Đi Êm\""
+			x: -1.5d
+			y: 3.0d
 		}
 		{
-			dependencies: ["51D97E37F1F2B0DD"]
+			dependencies: ["2F07671700D978BF"]
 			description: [
-				"Cơn bệnh Rỗng Tim đang lan tới các ngôi làng. Hãy pha chế &aThuốc Giải Độc Sculk&r bằng máy pha trộn nung nóng."
+				"Năm dân làng MCA quanh Làng Đầu Tiên đã bị nhiễm &5Dịch Rỗng Tim&r (hạt sculk bay quanh người, mang hiệu ứng Weakness)."
 				""
-				"Dùng thuốc giải lên một dân làng để đưa ra quyết định định mệnh cho ngôi làng ấy."
+				"Không có nút bấm hội thoại — hướng nào đạt &e3 lần hành động&r trước sẽ chốt toàn server:"
+				"1. &6Thanh Trừng (Purge):&r giết 3 người nhiễm (&a-5 Điểm Ác Quỷ&r, Lucia hài lòng, Rosa & Wren -20 thân thiết)."
+				"2. &aChế Thuốc Giải (Cure):&r dùng &aThuốc Giải Độc Sculk&r chế bằng Create lên 3 người nhiễm (Rosa & Wren +15 thân thiết)."
+				"3. &4Thu Hoạch Lõi (Harvest):&r dùng &cDụng Cụ Rút Lõi&r (từ đền Veyra) lên 3 người nhiễm (&4+10 Điểm Ác Quỷ&r, cả làng mất thiện cảm)."
 			]
-			icon: "abyssal:sculk_antidote"
-			id: "491244C9A000875E"
+			icon: "minecraft:sculk_vein"
+			id: "36D967EC393884CB"
 			rewards: [
 				{
-					command: "/abyssal grant_fragment @p frag_020"
-					elevate_perms: true
-					icon: "abyssal:lore_tablet_fragment"
-					id: "0E1DC3739F6CD7F7"
-					silent: true
-					title: "Nhận: Sổ Tay Dịch Bệnh Rỗng Tim"
-					type: "command"
+					id: "450DBC3CD577165A"
+					type: "xp"
+					xp: 70
 				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			subtitle: "Năm dân làng nhiễm sculk — hành động thứ 3 sẽ chốt định mệnh"
+			tasks: [
 				{
-					id: "3C5639E0C8F0A1CA"
+					id: "2B6039B72836E8EC"
+					title: "Hiểu ba hướng hành động của Dịch Rỗng Tim"
+					type: "checkmark"
+				}
+			]
+			title: "&5Dịch Rỗng Tim Tại Làng"
+			x: -1.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["36D967EC393884CB"]
+			description: [
+				"Chế tạo &aThuốc Giải Độc Sculk&r (`abyssal:sculk_antidote`) bằng công nghệ Create rồi chuột phải lên 3 dân làng nhiễm bệnh để cứu họ."
+			]
+			icon: "abyssal:sculk_antidote"
+			id: "5D46F60C148B742A"
+			optional: true
+			rewards: [
+				{
+					id: "41362DC06170DCC9"
 					type: "xp"
 					xp: 110
 				}
 			]
-			shape: "rsquare"
-			subtitle: "Dân làng nói mớ bằng cổ ngữ Vaelith"
+			subtitle: "Pha chế bằng Máy Khuấy Cơ Học Create"
 			tasks: [
 				{
-					id: "22F08C0C3F1846C5"
+					id: "7D1A416DD7117E70"
 					item: "abyssal:sculk_antidote"
 					type: "item"
 				}
 			]
-			title: "Dịch Bệnh Rỗng Tim"
-			x: -2.0d
-			y: 0.0d
+			title: "&aHướng Chế Thuốc: Thuốc Giải Độc Sculk"
+			x: 0.5d
+			y: -1.5d
 		}
 		{
-			dependencies: ["491244C9A000875E"]
+			dependencies: ["36D967EC393884CB"]
 			description: [
-				"Ngươi chọn cứu chữa từng người bệnh bằng thuốc giải, giữ lại hơi ấm nhân tính giữa mùa dịch."
+				"Mang &cDụng Cụ Rút Lõi&r (`abyssal:core_extractor`) nhận từ Đền Veyra và dùng lên dân làng nhiễm bệnh nếu ngươi chọn con đường tàn nhẫn nhất (+10 Điểm Ác Quỷ)."
 			]
-			icon: "abyssal:hearth_charm"
-			id: "548658DEE0A48C7D"
+			icon: "abyssal:core_extractor"
+			id: "1FF5265F997959CD"
 			optional: true
 			rewards: [
 				{
-					count: 2
-					id: "9CE24970CF8157E9"
-					item: "abyssal:hearth_charm"
-					type: "item"
-				}
-				{
-					command: "/abyssal grant_fragment @p frag_022"
-					elevate_perms: true
-					icon: "abyssal:lore_tablet_fragment"
-					id: "0A6955E45AADC8A0"
-					silent: true
-					title: "Nhận: Bản Đồ Đo Đạc Làng Oakhaven"
-					type: "command"
-				}
-				{
-					id: "8FFA816E8F502268"
+					id: "444B0050814D3ABE"
 					type: "xp"
-					xp: 140
+					xp: 110
 				}
 			]
-			shape: "diamond"
-			subtitle: "Nhánh 1/3 của Ngôi Làng Rỗng"
+			subtitle: "Nhận tại Đền Veyra để rút tinh chất từ người nhiễm"
 			tasks: [
 				{
-					id: "008CF80D828D4D6D"
-					stage: "abyssal_choice_hollow_village_shelter"
-					title: "Chọn: Che Chở & Chữa Trị"
-					type: "gamestage"
-				}
-			]
-			title: "&a[Ngã Rẽ] Che Chở Ngôi Làng"
-			x: 0.5d
-			y: -1.8d
-		}
-		{
-			dependencies: ["491244C9A000875E"]
-			description: [
-				"Ngươi nghe theo Giáo Hội Ánh Sáng Mù, dùng lửa trắng quét sạch dấu vết lây nhiễm — đổi lấy sự im lặng rợn người."
-			]
-			icon: "abyssal:solar_cinder"
-			id: "E71651F77D26A71A"
-			optional: true
-			rewards: [
-				{
-					count: 2
-					id: "A1C671A5E3F067E3"
-					item: "abyssal:solar_cinder"
+					id: "28DC228F1DE16F19"
+					item: "abyssal:core_extractor"
 					type: "item"
 				}
-				{
-					command: "/abyssal grant_fragment @p frag_026"
-					elevate_perms: true
-					icon: "abyssal:lore_tablet_fragment"
-					id: "005B9FEA18842303"
-					silent: true
-					title: "Nhận: Sổ Cái Thu Hoạch Oakhaven"
-					type: "command"
-				}
-				{
-					id: "D5C2FDB79CF7A54A"
-					type: "xp"
-					xp: 140
-				}
 			]
-			shape: "diamond"
-			subtitle: "Nhánh 2/3 của Ngôi Làng Rỗng"
-			tasks: [
-				{
-					id: "7BDC0DA8EE665FC2"
-					stage: "abyssal_choice_hollow_village_purge"
-					title: "Chọn: Thanh Tẩy Bằng Lửa"
-					type: "gamestage"
-				}
-			]
-			title: "&c[Ngã Rẽ] Thanh Tẩy Bằng Lửa"
+			title: "&4Hướng Thu Hoạch: Dụng Cụ Rút Lõi"
 			x: 0.5d
-			y: 0.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["491244C9A000875E"]
+			dependencies: ["36D967EC393884CB"]
 			description: [
-				"Ngươi biến cơn bệnh của họ thành nhiên liệu tinh khiết cho lò rèn Veyra. Lò hơi quay nhanh hơn, nhưng cái giá không thể rửa sạch."
+				"Cuối Hồi II, Wren lên cơn đau tim trong xưởng máy và để lộ lồng ngực cơ khí bằng đồng thau."
+				""
+				"Trên vỏ trái tim đồng khắc đúng &ehình trăng Hạ Huyền&r — trùng khớp tuyệt đối với một trong bảy nắp quan tài đá ở Hầm Mộ phút đầu tiên."
 			]
 			icon: "abyssal:ash_cog_offering"
-			id: "D84E5303DDA1DB99"
-			optional: true
+			id: "562B263FF8836521"
 			rewards: [
 				{
-					count: 2
-					id: "008C99F1CD3E3BAB"
-					item: "abyssal:ash_cog_offering"
-					type: "item"
-				}
-				{
-					command: "/abyssal grant_fragment @p frag_021"
+					command: "/abyssal grant_fragment @p frag_002"
 					elevate_perms: true
 					icon: "abyssal:lore_tablet_fragment"
-					id: "7369EC54969EC5A4"
+					id: "37D985F59BBED423"
 					silent: true
-					title: "Nhận: Bia Đá Chưa Đục Xóa"
+					title: "Nhận mảnh ghi chép xưởng đúc (frag_002)"
 					type: "command"
 				}
 				{
-					id: "FA7A5342F03442B5"
+					id: "17912617B46E88A3"
 					type: "xp"
-					xp: 140
-				}
-			]
-			shape: "diamond"
-			subtitle: "Nhánh 3/3 của Ngôi Làng Rỗng"
-			tasks: [
-				{
-					id: "69305B6F5BE4B4FA"
-					stage: "abyssal_choice_hollow_village_harvest"
-					title: "Chọn: Thu Hoạch Nhiên Liệu"
-					type: "gamestage"
-				}
-			]
-			title: "&5[Ngã Rẽ] Thu Hoạch Lõi Tro"
-			x: 0.5d
-			y: 1.8d
-		}
-		{
-			dependencies: ["548658DEE0A48C7D"]
-			description: [
-				"Người thợ máy trong làng lén trao cho ngươi một chiếc nhẫn cổ và thì thầm về những bộ xương nằm dưới nền đá của chu kỳ trước."
-			]
-			icon: "abyssal:oath_ring"
-			id: "C03E8ACBDF18DC37"
-			invisible: true
-			optional: true
-			rewards: [
-				{
-					id: "6ABE869834E1A390"
-					item: "abyssal:oath_ring"
-					type: "item"
-				}
-				{
-					id: "3A547E163F35AE7C"
-					type: "xp"
-					xp: 150
-				}
-			]
-			shape: "octagon"
-			subtitle: "Nhờ cứu dân làng, ngươi nghe được điều họ giấu dưới sàn nhà"
-			tasks: [
-				{
-					id: "547EEE42A38806A6"
-					stage: "abyssal_choice_hollow_village_shelter"
-					title: "Hoàn thành nhánh Che Chở"
-					type: "gamestage"
-				}
-			]
-			title: "&a[Bí Mật] Khoản Nợ Dưới Nền Làng"
-			x: 2.5d
-			y: -2.2d
-		}
-		{
-			dependencies: ["D84E5303DDA1DB99"]
-			description: [
-				"Khi tro tàn của dân làng cháy hết, bên trong ống khói sót lại một cuộn giấy thừa nhận cách các Kiến Tạo Sư tinh chế linh hồn thành hơi nước."
-			]
-			icon: "abyssal:ash_memory_scroll"
-			id: "FD0820D9764DC7C5"
-			invisible: true
-			optional: true
-			rewards: [
-				{
-					id: "6924FBD6F7049B0F"
-					item: "abyssal:ash_memory_scroll"
-					type: "item"
-				}
-				{
-					id: "EB4F40DE2008F415"
-					type: "xp"
-					xp: 150
-				}
-			]
-			shape: "octagon"
-			subtitle: "Bản thú tội cháy dở rơi ra từ ống khói lò rèn"
-			tasks: [
-				{
-					id: "454EB6C69FDBD593"
-					stage: "abyssal_choice_hollow_village_harvest"
-					title: "Hoàn thành nhánh Thu Hoạch"
-					type: "gamestage"
-				}
-			]
-			title: "&5[Bí Mật] Nhiệt Lượng Của Linh Hồn"
-			x: 2.5d
-			y: 2.2d
-		}
-		{
-			dependencies: ["B9DBD6A01B991642"]
-			description: [
-				"Thu thập &bMảnh Vọng Âm&r dưới Thành Cổ để chuẩn bị cho hành trình tìm kiếm Tử Vương Stolas và Chân Tự Điển."
-			]
-			icon: "minecraft:echo_shard"
-			id: "9DA1F18BC5F85674"
-			rewards: [
-				{
-					command: "/abyssal grant_fragment @p frag_025"
-					elevate_perms: true
-					icon: "abyssal:lore_tablet_fragment"
-					id: "4DFD702D1FB0B70E"
-					silent: true
-					title: "Nhận: Manh Mối Về Hai Bảng Từ Điển"
-					type: "command"
-				}
-				{
-					id: "C7EFC7FC3B2AC4B4"
-					type: "xp"
-					xp: 120
+					xp: 100
 				}
 			]
 			shape: "rsquare"
-			subtitle: "Tìm manh mối về Hai Bảng Từ Điển"
+			subtitle: "Trên vỏ đồng khắc hình nửa vầng trăng... giống hệt nắp quan tài"
 			tasks: [
 				{
-					id: "C07CF6646D539F93"
-					count: 4L
-					item: "minecraft:echo_shard"
-					type: "item"
+					id: "63A5EEB4A3328150"
+					title: "Ghi nhớ dấu ấn nửa vầng trăng trên tim đồng của Wren"
+					type: "checkmark"
 				}
 			]
-			title: "Hành Lang Thành Cổ"
-			x: 3.0d
-			y: 0.0d
+			title: "&eTrái Tim Đồng Của Wren"
+			x: 2.5d
+			y: -1.0d
 		}
 		{
-			dependencies: ["9DA1F18BC5F85674"]
+			dependencies: ["36D967EC393884CB"]
 			description: [
-				"Chế tạo &5Ấn Triệu Hồi Stolas&r hoặc tìm hầm ngục cổ của Vua Tử Vong để chạm tay vào &eChân Tự Điển Vaelith&r."
+				"Trong hầm mộ cổ của Iron's Spells, &5Stolas&r (`irons_spellbooks:dead_king`) — thủ thư bị Kaelen giam giữ — đang giữ bản sao duy nhất của &dChân Tự Điển Vaelith&r."
+				""
+				"Đánh bại Stolas để đoạt lấy sự thật bị Giáo Hội chôn giấu suốt tám chu kỳ."
 			]
-			icon: "abyssal:sigil_of_stolas"
-			id: "38973CB78518E4C9"
+			icon: "minecraft:skeleton_skull"
+			id: "24390D13416F9BAA"
 			rewards: [
 				{
-					id: "A5B5DCE67DE0AC25"
+					id: "2B66E52EB7048692"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "hexagon"
+			size: 1.3d
+			subtitle: "Vua Tử Vong (Dead King) — Đầu pha Lưỡi Liềm Đầu (Kaelen)"
+			tasks: [
+				{
+					id: "5DD56D38E18164A7"
+					stage: "abyssal_boss_stolas_slain"
+					title: "Hạ gục Stolas"
+					type: "gamestage"
+				}
+			]
+			title: "&5Cửa Vào Hồi III: Thủ Thư Stolas"
+			x: 2.5d
+			y: 1.0d
+		}
+		{
+			dependencies: ["24390D13416F9BAA"]
+			description: [
+				"Cầm &dChân Tự Điển Vaelith&r (`abyssal:true_lexicon`) rơi từ Stolas và sử dụng nó để mở khóa nghĩa gốc của cổ ngữ Vaelith (+5 Điểm Ác Quỷ cho mỗi người mở lần đầu)."
+				""
+				"Kể từ khoảnh khắc này, &6Hồi III: Nhà Hát Rối&r chính thức bắt đầu và các trang mật trong Kinh Điển Patchouli sẽ tự mở."
+			]
+			icon: "abyssal:true_lexicon"
+			id: "5D98757C2639CD21"
+			rewards: [
+				{
+					id: "03EBB6EAC5C2F969"
+					type: "xp"
+					xp: 220
+				}
+			]
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Mở cuốn tự điển để lật ngược toàn bộ giáo lý của Thất Thần"
+			tasks: [
+				{
+					id: "62F4D803897D322E"
 					item: "abyssal:true_lexicon"
 					type: "item"
 				}
 				{
-					id: "157771E62A5C2D3D"
-					type: "xp"
-					xp: 150
+					id: "174DF01FA1AD51F4"
+					stage: "abyssal_lexicon_unlocked"
+					title: "Mở khóa Chân Tự Điển Vaelith"
+					type: "gamestage"
 				}
 			]
-			shape: "rsquare"
-			subtitle: "Kẻ thà hóa xác khô còn hơn giao nộp sự thật"
-			tasks: [
-				{
-					id: "A7EE1E97F8E85A75"
-					item: "abyssal:sigil_of_stolas"
-					type: "item"
-				}
-			]
-			title: "Tìm Kiếm Đại Thủ Thư"
+			title: "&dChân Tự Điển Vaelith"
 			x: 5.0d
 			y: 0.0d
 		}
-		{
-			dependencies: ["51D97E37F1F2B0DD"]
-			description: [
-				"Chế tạo &bNgọc Thủy Triều Câm&r để đối thoại với Thalor hoặc tìm hiểu sự tích đội tàu mất tích."
-			]
-			icon: "abyssal:abyssal_pearl_offering"
-			id: "9C88A1493292D87A"
-			optional: true
-			rewards: [
-				{
-					command: "/abyssal grant_fragment @p frag_024"
-					elevate_perms: true
-					icon: "abyssal:lore_tablet_fragment"
-					id: "5B4CD394A0E42BDA"
-					silent: true
-					title: "Nhận: Ghi Chép Đọc Ý Nghĩ Dưới Đền Chìm"
-					type: "command"
-				}
-				{
-					id: "DFB66BF038A85789"
-					type: "xp"
-					xp: 90
-				}
-			]
-			subtitle: "Bằng chứng về Đảo Học Giả dưới đáy biển"
-			tasks: [
-				{
-					id: "C2F7F01952BB598A"
-					item: "abyssal:abyssal_pearl_offering"
-					type: "item"
-				}
-			]
-			title: "Ghi Chép Dưới Đền Chìm"
-			x: 3.0d
-			y: -1.0d
-		}
-		{
-			dependencies: ["51D97E37F1F2B0DD"]
-			description: [
-				"Thu thập que lửa từ pháo đài địa ngục để đối chiếu nhiệt lượng với ngọn lửa của Aureth và Phenex."
-			]
-			icon: "minecraft:blaze_rod"
-			id: "9F0ADA958110ECEF"
-			optional: true
-			rewards: [
-				{
-					command: "/abyssal grant_fragment @p frag_023"
-					elevate_perms: true
-					icon: "abyssal:lore_tablet_fragment"
-					id: "CD2983DF682069DF"
-					silent: true
-					title: "Nhận: Đoạn Ca Ngợi Mặt Trời Bị Cắt"
-					type: "command"
-				}
-				{
-					id: "7CE45F35C0B08C89"
-					type: "xp"
-					xp: 90
-				}
-			]
-			subtitle: "Mặt trời thật sự có còn tồn tại?"
-			tasks: [
-				{
-					id: "B654E5F334247317"
-					count: 4L
-					item: "minecraft:blaze_rod"
-					type: "item"
-				}
-			]
-			title: "Vết Nứt Trên Vầng Dương"
-			x: 3.0d
-			y: 1.0d
-		}
 	]
-	subtitle: ["Mâu thuẫn trong sử sách và dịch bệnh Rỗng Tim"]
-	title: "&3Hồi II: Vết Nứt (Ngày 11–25)"
+	title: "Hồi II: Vết Nứt"
 }

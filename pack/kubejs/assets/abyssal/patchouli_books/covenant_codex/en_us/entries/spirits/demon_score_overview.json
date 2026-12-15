@@ -1,0 +1,18 @@
+{
+  "name": "Điểm Ác Quỷ 9 Bậc (0–90)",
+  "icon": "abyssal:vessel_zero_tag",
+  "category": "abyssal:spirits",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Thang Điểm & Cách Tính Bậc",
+      "text": "Mỗi người chơi có Điểm Ác Quỷ từ $(#ddaa33)0 đến 90$(), bậc = floor(điểm / 10).$(br2)$(#cc4444)Tăng:$() Nhặt lõi boss (+8), giết thật Vật Chứa (+5), mở Chân Tự Điển (+5), đứng yên / rút vũ khí trước Lucia (+3 / +6), thu hoạch Rỗng Tim (+10 lần đầu).$(br)$(#44cc44)Giảm:$() Quỳ trước Lucia (-3), dâng lễ đền (-3/ngày), trả lõi boss (-2), thanh trừng Rỗng Tim (-5 lần đầu)."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Phản Ứng Thế Giới (Theo Từng Người)",
+      "text": "- $(#ddaa33)Bậc 2:$() Dân làng MCA khóa cửa ban đêm.$(br)- $(#ddaa33)Bậc 4:$() Đền thờ từ chối lễ vật.$(br)- $(#cc6644)Bậc 5:$() Lucia bắt đầu săn ngươi mỗi đêm.$(br)- $(#aa55ff)Bậc 6:$() Boss nói chuyện trước khi đánh.$(br)- $(#cc4444)Bậc 7:$() Làng trục xuất (chỉ Rosa còn để đèn). Paimon nhường đường.$(br)- $(#cc0000)Bậc 9:$() Đủ sức phá lõi (khi cả server đủ 9 vị thức)."
+    }
+  ]
+}

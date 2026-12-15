@@ -1,18 +1,13 @@
 {
-  "name": "Từ Điển Giáo Hội (Phần I)",
-  "icon": "minecraft:book",
+  "name": "Từ Điển Giáo Hội (Bề Mặt)",
+  "icon": "abyssal:covenant_codex",
   "category": "abyssal:vaelith",
   "sortnum": 3,
   "pages": [
     {
       "type": "patchouli:text",
-      "title": "Bản Dịch Phổ Thông (Hồi I)",
-      "text": "Giáo Hội Ánh Sáng Mù phát hành bảng nghĩa chuẩn sau cho người mới:$(br)- $(o)ael$(): bình minh, khởi nguyên$(br)- $(o)sol$(): mặt trời chân lý$(br)- $(o)mir$(): phép màu, hào quang$(br)- $(o)khor$(): sự cứu rỗi, trật tự$(br)- $(o)nai$(): đức tin, lòng trung$(br)- $(o)seth$(): ma quỷ, kẻ phản loạn$(br)- $(o)vael$(): bóng tối, điều cấm kỵ"
-    },
-    {
-      "type": "patchouli:text",
-      "title": "Từ Ghép Thường Gặp",
-      "text": "- $(o)vael-khor$(): Cỗ Máy Cứu Rỗi (lời nguyền bị khóa)$(br)- $(o)sol-mir$(): Ban ngày vĩnh cửu$(br)- $(o)ash$(): Tro thanh tẩy$(br)- $(o)oth$(): Sự thanh thản$(br)- $(o)zul$(): Dòng nước sạch$(br)- $(o)seth'ael$(): Tôi tớ ánh sáng$(br2)Vì vậy câu $(o)\"vael-khor seth'ael, sol-mir\"$() được dạy là: $(o)\"Ánh sáng Giao Ước bảo hộ kẻ trung thành.\"$()"
+      "title": "Nghĩa Được Dạy Ở Hồi I–II",
+      "text": "Theo sách kinh của Giáo Hội:$(br)- $(o)ael$() = bình minh$(br)- $(o)cael$() = vầng trăng$(br)- $(o)khor$() = trật tự, sự cứu rỗi$(br)- $(o)vael$() = bóng tối cấm kỵ$(br)- $(o)seth$() = ma quỷ phản loạn$(br)- $(o)wyr$() = đôi cánh$(br)- $(o)nai$() = lòng trung thành$(br2)$(o)\"Hãy tin vào bản dịch chuẩn của Cha Sở Hollis.\"$()"
     }
   ]
 }

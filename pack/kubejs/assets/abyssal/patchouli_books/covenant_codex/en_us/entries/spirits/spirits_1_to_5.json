@@ -1,0 +1,15 @@
+{
+  "name": "Đêm 1–5: Uun · Sael · Tiir · Wyth · Oru",
+  "icon": "minecraft:echo_shard",
+  "category": "abyssal:spirits",
+  "advancement": "abyssal:spirit_uun",
+  "secret": true,
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Năm Tinh Linh Đầu Tiên",
+      "text": "1. $(#ddaa33)Uun$() (Đêm Trụ 1): Night Vision khi ánh sáng ≤ 4; thì thầm hiện nghĩa từng chữ.$(br)2. $(#ddaa33)Sael$() (Đêm 2): Thì thầm hiện nửa câu nghĩa thật.$(br)3. $(#ddaa33)Tiir$() (Đêm 3): Miễn hoàn toàn Darkness.$(br)4. $(#ddaa33)Wyth$() (Đêm 4): Ban đêm thấy quái Glowing trong 16 khối.$(br)5. $(#cc4444)Oru$() (Đêm Trụ 5): Nhận Strength I vào ban đêm."
+    }
+  ]
+}

@@ -80,6 +80,11 @@ try {
                     $stopSent = $true
                     break
                 }
+                if ($content -match "Failed to load datapacks, can't proceed with server load") {
+                    Write-Host "Fatal datapack load failure detected in $([int]$sw.Elapsed.TotalSeconds)s; terminating server..."
+                    $proc.Kill()
+                    break
+                }
             } catch {
                 # Log temporarily locked, retry next poll
             }

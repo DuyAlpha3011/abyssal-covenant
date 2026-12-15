@@ -1,0 +1,504 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "06_seven_vessels"
+	group: "176BCB9643792BBE"
+	icon: "abyssal:memory_vial"
+	id: "6EE10053D024E0A8"
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"Bảy cô gái gắn liền với từng vùng đất quanh ngươi: &eElin, Lucia, Rosa, Wren, Yara&r (từ Hồi I) và &bOda, Ines&r (từ Hồi II)."
+				""
+				"Cưới hỏi dân làng MCA thường đã bị tắt theo luật thế giới này. Thay vào đó, hoàn thành nhiệm vụ quà tặng dưới đây sẽ tăng &d+10 Thân Thiết&r với từng cô — yếu tố quyết định &eNgười Thương&r và lời mời của Oda."
+			]
+			icon: "abyssal:hearth_charm"
+			id: "1A56063F4BA64E6C"
+			rewards: [
+				{
+					id: "6F26A7CDF100E2F2"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "hexagon"
+			size: 1.3d
+			subtitle: "Thân thiết (0–100): +1/ngày ở cạnh · +5 tặng quà · +10 nhiệm vụ"
+			tasks: [
+				{
+					id: "7FE0915A32A87650"
+					title: "Tìm hiểu hệ thống Thân Thiết với 7 cô gái"
+					type: "checkmark"
+				}
+			]
+			title: "&dBảy Gương Mặt Trong Chu Kỳ"
+			x: -6.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["1A56063F4BA64E6C"]
+			description: [
+				"Elin đi cùng ngươi từ Hầm Mộ suốt Hồi I–II, biết đường đi và tên từng loài cây. Mang cho cô một cuốn &eSách & Bút Lông&r."
+			]
+			icon: "minecraft:writable_book"
+			id: "4231477931D40C00"
+			rewards: [
+				{
+					command: "/abyssal add_bond @p elin 10"
+					elevate_perms: true
+					icon: "abyssal:memory_vial"
+					id: "193BE65EA8B882BD"
+					silent: true
+					title: "+10 Thân Thiết với Elin"
+					type: "command"
+				}
+				{
+					id: "0D6D156F5D73449B"
+					type: "xp"
+					xp: 80
+				}
+			]
+			subtitle: "Quà thích: Sách & Bút Lông (writable_book)"
+			tasks: [
+				{
+					id: "3B25F97BF8392EDF"
+					item: "minecraft:writable_book"
+					type: "item"
+				}
+			]
+			title: "Elin — Người Trông Mộ (Pha 7)"
+			x: -4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["1A56063F4BA64E6C"]
+			description: [
+				"Thánh nữ mù ở nhà thờ làng. Cô không nhìn thấy màu sắc nhưng luôn nhận ra mùi hương của hoa. Trong thế giới, tặng cô bất kỳ loài hoa nào cũng tăng thân thiết."
+			]
+			icon: "minecraft:poppy"
+			id: "4452C47711C431BE"
+			rewards: [
+				{
+					command: "/abyssal add_bond @p lucia 10"
+					elevate_perms: true
+					icon: "abyssal:solar_cinder"
+					id: "0B3E2B9DECDE0244"
+					silent: true
+					title: "+10 Thân Thiết với Lucia"
+					type: "command"
+				}
+				{
+					id: "46888B39A0770348"
+					type: "xp"
+					xp: 80
+				}
+			]
+			subtitle: "Quà thích: Hoa bất kỳ (cô không thấy, nhưng ngửi được)"
+			tasks: [
+				{
+					count: 4L
+					id: "79EF2521CF081A22"
+					item: "minecraft:poppy"
+					type: "item"
+				}
+			]
+			title: "Lucia — Thánh Nữ Cầm Kiếm (Pha 0)"
+			x: -2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["1A56063F4BA64E6C"]
+			description: [
+				"Rosa đứng cạnh lò bánh ấm áp ngay trong Làng Đầu Tiên. Mang thêm &eĐường&r cho bếp bánh của cô."
+			]
+			icon: "minecraft:sugar"
+			id: "2A4FA7DC20D120A6"
+			rewards: [
+				{
+					command: "/abyssal add_bond @p rosa 10"
+					elevate_perms: true
+					icon: "abyssal:blood_seal_wax"
+					id: "68A2E73051CFA0E4"
+					silent: true
+					title: "+10 Thân Thiết với Rosa"
+					type: "command"
+				}
+				{
+					id: "164FBD26D72B1E99"
+					type: "xp"
+					xp: 80
+				}
+			]
+			subtitle: "Quà thích: Đường (sugar)"
+			tasks: [
+				{
+					count: 8L
+					id: "626160886738376C"
+					item: "minecraft:sugar"
+					type: "item"
+				}
+			]
+			title: "Rosa — Cô Gái Làm Bánh (Pha 6)"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["1A56063F4BA64E6C"]
+			description: [
+				"Wren làm việc suốt ngày trong xưởng máy đầy muội than. Một thỏi &6Đồng Thau&r chuẩn chất lượng luôn khiến cô hài lòng."
+			]
+			icon: "create:brass_ingot"
+			id: "4554B28C2681BF84"
+			rewards: [
+				{
+					command: "/abyssal add_bond @p wren 10"
+					elevate_perms: true
+					icon: "abyssal:ash_cog_offering"
+					id: "3CC57F6008116750"
+					silent: true
+					title: "+10 Thân Thiết với Wren"
+					type: "command"
+				}
+				{
+					id: "4CBE3F3F9BEA65C7"
+					type: "xp"
+					xp: 100
+				}
+			]
+			subtitle: "Quà thích: Thỏi Đồng Thau (create:brass_ingot)"
+			tasks: [
+				{
+					count: 2L
+					id: "6524925AA0B808F2"
+					item: "create:brass_ingot"
+					type: "item"
+				}
+			]
+			title: "Wren — Thợ Máy Đồng Thau (Pha 2)"
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["1A56063F4BA64E6C"]
+			description: [
+				"Yara chỉ đứng ở rìa làng vào ban đêm và biến mất khi trời sáng. Cô thích những &dMảnh Thạch Anh Tím&r vang tiếng chuông nhỏ."
+			]
+			icon: "minecraft:amethyst_shard"
+			id: "1560D74D1374CD8B"
+			rewards: [
+				{
+					command: "/abyssal add_bond @p yara 10"
+					elevate_perms: true
+					icon: "abyssal:dream_incense"
+					id: "5EB267C054582017"
+					silent: true
+					title: "+10 Thân Thiết với Yara"
+					type: "command"
+				}
+				{
+					id: "640EA98E562EF080"
+					type: "xp"
+					xp: 90
+				}
+			]
+			subtitle: "Quà thích: Mảnh Thạch Anh Tím (amethyst_shard)"
+			tasks: [
+				{
+					count: 4L
+					id: "6790522665C63D81"
+					item: "minecraft:amethyst_shard"
+					type: "item"
+				}
+			]
+			title: "Yara — Cô Gái Mộng Du (Pha 5)"
+			x: -3.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["1A56063F4BA64E6C", "2F07671700D978BF"]
+			description: [
+				"Oda sống trên con tàu tại bến biển từ Hồi II. Mang cho cô &eCá Tuyết Nướng&r nóng hổi sau những đêm gió muối."
+			]
+			icon: "minecraft:cooked_cod"
+			id: "3CFDDF54E2B76BF7"
+			rewards: [
+				{
+					command: "/abyssal add_bond @p oda 10"
+					elevate_perms: true
+					icon: "abyssal:abyssal_pearl_offering"
+					id: "22C7C6B5F40D4816"
+					silent: true
+					title: "+10 Thân Thiết với Oda"
+					type: "command"
+				}
+				{
+					id: "751E960E4391CE9E"
+					type: "xp"
+					xp: 95
+				}
+			]
+			subtitle: "Quà thích: Cá Tuyết Nướng (cooked_cod)"
+			tasks: [
+				{
+					count: 6L
+					id: "488007728244C113"
+					item: "minecraft:cooked_cod"
+					type: "item"
+				}
+			]
+			title: "Oda — Nữ Thuyền Trưởng (Pha 1)"
+			x: -1.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["1A56063F4BA64E6C", "2F07671700D978BF"]
+			description: [
+				"Ines sống một mình trong căn nhà gỗ giữa vùng tuyết từ Hồi II. Những chùm &eQuả Mọng Phát Sáng&r giúp cô pha chế thảo dược mùa đông."
+			]
+			icon: "minecraft:glow_berries"
+			id: "378D2A1DD43FEE27"
+			rewards: [
+				{
+					command: "/abyssal add_bond @p ines 10"
+					elevate_perms: true
+					icon: "abyssal:frost_marrow_offering"
+					id: "4D7D0D9CF535B84F"
+					silent: true
+					title: "+10 Thân Thiết với Ines"
+					type: "command"
+				}
+				{
+					id: "7D9E72CB3089586C"
+					type: "xp"
+					xp: 95
+				}
+			]
+			subtitle: "Quà thích: Quả Mọng Phát Sáng (glow_berries)"
+			tasks: [
+				{
+					count: 6L
+					id: "1DDF500C31CB4D3A"
+					item: "minecraft:glow_berries"
+					type: "item"
+				}
+			]
+			title: "Ines — Y Sĩ Vùng Tuyết (Pha 3)"
+			x: 1.0d
+			y: -1.5d
+		}
+		{
+			description: [
+				"Mỗi vị Thần chỉ có &emột Đền Thờ&r duy nhất ứng với pha trăng của họ. Dâng đúng lễ vật giúp giảm &a-3 Điểm Ác Quỷ&r (tối đa 1 lần mỗi ngày Minecraft tại mỗi đền)."
+				""
+				"&cLưu ý:&r Từ &cBậc Ác Quỷ 4&r trở lên, mọi Đền Thờ sẽ từ chối lễ vật của ngươi. Và nếu Vật Chứa của vị thần đó chết thật, đền sẽ &8tắt hẳn&r."
+			]
+			icon: "abyssal:solar_cinder"
+			id: "4DE132D5C3248038"
+			rewards: [
+				{
+					id: "2AFF48BD8AB99363"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "hexagon"
+			size: 1.3d
+			subtitle: "Dâng lễ -3 Điểm Ác Quỷ (1 lần/ngày/đền) · Từ chối ở Bậc ≥ 4"
+			tasks: [
+				{
+					id: "42E086E740A03DCC"
+					title: "Hiểu quy tắc dâng lễ tại 7 Đền Thờ"
+					type: "checkmark"
+				}
+			]
+			title: "&6Bảy Đền Thờ Thất Thần"
+			x: -6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["4DE132D5C3248038"]
+			description: [
+				"Lễ vật của &eAureth (aureth-sol)&r. Đặt tại Đền Aureth trong Làng Đầu Tiên."
+			]
+			icon: "abyssal:solar_cinder"
+			id: "4280E2839393CF1D"
+			rewards: [
+				{
+					id: "3EE916CFAC37F1E7"
+					type: "xp"
+					xp: 60
+				}
+			]
+			subtitle: "Làng Đầu Tiên · Lễ vật: Than Hồng Chói Lòa"
+			tasks: [
+				{
+					id: "72E66B5D7AF4C736"
+					item: "abyssal:solar_cinder"
+					type: "item"
+				}
+			]
+			title: "Pha 0 (Trăng Tròn) — Đền Aureth"
+			x: -4.0d
+			y: 1.2d
+		}
+		{
+			dependencies: ["4DE132D5C3248038"]
+			description: [
+				"Lễ vật của &bThalor (thalor-zul)&r. Đặt tại Đền Thalor cạnh bến tàu của Oda."
+			]
+			icon: "abyssal:abyssal_pearl_offering"
+			id: "2524412500FDB8DF"
+			rewards: [
+				{
+					id: "48B0D0D127321050"
+					type: "xp"
+					xp: 60
+				}
+			]
+			subtitle: "Bến Tàu Oda · Lễ vật: Ngọc Thủy Triều Câm"
+			tasks: [
+				{
+					id: "3FAB9ADF01DE87E5"
+					item: "abyssal:abyssal_pearl_offering"
+					type: "item"
+				}
+			]
+			title: "Pha 1 (Khuyết Dần) — Đền Thalor"
+			x: -2.0d
+			y: 1.2d
+		}
+		{
+			dependencies: ["4DE132D5C3248038"]
+			description: [
+				"Lễ vật của &6Veyra (veyra-khor)&r, ép bằng Máy Ép Create. Đặt tại Đền Veyra trong làng."
+			]
+			icon: "abyssal:ash_cog_offering"
+			id: "068748F4CFE66017"
+			rewards: [
+				{
+					id: "41BFA6CFDC127408"
+					type: "xp"
+					xp: 60
+				}
+			]
+			subtitle: "Làng Đầu Tiên · Lễ vật: Bánh Răng Tro Tàn"
+			tasks: [
+				{
+					id: "450D211170B6FA3D"
+					item: "abyssal:ash_cog_offering"
+					type: "item"
+				}
+			]
+			title: "Pha 2 (Hạ Huyền) — Đền Veyra"
+			x: 0.0d
+			y: 1.2d
+		}
+		{
+			dependencies: ["4DE132D5C3248038"]
+			description: [
+				"Lễ vật của &3Nyxar (nyxar-oth)&r. Đặt tại Đền Nyxar cạnh nhà gỗ của Ines."
+			]
+			icon: "abyssal:frost_marrow_offering"
+			id: "4529203AA32DE975"
+			rewards: [
+				{
+					id: "24D561E7B44D8780"
+					type: "xp"
+					xp: 60
+				}
+			]
+			subtitle: "Nhà Ines · Lễ vật: Tủy Băng Hư Vô"
+			tasks: [
+				{
+					id: "0EF4BDF75D0EBC47"
+					item: "abyssal:frost_marrow_offering"
+					type: "item"
+				}
+			]
+			title: "Pha 3 (Trăng Tàn) — Đền Nyxar"
+			x: 2.0d
+			y: 1.2d
+		}
+		{
+			dependencies: ["4DE132D5C3248038"]
+			description: [
+				"Lễ vật của &dKaelen (kaelen-mir)&r. Ngôi đền ẩn ở rìa Làng Đầu Tiên, nơi Yara thường ghé đêm khuya."
+			]
+			icon: "abyssal:dream_incense"
+			id: "64AA208DDD72E516"
+			rewards: [
+				{
+					id: "3A7B9904E27F13CC"
+					type: "xp"
+					xp: 60
+				}
+			]
+			subtitle: "Rìa Làng (Ẩn) · Lễ vật: Hương Mộng Ảo"
+			tasks: [
+				{
+					id: "4240D6EC29F2ED9B"
+					item: "abyssal:dream_incense"
+					type: "item"
+				}
+			]
+			title: "Pha 5 (Lưỡi Liềm Đầu) — Đền Kaelen"
+			x: -3.0d
+			y: 2.8d
+		}
+		{
+			dependencies: ["4DE132D5C3248038"]
+			description: [
+				"Lễ vật của &cSereth (sereth-nai)&r. Đặt tại Đền Sereth trong Làng Đầu Tiên."
+			]
+			icon: "abyssal:blood_seal_wax"
+			id: "3C48E97D6B831C82"
+			rewards: [
+				{
+					id: "7875AE704B5DFF60"
+					type: "xp"
+					xp: 60
+				}
+			]
+			subtitle: "Làng Đầu Tiên · Lễ vật: Sáp Huyết Thệ"
+			tasks: [
+				{
+					id: "6C93F78B79D4C2F5"
+					item: "abyssal:blood_seal_wax"
+					type: "item"
+				}
+			]
+			title: "Pha 6 (Thượng Huyền) — Đền Sereth"
+			x: -1.0d
+			y: 2.8d
+		}
+		{
+			dependencies: ["4DE132D5C3248038"]
+			description: [
+				"Lễ vật của &5Malyth (malyth-vael)&r. Đặt ngay tại tiền sảnh Hầm Mộ Mở Đầu."
+			]
+			icon: "abyssal:memory_vial"
+			id: "733CB1C0D0E56351"
+			rewards: [
+				{
+					id: "62331CD03495C714"
+					type: "xp"
+					xp: 60
+				}
+			]
+			subtitle: "Tiền Sảnh Hầm Mộ · Lễ vật: Lọ Nước Mắt Vọng Âm"
+			tasks: [
+				{
+					id: "7A3546EB28EC7D37"
+					item: "abyssal:memory_vial"
+					type: "item"
+				}
+			]
+			title: "Pha 7 (Gần Tròn) — Đền Malyth"
+			x: 1.0d
+			y: 2.8d
+		}
+	]
+	title: "Bảy Vật Chứa & Bảy Đền Thờ"
+}

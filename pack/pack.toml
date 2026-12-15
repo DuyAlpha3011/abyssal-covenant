@@ -1,12 +1,12 @@
 name = "Abyssal Covenant"
 author = "DuyAlpha3011"
-version = "0.1.0"
+version = "0.2.0"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "a8c3ead1840f2758b3b65b9663c9a393620dccced5d817d2a0a585e85b3e8cd1"
+hash = "8eb7a558af4e002dd69cb88034ee7836ba81bf2a9ff033c1b8adef59919eeb27"
 
 [versions]
 forge = "47.4.29"

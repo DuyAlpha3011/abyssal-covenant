@@ -1,0 +1,20 @@
+{
+  "name": "Lời Mời Của Ines & Oda",
+  "icon": "abyssal:ines_mercy_cup",
+  "category": "abyssal:vessels",
+  "advancement": "abyssal:act_2",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "abyssal:ines_mercy_cup",
+      "title": "Chén Thuốc Của Ines",
+      "text": "Từ Hồi II, mỗi lần ghé nhà tuyết, Ines đều đưa chén thuốc \"ra đi êm\". Uống chén thuốc này kích hoạt ngay kết cục $(#777777)Lòng Thương Xót$() (lặp lại Chu kỳ 4)."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Con Tàu Của Oda",
+      "text": "Trong Hồi II–III, khi độ Thân Thiết với Oda đạt $(#ddaa33)≥ 60$(), cô sẽ mời: $(o)\"Đi với tôi. Biển không có đền.\"$()$(br2)Ngủ trên giường trong khoang tàu của cô sau lời mời đó sẽ đưa ngươi tới kết cục $(#44aaff)Biển Nuốt$() (lặp lại Chu kỳ 2)."
+    }
+  ]
+}

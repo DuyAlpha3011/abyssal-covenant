@@ -1,0 +1,20 @@
+{
+  "name": "Hồi I: Thánh Chiến & Lịch Cũ",
+  "icon": "abyssal:old_almanac",
+  "category": "abyssal:chronicle",
+  "advancement": "abyssal:act_1",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Sắc Lệnh Của Giáo Hội",
+      "text": "Tại nhà thờ làng, $(#ddaa33)Cha Sở Hollis$() giao cho ngươi ba cuộc \"Thánh Chiến\" đầu tiên. Hạ gục $(#ddaa33)3 boss bất kỳ$() trên toàn thế giới sẽ mở đường sang Hồi II.$(br2)Giáo Hội căn dặn: khi Ma Vương ngã xuống, đừng chạm vào lõi sáng lơ lửng trong 20 giây — hãy để nó bay về Đền Thờ."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "abyssal:old_almanac",
+      "title": "Lịch Nông Cũ",
+      "text": "Một cuốn lịch cũ sót lại ghi: $(o)\"Một tháng trăng dài 72 đêm — tám pha, mỗi pha chín đêm.\"$()$(br2)Thế nhưng ngoài kia, mặt trăng đổi pha $(#cc4444)mỗi một đêm$(). Vì sao bầu trời lại quay nhanh gấp chín lần?$(br2)$(7)[Dữ liệu giữ chỗ theo CONTRACT §18: trích đoạn đầy đủ sẽ đồng bộ khi fragments.json hoàn tất.]$()"
+    }
+  ]
+}

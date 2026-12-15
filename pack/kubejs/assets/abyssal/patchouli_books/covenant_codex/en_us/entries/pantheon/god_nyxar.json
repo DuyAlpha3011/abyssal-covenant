@@ -1,0 +1,13 @@
+{
+  "name": "Pha 3 (Trăng Tàn): Nyxar",
+  "icon": "abyssal:frost_marrow_offering",
+  "category": "abyssal:pantheon",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "abyssal:frost_marrow_offering",
+      "text": "$(#ddaa33)Vaelith:$() nyxar-oth$(br)$(#ddaa33)Vật Chứa:$() Ines (Y sĩ vùng tuyết)$(br)$(#ddaa33)Đền Thờ:$() Nhà gỗ của Ines$(br)$(#ddaa33)Ba Trụ Đêm:$() Vassago, Astaroth, Focalor$(br2)Thần của băng giá và sự kết thúc êm ái — pha trăng sát ngay trước đêm Trăng Non."
+    }
+  ]
+}

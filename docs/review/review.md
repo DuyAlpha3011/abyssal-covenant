@@ -2,84 +2,72 @@
 
 **Reviewer:** `@editor`  
 **Last Updated:** 2026-12-15  
-**Status:** Phase A Verification Complete (v0.1.0 technical baseline + CANON v3 art prep + `HOI_LORE.md` `Q-1..Q-11` verified; Phase B story/quests/scripts held for Claude Code's `CONTRACT.md` v2).
+**Status:** Phase B (`0.2.0` — **CONTRACT v2.0.0** / CANON v3 "Tám Pha Trăng") Independent Verification **COMPLETE — ALL GATES PASS**.
 
 ---
 
-## 1. Automated Linter & Governance Gate (`tools/lint/lint.mjs`)
-- **Latest Linter Run (2026-12-15, post-Phase A):**
-  - **120** JSON/mcmeta files checked, **11** SNBT files checked, **0** errors, **0** warnings.
-  - `CONTRACT.md` v1.1.0 parsed: **27** items, **0** blocks, **21** sounds, **49** total IDs (all intact).
-- **Governance & Ownership Audit (`git status` / `git diff --stat`):**
-  - **ZERO** edits to `docs/lore/**` (except append-only `docs/lore/HOI_LORE.md` under `## Câu hỏi`).
-  - **ZERO** edits to `design/**`.
-  - **ZERO** edits to story scripts (`pack/kubejs/server_scripts/**`), `pack/config/ftbquests/**`, `patchouli_books/**`, or `lang/**`.
-  - **ZERO** leftover hardcoded `C:\Users\duyhi` paths across `tools/**` and `docs/HANDOFF.md`.
-  - **Encoding Check:** **0** BOM violations across all modified/new text, markdown, JS, Python, TOML, and PowerShell files (100% UTF-8 without BOM).
-  - **Script Syntax Checks:** `node --check tools/qa/install-mrpack.mjs` OK; PowerShell 5.1 AST parse **0** errors across `tools/pack/*.ps1` and `tools/qa/run-client-test.ps1`.
+## 1. Automated Linter & Governance Gate (`tools/lint/lint.mjs` v2.0.0)
+- **Linter Upgrade (`tools/lint/lint.mjs`):** Rebuilt to parse `design/CONTRACT.md` v2.0.0 dynamically (`items=23`, `removedItems=13`, `blocks=22`, `sounds=30`, `bosses=21`, `spirits=9`, `endings=8`, `vessels=7`, `all=76`), enforcing:
+  - UTF-8 without BOM on `.json`, `.mcmeta`, `.snbt`, and `.js`.
+  - Complete asset/lang coverage (`en_us`/`vi_vn` 1:1 key parity), custom model/blockstate ref checks, and 7 Vessel skin checks.
+  - FTB Quests 16-hex ID uniqueness, no dangling dependencies, acyclic DAG, granted `gamestage` checks, and existing `abyssal:` advancements.
+  - Patchouli category/advancement/texture validation + mandatory advancement gating on Act III–IV spoiler plates (`hollow_circle_emblem.png`, `gear_vs_true_moon.png`).
+  - Zero obsolete v1.1 lore leaks (`Seraphina`, `Kaelith`, `Vaelen`), zero removed v1.1 items (§12.2), and zero removed v1.1 state/stage keys (§3.4).
+- **Latest Linter Run (2026-12-15, post-Phase B):**
+  - **205** JSON/mcmeta files, **10** KubeJS JS files, **11** SNBT files checked → **`Warnings: 0 | Errors: 0 — PASS`**.
+- **Governance & Encoding Audit (`git status` / `git diff --stat`):**
+  - **ZERO** edits to `docs/lore/**` and **ZERO** edits to `design/**`.
+  - **245/245** modified/new text files verified **UTF-8 without BOM** (`TOTAL_BOM_FAILS=0`).
+  - **11/11** JS files (`pack/kubejs/**/*.js` + `tools/lint/lint.mjs`) pass `node --check` (`0` errors); all `tools/pack/*.ps1` & `tools/qa/*.ps1` pass PowerShell 5.1 AST parse (`0` errors).
 
 ---
 
-## 2. Lore Handoff (`docs/lore/HOI_LORE.md` — CANON v3 "Tám Pha Trăng")
-- **Canon Transition:** Commit `3c40aec` (Claude Code / Lore Keeper) promoted `docs/lore/CANON.md` v3 ("Tám Pha Trăng") as official lore, superseding `docs/lore/00,02,03,04` and `design/CONTRACT.md` v1.1 story sections.
-- **Structured Questions Logged (`Q-1..Q-11`, status `CHỜ`):**
-  - `Q-1`: 7 Vessels technical architecture (MCA Reborn vs custom entities, `mca.json` `launchIntoDestiny`, spawning/respawn, 6 death-scene mechanics).
-  - `Q-2`: Starting Tomb + First Village (NBT datapack via KubeJS), 6-seal tomb gate, Ancient City 8-axle Core placement.
-  - `Q-3`: 21 bosses (`7 × 3`) confirmation (incl. `cataclysm:scylla` in Cataclysm 3.31; fate of unused `bosses-of-mass-destruction`), Paimon peaceful pass conditions, boss core orb pickup vs shrine return window.
-  - `Q-4`: 9-tier Demon Score (names/voices/abilities of the 9 New Moon Spirits, exact point thresholds, world-reaction tiers, fate of `abyssal_dread` & `abyssal_favor_*`).
-  - `Q-5`: 4-Act progression triggers, "bell tolls" cycle-end rule, `Enhanced Celestials` vs 8 vanilla moon phases, post-death environmental shifts.
-  - `Q-6`: Action-based choices (kneel Shift hold timer), player silence vs multiplayer chat, v2 custom item/sound/block registry delta.
-  - `Q-7`: Exact trigger matrix for all 8 endings + Cycle 9 (NG+) world/inventory persistence rules + post-game continuation.
-  - `Q-8`: Up-to-8-player co-op scope (v0.2 singleplayer-first vs full co-op), server-unique vs pooled 9 Spirits, strict PvP block.
-  - `Q-9`: Create industry integration, Priest Hollis role, 7 god shrines, Hollow-Heart plague action branches, unreliable-narrator FTB Quests/Patchouli framing.
-  - `Q-10` (`@artist`): 7 Vessels shared Ael hair/eye palette vs per-god palette, Slim 3px vs Classic 4px UV, 8 coffin block/model format, `hollow_circle_tag` ID, gear-tooth moon vs smooth True Moon.
-  - `Q-11` (`@shader`): `moonPhase == 0` vs `moonPhase == 4` vs Blood Moon tint, Oculus uniform signaling for story sky shifts (Lucia death / True Ending), `ACT_GRADING` day thresholds.
-- **Next Action (Requires Kenji + Claude Code):** Push `docs/lore/HOI_LORE.md` and ask Claude Code to answer `Q-1..Q-11` and author `design/CONTRACT.md` v2 + rewritten `design/lore-data/*.json` before Phase B (`@scripter`, `@quests`).
-
-*(Historical v1.1 Lore Review `#18 -> #23` retained for baseline reference: Act I spoiler guards, Vaelith lexicon roots, and clean Vietnamese prose were verified on v1.1 prior to the v3 reboot.)*
+## 2. KubeJS Scripts & Lore Data Sync (`@scripter`, `#55`, `#58`)
+- **Startup Registry (`pack/kubejs/startup_scripts/abyssal_registry.js`):** Registers all **23** v2 items (14 kept + 9 new; 13 removed v1.1 items purged), **22** v2 blocks (`coffin_*` ×8, `tally_wall[count=7..15]`, `seal_door`, 6 `seal_<godId>[broken=false|true]`, `heart_lever`, `ledger_table`, `eighth_axle`, `machine_core`, `memory_vial_chest`, `relic_chest`), and **30** v2 sound events.
+- **Server & Client Systems (`00..07_*.js`, `abyssal_client.js`):**
+  - Full CONTRACT v2 §3 state model, 9-tier Demon Score (`0..90`), offline-aware 9 New Moon Spirits (`uun..zhaal`) + passives & Seven Threads, Machine Heat (`0..100`) + dawn bell warnings (`50/75/90`), 21 bosses (`7 × 3`) + 20s/15s Boss Core orb (`item_display`), all 7 Vessels + unique true-death mechanisms + 6 Crypt seal cracks, Hollis, action-based scenes (Lucia 1–10 count, Hollow Heart 3 paths, Ledger, 8th Axle 10s sit, Ines mercy cup, Oda ship bed), all 8 endings + Cycle 9+ NG+ reset (`relic_chest`), 8-player co-op shard slots + absolute PvP block.
+  - Synced with all 7 `design/lore-data/*.json` files (`6` v2.0.0 + `monster_lines.json`).
+  - **Resolved Defect (`#57` -> `#58`):** Patched `06_items_recipes_loot.js` Enhanced Celestials `overworld.json` virtual datapack override to include all 7 required codec keys; verified `0` `RegistryDataLoader` errors on both port `25565` and port `25568` fresh-world boots.
+  - **Advancements & Lang:** Generated all **44** mirror advancements under `data/abyssal/advancements/` and 1:1 `en_us.json`/`vi_vn.json` parity (`0` lint errors).
 
 ---
 
-## 3. Art & Resource Pack Review (`@artist`, v1.1 + Phase A CANON v3 `#15`)
+## 3. FTB Quests & Patchouli Codex (`@quests`, `#53`)
+- **FTB Quests (`pack/config/ftbquests/quests/`):** Rebuilt to CONTRACT v2.0.0 — **4** chapter groups, **9** chapters, **117** quests, **402** unique 16-hex IDs, acyclic DAG, zero dangling refs, zero v1.1 leaks:
+  - Acts I–IV (Church-voice early chapters, Lucia kneel/stand/draw, Hollow Heart 3 action paths, Stolas → `true_lexicon`, Cycle Ledger, 6-Seal guides, Paimon/Orobas, Elin on `moonPhase == 4`, all **8 endings**), `06_seven_vessels` (`/abyssal add_bond`), `07_create_industry`, `08_goetia_bosses` (all **21** bosses), `09_nine_spirits_and_world` (all **9** Spirits).
+- **Patchouli `covenant_codex`:** `book.json` + **7** categories + **35** entries. Verified Act III–IV spoiler plates (`hollow_circle_emblem.png`, `gear_vs_true_moon.png`) are properly advancement-gated (`abyssal:lexicon_unlocked`, `secret: true`).
+
+---
+
+## 4. Art, Block Models & Audio (`@artist`, `#54`)
 - **Automated Verification (`tools/art/.venv/Scripts/python.exe tools/art/verify_assets.py`):**
-  - **PASS:** `27/27` v1.1 items, `21` sound events (34 mono 44.1 kHz Vorbis OGG files), `5/5` Patchouli PNGs, `17` `AbyssalCovenantRP` assets, and **`24/24` new CANON v3 PNGs**.
-  - All v1.1 CONTRACT assets kept intact; `lint.mjs` remains 0 errors / 0 warnings.
+  - **PASS:** `23/23` v2 items, `22/22` v2 blocks (`45` unique 16×16 block PNGs + synced blockstates/models), `30/30` mono 44.1 kHz Vorbis OGG sound events (21 kept + 9 new), `7/7` 64×64 Slim 3px Vessel skins, `8/8` Patchouli/CANON v3 codex plates, `19` `AbyssalCovenantRP` assets.
 - **Visual Inspection (`tools/art/out/contact_canon_v3.png`):**
-  - **7 Vessel skins (64×64 RGBA):** Distinct silhouettes, cohesive dark-fantasy pixel art, shared Ael facial structure with faithful CANON v3 motifs (Elin's hooded sculk-teal veil, Lucia's blindfold/gold breastplate/crimson sash, Oda's captain coat, Wren's brass half-moon clockwork heart + mechanical arm, Ines's frost braids/fur mantle, Yara's dream nightgown/crescent pin, Rosa's baker kerchief/apron/wedding ring).
-  - **11 Coffin textures (16×16 RGBA), `hollow_circle_tag.png` (16×16), `moon_phases_gear.png` (128×64), `true_moon.png` (64×64):** Crisp, clean alpha, accurate 8-phase order matching Minecraft moon phases (`0` Full through `7` Waxing Gibbous, `4` central New Moon hollow circle).
-  - **Phase B Editorial Guard (for `@quests`):** Codex plates `hollow_circle_emblem.png` (`NOT '0' - SIGN OF NEW MOON`) and `gear_vs_true_moon.png` (`VAEL-KHOR 8-AXLE COG`, `AEL`, `TRUE ENDING: 'TEN'`) contain Act III–IV spoilers and **MUST** be gated behind True Lexicon / Act III–IV secret entries in Patchouli when Phase B builds the v2 codex.
-  - *(Minor cosmetic note)*: Top caption on `tomb_eight_coffins.png` (`TOMBOF EIGHT PHASES`) has tight spacing between `TOMB` and `OF`; non-blocking and easily tuned once `Q-10` answers land.
+  - **Resolved Claude Code Critique #1 (`Q-10` / §6.1):** All 7 Vessel skins now share Ael's unified moon-silver grey hair and pale grey eyes, clearly differentiated by each god's canonical mark (Lucia blindfold/milky eyes, Wren singed hair/soot/brass half-moon heart, Oda salt-matted hair/tan, Ines ice braid, Yara tangled hair, Rosa baker kerchief/ring, Elin hood).
+  - **Resolved Claude Code Critique #2 (`Q-10` / §14):** Replaced `minecraft:textures/environment/moon_phases.png` with the subtle 16-micro-tooth pale-ivory gear moon (zero red on full moon, faint rim serrations visible on close inspection; New Moon hollow ring) paired with toothless `true_moon.png`.
 
 ---
 
-## 4. Modpack, Configs & Build Tooling Review (`@packdev`, `#20`)
-- **Portability & Hygiene:** `tools/pack/_common.ps1` + updated `build.ps1`, `new-test-server.ps1`, `boot-test.ps1`, and `docs/HANDOFF.md` cleanly auto-detect repo root (`$PSScriptRoot`) and Java 17 across Windows/Prism paths and handle spaces in `e:\Kenji Space\abyssal-covenant`. `.gitignore` properly excludes `tools/shader/bin/`, `.venv/`, `**/.venv/`, `__pycache__/`, `*.pyc`.
-- **Pack Refresh & Build:** `pack/index.toml` verified to index all **24** new CANON v3 PNGs; `dist/abyssal-covenant-0.1.0.mrpack` (4,642,009 bytes) and `.zip` (429.5 MB) built with exit code 0.
-- **Server Boot Smoke Test (`test/server`, port `25565`):** Synced 77 server mods (14 client-only skipped), reached `Done` in 212s (`0` KubeJS startup/server errors or warnings), cleanly stopped.
-- **Mid-Range Configs & README (v1.1 baseline):** Tuned for 16 GB RAM / GTX 1650–RTX 2060S (`renderDistance: 8`, `simulationDistance: 6`, `entityShadows: false`, `particles: 1`, `lang: vi_vn`, `AbyssalCovenantRP` enabled by default).
+## 5. Shader Pack (`@shader`, `#47`)
+- **CONTRACT v2 Alignment (§5, §7, §14 & `Q-11`):**
+  - Removed forced crimson tint on `moonPhase == 0` (Full Moon now clean pale ivory-silver); gated `OVERHEAT_MOON_TINT` strictly to Enhanced Celestials overheat sky (`Heat >= 50%`), hard-blocked on `moonPhase == 4`.
+  - Removed `worldDay` `ACT_GRADING`; implemented `MOON_PHASE_GRADING` (deep blue-black colder night + sharper stars on `moonPhase == 4`, subtle god-aligned nocturnal tints on other phases, zero extra texture fetches).
+- **Static Validation (`node tools/shader/validate-shaders.mjs`):**
+  - **PASS:** `28` shader files × `3` profiles (`LOW`, `MEDIUM`, `HIGH`) = **84 glslang checks**, **45** lang keys (`en_us`/`vi_vn` parity), **0 errors**.
 
 ---
 
-## 5. Shader & QA Review (`@shader` `#11`, `@qa` `#24`)
-- **Static Shader Validation (`node tools/shader/validate-shaders.mjs`):**
-  - Portable repo-root & `glslang.exe` (v16.7.0) resolution verified (`0` hardcoded user paths).
-  - **PASS:** `28` shader files × `3` profiles (`LOW`, `MEDIUM`, `HIGH`) = **84 glslang checks**, **45** lang keys, **0 errors**.
-- **QA Portability (`tools/qa/`):**
-  - `install-mrpack.mjs` and `run-client-test.ps1` updated for dynamic repo root, Java 17, and PrismLauncher discovery (`0` `duyhi` refs, `0` JS/PS syntax errors, `--dry-run`/`-DryRun` verified).
-- **Part A — QA Server Boot (`test/qa-server`, port `25568`):**
-  - **PASS:** `Done (89.677s)!` (196s cold boot; 102–135s warm), `0` fatal errors, `0` crashes.
-  - KubeJS `1/1` startup + `8/8` server (`0` errors/`0` warnings, `25` recipes), FTB Quests (`4` chapter groups, `9` chapters, `105` quests, `0` errors), Patchouli reload OK.
-- **Part B — Live Client Install & Boot (`AbyssalCovenantQA`, RTX 2060 SUPER, OpenJDK 17.0.15):**
-  - **PASS (Boot & Shader Compile):** Installed rebuilt `dist/abyssal-covenant-0.1.0.mrpack` (`84` client jars, `297` overrides, `QAWorld` staged); booted cleanly in `100.864s` (`0` crashes).
-  - **`AbyssalVeil` (Oculus `1.8.0`, `Profile: LOW`):** Compiled full Overworld pipeline & custom uniforms on RTX 2060 SUPER with **0 GLSL compile/link errors**.
-  - **`AbyssalCovenantRP`:** Active in `ReloadableResourceManager`; **0 missing `abyssal:` textures or sounds**.
-  - **Patchouli / FTB Quests / KubeJS:** Patchouli preloaded `733` JSONs (`0` errors); KubeJS `1/1` startup + `1/1` client + `8/8` server (`0` errors/`0` warnings).
-- **Honest Verification Gaps & Action Items for Kenji / Next Pass:**
-  1. **Citadel `DirectoryLock` bug on QuickPlay (`--world QAWorld`):** `citadel-common.toml` (`"Skip Datapack Warnings" = true`) synchronously re-enters `WorldOpenFlows.doLoadLevel` before `session.lock` is released, bouncing `--world QAWorld` QuickPlay back to the title screen. Recommend testing `"Skip Datapack Warnings" = false` in `pack/config/citadel-common.toml` in a future config pass.
-  2. **Manual In-World Visual & FPS Check Needed (Kenji):** Because automated QuickPlay bounced on the Citadel lock bug (and this PrismLauncher build did not launch `--server`), live in-world screenshots and FPS readings were not captured automatically. Kenji should launch `AbyssalCovenantQA` in PrismLauncher and manually open Singleplayer → `QAWorld` to confirm in-world `AbyssalVeil` visuals, Vaelith font rendering, FTB Quests UI, Patchouli codex, and live FPS.
+## 6. Modpack, Configs & Server Boot Verification (`@packdev` `#60`, `@qa` `#62`)
+- **Modlist & Configs (`0.2.0`, 92 mods = 78 server + 14 client-only):**
+  - Added **Easy NPC v7.22.2** (`easy-npc`, `easy-npc-core`, `easy-npc-config-ui`); removed `bosses-of-mass-destruction-forge` + `cerbons-api`; kept `Enhanced Celestials` 5.0.3.3 controlled via `@scripter`'s virtual datapack + dusk command.
+  - Updated `pack/config/mca.json` (`allowPlayerMarriage: false`, `launchIntoDestiny: false`), `pack/config/citadel-common.toml` (`"Skip Datapack Warnings" = false`), and `tools/pack/new-test-server.ps1` (`pvp=false`, `max-players=8`).
+- **Build Artifacts:** `pack/pack.toml` bumped to `0.2.0`; `pack/index.toml` refreshed; rebuilt `dist/abyssal-covenant-0.2.0.mrpack` (`4,904,581` bytes) and `dist/abyssal-covenant-0.2.0.zip` (`431.7` MB).
+- **Dual Independent Fresh-World Server Boot Gates:**
+  - **`@packdev` (`test/server`, port `25565`):** **PASSED** (`Done (105.598s)!`, KubeJS `1/1` startup + `8/8` server `0` err/`0` warn, `12` recipes, Easy NPC `7.22.2` OK, FTB Quests `9` chapters / `117` quests `0` err, Patchouli OK).
+  - **`@qa` (`test/qa-server`, port `25568`):** **PASSED** (`Done (139.590s)!`, `0` fatal errors, `0` crashes, `0` KubeJS/FTB Quests/Patchouli/Enhanced Celestials errors; `install-mrpack.mjs --dry-run` resolved `0.2.0.mrpack`).
 
 ---
 
-## 6. v1.1 Scripts & Quests Baseline (Held for Phase B Rebuild)
-- **Scripts (`pack/kubejs/server_scripts/abyssal/*`):** Verified clean on v1.1 (`1/1` startup, `8/8` server, `25` recipes, `0` errors/`0` warnings). **Untouched in Phase A** per `AGENTS.md`; awaiting `CONTRACT.md` v2 for CANON v3 rewrite.
-- **Quests & Patchouli (`ftbquests/**`, `patchouli_books/**`):** Verified clean on v1.1 (`9` chapters, `105` quests, `28` Patchouli entries). **Untouched in Phase A** per `AGENTS.md`; awaiting `CONTRACT.md` v2 for CANON v3 rewrite.
+## 7. Honest Verification Gaps / Next Items for Kenji
+1. **Manual v0.2.0 Client Spot-Check (Kenji):** Live client visual/audio verification for v0.2.0 (new `AbyssalVeil` 8-moon-phase grading, subtle gear-tooth moon, 7 unified Ael Vessel skins, 22 custom blocks, 9 new sound events, 117 quests, 35 Patchouli entries) was not automated due to non-interactive desktop constraints (`#34`–`#36`). Recommend importing `dist/abyssal-covenant-0.2.0.mrpack` in PrismLauncher for a quick in-world visual/audio pass.
+2. **Git Commit / Push:** All Phase B changes are verified clean on disk and ready for Kenji's approval before `@packdev` commits and pushes `0.2.0`.

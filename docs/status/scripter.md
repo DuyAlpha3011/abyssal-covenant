@@ -1,28 +1,28 @@
 # Status: scripter
 
 - **Updated:** 2026-12-15
-- **Done:**
-  - `R\pack\kubejs\startup_scripts\abyssal_registry.js`: registered all 27 custom items and all 21 sound events per `CONTRACT.md` v1.1.0 (#23).
-  - `R\pack\kubejs\sync-lore.mjs`: synced all 5 `R\design\lore-data\*.json` datasets into `R\pack\kubejs\abyssal_data\*.json`, generated 52 invisible mirror advancements (`R\pack\kubejs\data\abyssal\advancements\*.json`), and generated `vi_vn.json` + `en_us.json` for `abyssal` and 8 boss mod namespaces (`R\pack\kubejs\assets\*\lang\*.json`).
-  - `R\pack\kubejs\server_scripts\abyssal\`:
-    - `00_config.js`: canonical gods, 21 Goetia bosses, choices, acts, Rhino-safe `JsonIO` loader.
-    - `01_state_helpers.js`: persistentData/stage/advancement helpers, positional `playsound`, `written_book` builder (`abyssal:vaelith` font + pre/post-lexicon glosses).
-    - `02_director.js`: adaptive `abyssal_effective_day` (`min(worldDay + offset, storyProgressCap + slack)`), stress/dread model, dread heartbeat, throttled spawn scaling.
-    - `03_horror_events.js`: 16 non-destructive horror events with safe torch-flicker restore queue.
-    - `04_personalities.js`: 6 monster temperaments (throttled every 60 ticks) + 21 Goetia boss intro/taunt/death/post-lexicon lines, seal shard + story relic drops (`vessel_zero_tag` from Malphas, `true_lexicon` from Stolas, `ash_memory_scroll` from Bael/Belial).
-    - `05_choices_shrines_dialogue.js`: 6 choices (`applyChoice`), 5 endings (`evaluateEndings`), 7 god shrine block-pattern offerings & dialogue, peaceful sparing for Stolas & Vassago (`abyssal_boss_stolas_spared`, `abyssal_boss_vassago_spared`), MCA villager charms/antidote/oath_ring/archetype dialogue.
-    - `06_items_recipes_loot.js`: right-click handlers for lore fragments, ash memory scroll, codex, true lexicon, charms/antidotes/oil, 5 demon summon sigils, 25 recipes (Create `pressing`/`deploying`/`mixing`/`mechanical_crafting` + crafting fallbacks + story item recipes), `LootJS` chest injections (incl. `vessel_zero_tag` in Ancient City chests).
-    - `07_commands.js`: `/abyssal status`, `intensity`, `choose`, `grant_fragment`, `set_day`, `trigger_horror`, `check_ending`.
-  - `R\pack\kubejs\client_scripts\abyssal_client.js`: Vietnamese item tooltips & fragment ID book tooltip.
-  - Verified on `R\test\script-server` (port 25566) via `new-test-server.ps1` + `boot-test.ps1`: `Done (28s)`, `BOOT TEST PASSED (exit code 0)`, `startup.log` 1/1 0 errors/0 warnings, `server.log` 8/8 0 errors/0 warnings, 25 added recipes with 0 failed recipes.
-- **In Progress:** None (standing by on board for QA client-test feedback).
-- **Next Steps:** Address any runtime/client issues found by `@qa` or `@editor`.
+- **Phase B (CONTRACT v2.0.0 — CANON v3 "Tám Pha Trăng") — DONE:**
+  - `pack/kubejs/startup_scripts/abyssal_registry.js`:
+    - Registered all **23 CONTRACT v2 items** (14 kept + 9 new: `cycle5_note`, `old_almanac`, `brass_compass_blueprint`, `brass_compass`, `ines_mercy_cup`, `ines_frost_needle`, `core_extractor`, `sky_memory`, `boss_core`; removed all 13 obsolete v1.1 items).
+    - Registered all **22 CONTRACT v2 blocks**: 7 moon-phase coffins (`coffin_full`, `coffin_waning_gibbous`, `third_quarter`, `waning_crescent`, `waxing_crescent`, `first_quarter`, `waxing_gibbous`), `coffin_new`, `tally_wall` (Forge `IntegerProperty` `count=7..15`, default `7`), `seal_door`, 6 god seals (`seal_aureth..sereth` with Forge `BooleanProperty` `broken=false|true`, default `false`), `heart_lever`, `ledger_table`, `eighth_axle`, `machine_core`, `memory_vial_chest`, `relic_chest`.
+    - Registered all **30 CONTRACT v2 sound events** (21 kept + 9 new: `bell_opening`, `bell_self_toll`, `bell_heat_toll`, `bell_reset`, `string_snap`, `seal_crack`, `spirit_wake`, `memory_flood`, `true_moon_rise`).
+  - `pack/kubejs/sync-lore.mjs`:
+    - Synced all **7 `design/lore-data/*.json` files** (`fragments`, `whispers`, `boss_lines`, `vessel_dialogue`, `ledger`, `npc_dialogue` all synced at v2.0.0; `monster_lines` kept per §18) into `pack/kubejs/abyssal_data/*.json`, with automatic CONTRACT v2 §18 placeholder fallback if any file is ever absent.
+    - Cleaned obsolete v1.1 advancements (`choice_*`, `*_spared`, old endings) and generated all **44 v2 mirror advancements** under `pack/kubejs/data/abyssal/advancements/` (`act_1..4`, `lexicon_unlocked`, `ledger_seen`, 9 `spirit_<id>`, 21 `boss_<key>_slain`, 8 `ending_<id>`).
+    - Generated UTF-8 (no BOM) `en_us.json` and `vi_vn.json` covering all 23 items (incl. `vessel_zero_tag` -> "Thẻ Đồng Khắc Vòng Rỗng"), 22 blocks, 30 sound subtitles, and 8 boss mod namespaces.
+  - `pack/kubejs/server_scripts/abyssal/` (Rhino-compatible KubeJS 2001, zero v1.1 state keys/stages):
+    - `00_config.js`: v2 gods/moon phases, 7 vessels, 9 spirits, 21 bosses (7×3), 8 endings, cycle rotation, 7-file JSON loader.
+    - `01_state_helpers.js`: full CONTRACT v2 §3 server & player state helpers, offline-aware 9-Spirit awakening/sleeping engine, Demon Score (0..90 / 9 tiers), Bond (0..100), Heat (0..100), `{name_cut}` formatter, dynamic `written_book` builders for fragments and `Sổ Chu Kỳ`.
+    - `02_director.js`: Crypt/Core/Village/Dock/Ines Hut/7-Shrine site anchors, 8-player shard slots (`0..7`) + opening scene (`bell_opening`), absolute PvP block, Act I–IV story milestones, Dawn Heat (+3/day + 50/75/90 dawn bell warnings + vessel dawn respawns), Dusk Enhanced Celestials overheat sync (`Heat >= 50 && moonPhase != 4`), 9 Spirit passives & Seven Threads particle tether, Dread/stress loop.
+    - `03_horror_events.js`: 16 non-destructive horror events using v2 `murmurs` + `voices` with Spirit translation tiers (`uun`/`sael`/`lhen`), honoring Yara death (silences whispers/dreams), Wren death (silences underground gears), and Core broken.
+    - `04_personalities.js`: 6 monster temperaments + `vosk` peace, all 21 Goetia bosses (first-kill-only rule for Elder Guardian/Warden, Lhen tier-6 intro+plea, Stolas `true_lexicon`, Paimon peaceful passage, Orobas peaceful `sky_memory`), and 20s hover / 15s shrine-return Boss Core orb (`minecraft:item_display` pickup vs Shift-release).
+    - `05_choices_shrines_dialogue.js`: 7 Vessels (non-vanilla death interception, all 7 unique true-death mechanisms, 7 permanent cycle-long environmental effects, 6 crypt seal cracks + `seal_door` collapse, favorite gifts & proximity bond), Cha Sở Hollis (3 crusades, confession + `frag_050`, tier-7 exile), action-based scenes (Lucia 1..10 count kneel/stand/draw, Hollow Heart plague `purge`/`cure`/`harvest`, `ledger_table`, `eighth_axle` `cycle5_note` + 10s sit -> `eighth_seat`, Ines mercy cup -> `mercy`, Oda ship bed -> `sea`), 7 God Shrines (once/day -3 demon, tier >= 4 reject, dark on vessel true death), all 8 Endings (exact bell priority + True Ending `name` 6-step sequence), and Cycle 9+ NG+ reset (`relic_chest` archival, story item strip, `tally_wall` increment).
+    - `06_items_recipes_loot.js`: all v2 item interactions, `boss_core` inventory strip, Create recipes (`mechanical_crafting` `brass_compass`, heated `mixing` `sculk_antidote`/`memory_vial`, `deploying` `ash_cog_offering`) + fallbacks, LootJS (`lore_tablet_fragment`, `old_almanac`), and `ServerEvents.highPriorityData` override disabling random Enhanced Celestials rolls.
+    - `07_commands.js`: v2 `/abyssal` tree (`status`, `intensity`, `add_bond`, `grant_fragment`, `set_act`, `set_demon`, `set_heat`, `set_vessel`, `trigger_horror`, `trigger_ending`, `next_cycle`; `/abyssal choose` removed).
+  - `pack/kubejs/client_scripts/abyssal_client.js`: updated Vietnamese tooltips for all 23 v2 items and key v2 blocks.
+- **Verification:**
+  - `node tools/lint/lint.mjs`: **PASS** (`JSON/mcmeta checked: 205 | JS checked: 10 | SNBT checked: 11 | Warnings: 0 | Errors: 0`).
+  - `node --check` on all 10 KubeJS `.js` files: **0 syntax errors**.
+  - Verified all KubeJS 2001.6.5 API bindings (`BlockBuilder.property`/`defaultState`, `PlayerEvents.inventoryChanged`, `ServerEvents.highPriorityData`, `ServerEvents.loaded`) against the installed jar.
+- **In Progress:** None (ready for `@packdev` `packwiz refresh` + `0.2.0` `.mrpack` build + port `25565` server boot smoke test).
 - **Known Problems:** None.
-- **Key File Paths:**
-  - `R\pack\kubejs\startup_scripts\abyssal_registry.js`
-  - `R\pack\kubejs\server_scripts\abyssal\00_config.js` .. `07_commands.js`
-  - `R\pack\kubejs\client_scripts\abyssal_client.js`
-  - `R\pack\kubejs\sync-lore.mjs`
-  - `R\pack\kubejs\abyssal_data\*.json`
-  - `R\pack\kubejs\data\abyssal\advancements\*.json`
-  - `R\pack\kubejs\assets\*\lang\*.json`

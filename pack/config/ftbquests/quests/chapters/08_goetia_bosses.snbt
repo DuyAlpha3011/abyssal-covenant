@@ -1,0 +1,616 @@
+{
+	default_hide_dependency_lines: true
+	default_quest_shape: "circle"
+	filename: "08_goetia_bosses"
+	group: "6EDA72C38E108196"
+	icon: "minecraft:wither_skeleton_skull"
+	id: "25309B792CEA96F2"
+	order_index: 7
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"Mỗi pha trăng cũ dài 9 đêm, trong đó 3 &eĐêm Trụ&r (đầu pha, đỉnh pha, cuối pha) là 3 Tinh Linh quá mạnh không thể nghiền thành sculk — chúng bị đúc vào xác 21 quái thú thủ lĩnh."
+				""
+				"Khi hạ mỗi boss, &bLõi Tinh Linh&r lơ lửng &e20 giây&r:"
+				"- &cChạm vào lõi:&r +8 Điểm Ác Quỷ (+5 Nhiệt nếu đã đọc Sổ)."
+				"- &aĐể bay về đền / giữ Shift 2s:&r -2 Điểm Ác Quỷ (-5 Nhiệt)."
+			]
+			icon: "abyssal:vessel_zero_tag"
+			id: "38C4AE7A9C924AD4"
+			rewards: [
+				{
+					id: "54D8C192293F65EE"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "7 Pha × 3 Tinh Linh Mạnh Nhất = 21 Boss (Không có boss thứ 22)"
+			tasks: [
+				{
+					id: "6A5DFBE47EC9FC73"
+					title: "Mở danh sách 21 Lồng Giam theo 7 Thần"
+					type: "checkmark"
+				}
+			]
+			title: "&4Hai Mươi Mốt Đêm Trụ"
+			x: -5.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["38C4AE7A9C924AD4"]
+			description: [
+				"Tinh Linh đầu pha Trăng Tròn của Aureth (`mowziesmobs:umvuthi`)."
+			]
+			icon: "abyssal:solar_cinder"
+			id: "084ACF7983C22088"
+			rewards: [
+				{
+					id: "288DB31F47237494"
+					type: "xp"
+					xp: 140
+				}
+			]
+			subtitle: "Umvuthi | Hồi I | Sa mạc & thảo nguyên"
+			tasks: [
+				{
+					id: "69CA75F6BED8A100"
+					stage: "abyssal_boss_phenex_slain"
+					title: "Hạ gục Phenex"
+					type: "gamestage"
+				}
+			]
+			title: "[Aureth · Đầu] Phenex"
+			x: -2.5d
+			y: -4.5d
+		}
+		{
+			dependencies: ["38C4AE7A9C924AD4"]
+			description: [
+				"Tinh Linh đỉnh pha Trăng Tròn của Aureth (`cataclysm:ancient_remnant`)."
+			]
+			icon: "minecraft:bone_block"
+			id: "3ADC260D8C7E42AA"
+			rewards: [
+				{
+					id: "6E05FD0F0A052FB8"
+					type: "xp"
+					xp: 200
+				}
+			]
+			subtitle: "Ancient Remnant | Hồi II | Kim tự tháp sa mạc"
+			tasks: [
+				{
+					id: "6523C965D76BB507"
+					stage: "abyssal_boss_asmoday_slain"
+					title: "Hạ gục Asmoday"
+					type: "gamestage"
+				}
+			]
+			title: "[Aureth · Đỉnh] Asmoday"
+			x: 0.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["38C4AE7A9C924AD4"]
+			description: [
+				"Kẻ cuối cùng còn nhớ bầu trời thật (`minecraft:ender_dragon`)."
+				"Nếu tới khi đã cắt đủ 6 sợi chỉ (trừ Elin), Orobas không đánh mà trao thẳng &bKý Ức Bầu Trời&r."
+			]
+			icon: "abyssal:sky_memory"
+			id: "1378BE565172E2C4"
+			rewards: [
+				{
+					id: "717216CE25495694"
+					type: "xp"
+					xp: 350
+				}
+			]
+			shape: "hexagon"
+			subtitle: "Ender Dragon | Hồi IV | The End — Giữ Ký Ức Bầu Trời"
+			tasks: [
+				{
+					id: "5980855EF57EA077"
+					stage: "abyssal_boss_orobas_slain"
+					title: "Hạ gục hoặc gặp Orobas (để lấy lõi/ký ức)"
+					type: "gamestage"
+				}
+			]
+			title: "&e[Aureth · Cuối · KHÓA] Orobas"
+			x: 2.5d
+			y: -4.5d
+		}
+		{
+			dependencies: ["38C4AE7A9C924AD4"]
+			description: [
+				"Tinh Linh đầu pha Khuyết Dần của Thalor (`cataclysm:the_leviathan`)."
+			]
+			icon: "abyssal:abyssal_pearl_offering"
+			id: "1136684C33B29F57"
+			rewards: [
+				{
+					id: "11FBE744F390F19F"
+					type: "xp"
+					xp: 220
+				}
+			]
+			subtitle: "The Leviathan | Hồi II | Thành Phố Chìm"
+			tasks: [
+				{
+					id: "0EB96E12104EF726"
+					stage: "abyssal_boss_forneus_slain"
+					title: "Hạ gục Forneus"
+					type: "gamestage"
+				}
+			]
+			title: "[Thalor · Đầu] Forneus"
+			x: -2.5d
+			y: -3.0d
+		}
+		{
+			dependencies: ["38C4AE7A9C924AD4"]
+			description: [
+				"Tinh Linh đỉnh pha Khuyết Dần của Thalor (`aquamirae:captain_cornelia`)."
+			]
+			icon: "minecraft:heart_of_the_sea"
+			id: "0DB279F16AD7ACFA"
+			rewards: [
+				{
+					id: "551EF1A4714A32FE"
+					type: "xp"
+					xp: 200
+				}
+			]
+			subtitle: "Captain Cornelia | Hồi II | Biển băng Aquamirae"
+			tasks: [
+				{
+					id: "026D32308968F5D6"
+					stage: "abyssal_boss_vepar_slain"
+					title: "Hạ gục Vepar"
+					type: "gamestage"
+				}
+			]
+			title: "[Thalor · Đỉnh] Vepar"
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["38C4AE7A9C924AD4"]
+			description: [
+				"Tinh Linh cuối pha Khuyết Dần của Thalor (`cataclysm:scylla`). Trong CANON v3, Sitri là một trong 21 lồng chính thức."
+			]
+			icon: "minecraft:trident"
+			id: "42AB6E0BB8C014E2"
+			rewards: [
+				{
+					id: "5CA632C033E64354"
+					type: "xp"
+					xp: 240
+				}
+			]
+			subtitle: "Scylla | Hồi II | Bão biển sâu (Bắt buộc trong 21 boss)"
+			tasks: [
+				{
+					id: "5161DA243EA1FE7E"
+					stage: "abyssal_boss_sitri_slain"
+					title: "Hạ gục Sitri"
+					type: "gamestage"
+				}
+			]
+			title: "[Thalor · Cuối] Sitri"
+			x: 2.5d
+			y: -3.0d
+		}
+		{
+			dependencies: ["38C4AE7A9C924AD4"]
+			description: [
+				"Tinh Linh đầu pha Hạ Huyền của Veyra (`cataclysm:ignis`)."
+			]
+			icon: "abyssal:ash_cog_offering"
+			id: "2B43AD106E5E394D"
+			rewards: [
+				{
+					id: "45BAA67912B9525F"
+					type: "xp"
+					xp: 260
+				}
+			]
+			subtitle: "Ignis | Hồi III | Đấu trường lửa Nether"
+			tasks: [
+				{
+					id: "6E445AD31F66BBE9"
+					stage: "abyssal_boss_bael_slain"
+					title: "Hạ gục Bael"
+					type: "gamestage"
+				}
+			]
+			title: "[Veyra · Đầu] Bael"
+			x: -2.5d
+			y: -1.5d
+		}
+		{
+			dependencies: ["38C4AE7A9C924AD4"]
+			description: [
+				"Tinh Linh đỉnh pha Hạ Huyền của Veyra (`cataclysm:netherite_monstrosity`)."
+			]
+			icon: "minecraft:netherite_ingot"
+			id: "75A00FBBE525735E"
+			rewards: [
+				{
+					id: "012D0C9E7837899A"
+					type: "xp"
+					xp: 260
+				}
+			]
+			subtitle: "Netherite Monstrosity | Hồi III | Lò rèn dung nham"
+			tasks: [
+				{
+					id: "3C4959F3D6150696"
+					stage: "abyssal_boss_belial_slain"
+					title: "Hạ gục Belial"
+					type: "gamestage"
+				}
+			]
+			title: "[Veyra · Đỉnh] Belial"
+			x: 0.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["38C4AE7A9C924AD4"]
+			description: [
+				"Tinh Linh cuối pha Hạ Huyền của Veyra (`cataclysm:the_harbinger`), kẻ từng tính ra mức hao hụt 14% mỗi thế kỷ của Cỗ Máy."
+			]
+			icon: "minecraft:redstone_block"
+			id: "70B3775286896BC9"
+			rewards: [
+				{
+					id: "5AB7999716ED9583"
+					type: "xp"
+					xp: 260
+				}
+			]
+			subtitle: "The Harbinger | Hồi III | Nhà máy cổ dưới lòng đất"
+			tasks: [
+				{
+					id: "09C2EB8165662EF6"
+					stage: "abyssal_boss_malphas_slain"
+					title: "Hạ gục Malphas"
+					type: "gamestage"
+				}
+			]
+			title: "[Veyra · Cuối] Malphas"
+			x: 2.5d
+			y: -1.5d
+		}
+		{
+			dependencies: ["38C4AE7A9C924AD4"]
+			description: [
+				"Tinh Linh đầu pha Trăng Tàn của Nyxar (`mowziesmobs:frostmaw`)."
+			]
+			icon: "abyssal:frost_marrow_offering"
+			id: "152E3615E29580CE"
+			rewards: [
+				{
+					id: "12FC0FECD76B3F81"
+					type: "xp"
+					xp: 180
+				}
+			]
+			subtitle: "Frostmaw | Hồi II | Hang tuyết phương Bắc"
+			tasks: [
+				{
+					id: "6B5BDF64783DCB57"
+					stage: "abyssal_boss_vassago_slain"
+					title: "Hạ gục Vassago"
+					type: "gamestage"
+				}
+			]
+			title: "[Nyxar · Đầu] Vassago"
+			x: -2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["38C4AE7A9C924AD4"]
+			description: [
+				"Tinh Linh đỉnh pha Trăng Tàn của Nyxar (`minecraft:wither`)."
+			]
+			icon: "minecraft:wither_skeleton_skull"
+			id: "4840061C7542CF7D"
+			rewards: [
+				{
+					id: "2157D88B9D1535C9"
+					type: "xp"
+					xp: 250
+				}
+			]
+			subtitle: "Wither | Hồi III | Triệu hồi từ cát linh hồn"
+			tasks: [
+				{
+					id: "44D695165EF3FF69"
+					stage: "abyssal_boss_astaroth_slain"
+					title: "Hạ gục Astaroth"
+					type: "gamestage"
+				}
+			]
+			title: "[Nyxar · Đỉnh] Astaroth"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["38C4AE7A9C924AD4"]
+			description: [
+				"Tinh Linh cuối pha Trăng Tàn của Nyxar (`alexscaves:hullbreaker`)."
+			]
+			icon: "minecraft:nautilus_shell"
+			id: "09A0B79BADF490F5"
+			rewards: [
+				{
+					id: "0280C223DDBCD9AB"
+					type: "xp"
+					xp: 220
+				}
+			]
+			subtitle: "Hullbreaker | Hồi II | Vực thẳm đại dương Alex's Caves"
+			tasks: [
+				{
+					id: "6D69948767E1EE46"
+					stage: "abyssal_boss_focalor_slain"
+					title: "Hạ gục Focalor"
+					type: "gamestage"
+				}
+			]
+			title: "[Nyxar · Cuối] Focalor"
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["38C4AE7A9C924AD4"]
+			description: [
+				"Tinh Linh đầu pha Lưỡi Liềm Đầu của Kaelen (`irons_spellbooks:dead_king`). Nắm giữ &dChân Tự Điển Vaelith&r (`abyssal:true_lexicon`)."
+			]
+			icon: "abyssal:true_lexicon"
+			id: "48BCF968B68DAD05"
+			rewards: [
+				{
+					id: "39AF9B4E7940E7A3"
+					type: "xp"
+					xp: 220
+				}
+			]
+			shape: "hexagon"
+			subtitle: "Dead King | Hồi II | Rơi Chân Tự Điển Vaelith, mở Hồi III"
+			tasks: [
+				{
+					id: "7CAE0C586B17F131"
+					stage: "abyssal_boss_stolas_slain"
+					title: "Hạ gục Stolas"
+					type: "gamestage"
+				}
+			]
+			title: "&d[Kaelen · Đầu · KHÓA] Stolas"
+			x: -2.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["38C4AE7A9C924AD4"]
+			description: [
+				"Tinh Linh đỉnh pha Lưỡi Liềm Đầu của Kaelen (`minecraft:elder_guardian`, chỉ tính con đầu tiên bị hạ trên server)."
+			]
+			icon: "abyssal:dream_incense"
+			id: "6F0CE0A8162AC455"
+			rewards: [
+				{
+					id: "042C0BA0EF648B01"
+					type: "xp"
+					xp: 160
+				}
+			]
+			subtitle: "Elder Guardian (con đầu tiên) | Hồi I | Đền Đại Dương"
+			tasks: [
+				{
+					id: "485BE86EF1C1408D"
+					stage: "abyssal_boss_dantalion_slain"
+					title: "Hạ gục Dantalion"
+					type: "gamestage"
+				}
+			]
+			title: "[Kaelen · Đỉnh] Dantalion"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["38C4AE7A9C924AD4"]
+			description: [
+				"Tinh Linh cuối pha Lưỡi Liềm Đầu của Kaelen (`cataclysm:ender_guardian`). Gác cổng The End cho Kaelen; nhường đường nếu ngươi đủ Bậc ≥ 7, đã đọc Sổ và không đánh trước."
+			]
+			icon: "minecraft:end_crystal"
+			id: "48B5AF8CD52D6544"
+			optional: true
+			rewards: [
+				{
+					id: "5B74D6C084E72472"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "hexagon"
+			subtitle: "Ender Guardian | Hồi IV | Nhường đường ở Bậc ≥ 7 + đã đọc Sổ"
+			tasks: [
+				{
+					id: "0C3243D11FBF516D"
+					stage: "abyssal_boss_paimon_slain"
+					title: "Hạ gục Paimon (nếu chọn giao chiến)"
+					type: "gamestage"
+				}
+			]
+			title: "&d[Kaelen · Cuối · KHÓA] Paimon"
+			x: 2.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["38C4AE7A9C924AD4"]
+			description: [
+				"Tinh Linh đầu pha Thượng Huyền của Sereth (`cataclysm:maledictus`) — hiệp sĩ bị phản bội sau khi giữ trọn lời thề."
+			]
+			icon: "abyssal:blood_seal_wax"
+			id: "6B0FA0FABD519748"
+			rewards: [
+				{
+					id: "728B3E67E66E3357"
+					type: "xp"
+					xp: 220
+				}
+			]
+			subtitle: "Maledictus | Hồi II | Đồn lũy băng giá"
+			tasks: [
+				{
+					id: "16038103C33A98F3"
+					stage: "abyssal_boss_amon_slain"
+					title: "Hạ gục Amon"
+					type: "gamestage"
+				}
+			]
+			title: "[Sereth · Đầu] Amon"
+			x: -2.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["38C4AE7A9C924AD4"]
+			description: [
+				"Tinh Linh đỉnh pha Thượng Huyền của Sereth (`born_in_chaos_v1:lord_pumpkinhead`)."
+			]
+			icon: "minecraft:jack_o_lantern"
+			id: "39A1D57AE9564D0B"
+			rewards: [
+				{
+					id: "23CFB5593EE51163"
+					type: "xp"
+					xp: 150
+				}
+			]
+			subtitle: "Lord Pumpkinhead | Hồi I | Cánh đồng đêm"
+			tasks: [
+				{
+					id: "4F2B4CB6C7EF7A22"
+					stage: "abyssal_boss_gremory_slain"
+					title: "Hạ gục Gremory"
+					type: "gamestage"
+				}
+			]
+			title: "[Sereth · Đỉnh] Gremory"
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["38C4AE7A9C924AD4"]
+			description: [
+				"Tinh Linh cuối pha Thượng Huyền của Sereth (`mowziesmobs:ferrous_wroughtnaut`)."
+			]
+			icon: "minecraft:iron_block"
+			id: "6E907A8B21A5C501"
+			rewards: [
+				{
+					id: "309D4B8F8D48AE44"
+					type: "xp"
+					xp: 140
+				}
+			]
+			subtitle: "Ferrous Wroughtnaut | Hồi I | Hầm đá ngầm"
+			tasks: [
+				{
+					id: "065B8D5F6F3A4B7E"
+					stage: "abyssal_boss_buer_slain"
+					title: "Hạ gục Buer"
+					type: "gamestage"
+				}
+			]
+			title: "[Sereth · Cuối] Buer"
+			x: 2.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["38C4AE7A9C924AD4"]
+			description: [
+				"Tinh Linh đầu pha Gần Tròn của Malyth (`minecraft:warden`, chỉ tính con đầu tiên trên server) — hệ thống an ninh của Lõi Cỗ Máy."
+			]
+			icon: "abyssal:memory_vial"
+			id: "5BD5A2C6C8A9EA4C"
+			rewards: [
+				{
+					id: "6444582B0AF1B235"
+					type: "xp"
+					xp: 280
+				}
+			]
+			subtitle: "Warden (con đầu tiên) | Hồi III | Canh Lõi Cỗ Máy"
+			tasks: [
+				{
+					id: "61125B16B052BE6F"
+					stage: "abyssal_boss_furcas_slain"
+					title: "Hạ gục Furcas"
+					type: "gamestage"
+				}
+			]
+			title: "[Malyth · Đầu] Furcas"
+			x: -2.5d
+			y: 4.5d
+		}
+		{
+			dependencies: ["38C4AE7A9C924AD4"]
+			description: [
+				"Tinh Linh đỉnh pha Gần Tròn của Malyth (`deeperdarker:stalker`) — sinh ra từ những ký ức bị cắt bỏ."
+			]
+			icon: "minecraft:sculk_shrieker"
+			id: "786C96B56FE78F74"
+			rewards: [
+				{
+					id: "7EC747BC65FEE1FC"
+					type: "xp"
+					xp: 260
+				}
+			]
+			subtitle: "Stalker | Hồi III | Deep Dark / The Otherside"
+			tasks: [
+				{
+					id: "1A292836C482E68B"
+					stage: "abyssal_boss_andras_slain"
+					title: "Hạ gục Andras"
+					type: "gamestage"
+				}
+			]
+			title: "[Malyth · Đỉnh] Andras"
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["38C4AE7A9C924AD4"]
+			description: [
+				"Tinh Linh cuối pha Gần Tròn của Malyth (`alexscaves:forsaken`) — kẻ canh hang đổ xương các chu kỳ cũ."
+			]
+			icon: "minecraft:skeleton_skull"
+			id: "7A4837C2721FA988"
+			rewards: [
+				{
+					id: "4835F576FD62837A"
+					type: "xp"
+					xp: 220
+				}
+			]
+			subtitle: "Forsaken | Hồi II | Hang Forlorn Hollows"
+			tasks: [
+				{
+					id: "536BE44B2DE2B36C"
+					stage: "abyssal_boss_bifrons_slain"
+					title: "Hạ gục Bifrons"
+					type: "gamestage"
+				}
+			]
+			title: "[Malyth · Cuối] Bifrons"
+			x: 2.5d
+			y: 4.5d
+		}
+	]
+	title: "21 Lồng Giam (7 Thần × 3)"
+}

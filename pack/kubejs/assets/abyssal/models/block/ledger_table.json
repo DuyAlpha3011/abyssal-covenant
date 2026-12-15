@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "abyssal:block/ledger_table_top",
+    "side": "abyssal:block/ledger_table_side",
+    "bottom": "abyssal:block/ledger_table_side"
+  }
+}

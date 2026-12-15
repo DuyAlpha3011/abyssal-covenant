@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "broken=false": {
+      "model": "abyssal:block/seal_nyxar"
+    },
+    "broken=true": {
+      "model": "abyssal:block/seal_nyxar_broken"
+    }
+  }
+}

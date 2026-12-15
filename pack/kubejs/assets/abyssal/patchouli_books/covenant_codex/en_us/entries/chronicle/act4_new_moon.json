@@ -1,0 +1,25 @@
+{
+  "name": "Hồi IV: Đêm Trăng Non & 8 Kết Cục",
+  "icon": "abyssal:sky_memory",
+  "category": "abyssal:chronicle",
+  "advancement": "abyssal:act_4",
+  "secret": true,
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Đường Tới Trang Sổ Trắng",
+      "text": "Khi Nhiệt ≥ 70% hoặc 6 Ấn vỡ, Hồi IV mở ra. Nhận $(#44aaff)Ký Ức Bầu Trời$() từ Orobas (Paimon nhường đường ở Bậc ≥ 7 + đã đọc Sổ).$(br2)Quay lại Hầm Mộ vào đúng $(#aa55ff)Đêm Trăng Non$() (moonPhase == 4) khi 6 cô kia đã chết thật để cắt sợi dây cuối của Elin, rồi phá $(#ddaa33)Lõi Cỗ Máy$() khi cả server đủ 9 Tinh Linh thức và có Ký Ức Bầu Trời."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Ma Trận Tám Kết Cục",
+      "text": "$(#ddaa33)Sớm / Chủ động:$()$(br)- Lòng Thương Xót (uống chén Ines → CK9)$(br)- Biển Nuốt (ngủ tàu Oda sau lời mời → CK9)$(br)- $(#cc4444)Ghế Thứ Tám$() (ngồi ổ trục 8 trong 10s — Thất Thần thắng, không còn chu kỳ)$(br)- $(#44aaff)Tên$() (kết cục thật — trăng thật mọc)$(br2)$(#ddaa33)Khi chuông điểm 100% (theo thứ tự):$()$(br)1. ≥1 cô chết thật → Sáu Sợi Dây$(br)2. Đủ 9 Tinh Linh → Giao Hưởng Rỗng$(br)3. Mọi người bậc ≤ 2 → Người Canh Gác$(br)4. Còn lại → Bốn Mươi Mốt Ngày"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Luật Sang Chu Kỳ 9",
+      "text": "Ở 6 kết cục lặp lại: bản đồ và công trình giữ nguyên. Toàn bộ túi đồ được chuyển vào $(#ddaa33)Rương Di Vật$() ở Hầm Mộ; vật phẩm cốt truyện bị Malyth thu hồi; Điểm Ác Quỷ, Nhiệt và 6 Ấn reset; tường tăng lên 8 nhóm vạch; 7 cô đầu thai (chỉ Elin còn nhớ); Aureth dựng sân khấu Chu kỳ 9."
+    }
+  ]
+}

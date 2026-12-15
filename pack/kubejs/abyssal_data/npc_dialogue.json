@@ -1,172 +1,118 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "_schema": {
+    "note": "Thoại NPC không phải Vật Chứa (CONTRACT v2 mục 5, 9, 12.5). Thoại 7 cô gái nằm ở vessel_dialogue.json.",
+    "hollis": "Cha Sở Hollis, nhà thờ làng đầu tiên. Giao 3 thánh chiến ở Hồi I; thú nhận khi người chơi có abyssal_lexicon_unlocked; cầm đầu trục xuất ở bậc 7.",
+    "gods": "Đền của 7 thần. accept: nhận lễ (bậc 0–3). reject: từ chối (bậc ≥ 4). dark: đền đã tắt vì Vật Chứa chết thật (không phát âm thanh; chỉ hiện chữ mô tả). act3: sau khi có Từ Điển Thật. act4: Hồi IV.",
+    "villager_archetypes": "Giữ từ v1.1 (dân làng MCA thường), đã bỏ married_line vì người chơi không cưới dân làng."
+  },
+  "hollis": {
+    "name_vi": "Cha Sở Hollis",
+    "intro": "Con là người từ mộ lên. Lucia đã thấy con đứng ở cổng. Ở làng này, ai cũng có việc của bàn tay. Việc của con là thánh chiến.",
+    "crusade_1": "Ác quỷ đầu tiên. Hạ nó, và để ánh sáng thu lại thứ nó để lại. Đừng nhặt.",
+    "crusade_2": "Thêm một. Con làm tốt. Làng ngủ yên hơn mỗi khi con trở về.",
+    "crusade_3": "Thánh chiến thứ ba. Sau lần này, con phải đi xa hơn làng. Biển và tuyết cũng có ác quỷ.",
+    "after_crusades": "Đi đi. Ta sẽ rung chuông mỗi sáng để con biết đường về.",
+    "daily": {
+      "1": [
+        "Kinh Thư không bắt con hiểu. Kinh Thư chỉ bắt con nhớ.",
+        "Đừng xuống quá sâu. Dưới đó có những thứ không cần được tìm thấy."
+      ],
+      "2": [
+        "Mấy nhà cuối làng ho suốt đêm. Bệnh từ dưới đất lên. Thanh trừng sớm thì đỡ khổ.",
+        "Con có nghe tiếng chuông ban sáng không? Ta rung đúng giờ. Từ xưa tới nay vẫn đúng giờ."
+      ],
+      "3": [
+        "Con nhìn ta như nhìn một kẻ có tội.",
+        "Đừng đọc thứ chữ đó trong nhà thờ."
+      ],
+      "4": [
+        "Chuông nặng hơn mọi năm. Ta kéo không nổi nữa.",
+        "Nếu ngày mai không có ai kéo chuông, con đừng chờ."
+      ]
+    },
+    "confession": "Con đọc được chữ gốc rồi. Vậy con biết. Ngồi xuống. Ta sẽ không nói dối con thêm lần nào. (Hollis trao frag_050.)",
+    "after_confession": "Ta vẫn rung chuông mỗi sáng. Đó là việc duy nhất ta làm mà không phải nói dối.",
+    "exile": "Đủ rồi. Làng này không chứa thứ đang sống trong ngực con. Đi đi, và đừng ngoảnh lại. Trừ nhà Rosa. Ta không cấm được con bé để đèn.",
+    "after_true_dead_rosa": "Nhà con bé tối rồi. Lần đầu tiên tối."
+  },
   "gods": {
-    "veyra": {
-      "vaelith_name": "veyra-khor",
-      "title_vi": "Nữ Thần Tro Tàn & Lò Rèn",
-      "offering_item": "abyssal:ash_cog_offering",
-      "accept_lines": {
-        "hostile": "Ngươi vẫn mang bánh răng tới dù đã phản bội Lò Rèn sao? Ta tạm nhận, nhưng lò không quên kẻ phá hoại.",
-        "neutral": "Đồng thau chuẩn xác. Hãy tiếp tục rèn, đừng để máy móc của ngươi dừng nhịp.",
-        "devoted": "Tuyệt hảo. Nhịp tim và bánh răng của ngươi đang hòa làm một với Vael-Khor."
-      },
-      "reject_line": "Lễ vật tạp nham này chỉ làm nghẽn ống dẫn hơi. Đừng làm bẩn bệ rèn của ta.",
-      "post_lexicon_lines": [
-        "Ngươi đọc được từ điển rồi à? Vậy càng tốt—ngươi hiểu vì sao thế giới này cần một lò phản ứng không ngừng nghỉ.",
-        "Bánh răng cần mỡ, Vật Chứa Số 0. Đừng hỏi mỡ lấy từ đâu nếu ngươi vẫn muốn làng mình có mùa gặt."
-      ]
-    },
-    "malyth": {
-      "vaelith_name": "malyth-vael",
-      "title_vi": "Thần Ký Ức & Bóng Tối Lặng",
-      "offering_item": "abyssal:memory_vial",
-      "accept_lines": {
-        "hostile": "Ngươi đào bới quá nhiều ngôi mộ cũ rồi đấy. Đưa lọ ký ức đó đây trước khi ngươi hóa điên.",
-        "neutral": "Một giọt ký ức nặng trĩu. Để ta cất giùm ngươi, giấc ngủ đêm nay sẽ nhẹ hơn.",
-        "devoted": "Ngoan lắm. Càng quên nhiều tên cũ, ngươi càng bớt đau khi bước qua Vết Nứt."
-      },
-      "reject_line": "Bức tượng không mắt này không nhận thứ không chứa nỗi nhớ.",
-      "post_lexicon_lines": [
-        "Ta xóa tên ngươi là để cứu ngươi khỏi cơn điên của Kiến Tạo Sư Thứ Tám!",
-        "Mỗi lần chu kỳ lặp lại, chính ngươi cũng từng cầu xin ta cho uống thuốc lãng quên đấy."
-      ]
-    },
-    "sereth": {
-      "vaelith_name": "sereth-nai",
-      "title_vi": "Thần Giao Ước & Huyết Thệ",
-      "offering_item": "abyssal:blood_seal_wax",
-      "accept_lines": {
-        "hostile": "Kẻ bội ước vẫn còn mặt mũi đặt sáp đỏ lên bàn thờ sao?",
-        "neutral": "Dấu ấn đã đóng. Lời thề của ngươi và ngôi làng này vẫn nằm trong sổ cái.",
-        "devoted": "Máu và lời hứa đều tròn vẹn. Ta sẽ giữ sợi dây nối giữa ngươi và người thương không bị đứt."
-      },
-      "reject_line": "Không có huyết ấn, lời hứa chỉ là gió thoảng.",
-      "post_lexicon_lines": [
-        "Đừng nhìn ta bằng ánh mắt như Amon. Nếu không có khế ước bằng máu, lũ người phàm đã tự xé xác nhau lâu rồi.",
-        "Ngươi muốn bảo vệ người thương? Vậy hãy trả giá bằng sáu cái tên khác."
-      ]
-    },
-    "thalor": {
-      "vaelith_name": "thalor-zul",
-      "title_vi": "Thần Biển Sâu & Thủy Triều Câm",
-      "offering_item": "abyssal:abyssal_pearl_offering",
-      "accept_lines": {
-        "hostile": "Biển nhớ từng bàn tay đã kéo rèm sự thật từ đáy vực lên.",
-        "neutral": "Viên ngọc chìm xuống đáy chậu. Sóng sẽ lặng thêm một đêm.",
-        "devoted": "Hãy để những gì quá khứ làm ra nằm yên dưới mười ngàn thước nước."
-      },
-      "reject_line": "Mặt nước không gợn sóng trước thứ vật phẩm hời hợt này.",
-      "post_lexicon_lines": [
-        "Đúng, ta đã đánh đắm hạm đội của Vepar. Một thế giới biết quá nhiều sẽ chết đuối trong tuyệt vọng.",
-        "Thủy triều câm không ác—nó chỉ chôn thứ cần chôn."
-      ]
-    },
     "aureth": {
       "vaelith_name": "aureth-sol",
       "title_vi": "Thần Ánh Sáng Mù",
       "offering_item": "abyssal:solar_cinder",
-      "accept_lines": {
-        "hostile": "Ngươi mang mùi bóng tối và dung túng dị giáo! Hãy sám hối bằng kiếm!",
-        "neutral": "Ngọn lửa đã nhận lễ. Đừng ngừng tay trước bảy mươi hai con quỷ kia.",
-        "devoted": "Thanh tẩy không khoan nhượng! Ánh sáng Giao Ước sẽ thiêu sạch mọi tiếng thì thầm."
-      },
-      "reject_line": "Ánh sáng chân lý từ chối lễ vật nguội lạnh này.",
-      "post_lexicon_lines": [
-        "Gọi ta là Ánh Sáng Mù cũng được! Thà mù trong ánh đèn của ta còn hơn mở mắt nhìn bầu trời rỗng toét kia!",
-        "Ngươi phá đèn của ta, bóng tối thật sự sẽ nuốt chửng mọi ngôi làng!"
-      ]
+      "vessel": "lucia",
+      "accept": "Ánh sáng nhận lễ của kẻ biết cúi đầu. Đi săn tiếp.",
+      "reject": "Ngươi tối quá rồi. Ánh sáng không nhận lễ từ bóng tối.",
+      "dark": "Ngọn đèn trên bệ đã tắt. Đá còn ấm, như vừa có người đứng dậy.",
+      "act3": "Ngươi đọc chữ của kẻ thua cuộc. Ta là thứ giữ cho các ngươi khỏi chết cóng.",
+      "act4": "Lucia vẫn tin ta. Ngươi định lấy cả đôi mắt của con bé sao?"
+    },
+    "thalor": {
+      "vaelith_name": "thalor-zul",
+      "title_vi": "Thần Biển Sâu",
+      "offering_item": "abyssal:abyssal_pearl_offering",
+      "vessel": "oda",
+      "accept": "Ngọc trai. Nước mắt đã hóa đá. Ta thích những thứ đã thôi chảy.",
+      "reject": "Biển không nhận thứ gì từ ngươi nữa. Biển chỉ nhận ngươi.",
+      "dark": "Nước trong chậu lễ đã phẳng lặng. Không còn tiếng sóng.",
+      "act3": "Ta dìm bia đá để các ngươi khỏi đọc. Ngươi đọc rồi. Ngươi thấy đỡ hơn không?",
+      "act4": "Oda không rời nước được. Đó là ân huệ của ta. Ngươi định lấy cả ân huệ đó?"
+    },
+    "veyra": {
+      "vaelith_name": "veyra-khor",
+      "title_vi": "Nữ Thần Tro Tàn & Lò Rèn",
+      "offering_item": "abyssal:ash_cog_offering",
+      "vessel": "wren",
+      "accept": "Đồng thau chuẩn xác. Tiếp tục làm việc của bàn tay.",
+      "reject": "Ngươi làm nghẽn ống hơi của ta. Đi đi.",
+      "dark": "Bánh răng trên bệ không quay nữa. Lần đầu tiên, xưởng im lặng.",
+      "act3": "Bánh răng cần mỡ. Đừng hỏi mỡ lấy từ đâu nếu ngươi vẫn muốn làng có mùa gặt.",
+      "act4": "Ngươi vẽ ra nó. Trục thứ tám là của ngươi. Ngồi vào, và không ai phải làm mỡ nữa."
     },
     "nyxar": {
       "vaelith_name": "nyxar-oth",
       "title_vi": "Thần Cơn Đói & Băng Giá",
       "offering_item": "abyssal:frost_marrow_offering",
-      "accept_lines": {
-        "hostile": "Ngươi vẫn cố sưởi ấm một xác chết sao? Lạnh sẽ sớm thắng thôi.",
-        "neutral": "Tủy lạnh làm dịu cơn sốt của Cỗ Máy. Nghỉ một chút đi.",
-        "devoted": "Đóng băng mọi nỗi sợ, mọi nhịp tim... thế chẳng phải bình yên tuyệt đối sao?"
-      },
-      "reject_line": "Vật này còn quá ấm và ồn ào.",
-      "post_lexicon_lines": [
-        "Ta không lừa ai cả. Cái chết tĩnh lặng là ân huệ duy nhất còn sót lại trong thế giới rỉ sét này.",
-        "Để mọi thứ ngủ yên đi, Kiến Tạo Sư Thứ Tám."
-      ]
+      "vessel": "ines",
+      "accept": "Lạnh là một kiểu yên. Ngươi sẽ hiểu.",
+      "reject": "Ngươi nóng quá. Ta không chạm vào thứ nóng như ngươi.",
+      "dark": "Băng trên bệ chảy thành nước. Không ai còn giữ lạnh ở đây.",
+      "act3": "Ines đoán đúng. Con bé luôn đoán đúng. Ngủ không phải là tội.",
+      "act4": "Chén thuốc vẫn ở đó. Uống đi. Đó là lòng tốt duy nhất còn lại trong thế giới này."
     },
     "kaelen": {
       "vaelith_name": "kaelen-mir",
       "title_vi": "Thần Giấc Mơ & Mạng Che",
       "offering_item": "abyssal:dream_incense",
-      "accept_lines": {
-        "hostile": "Ồ, khán giả giận dỗi vì phát hiện sân khấu làm bằng giấy bồi à?",
-        "neutral": "Khói trầm bay lên... đêm nay thử để ý xem chữ trên bia đá viết ngược thế nào nhé.",
-        "devoted": "Cẩn thận đấy, kẻ giải đố. Biết bí mật mà giữ kín mới là nghệ thuật."
-      },
-      "reject_line": "Giấc mơ không mở cửa cho bàn tay trống rỗng.",
-      "post_lexicon_lines": [
-        "Ha! Cuối cùng ngươi cũng nhận ra những mẩu chuyện cười ta giấu trong mảnh vỡ rồi sao?",
-        "Sáu kẻ kia nghĩ ta chỉ đang đùa. Còn ta thì tò mò xem lần thứ tám này ngươi có phá vỡ kịch bản không."
-      ]
-    }
-  },
-  "npcs": {
-    "vaelen": {
-      "name_vi": "Cha Sở Vaelen",
-      "faction": "Giáo Hội Ánh Sáng Mù",
-      "by_act": {
-        "1": "Chào mừng con tỉnh lại giữa ánh sáng Giao Ước. Hãy cầm lấy mảnh kinh đầu tiên và đừng xuống quá sâu dưới lòng đất.",
-        "2": "Lại thêm người trong làng gặp ác mộng về chiếc chuông đồng... Con phải sớm tuyên thệ hoặc đi săn quái vật để giữ bình yên!",
-        "4": "Chuông đã điểm. Dù con chọn tái phong ấn hay đập vỡ Cỗ Máy, xin đừng để dân làng chết trong cô độc.",
-        "3_hidden": "Đừng đọc thứ chữ Vaelith bị nguyền đó nữa! Đốt nó đi, trước khi cả ngôi làng này phải trả giá!",
-        "3_lexicon": "...[Giọng ông ta khàn đặc]... Con biết rồi phải không? Ta đã ký giấy giao tên con gái mình vào chu kỳ trước để giữ ngôi làng này sống sót."
-      },
-      "karma_branches": {
-        "high": "Ít nhất bàn tay con vẫn còn giữ chút lòng thương giữa thế giới sắt đá này.",
-        "low": "Ánh mắt con giống hệt ánh mắt của những kẻ thu nợ máu... đáng sợ thật."
-      }
+      "vessel": "yara",
+      "accept": "Hương thơm. Ngủ ngon nhé. Hoặc đừng, tùy ngươi.",
+      "reject": "Ồ, ngươi tối thật rồi. Ta vẫn thích ngươi, nhưng đền này phải giả vờ từ chối.",
+      "dark": "Khói hương đứng yên giữa không trung, không bay lên, không tan.",
+      "act3": "Ta chỉ đưa câu đố. Ngươi tự giải. Đừng bảo ta giúp ngươi, sáu kẻ kia nghe thấy đấy.",
+      "act4": "Yara biết hết. Ta xin lỗi vì đã để con bé biết hết."
     },
-    "kaelith": {
-      "name_vi": "Thợ Máy Kaelith",
-      "faction": "Nghiệp Đoàn Tro & Đồng Thau",
-      "by_act": {
-        "1": "Nếu biết dùng bánh răng Create, ta có thể giúp con rèn chìa khóa cộng hưởng. Nhưng đừng hỏi vì sao đồng thau ở đây luôn ấm bất thường.",
-        "2": "Đo áp suất cho thấy mạch sculk dưới làng đang đập cùng tần số với lò hơi của Veyra. Có thứ gì đó không ổn.",
-        "4": "Nếu con định làm quá tải phá hủy lõi Cỗ Máy hoặc chiếm lấy quyền điều khiển nó, bánh răng đồng thau của ta sẽ đứng về phía con.",
-        "3_hidden": "Ta chế ra thuốc giải sculk rồi! Nhưng nguyên liệu đòi hơi thở của chính thứ máy bên dưới.",
-        "3_lexicon": "Trời đất ơi... cả hệ thống máy của chúng ta từ trước tới giờ đều chạy ké nguồn linh hồn của Cỗ Máy Vael-Khor sao?!"
-      },
-      "karma_branches": {
-        "high": "Con sửa đồ để bảo vệ người sống, không phải để nghiền họ. Ta tôn trọng điều đó.",
-        "low": "Con vận hành máy móc lạnh lùng y như Veyra."
-      }
+    "sereth": {
+      "vaelith_name": "sereth-nai",
+      "title_vi": "Thần Giao Ước & Huyết Thệ",
+      "offering_item": "abyssal:blood_seal_wax",
+      "vessel": "rosa",
+      "accept": "Sáp đỏ. Mọi lời hứa đều cần dấu niêm. Ta ghi nhận.",
+      "reject": "Ngươi không giữ lời với ai cả. Ta không nhận lễ từ kẻ bội ước.",
+      "dark": "Dấu sáp trên bệ nứt đôi. Ở cửa nhà ai đó trong làng, một chiếc nhẫn rơi xuống.",
+      "act3": "Mọi đám cưới trong làng này đều mang dấu của ta. Kể cả đám cưới của ngươi, nếu có.",
+      "act4": "Người thương của ngươi đang đeo nhẫn của ta. Nợ thì phải trả."
     },
-    "seraphina": {
-      "name_vi": "Nữ Tu Seraphina",
-      "faction": "Hội Đèn Câm",
-      "by_act": {
-        "1": "Suỵt... tắt bớt đuốc đi. Ánh sáng quá gắt sẽ thu hút ánh nhìn của những kẻ ở trên cao.",
-        "2": "Đừng tin tên tác giả ghi trên mấy cuốn sách cũ. Đôi khi người ta mượn tên tu sĩ để giấu đi lời cảnh báo thật.",
-        "4": "Dầu đèn câm đã cạn. Phần còn lại trên đỉnh Hư Không là của riêng ngươi.",
-        "3_hidden": "Cầm lấy Thẻ Đồng Số 0 rỉ sét này đi. Chúng ta tìm thấy nó cạnh sáu bộ xương giống hệt dáng người của ngươi.",
-        "3_lexicon": "Ngươi nhớ ra rồi... Kiến Tạo Sư Thứ Tám. Hội Đèn Câm chờ ngày ngươi cầm Chìa Khóa Gỡ Ấn suốt bốn trăm năm nay."
-      },
-      "karma_branches": {
-        "high": "Kẻ giữ đèn vẫn còn biết thương xót—đó là lý do lần này khác sáu lần trước.",
-        "low": "Cẩn thận kẻo ngươi biến thành chính con quái vật mà ngươi định lật đổ."
-      }
-    },
-    "corvus": {
-      "name_vi": "Người Đóng Tàu Corvus",
-      "faction": "Bến Cảng Băng",
-      "by_act": {
-        "1": "Biển dạo này lặng đến phát tởm. Chẳng có con cá nào dám bơi qua vùng nước gần đền Thalor.",
-        "2": "Nghe nói dưới mê cung băng, hồn ma thuyền trưởng Cornelia—tức Vepar—vẫn rung chuông gọi thủy thủ.",
-        "4": "Khi nào thủy triều câm rút xuống, hãy cho ta biết bầu trời thật trông ra sao nhé.",
-        "3_hidden": "Bà ấy không phải kẻ phản bội đâu. Ta từng thấy hải đồ cũ của gia tộc ghi rằng Thalor ra lệnh bắn chìm tàu dân thường.",
-        "3_lexicon": "Vậy ra bia đá dưới đáy vực của Forneus mới là bản sử thật! Cứ tự nhiên dùng bến tàu của ta."
-      },
-      "karma_branches": {
-        "high": "Cậu là thủy thủ tử tế nhất từng ghé bến băng này.",
-        "low": "Ánh mắt cậu lạnh hơn cả băng giá nơi mê cung biển bắc."
-      }
+    "malyth": {
+      "vaelith_name": "malyth-vael",
+      "title_vi": "Thần Ký Ức & Bóng Tối Lặng",
+      "offering_item": "abyssal:memory_vial",
+      "vessel": "elin",
+      "accept": "Một lọ ký ức. Ta cất giữ. Ta luôn cất giữ.",
+      "reject": "Ngươi nhớ nhiều quá rồi. Ta không nhận gì từ kẻ đang nhớ.",
+      "dark": "Pho tượng không mắt trên bệ nứt một đường giữa trán. Lần đầu tiên, nó trông như đang khóc.",
+      "act3": "Ta không lấy ký ức của ngươi. Ta giữ hộ. Có khác nhau đấy.",
+      "act4": "Elin đã chờ bảy lần. Ngươi định để con bé chờ lần thứ tám ở dưới đất sao?"
     }
   },
   "villager_archetypes": {
@@ -175,32 +121,28 @@
       "act_1_2_low_dread": "Hôm nay trời yên, em nướng thêm bánh mì để anh mang theo xuống hang nhé.",
       "act_1_2_high_dread": "Sao tay anh lạnh ngắt thế? Ngồi gần bếp lửa một lát đi, đừng nghe tiếng ngoài cửa sổ.",
       "act_3_4_low_dread": "Dù ngoài kia trời đất có đảo lộn, ngọn lửa trong căn nhà này vẫn chờ anh về.",
-      "act_3_4_high_dread": "Hôm qua em nghe tiếng bánh răng ngay dưới sàn bếp... hứa với em là anh sẽ không bỏ lại ngôi làng này nhé?",
-      "married_line": "Chỉ cần chiếc nhẫn thề còn trên tay, em không sợ bị chu kỳ xóa mất tên mình đâu."
+      "act_3_4_high_dread": "Hôm qua em nghe tiếng bánh răng ngay dưới sàn bếp... hứa với em là anh sẽ không bỏ lại ngôi làng này nhé?"
     },
     "cog_skeptic": {
       "name_vi": "Thợ Máy Hoài Nghi",
       "act_1_2_low_dread": "Lạ thật, cái đồng hồ tháp chuông tự dưng chạy nhanh hơn mặt trời nửa phút mỗi ngày.",
       "act_1_2_high_dread": "Ông cha sở cứ bảo đừng hỏi về nguồn hơi nước dưới giếng, nhưng tôi nghe rõ tiếng kim loại va vào nhau!",
-      "act_3_4_low_dread": "Nếu bạn tìm được bản dịch Vaelith thật, đưa tôi giấu bản sao trong hộp bánh răng!",
-      "act_3_4_high_dread": "Thất Thần không bảo vệ chúng ta—họ đang chạy một cái máy khổng lồ trên đầu chúng ta!",
-      "married_line": "Cùng nhau tháo tung mấy sợi dây trói của Sereth nào, bạn đời của tôi."
+      "act_3_4_low_dread": "Nếu bạn đọc được chữ cổ thật, đừng đọc to trong làng. Cha sở có tai ở khắp nơi.",
+      "act_3_4_high_dread": "Thất Thần không bảo vệ chúng ta—họ đang chạy một cái máy khổng lồ trên đầu chúng ta!"
     },
     "dream_touched": {
       "name_vi": "Kẻ Mộng Du Vaelith",
       "act_1_2_low_dread": "Đêm qua tôi mơ thấy một thành phố toàn đồng thau chìm trong nước đen...",
       "act_1_2_high_dread": "vael-zero... khoan đã, sao tôi lại lẩm bẩm mấy chữ kỳ lạ đó?!",
       "act_3_4_low_dread": "Xương dưới nền nhà vẫn còn ấm. Tôi không biết ai nói câu đó, nhưng miệng tôi tự thốt ra.",
-      "act_3_4_high_dread": "Đừng ngủ! Trong giấc mơ, tất cả chúng ta đều đeo số thứ tự trên cổ!",
-      "married_line": "Khi nắm tay bạn, những giấc mơ về các chu kỳ cũ bỗng nhiên im bặt."
+      "act_3_4_high_dread": "Đừng ngủ! Trong mơ, ai cũng đeo một cái thẻ đồng trên cổ, và thẻ nào cũng khắc một vòng tròn rỗng!"
     },
     "sun_zealot": {
       "name_vi": "Tín Đồ Mù Quáng",
       "act_1_2_low_dread": "Aureth ban phước! Hãy săn sạch lũ quỷ dưới hầm ngục để mùa màng được yên ổn!",
       "act_1_2_high_dread": "Tại sao ngọn đuốc hôm nay sáng yếu thế? Có kẻ nào trong làng đang giấu sách cấm phải không?!",
       "act_3_4_low_dread": "Nếu một ngôi làng nhiễm sculk, thà thiêu rụi nó còn hơn để Giao Ước sụp đổ!",
-      "act_3_4_high_dread": "Ánh sáng... ánh sáng của Aureth sao lại lạnh thế này... mắt tôi chẳng thấy gì nữa...",
-      "married_line": "Ta đã thề trước Sereth và trước bạn—nhưng giờ ta không chắc lời thề nào mới thật sự cứu được ta."
+      "act_3_4_high_dread": "Ánh sáng... ánh sáng của Aureth sao lại lạnh thế này... mắt tôi chẳng thấy gì nữa..."
     }
   }
 }

@@ -1,19 +1,19 @@
 {
-  "name": "Hồi II: Vết Nứt",
-  "icon": "abyssal:sculk_ward_key",
+  "name": "Hồi II: Vết Nứt & Rỗng Tim",
+  "icon": "abyssal:sculk_antidote",
   "category": "abyssal:chronicle",
   "advancement": "abyssal:act_2",
-  "sortnum": 1,
+  "sortnum": 2,
   "pages": [
     {
       "type": "patchouli:text",
-      "title": "Khi Đêm Tối Kéo Dài",
-      "text": "Từ $(#44aaff)Ngày Hiệu Lực 11–25$(), thực tại bắt đầu rạn nứt. Quái vật không còn lao vào một cách vô tri — chúng bộc lộ $(#cc5555)tính cách và ký ức méo mó$(): có kẻ run rẩy xin tha, có kẻ đứng nhìn từ rìa bóng tối chờ ngươi quay lưng.$(br2)Những thủ lĩnh tầm trung như $(#ddaa33)Buer, Vassago, Phenex, Gremory$() và $(#ddaa33)Dantalion$() bắt đầu khuấy động."
+      "title": "Ra Khỏi Thung Lũng",
+      "text": "Sau 3 boss đầu, Hollis cử ngươi đi xa hơn. Bến tàu ngoài biển của $(#44aaff)Oda$() và nhà gỗ vùng tuyết của $(#44aaff)Ines$() xuất hiện.$(br2)Cùng lúc đó, $(#aa55ff)Dịch Rỗng Tim$() bùng lên ở Làng Đầu Tiên trên 5 dân làng MCA. Hướng hành động nào đạt $(#ddaa33)3 lần$() trước sẽ chốt toàn server: Thanh Trừng (giết), Chế Thuốc Giải (Create), hoặc Thu Hoạch Lõi (Dụng Cụ Rút Lõi từ đền Veyra)."
     },
     {
       "type": "patchouli:text",
-      "title": "Dịch Bệnh Rỗng Tim",
-      "text": "Nhiều ngôi làng ven rừng báo cáo căn bệnh $(#22aaaa)Rỗng Tim$() khiến dân làng nói mớ bằng cổ ngữ Vaelith vào ban đêm.$(br2)Đó cũng là lúc những mảnh vỡ cổ sử đầu tiên tự mâu thuẫn với sách kinh của Giáo Hội. Đừng tin vào chữ ký trên bìa sách — ngay cả $(o)Thánh Ký Giả Malakor$() cũng có thể không phải một người."
+      "title": "Nửa Vầng Trăng Đồng Thau",
+      "text": "Cuối Hồi II, thợ máy $(#ddaa33)Wren$() lên cơn đau tim và để lộ trái tim cơ khí bằng đồng thau khắc hình trăng Hạ Huyền — giống hệt nắp quan tài đá ở phút đầu tiên.$(br2)Muốn biết sự thật, hãy đánh bại thủ thư $(#aa55ff)Stolas$() (Dead King) để đoạt lấy $(#aa55ff)Chân Tự Điển Vaelith$()."
     }
   ]
 }

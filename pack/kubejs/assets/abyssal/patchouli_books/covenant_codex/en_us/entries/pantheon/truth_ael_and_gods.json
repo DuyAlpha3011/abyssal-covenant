@@ -1,0 +1,20 @@
+{
+  "name": "Hồ Sơ Mật: Tội Ác Với Nàng Ael",
+  "icon": "abyssal:sky_memory",
+  "category": "abyssal:pantheon",
+  "advancement": "abyssal:ledger_seen",
+  "secret": true,
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Tám Kiến Tạo Sư & Cỗ Máy Vael-Khor",
+      "text": "Khi mặt trời thật chết đi theo quy luật tự nhiên, tám Kiến Tạo Sư của Tám Nhà cùng chế tạo cỗ máy $(#ddaa33)Vael-Khor$() — bản vẽ do chính ngươi (Nhà Trăng Non) thiết kế.$(br2)Bảy người kia phản bội: họ chặt linh hồn mặt trăng $(#44aaff)Ael$() thành 8 mảnh làm trục quay, nhốt 72 Tinh Linh làm nhiên liệu, và buộc mạng sống mình vào 7 mảnh để thành bất tử."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Trục Thứ Tám Trống",
+      "text": "Ngươi giành lấy mảnh Trăng Non và 9 Tinh Linh của đêm Trăng Non, giấu vào trong chính mình. Thiếu trục thứ 8, cỗ máy lệch và quá nhiệt thành sculk.$(br2)Họ không thể ép ngươi ngồi vào ghế trống vì khóa an toàn đòi hỏi sự $(#cc4444)tự nguyện$(). Nên mỗi chu kỳ, họ dựng một cuộc đời và đặt một mảnh Ael làm mồi."
+    }
+  ]
+}

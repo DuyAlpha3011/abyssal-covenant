@@ -1,18 +1,22 @@
 {
-  "name": "Về Bảy Mươi Hai Ấn",
-  "icon": "abyssal:goetia_sigil_blank",
+  "name": "21 Đêm Trụ & Lõi Tinh Linh",
+  "icon": "minecraft:wither_skeleton_skull",
   "category": "abyssal:goetia",
   "sortnum": 0,
   "pages": [
     {
-      "type": "patchouli:text",
-      "title": "Những Vỏ Bọc Sống",
-      "text": "Theo kinh điển bề mặt, hai mươi đại thủ lĩnh rải rác khắp thế giới là những $(#cc4444)Ma Vương Ars Goetia$() đang tìm cách xé rách Giao Ước.$(br2)Khi hạ gục chúng, ngươi sẽ thu được $(#44aaff)Mảnh Ấn Vực Thẳm$() — mảnh phong ấn cần thiết cho những nghi thức tối hậu ở Hồi IV."
+      "type": "patchouli:image",
+      "title": "Sơ Đồ Lồng Giam 7 × 3",
+      "images": [
+        "abyssal:textures/gui/patchouli/goetia_matrix.png"
+      ],
+      "border": true,
+      "text": "Mỗi pha trăng cũ có 9 đêm: 3 Đêm Trụ bị nhốt vào 21 boss (7 Thần × 3), 6 đêm còn lại (42 Tinh Linh) bị nghiền thành sculk."
     },
     {
       "type": "patchouli:text",
-      "title": "Ân Sủng Hay Cạm Bẫy?",
-      "text": "Hãy lắng nghe kỹ lời chúng nói trước khi chết. Một số kẻ như $(#ddaa33)Stolas$(), $(#ddaa33)Vassago$() hay $(#ddaa33)Orobas$() dường như không hề muốn hủy diệt thế giới — chúng đang cố trao lại cho ngươi thứ gì đó đã bị cướp mất."
+      "title": "20 Giây Của Lõi Boss",
+      "text": "Khi một trong 21 boss ngã xuống, $(#44aaff)Lõi Tinh Linh$() lơ lửng tại chỗ trong $(#ddaa33)20 giây$() rồi bay chậm về Đền của thần sở hữu:$(br)- $(#cc4444)Chạm để nhặt:$() +8 Điểm Ác Quỷ (+5 Nhiệt nếu đã đọc Sổ).$(br)- $(#44cc44)Để bay về đền / giữ Shift 2s:$() -2 Điểm Ác Quỷ (-5 Nhiệt).$(br2)Thế giới này có đúng 21 boss — không tồn tại boss thứ 22."
     }
   ]
 }

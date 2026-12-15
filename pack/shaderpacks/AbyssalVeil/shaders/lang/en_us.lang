@@ -7,8 +7,8 @@ profile.comment=Low disables shadows for maximum FPS (<15% cost). Medium/High en
 
 screen.ATMOSPHERE=Atmosphere & Fog
 screen.ATMOSPHERE.comment=Depth fog, sculk underground tint, abyssal water darkening, and night grading.
-screen.HORROR=Horror & Timeline
-screen.HORROR.comment=Blood moon tints, Act I-IV worldDay progression, darkness heartbeat, and low-health effects.
+screen.HORROR=Horror & Moon Phases
+screen.HORROR.comment=Eight Moon Phase grading, overheat red moon glow, darkness heartbeat, and low-health effects.
 screen.POST=Post-Processing
 screen.POST.comment=Vignette and film grain intensity.
 screen.SHADOWS=Shadows (Optional)
@@ -35,10 +35,10 @@ option.WATER_DARKENING.comment=Darkens water surfaces and underwater visibility 
 option.NIGHT_COLD_GRADE=Night Cold Grading
 option.NIGHT_COLD_GRADE.comment=Desaturation and cold slate tint at night.
 
-option.BLOOD_MOON_TINT=Blood Moon Tint
-option.BLOOD_MOON_TINT.comment=Crimson tint on full moon nights (moonPhase 0) and Enhanced Celestials Blood Moons.
-option.ACT_GRADING=Act Timeline Grading
-option.ACT_GRADING.comment=Slowly shifts atmosphere as worldDay crosses Acts II (11), III (26), and IV (46).
+option.OVERHEAT_MOON_TINT=Overheat Moon Glow
+option.OVERHEAT_MOON_TINT.comment=Crimson tint during machine-overheat red moon events (never on normal Full Moon or New Moon).
+option.MOON_PHASE_GRADING=Eight Moon Phases
+option.MOON_PHASE_GRADING.comment=Clean false brightness on Full Moon, deep blue-black stillness with clearer stars on New Moon (phase 4), and subtle nocturnal tints across all 8 phases.
 option.DARKNESS_HEARTBEAT=Darkness Heartbeat
 option.DARKNESS_HEARTBEAT.comment=Amplifies Darkness and Blindness with a radial heartbeat pulse.
 option.LOW_HEALTH_EFFECTS=Low-Health Vignette

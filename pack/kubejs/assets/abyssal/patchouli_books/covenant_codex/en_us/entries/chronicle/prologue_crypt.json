@@ -1,0 +1,27 @@
+{
+  "name": "Mở Đầu: Hầm Mộ & Tám Quan Tài",
+  "icon": "abyssal:vessel_zero_tag",
+  "category": "abyssal:chronicle",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Tám Tiếng Chuông Đồng",
+      "text": "Màn đen khép lại sau $(#ddaa33)8 tiếng chuông$(). Ngươi tỉnh dậy trong quan tài đá ở giữa Hầm Mộ, mang trên người $(#ddaa33)Thẻ Đồng Khắc Vòng Rỗng$() (mà Giáo Hội quen gọi là \"Thẻ Số 0\").$(br2)Xung quanh là bảy quan tài đá mở nắp, trống trơn, khắc bảy pha trăng. Dưới chân có $(#44aaff)bảy hốc ngủ$(), trên tường khắc $(#ddaa33)bảy nhóm vạch đếm$()."
+    },
+    {
+      "type": "patchouli:image",
+      "title": "Sơ Đồ Hầm Mộ Tám Quan Tài",
+      "images": [
+        "abyssal:textures/gui/canon_v3/tomb_eight_coffins.png"
+      ],
+      "border": true,
+      "text": "Bảy quan tài xếp vòng theo đúng thứ tự pha trăng (0, 1, 2, 3, 5, 6, 7), bao quanh quan tài trung tâm của pha 4."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Lời Câm Lặng & Cổng Làng",
+      "text": "Người trông mộ $(#ddaa33)Elin$() dẫn ngươi tới Làng Đầu Tiên. Vừa bước qua cổng, chuông làng tự điểm một tiếng. Thánh nữ $(#ddaa33)Lucia$() đếm từ 1 đến 10 để thử lòng ngươi: quỳ (giữ Shift 3s), đứng yên, hay rút vũ khí.$(br2)Trong suốt hành trình, nhân vật của ngươi hoàn toàn im lặng — không một câu thoại nào thốt ra được."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Kinh Hoàng, Giếng Bảy Lớp & Trạm Phụ",
+  "icon": "abyssal:hearth_charm",
+  "category": "abyssal:mechanica",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Nỗi Kinh Hoàng (Dread)",
+      "text": "Chỉ số $(#cc4444)Kinh Hoàng (0–100)$() kết nối trực tiếp với Sanity và các sự kiện kinh dị. Sau khi Sổ Chu Kỳ được đọc, khi Dread ≥ 60 (hoặc khi giữ Tinh Linh Imre), $(#aa55ff)bảy sợi chỉ$() từ lưng ngươi sẽ hiện ra."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Địa Lý Của Nhà Hát Rối",
+      "text": "- $(#ddaa33)Lõi Cỗ Máy:$() chỉ có duy nhất một Thành Cổ sống nằm ngay dưới Hầm Mộ Mở Đầu. Mọi Thành Cổ khác chỉ là trạm phụ nguội để tản nhiệt.$(br)- $(#ddaa33)Giếng Làng:$() đào xuống mỗi 7 khối sẽ gặp một lớp giếng cũ — tổng cộng 7 lớp cho 7 chu kỳ trước."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Đêm 6–9: Lhen · Vosk · Imre · Zhaal",
+  "icon": "minecraft:nether_star",
+  "category": "abyssal:spirits",
+  "advancement": "abyssal:spirit_lhen",
+  "secret": true,
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Bốn Tinh Linh Cuối Cùng",
+      "text": "6. $(#aa55ff)Lhen$() (Đêm 6): Thì thầm hiện đủ nghĩa; boss nói chuyện trước khi đánh.$(br)7. $(#aa55ff)Vosk$() (Đêm 7): Quái nhút nhát (cowardly) không tấn công; Paimon nhận ra ngươi.$(br)8. $(#aa55ff)Imre$() (Đêm 8): Luôn thấy 7 sợi chỉ và hướng từng cô.$(br)9. $(#cc0000)Zhaal$() (Đêm Trụ 9): Phá được Lõi Cỗ Máy; sau khi cắt hết dây, giữ ngươi khỏi chết thật."
+    }
+  ]
+}

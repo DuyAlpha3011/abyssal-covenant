@@ -17,10 +17,10 @@ const bool shadowHardwareFiltering = false;
 #define SCULK_FOG_TINT 1.0 // [0.0 0.5 0.8 1.0 1.3 1.6]
 #define WATER_DARKENING 1.0 // [0.0 0.5 0.8 1.0 1.2 1.5]
 
-// --- Horror & Grading ---
+// --- Horror & Moon Phases ---
 #define NIGHT_COLD_GRADE 1.0 // [0.0 0.5 0.8 1.0 1.3]
-#define BLOOD_MOON_TINT
-#define ACT_GRADING
+#define OVERHEAT_MOON_TINT
+#define MOON_PHASE_GRADING
 #define DARKNESS_HEARTBEAT
 #define LOW_HEALTH_EFFECTS
 #define ENABLE_CHROMATIC_ABERRATION

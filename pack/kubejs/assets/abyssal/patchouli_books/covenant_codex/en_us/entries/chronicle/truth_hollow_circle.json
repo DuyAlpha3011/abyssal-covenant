@@ -1,0 +1,28 @@
+{
+  "name": "Hồ Sơ Mật: Vòng Tròn Rỗng & Trăng Giả",
+  "icon": "abyssal:true_lexicon",
+  "category": "abyssal:chronicle",
+  "advancement": "abyssal:lexicon_unlocked",
+  "secret": true,
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "title": "Vòng Tròn Rỗng — Cael-Oth",
+      "images": [
+        "abyssal:textures/gui/canon_v3/hollow_circle_emblem.png"
+      ],
+      "border": true,
+      "text": "Ký hiệu trên Thẻ Đồng không phải số 0. Đó là $(#aa55ff)Vòng Tròn Rỗng của Đêm Trăng Non$() — pha trăng thứ 4 bị xóa khỏi sổ sách Giáo Hội."
+    },
+    {
+      "type": "patchouli:image",
+      "title": "Bánh Răng Vael-Khor vs Trăng Thật",
+      "images": [
+        "abyssal:textures/gui/canon_v3/gear_vs_true_moon.png"
+      ],
+      "border": true,
+      "text": "Vầng trăng quay hằng đêm là bánh răng cơ khí có răng cưa mờ của cỗ máy $(#ddaa33)Vael-Khor$(). Trăng thật — linh hồn nàng $(#44aaff)Ael$() — tròn nguyên vẹn và không có răng cưa."
+    }
+  ]
+}

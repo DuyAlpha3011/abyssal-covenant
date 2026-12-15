@@ -1,18 +1,17 @@
 {
-  "name": "Bảng Chữ III: Phụ Âm (N–Z)",
+  "name": "Bảng Chữ III: Phụ Âm (p – z)",
   "icon": "abyssal:lore_tablet_fragment",
   "category": "abyssal:vaelith",
-  "advancement": "abyssal:act_2",
   "sortnum": 2,
   "pages": [
     {
       "type": "patchouli:image",
-      "title": "Phụ Âm Nhóm II (n p q r s t v w x y z)",
+      "title": "Phụ Âm pha → zul",
       "images": [
         "abyssal:textures/gui/patchouli/vaelith_consonants_2.png"
       ],
       "border": true,
-      "text": "Mười một phụ âm còn lại: Nai, Pha, Qor, Rha, Seth, Thal, Vael, Wyr, Xal, Yth, Zul."
+      "text": "Mười phụ âm cuối: p, q, r, s, t, v, w, x, y, z."
     }
   ]
 }

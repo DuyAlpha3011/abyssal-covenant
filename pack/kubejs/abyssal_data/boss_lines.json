@@ -1,527 +1,585 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "_schema": {
+    "note": "Thoại 21 boss (CONTRACT v2 mục 10). Mỗi boss là một Tinh Linh 'đêm trụ' bị nhốt.",
+    "fields": "intro: khi người chơi lại gần (chỉ khi Tinh Linh Lhen đang thức ở bất kỳ ai, CONTRACT mục 9 bậc 6; nếu không thì bỏ qua). taunt: giữa trận. plea: câu xin, hiện cùng intro khi có Lhen. death: khi chết. core_taken: khi người chơi nhặt lõi. core_returned: khi lõi bay về đền. Mỗi câu là {vi, vaelith?}.",
+    "rule": "Không boss nào gọi tên người chơi. Họ gọi người chơi là 'người Nhà Trăng Non', 'kẻ mang vòng rỗng', hoặc 'ngươi'."
+  },
   "bosses": [
     {
-      "demonKey": "bael",
-      "entityId": "cataclysm:ignis",
-      "demonName": "Bael",
-      "goetiaRank": "Vua #1 (King)",
-      "actTier": 3,
-      "personality": "Kiêu hãnh, cuồng nộ nhưng trọng danh dự chiến binh.",
-      "motive": "Đốt cháy Lò Rèn của Veyra để không ai còn bị nung làm nhiên liệu.",
-      "intro_vi": "Ngươi mang mùi tro của Veyra. Lại đây, xem ngọn lửa thật sự có chịu quỳ trước bánh răng không!",
-      "intro_vaelith": "vael-khor seth'ael bael-or",
-      "taunts": [
-        {
-          "text_vi": "Mỗi nhát kiếm của ngươi chỉ vá lại xiềng xích cho kẻ đã xóa tên ngươi!",
-          "vaelith": "khor-nai vael-oth"
-        },
-        {
-          "text_vi": "Lửa của ta không để nấu người—nó để đốt chảy ngai vàng đồng thau!",
-          "vaelith": "pyro ash-khor soren"
-        }
-      ],
-      "low_hp_vi": "Vỏ giáp này sắp nứt... hãy nhìn thật kỹ vào thứ bị nhốt bên trong!",
-      "death_vi": "Ngọn lửa tắt... nhưng cỗ máy vẫn đói. Đừng tin ánh sáng...",
-      "death_vaelith": "sol-mir khor-vael",
-      "post_lexicon_vi": "Đừng gọi ta là Ma Vương nữa, Kiến Tạo Sư Thứ Tám. Hãy giải thoát phần lửa của ta khỏi lò nung!"
-    },
-    {
-      "demonKey": "belial",
-      "entityId": "cataclysm:netherite_monstrosity",
-      "demonName": "Belial",
-      "goetiaRank": "Vua #68 (King)",
-      "actTier": 3,
-      "personality": "Cay đắng, chậm rãi, mang giọng của hàng trăm thợ rèn bị nấu chảy.",
-      "motive": "Nghiền nát mọi công trình nhân tạo vì thân xác hắn được đúc từ xương tù nhân.",
-      "intro_vi": "Chúng tôi từng là thợ rèn. Giờ chúng tôi là sắt và hận thù.",
-      "intro_vaelith": "belial-khor ash-nai",
-      "taunts": [
-        {
-          "text_vi": "Búa ngươi gõ nhịp giống hệt tiếng tim Cỗ Máy!",
-          "vaelith": "khor-thal vael"
-        },
-        {
-          "text_vi": "Mỗi thỏi netherite trên người ta từng là một cái tên trong làng!",
-          "vaelith": "bone keln ash'on"
-        }
-      ],
-      "low_hp_vi": "Cuối cùng lò đúc cũng nguội đi một chút...",
-      "death_vi": "Sắt vỡ rồi... hãy nhớ lấy tiếng búa oan khuất dưới lòng đất.",
-      "death_vaelith": "fer xal morn",
-      "post_lexicon_vi": "Ngươi cũng là thợ máy sao? Vậy hãy dùng búa đập tan Cỗ Máy Vael-Khor đi!"
-    },
-    {
-      "demonKey": "malphas",
-      "entityId": "cataclysm:the_harbinger",
-      "demonName": "Malphas",
-      "goetiaRank": "Chủ Tịch #39 (President)",
-      "actTier": 3,
-      "personality": "Lạnh lùng, tính toán như máy, từng là kỹ sư trưởng bị phản bội.",
-      "motive": "Chứng minh rằng cấu trúc Giao Ước có lỗi toán học chết người.",
-      "intro_vi": "Đọc thấy dấu ấn Vật Chứa Số 0. Đề nghị thanh lọc ký ức thất bại.",
-      "intro_vaelith": "malphas-khor vael-zero",
-      "taunts": [
-        {
-          "text_vi": "Ngươi chạy theo chỉ dẫn của chúng? Thuật toán nô lệ thật hoàn hảo.",
-          "vaelith": "khor-seth nai-oth"
-        },
-        {
-          "text_vi": "Sai số chu kỳ đã vượt ngưỡng. Mọi đền thờ sắp sụp.",
-          "vaelith": "fract chrom jeth"
-        }
-      ],
-      "low_hp_vi": "Cảnh báo: lõi cảm xúc nhân tạo đang rò rỉ ký ức cũ...",
-      "death_vi": "Dữ liệu cuối cùng đã chuyển xong... lỗi thuộc về Thất Tổ.",
-      "death_vaelith": "sep khor-va ver",
-      "post_lexicon_vi": "Ta từng cùng ngươi vẽ bản thiết kế đầu tiên. Trước khi Veyra thay tim ta bằng lõi thép."
-    },
-    {
-      "demonKey": "forneus",
-      "entityId": "cataclysm:the_leviathan",
-      "demonName": "Forneus",
-      "goetiaRank": "Hầu Tước #30 (Marquis)",
-      "actTier": 4,
-      "personality": "Học giả cổ đại trầm lặng, nói bằng âm vang dưới đáy biển.",
-      "motive": "Bảo vệ các bia đá Vaelith nguyên thủy chìm dưới đại dương khỏi bàn tay Thalor.",
-      "intro_vi": "Dưới áp lực này, lời nói dối của Thất Thần đều nứt vỡ.",
-      "intro_vaelith": "forneus-zul vael-mir",
-      "taunts": [
-        {
-          "text_vi": "Bơi sâu hơn nữa đi, kẻ mất tên. Sự thật nặng hơn nước.",
-          "vaelith": "zul-oth vael-khor"
-        },
-        {
-          "text_vi": "Thalor dìm cả thư viện để xóa một chữ viết.",
-          "vaelith": "thalor zul'on cod"
-        }
-      ],
-      "low_hp_vi": "Bia đá đã khắc vào vảy ta rồi, ngươi không xóa được đâu.",
-      "death_vi": "Hãy đọc những gì trôi nổi lên mặt nước...",
-      "death_vaelith": "zul-vael ael'on",
-      "post_lexicon_vi": "Kẻ giải mã đã tới! Ta không cần giữ bia đá dưới đáy vực nữa."
+      "demonKey": "phenex",
+      "entityId": "mowziesmobs:umvuthi",
+      "demonName": "Phenex",
+      "god": "aureth",
+      "role": "đầu pha",
+      "act": 1,
+      "personality": "Ca sĩ, mỉa mai, hát cả khi đau.",
+      "intro": {
+        "vi": "Lại đây nghe ta hát bài ca ánh sáng giả. Ta thuộc nó còn hơn Aureth."
+      },
+      "taunt": {
+        "vi": "Lửa của ta là lửa thật. Lửa của ngươi là lửa mượn."
+      },
+      "plea": {
+        "vi": "Đừng trả ta về đèn của hắn. Ở đó ta phải hát bài của hắn."
+      },
+      "death": {
+        "vi": "Nốt cuối... để ngươi hát nốt."
+      },
+      "core_taken": {
+        "vi": "Cuối cùng cũng có người nghe trọn bài."
+      },
+      "core_returned": {
+        "vi": "Lại hát cho hắn. Lại hát cho hắn."
+      }
     },
     {
       "demonKey": "asmoday",
       "entityId": "cataclysm:ancient_remnant",
       "demonName": "Asmoday",
-      "goetiaRank": "Vua #32 (King)",
-      "actTier": 3,
-      "personality": "Nghiêm khắc, phán xét, căm thù sự giả tạo của Sereth.",
-      "motive": "Đòi lại bản khế ước gốc viết trên xương trước khi bị chôn vùi dưới cát.",
-      "intro_vi": "Cát không chôn được món nợ máu của Kiến Tạo Sư!",
-      "intro_vaelith": "asmoday-seth nai-khor",
-      "taunts": [
-        {
-          "text_vi": "Ngươi tưởng mình là thợ săn? Ngươi chỉ là người thu nợ mù!",
-          "vaelith": "seth-mir vael"
-        },
-        {
-          "text_vi": "Bản khế ước thật không có chữ ký của nhân loại!",
-          "vaelith": "ver cod na-teth"
-        }
-      ],
-      "low_hp_vi": "Xương khô này vẫn nặng hơn vương miện vàng của bọn chúng!",
-      "death_vi": "Gió sa mạc sẽ thổi bay lớp cát che tội ác...",
-      "death_vaelith": "sand pel debt",
-      "post_lexicon_vi": "Án lệnh đã đọc đúng tên kẻ phạm tội. Sereth phải trả nợ trước!"
-    },
-    {
-      "demonKey": "paimon",
-      "entityId": "cataclysm:ender_guardian",
-      "demonName": "Paimon",
-      "goetiaRank": "Vua #9 (King)",
-      "actTier": 4,
-      "personality": "Trang nghiêm, trung thành với khoảng không vô định, cô độc.",
-      "motive": "Giữ cánh cổng Hư Không đóng kín để Kiến Tạo Sư không thể rút cạn The End.",
-      "intro_vi": "Vương miện của ta nặng bằng cả một kỷ nguyên bị đánh cắp.",
-      "intro_vaelith": "paimon-oth vael-zul",
-      "taunts": [
-        {
-          "text_vi": "Bước qua ta là bước vào bản án của chính ngươi.",
-          "vaelith": "khor-thal seth-ael"
-        },
-        {
-          "text_vi": "Khoảng không này là ranh giới cuối cùng chưa bị lắp bánh răng!",
-          "vaelith": "void na-cog"
-        }
-      ],
-      "low_hp_vi": "Nếu ta gục xuống, cánh cổng dẫn tới Orobas sẽ mở toang...",
-      "death_vi": "Đừng đưa ngai vàng của bầu trời cho bảy kẻ ăn cắp ấy...",
-      "death_vaelith": "crown pel sky",
-      "post_lexicon_vi": "Nếu ngươi mang Chìa Khóa Gỡ Ấn, ta sẽ cúi đầu nhường lối tới chỗ Orobas."
-    },
-    {
-      "demonKey": "amon",
-      "entityId": "cataclysm:maledictus",
-      "demonName": "Amon",
-      "goetiaRank": "Hầu Tước #7 (Marquis)",
-      "actTier": 3,
-      "personality": "Bi phẫn, kiêu kỳ của một kỵ sĩ bị nguyền rủa bởi lời thề phản bội.",
-      "motive": "Phơi bày rằng Sereth đã tự phá lời thề đầu tiên.",
-      "intro_vi": "Lời thề băng giá vẫn cắt vào xương ta từng đêm!",
-      "intro_vaelith": "amon-nai seth-oth",
-      "taunts": [
-        {
-          "text_vi": "Hãy hỏi nữ thần của ngươi vì sao tên ta bị cạo khỏi bia đá!",
-          "vaelith": "vael-sereth khor-mir"
-        },
-        {
-          "text_vi": "Ngươi cũng đeo nhẫn thề sao? Coi chừng máu chảy ngược!",
-          "vaelith": "oath rha varn"
-        }
-      ],
-      "low_hp_vi": "Kiếm gãy cũng không chịu quỳ trước sáp đỏ của Sereth!",
-      "death_vi": "Lời thề tan rồi... cuối cùng ta được buông thanh kiếm...",
-      "death_vaelith": "nai-va xil",
-      "post_lexicon_vi": "Ngươi biết tên thật của ta rồi. Đừng lặp lại sai lầm với người thương của ngươi."
-    },
-    {
-      "demonKey": "buer",
-      "entityId": "mowziesmobs:ferrous_wroughtnaut",
-      "demonName": "Buer",
-      "goetiaRank": "Chủ Tịch #10 (President)",
-      "actTier": 2,
-      "personality": "Chính trực, cứng nhắc, tâm trí mắc kẹt trong mệnh lệnh bảo vệ kho báu đã rỗng.",
-      "motive": "Không cho ai lấy đi mảnh ghép cuối của Cỗ Máy nếu họ chưa hiểu giá của nó.",
-      "intro_vi": "Kẻ mang ấn lạ... không được phép chạm vào thép cổ!",
-      "intro_vaelith": "buer-khor thal-ael",
-      "taunts": [
-        {
-          "text_vi": "Rìu này từng chặt đứt xiềng xích của chính ta, giờ nó chỉ còn biết vung.",
-          "vaelith": "khor-seth vael"
-        },
-        {
-          "text_vi": "Kho báu ở đây trống rỗng từ lâu rồi, sao ngươi vẫn tới?",
-          "vaelith": "rust dros oth"
-        }
-      ],
-      "low_hp_vi": "Bánh răng trong đầu ta... hình như vừa khựng lại...",
-      "death_vi": "Mệnh lệnh kết thúc... cảm ơn vì đã dừng vòng quay...",
-      "death_vaelith": "rot neth",
-      "post_lexicon_vi": "Kho thép này chỉ là bẫy nhử Vật Chứa Số 0. Đi khỏi đây mau!"
-    },
-    {
-      "demonKey": "vassago",
-      "entityId": "mowziesmobs:frostmaw",
-      "demonName": "Vassago",
-      "goetiaRank": "Thân Vương #3 (Prince)",
-      "actTier": 2,
-      "personality": "Hoang dã nhưng bi thương; gào khóc bằng băng vì nhìn thấy tương lai sụp đổ.",
-      "motive": "Giữ viên pha lê ký ức không rơi vào tay Nyxar.",
-      "intro_vi": "Ta thấy kết cục của ngươi trong băng. Lạnh lắm, đừng lại gần!",
-      "intro_vaelith": "vassago-oth mir-vael",
-      "taunts": [
-        {
-          "text_vi": "Đừng đánh thức thứ ngủ trong ngực ta!",
-          "vaelith": "oth-khor nai"
-        },
-        {
-          "text_vi": "Nyxar nói yên nghỉ là phúc, nhưng ta nghe thấy tiếng khóc dưới tuyết!",
-          "vaelith": "nyxar fals tear"
-        }
-      ],
-      "low_hp_vi": "Viên pha lê nứt rồi... ngươi có nghe thấy tiếng của mình không?",
-      "death_vi": "Giấc mơ băng tan... hãy giữ lấy tia ấm cuối cùng...",
-      "death_vaelith": "ice-tear mel",
-      "post_lexicon_vi": "Tiên tri không phải để dọa ngươi—nó là vết sẹo của những gì đã xảy ra sáu lần trước."
-    },
-    {
-      "demonKey": "phenex",
-      "entityId": "mowziesmobs:umvuthi",
-      "demonName": "Phenex",
-      "goetiaRank": "Hầu Tước #37 (Marquis)",
-      "actTier": 2,
-      "personality": "Thơ mộng, châm biếm ánh sáng giả tạo của Aureth.",
-      "motive": "Hát bài ca mặt trời thật sự cho những kẻ bị ánh sáng Giao Ước thiêu mù.",
-      "intro_vi": "Mặt trời của Aureth chỉ là ngọn đèn lồng nhốt thiêu thân!",
-      "intro_vaelith": "phenex-sol mir-seth",
-      "taunts": [
-        {
-          "text_vi": "Nghe tiếng cánh ta chưa? Tro tàn cũng biết hát!",
-          "vaelith": "ash-vael sol-nai"
-        },
-        {
-          "text_vi": "Ánh sáng thật không bắt ai phải nhắm mắt quỳ lạy!",
-          "vaelith": "ver ael na-nai"
-        }
-      ],
-      "low_hp_vi": "Lông vũ cháy hết rồi... nhưng khúc ca vẫn còn!",
-      "death_vi": "Hãy nhìn lên bầu trời vào lúc bình minh thật sự...",
-      "death_vaelith": "yor dawn-un",
-      "post_lexicon_vi": "Ngọn lửa của ta chỉ là bản nháp. Ngươi mới là kẻ có thể tắt ngọn đèn giả kia."
-    },
-    {
-      "demonKey": "vepar",
-      "entityId": "aquamirae:captain_cornelia",
-      "demonName": "Vepar",
-      "goetiaRank": "Công Tước #42 (Duke)",
-      "actTier": 2,
-      "personality": "U sầu, ám ảnh bởi thủy thủ đoàn đã chết chìm trong mê cung băng.",
-      "motive": "Tìm kẻ đã ký lệnh nhấn chìm hạm đội để bịt đầu mối về Đảo Vaelith.",
-      "intro_vi": "Biển băng giữ nguyên xác tàu... nhưng ai đã giữ linh hồn họ?",
-      "intro_vaelith": "vepar-zul oth-nai",
-      "taunts": [
-        {
-          "text_vi": "Tiếng chuông tàu vang lên là lúc lời nói dối chìm xuống.",
-          "vaelith": "zul-mir vael"
-        },
-        {
-          "text_vi": "Chúng ta đã mang theo những cuốn sách không bị kiểm duyệt!",
-          "vaelith": "cod ver hull"
-        }
-      ],
-      "low_hp_vi": "Mạn tàu thủng rồi... các thủy thủ vẫn đang chờ ở bến...",
-      "death_vi": "Đừng giao hải đồ thật cho đền thờ của Thalor...",
-      "death_vaelith": "bell-ship thal'on",
-      "post_lexicon_vi": "Hải đồ dẫn tới thư viện chìm nằm trong tim con tàu. Cầm lấy đi."
-    },
-    {
-      "demonKey": "stolas",
-      "entityId": "irons_spellbooks:dead_king",
-      "demonName": "Stolas",
-      "goetiaRank": "Thân Vương #36 (Prince)",
-      "actTier": 3,
-      "personality": "Uyên bác, điềm tĩnh, khinh miệt sự ngu dốt do Giao Ước áp đặt.",
-      "motive": "Truyền lại từ điển Vaelith thật trước khi tro cốt tan rã.",
-      "intro_vi": "Đọc đi, kẻ mù chữ! Từng chữ rune ngươi tôn thờ đều là xiềng!",
-      "intro_vaelith": "stolas-vael khor-seth",
-      "taunts": [
-        {
-          "text_vi": "Phép thuật chỉ là ngôn ngữ khi nó chưa bị bóp méo.",
-          "vaelith": "vael-mir ael"
-        },
-        {
-          "text_vi": "Ta chết để giữ ba mươi trang giấy mà Thất Thần run sợ!",
-          "vaelith": "key-true sep crel"
-        }
-      ],
-      "low_hp_vi": "Nếu ngươi thắng được ta, ngươi xứng đáng đọc bản viết tay không gạch xóa.",
-      "death_vi": "Từ điển thật thuộc về ngươi... đừng đốt nó như bảy chu kỳ trước...",
-      "death_vaelith": "vael-tor ver",
-      "post_lexicon_vi": "Chào mừng học trò cuối cùng. Nay từng chữ cổ đã trả đúng tên cho kẻ phản bội."
-    },
-    {
-      "demonKey": "andras",
-      "entityId": "deeperdarker:stalker",
-      "demonName": "Andras",
-      "goetiaRank": "Hầu Tước #63 (Marquis)",
-      "actTier": 3,
-      "personality": "Thì thầm, xảo quyệt, khuếch đại nỗi sợ của người chơi thành vũ khí.",
-      "motive": "Đẩy dread lên cực điểm để con người tự tay phá vỡ mặt nạ của Thất Thần.",
-      "intro_vi": "Nghe nhịp tim mình chưa? Ta đếm từng nhịp cho ngươi đấy...",
-      "intro_vaelith": "andras-oth vael-thal",
-      "taunts": [
-        {
-          "text_vi": "Quay lại đi. Có thứ đứng ngay sau vai ngươi từ ngày đầu tiên.",
-          "vaelith": "mir-seth nai-oth"
-        },
-        {
-          "text_vi": "Nỗi sợ này không phải ta tạo ra—ta chỉ gõ vào ký ức bị khóa của ngươi!",
-          "vaelith": "mor vael-zero"
-        }
-      ],
-      "low_hp_vi": "Đánh ta đau lắm à? Thế sao tay ngươi run vậy?",
-      "death_vi": "Ta tan vào bóng tối... nhưng nhịp tim ngươi vẫn thuộc về vực thẳm...",
-      "death_vaelith": "dhal neth mor",
-      "post_lexicon_vi": "Giờ ngươi đã hiểu tiếng thì thầm là tiếng của chính đồng loại mình chưa?"
-    },
-    {
-      "demonKey": "bifrons",
-      "entityId": "alexscaves:forsaken",
-      "demonName": "Bifrons",
-      "goetiaRank": "Bá Tước #46 (Earl)",
-      "actTier": 3,
-      "personality": "Mù lòa, rên rỉ, nói về những ngôi mộ tập thể bên dưới các ngôi làng yên bình.",
-      "motive": "Đào bới quá khứ để người sống không thể giả vờ vô tội.",
-      "intro_vi": "Dưới nền nhà dân làng ngươi yêu thương toàn là xương của chu kỳ trước!",
-      "intro_vaelith": "bifrons-ash vael-nai",
-      "taunts": [
-        {
-          "text_vi": "Bóng tối không tạo ra quái vật. Bóng tối chỉ giấu chúng khỏi mắt ngươi.",
-          "vaelith": "oth-mir khor"
-        },
-        {
-          "text_vi": "Ta đếm từng chiếc răng dưới tầng đất cái làng này!",
-          "vaelith": "bone keln drak"
-        }
-      ],
-      "low_hp_vi": "Lấp đất lại đi nếu ngươi sợ nhìn thấy mặt mình dưới mộ!",
-      "death_vi": "Đất nhớ tất cả, dù sử sách có đốt sạch...",
-      "death_vaelith": "bone zhan ver",
-      "post_lexicon_vi": "Hãy bảo dân làng của ngươi ngừng đào giếng sâu quá... kẻo họ chạm vào chính mình."
-    },
-    {
-      "demonKey": "focalor",
-      "entityId": "alexscaves:hullbreaker",
-      "demonName": "Focalor",
-      "goetiaRank": "Công Tước #41 (Duke)",
-      "actTier": 3,
-      "personality": "Trầm mặc, tàn nhẫn với kẻ xâm phạm đại dương sâu.",
-      "motive": "Nhấn chìm mọi tàu thuyền chở di vật Giao Ước.",
-      "intro_vi": "Thân tàu bằng sắt của ngươi kêu rên hay lắm.",
-      "intro_vaelith": "focalor-zul khor-thal",
-      "taunts": [
-        {
-          "text_vi": "Không có ngọn hải đăng nào soi tới đáy này đâu.",
-          "vaelith": "zul-oth sol-mir"
-        },
-        {
-          "text_vi": "Mọi rương cống phẩm cho Thalor đều phải nát dưới hàm ta!",
-          "vaelith": "hull korv thalor"
-        }
-      ],
-      "low_hp_vi": "Áp suất đang đè bẹp cả hai ta...",
-      "death_vi": "Biển vẫn giữ nguyên món nợ chưa thanh toán...",
-      "death_vaelith": "grav zul'on",
-      "post_lexicon_vi": "Không phải chở cống phẩm cho Thalor? Vậy bơi qua đi, kẻ không mang xiềng."
-    },
-    {
-      "demonKey": "gremory",
-      "entityId": "born_in_chaos_v1:lord_pumpkinhead",
-      "demonName": "Gremory",
-      "goetiaRank": "Công Tước #56 (Duke)",
-      "actTier": 2,
-      "personality": "Cười cợt, ma quái như chủ rạp xiếc đêm thu hoạch.",
-      "motive": "Vạch trần sự đạo đức giả của các ngôi làng MCA khi họ trao đổi mạng người lấy mùa màng yên ổn.",
-      "intro_vi": "Mặt nạ cười thật đẹp! Ngươi và dân làng giống nhau y hệt!",
-      "intro_vaelith": "gremory-mir vael-seth",
-      "taunts": [
-        {
-          "text_vi": "Ngọn nến trong bí ngô cháy bằng mỡ của lời hứa bị quên.",
-          "vaelith": "ash-mir nai"
-        },
-        {
-          "text_vi": "Đêm nay làng chọn ai làm vật thế mạng để giữ lúa mì xanh tốt nào?",
-          "vaelith": "pump keln ash-nai"
-        }
-      ],
-      "low_hp_vi": "Ha ha! Lột mặt nạ bí ngô ra xem ai mới là quái vật!",
-      "death_vi": "Mùa gặt chưa kết thúc đâu... chỉ đổi người gặt thôi!",
-      "death_vaelith": "mask ash-nai",
-      "post_lexicon_vi": "Ít ra ta không giấu dao sau nụ cười như đám trưởng lão làng kia!"
-    },
-    {
-      "demonKey": "furcas",
-      "entityId": "minecraft:warden",
-      "demonName": "Furcas",
-      "goetiaRank": "Hiệp Sĩ #50 (Knight)",
-      "actTier": 2,
-      "personality": "Vô cảm, tuân lệnh tuyệt đối như lưỡi dao trong bóng tối.",
-      "motive": "Dập tắt mọi nhịp tim tiếp cận Thành Cổ để Cỗ Máy không bị đánh thức sớm.",
-      "intro_vi": "Nhịp tim quá ồn. Im lặng là luật của Vực Thẳm.",
-      "intro_vaelith": "furcas-thal oth-ael",
-      "taunts": [
-        {
-          "text_vi": "Đừng thở. Cỗ máy đang nghe.",
-          "vaelith": "khor-oth thal"
-        },
-        {
-          "text_vi": "Một nhịp tim sai là một chu kỳ rò rỉ.",
-          "vaelith": "pulse sar chrom"
-        }
-      ],
-      "low_hp_vi": "...[Xung sculk rít lên hỗn loạn, không còn giữ nổi nhịp]...",
-      "death_vi": "Yên... lặng... hoàn... toàn...",
-      "death_vaelith": "thal'on neth",
-      "post_lexicon_vi": "Cảm biến nhận diện: Kiến Tạo Sư Thứ Tám. Giao thức bảo vệ mâu thuẫn..."
-    },
-    {
-      "demonKey": "astaroth",
-      "entityId": "minecraft:wither",
-      "demonName": "Astaroth",
-      "goetiaRank": "Công Tước #29 (Duke)",
-      "actTier": 2,
-      "personality": "Ba cái đầu cãi nhau bằng giọng của ba nạn nhân bị ghép xác.",
-      "motive": "Kéo mọi thứ về tro bụi để không ai còn bị dùng làm pin linh hồn.",
-      "intro_vi": "Ba cái tên, một nỗi đau. Chúng tôi không còn nhớ mặt mình!",
-      "intro_vaelith": "astaroth-ash vael-oth",
-      "taunts": [
-        {
-          "text_vi": "Tro tàn công bằng hơn Giao Ước!",
-          "vaelith": "ash-nai khor-seth"
-        },
-        {
-          "text_vi": "Cái đầu giữa muốn khóc, hai đầu bên muốn đốt sạch!",
-          "vaelith": "tri morn soren"
-        }
-      ],
-      "low_hp_vi": "Cuối cùng cũng sắp được tách rời khỏi nhau rồi...",
-      "death_vi": "Đừng ghép chúng tôi lại thành ngôi sao nào nữa...",
-      "death_vaelith": "tri par ash",
-      "post_lexicon_vi": "Cả ngôi sao trong ngực ta cũng là bánh răng thu nhỏ của Veyra. Đập vỡ nó đi!"
+      "god": "aureth",
+      "role": "đỉnh pha",
+      "act": 2,
+      "personality": "Quan tòa, chậm rãi, giữ khế ước trên xương.",
+      "intro": {
+        "vi": "Ta giữ bản khế ước đầu tiên. Có cả chữ ký của Nhà ngươi trong đó."
+      },
+      "taunt": {
+        "vi": "Cát này từng là người. Ngươi đang giẫm lên nhân chứng."
+      },
+      "plea": {
+        "vi": "Đọc điều khoản thứ nhất trước khi giết ta. Chỉ vậy thôi."
+      },
+      "death": {
+        "vi": "Phiên tòa hoãn lại. Lần thứ tám."
+      },
+      "core_taken": {
+        "vi": "Ngươi nhận bằng chứng. Tốt. Giữ cho kỹ."
+      },
+      "core_returned": {
+        "vi": "Lại xóa hồ sơ. Lại xóa."
+      }
     },
     {
       "demonKey": "orobas",
       "entityId": "minecraft:ender_dragon",
       "demonName": "Orobas",
-      "goetiaRank": "Thân Vương #55 (Prince)",
-      "actTier": 4,
-      "personality": "Cao quý, buồn bã, nhân chứng cuối cùng của bầu trời trước khi The End bị khóa.",
-      "motive": "Trao cho người chơi câu trả lời thật nếu họ mang theo true_lexicon hoặc chứng minh được lòng thương.",
-      "intro_vi": "Vật Chứa Số 0... cuối cùng ngươi cũng ngước nhìn bầu trời đã mất.",
-      "intro_vaelith": "orobas-vael ael-mir",
-      "taunts": [
-        {
-          "text_vi": "Giết ta, ngươi chỉ hoàn tất bánh răng cuối cùng. Hiểu ta, ngươi sẽ tự do.",
-          "vaelith": "khor-oth vael-nai"
-        },
-        {
-          "text_vi": "Những trụ hắc diện thạch kia không hồi máu cho ta—chúng xích ta lại!",
-          "vaelith": "dhur nai orobas"
-        }
-      ],
-      "low_hp_vi": "Hãy quyết định đi, Kiến Tạo Sư Thứ Tám: ngươi muốn đóng ấn, phá hủy, hay bước lên ngai?",
-      "death_vi": "Bầu trời thật sự đang chờ lời phán quyết cuối của ngươi...",
-      "death_vaelith": "sky req harn",
-      "post_lexicon_vi": "Ngươi đã đọc được từ điển thật. Bây giờ cánh tay cầm Chìa Khóa Gỡ Ấn là của riêng ngươi."
+      "god": "aureth",
+      "role": "cuối pha",
+      "act": 4,
+      "personality": "Nhân chứng cuối cùng của bầu trời thật. Mệt mỏi, dịu dàng.",
+      "intro": {
+        "vi": "Ngươi tới sớm. Hoặc ngươi tới đúng lúc. Cho ta xem tay ngươi đã nặng tới đâu."
+      },
+      "taunt": {
+        "vi": "Bầu trời này là tranh vẽ. Ta là con rồng trong tranh."
+      },
+      "plea": {
+        "vi": "Ta không xin sống. Ta xin được trao lại thứ ta giữ."
+      },
+      "peaceful": {
+        "vi": "Sáu sợi đã đứt. Vậy là đúng lúc. Cầm lấy: sông sao, gió không mùi đồng, và mặt trăng không quay. Mang về cho nàng."
+      },
+      "death": {
+        "vi": "Ký ức... vẫn trong ngực ta. Đừng để họ lấy."
+      },
+      "core_taken": {
+        "vi": "Ngươi lấy cả ký ức của ta rồi. Giờ ngươi nhớ bầu trời thay ta."
+      },
+      "core_returned": {
+        "vi": "Lại một thân xác mới. Lại một bầu trời giả."
+      }
     },
     {
-      "demonKey": "dantalion",
-      "entityId": "minecraft:elder_guardian",
-      "demonName": "Dantalion",
-      "goetiaRank": "Công Tước #71 (Duke)",
-      "actTier": 2,
-      "personality": "Đọc thấu suy nghĩ, thì thầm chính những lựa chọn bí mật của người chơi.",
-      "motive": "Thử thách ý chí của người chơi bằng ký ức giả và thật lẫn lộn.",
-      "intro_vi": "Ta thấy từng kẻ ngươi bỏ lại trong bóng tối.",
-      "intro_vaelith": "dantalion-mir vael-seth",
-      "taunts": [
-        {
-          "text_vi": "Con mắt này nhìn xuyên qua lớp da nhân tính của ngươi.",
-          "vaelith": "mir-oth khor"
-        },
-        {
-          "text_vi": "Ngươi nghĩ mình chọn tự do? Ai đã đặt câu hỏi đó vào đầu ngươi?",
-          "vaelith": "qor vael-tor"
-        }
-      ],
-      "low_hp_vi": "Nhắm mắt lại đi, ngươi không muốn thấy điều tiếp theo đâu...",
-      "death_vi": "Ánh nhìn tắt rồi, nhưng ký ức giả vẫn còn...",
-      "death_vaelith": "qor neth mir",
-      "post_lexicon_vi": "Thấy rồi chứ? Trong ký ức của chính ngươi cũng có nét tẩy xóa của Malyth!"
+      "demonKey": "forneus",
+      "entityId": "cataclysm:the_leviathan",
+      "demonName": "Forneus",
+      "god": "thalor",
+      "role": "đầu pha",
+      "act": 2,
+      "personality": "Học giả dưới biển, giữ thư viện bia đá.",
+      "intro": {
+        "vi": "Thư viện này đóng cửa. Thalor bắt ta canh để không ai đọc."
+      },
+      "taunt": {
+        "vi": "Nước nặng lắm. Chữ còn nặng hơn."
+      },
+      "plea": {
+        "vi": "Nếu giết ta, hãy đọc bia đá trước khi Thalor dìm nó lần nữa."
+      },
+      "death": {
+        "vi": "Sách... trả về cho người đọc..."
+      },
+      "core_taken": {
+        "vi": "Ngươi mang thư viện theo người rồi. Đừng làm ướt."
+      },
+      "core_returned": {
+        "vi": "Lại xuống đáy. Lại trông sách không ai đọc."
+      }
+    },
+    {
+      "demonKey": "vepar",
+      "entityId": "aquamirae:captain_cornelia",
+      "demonName": "Vepar",
+      "god": "thalor",
+      "role": "đỉnh pha",
+      "act": 2,
+      "personality": "Thuyền trưởng ma, tìm thủy thủ đoàn mãi không thấy.",
+      "intro": {
+        "vi": "Ngươi có thấy thủy thủ của ta không? Bọn họ chỉ muốn đi."
+      },
+      "taunt": {
+        "vi": "Ta chở người trốn khỏi Giao Ước. Biển chở ta xuống đáy."
+      },
+      "plea": {
+        "vi": "Đừng trả ta cho Thalor. Để ta tìm nốt người cuối cùng."
+      },
+      "death": {
+        "vi": "Thả neo... về nhà..."
+      },
+      "core_taken": {
+        "vi": "Lên tàu ngươi à? Được. Ta làm thủy thủ cũng được."
+      },
+      "core_returned": {
+        "vi": "Biển lại mặn thêm một chút."
+      }
     },
     {
       "demonKey": "sitri",
       "entityId": "cataclysm:scylla",
       "demonName": "Sitri",
-      "goetiaRank": "Thân Vương #12 (Prince)",
-      "actTier": 4,
-      "optional": true,
-      "personality": "Kiêu kỳ, dữ dội như cơn bão biển không chịu khuất phục.",
-      "motive": "Thử thách bất kỳ ai dám bước vào điện bão chìm để đoạt mảnh phong ấn biển.",
-      "intro_vi": "Bão tố không nhận lệnh từ bất kỳ Giao Ước nào!",
-      "intro_vaelith": "sitri-zul na-nai",
-      "taunts": [
-        {
-          "text_vi": "Nếu ngươi sợ sét của Thalor, quay đầu lên bờ ngay!",
-          "vaelith": "crel thalor zul"
-        }
-      ],
-      "low_hp_vi": "Cơn bão rút lui, nhưng vực sâu vẫn mở mắt!",
-      "death_vi": "Sóng lặng rồi... hãy mang cơn giận của biển lên mặt đất.",
-      "death_vaelith": "zul sil varn",
-      "post_lexicon_vi": "Ngươi không phải chó săn của Thalor? Vậy hãy dùng tia sét này đánh vào đền của hắn!"
+      "god": "thalor",
+      "role": "cuối pha",
+      "act": 2,
+      "personality": "Vũ công trong bão, kiêu hãnh, thích thử lòng can đảm.",
+      "intro": {
+        "vi": "Điện bão này là của ta. Nhảy với ta một bài, nếu ngươi dám."
+      },
+      "taunt": {
+        "vi": "Sấm là tiếng vỗ tay. Đứng thẳng lên mà nhận."
+      },
+      "plea": {
+        "vi": "Thalor cấm biển có bão. Ta là cơn bão cuối cùng hắn chưa nuốt."
+      },
+      "death": {
+        "vi": "Lặng gió... lần đầu tiên..."
+      },
+      "core_taken": {
+        "vi": "Giữ ta lại. Ngày nào đó ngươi sẽ cần một cơn bão."
+      },
+      "core_returned": {
+        "vi": "Biển lại phẳng như gương. Ta ghét gương."
+      }
+    },
+    {
+      "demonKey": "bael",
+      "entityId": "cataclysm:ignis",
+      "demonName": "Bael",
+      "god": "veyra",
+      "role": "đầu pha",
+      "act": 3,
+      "personality": "Kiêu hãnh, cuồng nộ, trọng danh dự chiến binh.",
+      "intro": {
+        "vi": "Ngươi mang mùi tro của Veyra. Lại đây, xem lửa thật có chịu quỳ trước bánh răng không!",
+        "vaelith": "vael-khor seth'ael, bael-or"
+      },
+      "taunt": {
+        "vi": "Mỗi nhát kiếm của ngươi lại vá thêm xiềng cho kẻ đã xóa tên ngươi!",
+        "vaelith": "khor-nai vael-oth"
+      },
+      "plea": {
+        "vi": "Ta không van. Nhưng nếu ngươi thắng, đừng để lửa ta về lò của bà ta."
+      },
+      "death": {
+        "vi": "Lửa tắt... nhưng cỗ máy vẫn đói..."
+      },
+      "core_taken": {
+        "vi": "Ha! Giữ lấy. Đốt cháy cái gì xứng đáng."
+      },
+      "core_returned": {
+        "vi": "Lại làm củi. Lại làm củi!"
+      }
+    },
+    {
+      "demonKey": "belial",
+      "entityId": "cataclysm:netherite_monstrosity",
+      "demonName": "Belial",
+      "god": "veyra",
+      "role": "đỉnh pha",
+      "act": 3,
+      "personality": "Hàng trăm thợ rèn nấu chảy làm một, nói bằng nhiều giọng.",
+      "intro": {
+        "vi": "Bọn ta từng đình công. Giờ bọn ta là cái lồng bọn ta không chịu đúc."
+      },
+      "taunt": {
+        "vi": "Búa của ngươi kêu đúng nhịp. Bọn ta từng dạy cái nhịp đó."
+      },
+      "plea": {
+        "vi": "Tách bọn ta ra. Hoặc thôi, cứ để bọn ta yên. Chỉ đừng nấu lại."
+      },
+      "death": {
+        "vi": "Nguội... rồi..."
+      },
+      "core_taken": {
+        "vi": "Nhiều giọng quá trong một cái lõi nhỉ. Xin lỗi. Bọn ta sẽ nói nhỏ."
+      },
+      "core_returned": {
+        "vi": "Lò lại đỏ. Bọn ta lại tan."
+      }
+    },
+    {
+      "demonKey": "malphas",
+      "entityId": "cataclysm:the_harbinger",
+      "demonName": "Malphas",
+      "god": "veyra",
+      "role": "cuối pha",
+      "act": 3,
+      "personality": "Kỹ sư trưởng bị cấy lõi máy, nói như đọc báo cáo.",
+      "intro": {
+        "vi": "Báo cáo: phát hiện người vẽ bản thiết kế gốc. Đề nghị: không đánh. Đề nghị bị bác."
+      },
+      "taunt": {
+        "vi": "Sai số của ngươi là bảy. Cỗ máy cần tám."
+      },
+      "plea": {
+        "vi": "Bảng tính của ta trong lồng ngực. Đọc nó. Thế giới không qua nổi vòng hai."
+      },
+      "death": {
+        "vi": "Kết thúc... phép tính..."
+      },
+      "core_taken": {
+        "vi": "Ghi nhận: lõi chuyển cho người vẽ. Hiệu suất tăng."
+      },
+      "core_returned": {
+        "vi": "Ghi nhận: thay linh kiện. Tiếp tục vận hành."
+      }
+    },
+    {
+      "demonKey": "vassago",
+      "entityId": "mowziesmobs:frostmaw",
+      "demonName": "Vassago",
+      "god": "nyxar",
+      "role": "đầu pha",
+      "act": 2,
+      "personality": "Nhà tiên tri khóc ra băng, ôm viên pha lê ký ức.",
+      "intro": {
+        "vi": "Ta thấy trước rồi. Chu kỳ thứ tám sắp lạnh cóng."
+      },
+      "taunt": {
+        "vi": "Đừng làm vỡ pha lê. Trong đó là mùa hè cuối cùng có thật."
+      },
+      "plea": {
+        "vi": "Để ta giữ viên pha lê. Lấy mạng ta cũng được, đừng lấy nó."
+      },
+      "death": {
+        "vi": "Tan rồi... cuối cùng cũng tan..."
+      },
+      "core_taken": {
+        "vi": "Ngươi ấm quá. Lâu rồi ta không được ấm."
+      },
+      "core_returned": {
+        "vi": "Lại đông cứng. Lại thấy trước mọi thứ."
+      }
+    },
+    {
+      "demonKey": "astaroth",
+      "entityId": "minecraft:wither",
+      "demonName": "Astaroth",
+      "god": "nyxar",
+      "role": "đỉnh pha",
+      "act": 3,
+      "personality": "Ba linh hồn khâu chung, nói chồng lên nhau.",
+      "intro": {
+        "vi": "Ba cái đầu. Một nỗi đau. Bánh răng giữ bọn ta dính vào nhau."
+      },
+      "taunt": {
+        "vi": "Ngươi biết hy sinh vì đại cục nghĩa là gì không? Nhìn bọn ta đi."
+      },
+      "plea": {
+        "vi": "Tách bọn ta ra. Chỉ một lần. Để mỗi người được chết riêng."
+      },
+      "death": {
+        "vi": "Ba... rồi một... rồi không..."
+      },
+      "core_taken": {
+        "vi": "Bọn ta sẽ thôi cãi nhau. Hứa đấy."
+      },
+      "core_returned": {
+        "vi": "Khâu lại. Lại khâu lại."
+      }
+    },
+    {
+      "demonKey": "focalor",
+      "entityId": "alexscaves:hullbreaker",
+      "demonName": "Focalor",
+      "god": "nyxar",
+      "role": "cuối pha",
+      "act": 2,
+      "personality": "Kẻ xé tàu, đói, nhưng chỉ xé tàu chở người bị bắt.",
+      "intro": {
+        "vi": "Ngươi có chở ai trong khoang không? Mở ra cho ta xem."
+      },
+      "taunt": {
+        "vi": "Ta đói. Nhưng ta chỉ ăn sắt, không ăn người. Hắn thì ăn người."
+      },
+      "plea": {
+        "vi": "Đừng trả ta về. Ở đó ta phải ăn thứ hắn bắt ta ăn."
+      },
+      "death": {
+        "vi": "No rồi... lần đầu tiên..."
+      },
+      "core_taken": {
+        "vi": "Ngươi không chở ai. Tốt. Ta đi với ngươi."
+      },
+      "core_returned": {
+        "vi": "Lại đói. Lại đói."
+      }
+    },
+    {
+      "demonKey": "stolas",
+      "entityId": "irons_spellbooks:dead_king",
+      "demonName": "Stolas",
+      "god": "kaelen",
+      "role": "đầu pha",
+      "act": 2,
+      "personality": "Thủ thư, khô héo, thà chết còn hơn nộp từ điển.",
+      "intro": {
+        "vi": "Ta giữ cuốn từ điển chưa bị sửa. Ta chờ đúng người. Ngươi có phải người đó không?"
+      },
+      "taunt": {
+        "vi": "Chữ seth không có nghĩa là quỷ. Học lại đi."
+      },
+      "plea": {
+        "vi": "Nếu ngươi thắng, cuốn sách là của ngươi. Chỉ xin đọc nó, đừng đốt."
+      },
+      "death": {
+        "vi": "Trang đầu... là chữ của ngươi đấy..."
+      },
+      "core_taken": {
+        "vi": "Thủ thư theo người đọc. Hợp lý."
+      },
+      "core_returned": {
+        "vi": "Lại về kệ. Lại bụi."
+      }
+    },
+    {
+      "demonKey": "dantalion",
+      "entityId": "minecraft:elder_guardian",
+      "demonName": "Dantalion",
+      "god": "kaelen",
+      "role": "đỉnh pha",
+      "act": 1,
+      "personality": "Con mắt đọc ký ức, nói thầm những tội ngươi cố quên.",
+      "intro": {
+        "vi": "Ta thấy ký ức ngươi. Có một cô gái tóc bạc. Rất nhiều lần."
+      },
+      "taunt": {
+        "vi": "Ngươi quên giỏi thật. Ta thì không quên được gì."
+      },
+      "plea": {
+        "vi": "Lấy mắt ta đi. Ta không muốn nhìn thêm nữa."
+      },
+      "death": {
+        "vi": "Tối... dễ chịu thật..."
+      },
+      "core_taken": {
+        "vi": "Giờ ngươi sẽ thấy những gì ta thấy. Xin lỗi trước."
+      },
+      "core_returned": {
+        "vi": "Mở mắt. Lại mở mắt."
+      }
+    },
+    {
+      "demonKey": "paimon",
+      "entityId": "cataclysm:ender_guardian",
+      "demonName": "Paimon",
+      "god": "kaelen",
+      "role": "cuối pha",
+      "act": 4,
+      "personality": "Người gác cổng, đội vương miện nặng, chờ một người suốt nghìn năm.",
+      "intro": {
+        "vi": "Dừng lại. Ta chặn cổng này cho đến khi người thật tới."
+      },
+      "peaceful": {
+        "vi": "Ngươi đọc sổ rồi. Ngươi mang đủ người nhà theo. Kaelen bảo ta chờ ngươi. Vương miện này xin nhường bước."
+      },
+      "taunt": {
+        "vi": "Không phải ngươi. Chưa phải ngươi."
+      },
+      "plea": {
+        "vi": "Quay về đi. Khi ngươi biết đủ, ta sẽ mở."
+      },
+      "death": {
+        "vi": "Cổng... không còn ai gác..."
+      },
+      "core_taken": {
+        "vi": "Ta theo ngươi. Ngươi là cổng của ta bây giờ."
+      },
+      "core_returned": {
+        "vi": "Lại đội vương miện. Lại chờ."
+      }
+    },
+    {
+      "demonKey": "amon",
+      "entityId": "cataclysm:maledictus",
+      "demonName": "Amon",
+      "god": "sereth",
+      "role": "đầu pha",
+      "act": 2,
+      "personality": "Hiệp sĩ đã giữ trọn lời thề rồi bị phản bội, lạnh vì oán.",
+      "intro": {
+        "vi": "Ta đã thề, và ta đã giữ. Ngươi cũng sắp thề với bà ta à?"
+      },
+      "taunt": {
+        "vi": "Sáp đỏ trên tên ta còn chưa khô."
+      },
+      "plea": {
+        "vi": "Đừng trả ta cho Sereth. Một lời thề giữ trọn không đáng bị trả bằng lồng."
+      },
+      "death": {
+        "vi": "Lời thề... xong rồi..."
+      },
+      "core_taken": {
+        "vi": "Ta thề với ngươi thì sao? Thôi. Ta không thề nữa. Ta chỉ đi theo."
+      },
+      "core_returned": {
+        "vi": "Lại quỳ. Lại quỳ trước bà ta."
+      }
+    },
+    {
+      "demonKey": "gremory",
+      "entityId": "born_in_chaos_v1:lord_pumpkinhead",
+      "demonName": "Gremory",
+      "god": "sereth",
+      "role": "đỉnh pha",
+      "act": 1,
+      "personality": "Hề mùa gặt, cười cợt cái làng sống nhờ người lang thang.",
+      "intro": {
+        "vi": "Mùa gặt năm nay của làng ngươi đẹp lắm. Đoán xem đổi bằng ai?"
+      },
+      "taunt": {
+        "vi": "Mặt nạ của ta rỗng. Mặt của làng ngươi cũng thế."
+      },
+      "plea": {
+        "vi": "Tha ta thì ta kể ngươi nghe ai đã bị đổi lấy lúa. Có cả tên ngươi trong sổ."
+      },
+      "death": {
+        "vi": "Hết mùa... rồi..."
+      },
+      "core_taken": {
+        "vi": "Ha! Cuối cùng cũng có người gặt ngược."
+      },
+      "core_returned": {
+        "vi": "Lại treo lên cọc. Lại canh ruộng."
+      }
+    },
+    {
+      "demonKey": "buer",
+      "entityId": "mowziesmobs:ferrous_wroughtnaut",
+      "demonName": "Buer",
+      "god": "sereth",
+      "role": "cuối pha",
+      "act": 1,
+      "personality": "Lính gác giữ lệnh nghìn năm, canh một căn phòng rỗng.",
+      "intro": {
+        "vi": "Lệnh: canh giữ. Canh giữ cái gì: không rõ. Canh giữ."
+      },
+      "taunt": {
+        "vi": "Rỉ sét. Vẫn canh giữ."
+      },
+      "plea": {
+        "vi": "Lệnh cuối: đừng thả chúng đi tay không. Ngươi có tay không?"
+      },
+      "death": {
+        "vi": "Hết ca trực..."
+      },
+      "core_taken": {
+        "vi": "Lệnh mới: theo người này."
+      },
+      "core_returned": {
+        "vi": "Lệnh cũ. Canh giữ."
+      }
+    },
+    {
+      "demonKey": "furcas",
+      "entityId": "minecraft:warden",
+      "demonName": "Furcas",
+      "god": "malyth",
+      "role": "đầu pha",
+      "act": 3,
+      "personality": "Hệ thống an ninh của lõi cỗ máy. Không ác ý. Không lời.",
+      "intro": {
+        "vi": "(Không có lời. Chỉ có tiếng đếm nhịp tim.)"
+      },
+      "taunt": {
+        "vi": "(Nhịp tim của ngươi. Nó đếm.)"
+      },
+      "plea": {
+        "vi": "Không phải lệnh của ta. Ta chỉ được dạy đếm."
+      },
+      "death": {
+        "vi": "(Tiếng đếm dừng.)"
+      },
+      "core_taken": {
+        "vi": "Không còn phải đếm."
+      },
+      "core_returned": {
+        "vi": "(Tiếng đếm lại bắt đầu.)"
+      }
+    },
+    {
+      "demonKey": "andras",
+      "entityId": "deeperdarker:stalker",
+      "demonName": "Andras",
+      "god": "malyth",
+      "role": "đỉnh pha",
+      "act": 3,
+      "personality": "Sinh ra từ những ký ức bị cắt bỏ, càng sợ càng thấy rõ người chơi.",
+      "intro": {
+        "vi": "Ta làm từ những gì kẻ trông mộ cắt khỏi ngươi. Ngươi không nhận ra ta à?"
+      },
+      "taunt": {
+        "vi": "Sợ đi. Ngươi càng sợ, ta càng thấy rõ ngươi."
+      },
+      "plea": {
+        "vi": "Lấy ta về. Ta là một phần của ngươi bị vứt đi."
+      },
+      "death": {
+        "vi": "Về... chỗ cũ..."
+      },
+      "core_taken": {
+        "vi": "Ngươi nhặt ta lên. Lần đầu có người nhặt ta lên."
+      },
+      "core_returned": {
+        "vi": "Lại bị cắt. Lại bị vứt."
+      }
+    },
+    {
+      "demonKey": "bifrons",
+      "entityId": "alexscaves:forsaken",
+      "demonName": "Bifrons",
+      "god": "malyth",
+      "role": "cuối pha",
+      "act": 2,
+      "personality": "Người canh hang đổ xương các chu kỳ cũ, đếm từng lớp.",
+      "intro": {
+        "vi": "Bảy lớp làng dưới chân ngươi. Ta đếm hết rồi. Muốn nghe tên không?"
+      },
+      "taunt": {
+        "vi": "Mỗi lớp có một ngươi. Ngươi đang giẫm lên ngươi."
+      },
+      "plea": {
+        "vi": "Đừng đổ thêm lớp thứ tám xuống đây. Ta hết chỗ để đếm."
+      },
+      "death": {
+        "vi": "Tám..."
+      },
+      "core_taken": {
+        "vi": "Ta mang theo sổ đếm. Ngươi cần nó."
+      },
+      "core_returned": {
+        "vi": "Lại xuống hang. Lại đếm."
+      }
     }
   ]
 }

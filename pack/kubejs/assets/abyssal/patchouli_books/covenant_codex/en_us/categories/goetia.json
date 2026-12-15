@@ -1,6 +1,6 @@
 {
-  "name": "Bảy Mươi Hai Ấn",
-  "description": "Hồ sơ các Ma Vương Ars Goetia đang giam giữ sức mạnh dưới lòng đất, biển sâu và Hư Không.",
-  "icon": "abyssal:sigil_of_bael",
-  "sortnum": 2
+  "name": "Hai Mươi Mốt Lồng Giam",
+  "description": "Ba Đêm Trụ của mỗi vị Thần (7 × 3 = 21 boss), cơ chế Lõi Tinh Linh 20 giây và hai người gác cổng Hồi IV.",
+  "icon": "minecraft:wither_skeleton_skull",
+  "sortnum": 3
 }

@@ -1,0 +1,477 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "09_nine_spirits_and_world"
+	group: "6EDA72C38E108196"
+	icon: "minecraft:compass"
+	id: "025DF2B32ABFBC12"
+	order_index: 8
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"Chín Tinh Linh của đêm Trăng Non đang ngủ bên trong ngươi. Mỗi bậc Điểm Ác Quỷ (0–90, chia 10 làm tròn xuống) đánh thức một vị theo thứ tự từ 1 đến 9."
+				""
+				"&ePhản ứng của thế giới (theo bậc từng người):&r"
+				"- Bậc 2: Dân làng khóa cửa ban đêm · Bậc 4: Đền từ chối lễ · Bậc 5: Lucia đi săn."
+				"- Bậc 6: Boss nói chuyện trước khi đánh · Bậc 7: Làng trục xuất (Rosa vẫn để đèn) & Paimon nhường đường · Bậc 9: Đủ sức phá lõi."
+			]
+			icon: "abyssal:vessel_zero_tag"
+			id: "6BFFE27F15B156A3"
+			rewards: [
+				{
+					id: "781BDBE082CA8B5A"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Thang 0–90 · Bậc = floor(điểm / 10) · Cả server chia nhau 9 vị"
+			tasks: [
+				{
+					id: "3725CAB4F603D24A"
+					title: "Tìm hiểu Điểm Ác Quỷ 9 bậc"
+					type: "checkmark"
+				}
+			]
+			title: "&5Điểm Ác Quỷ & Chín Tinh Linh Trăng Non"
+			x: -6.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["6BFFE27F15B156A3"]
+			description: [
+				"&bNăng lực:&r Night Vision khi đứng nơi ánh sáng ≤ 4. Tiếng thì thầm bắt đầu hiện nghĩa từng chữ."
+			]
+			icon: "minecraft:ender_eye"
+			id: "1FC3CAB98E673874"
+			rewards: [
+				{
+					id: "6BCCEC8F1FF3B416"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "diamond"
+			subtitle: "\"Lâu rồi mới có người nhìn lại phía này.\""
+			tasks: [
+				{
+					id: "71C504A14AEDAAAD"
+					stage: "abyssal_spirit_uun"
+					title: "Đánh thức Uun"
+					type: "gamestage"
+				}
+			]
+			title: "&e1. Uun — Người Mở Mắt (Đêm Trụ 1)"
+			x: -4.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["6BFFE27F15B156A3"]
+			description: [
+				"&bNăng lực:&r Tiếng thì thầm hiện nửa câu nghĩa thật. &7(Bậc 2: dân làng khóa cửa ban đêm.)&r"
+			]
+			icon: "minecraft:echo_shard"
+			id: "007D33730AA45ADC"
+			rewards: [
+				{
+					id: "3C2D5C748214DDF8"
+					type: "xp"
+					xp: 90
+				}
+			]
+			subtitle: "\"Chúng ta vẫn gọi ngươi đấy. Giờ thì ngươi nghe rồi.\""
+			tasks: [
+				{
+					id: "346791790EEA8A0A"
+					stage: "abyssal_spirit_sael"
+					title: "Đánh thức Sael"
+					type: "gamestage"
+				}
+			]
+			title: "2. Sael — Kẻ Nghe"
+			x: -2.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["6BFFE27F15B156A3"]
+			description: [
+				"&bNăng lực:&r Miễn hoàn toàn hiệu ứng Darkness (Warden, sculk shrieker)."
+			]
+			icon: "minecraft:sculk_sensor"
+			id: "6C8FFFD4E4212A96"
+			rewards: [
+				{
+					id: "42922845146F343C"
+					type: "xp"
+					xp: 100
+				}
+			]
+			subtitle: "\"Đi nhẹ thôi. Sculk là người nhà ta.\""
+			tasks: [
+				{
+					id: "5DF7B0BBC8C55A38"
+					stage: "abyssal_spirit_tiir"
+					title: "Đánh thức Tiir"
+					type: "gamestage"
+				}
+			]
+			title: "3. Tiir — Bước Câm"
+			x: -1.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["6BFFE27F15B156A3"]
+			description: [
+				"&bNăng lực:&r Ban đêm nhìn thấy quái thù địch phát sáng (Glowing) trong bán kính 16 khối. &7(Bậc 4: đền từ chối lễ.)&r"
+			]
+			icon: "minecraft:spyglass"
+			id: "04BA26B449AA789C"
+			rewards: [
+				{
+					id: "31E0164714751262"
+					type: "xp"
+					xp: 110
+				}
+			]
+			subtitle: "\"Chúng nó đếm nhịp tim ngươi. Giờ ngươi đếm lại chúng nó.\""
+			tasks: [
+				{
+					id: "1FAB9BBC99376F5C"
+					stage: "abyssal_spirit_wyth"
+					title: "Đánh thức Wyth"
+					type: "gamestage"
+				}
+			]
+			title: "4. Wyth — Kẻ Đếm"
+			x: 0.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["6BFFE27F15B156A3"]
+			description: [
+				"&bNăng lực:&r Nhận Strength I vào ban đêm. &c(Bậc 5: Lucia bắt đầu săn ngươi mỗi đêm.)&r"
+			]
+			icon: "minecraft:netherite_sword"
+			id: "4A679F402A7F0336"
+			rewards: [
+				{
+					id: "6B0606BDA6F9F46D"
+					type: "xp"
+					xp: 140
+				}
+			]
+			shape: "diamond"
+			subtitle: "\"Giờ họ sẽ gọi ngươi là quỷ. Họ nói đúng.\""
+			tasks: [
+				{
+					id: "6B1CD70C97C499BC"
+					stage: "abyssal_spirit_oru"
+					title: "Đánh thức Oru"
+					type: "gamestage"
+				}
+			]
+			title: "&c5. Oru — Đỉnh Đêm (Đêm Trụ 5)"
+			x: 2.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["6BFFE27F15B156A3"]
+			description: [
+				"&bNăng lực:&r Tiếng thì thầm hiện đủ nghĩa thật. Các boss bắt đầu nói chuyện trước khi giao chiến."
+			]
+			icon: "abyssal:true_lexicon"
+			id: "5DB0AB70A9280629"
+			rewards: [
+				{
+					id: "6F27993BB80172B8"
+					type: "xp"
+					xp: 150
+				}
+			]
+			subtitle: "\"Để ta dịch cho. Chúng nó không gào đâu, chúng nó đang van.\""
+			tasks: [
+				{
+					id: "304D535A9AC089E3"
+					stage: "abyssal_spirit_lhen"
+					title: "Đánh thức Lhen"
+					type: "gamestage"
+				}
+			]
+			title: "6. Lhen — Kẻ Nói Thay"
+			x: -2.5d
+			y: -0.8d
+		}
+		{
+			dependencies: ["6BFFE27F15B156A3"]
+			description: [
+				"&bNăng lực:&r Quái khí chất nhút nhát (cowardly) không tấn công. Paimon nhận ra ngươi và nhường đường. &c(Bậc 7: làng trục xuất — chỉ nhà Rosa còn để đèn.)&r"
+			]
+			icon: "abyssal:dream_incense"
+			id: "5CCFDAA3D6100447"
+			rewards: [
+				{
+					id: "37BE0B13D6325E47"
+					type: "xp"
+					xp: 180
+				}
+			]
+			subtitle: "\"Bảy mươi hai cái tên. Giờ có thêm tên ngươi.\""
+			tasks: [
+				{
+					id: "72C717811A866B86"
+					stage: "abyssal_spirit_vosk"
+					title: "Đánh thức Vosk"
+					type: "gamestage"
+				}
+			]
+			title: "7. Vosk — Người Nhà"
+			x: -1.0d
+			y: -0.8d
+		}
+		{
+			dependencies: ["6BFFE27F15B156A3"]
+			description: [
+				"&bNăng lực:&r Luôn nhìn thấy bảy sợi chỉ nối tới các Vật Chứa còn sống (không cần Kinh Hoàng ≥ 60) và biết hướng của từng cô."
+			]
+			icon: "minecraft:string"
+			id: "5226260F72EEDE85"
+			rewards: [
+				{
+					id: "79AE9EC37B23CDE5"
+					type: "xp"
+					xp: 200
+				}
+			]
+			subtitle: "\"Ngươi muốn thấy chúng không? Bảy sợi. Lúc nào cũng có.\""
+			tasks: [
+				{
+					id: "18BBF22F4ABF223C"
+					stage: "abyssal_spirit_imre"
+					title: "Đánh thức Imre"
+					type: "gamestage"
+				}
+			]
+			title: "8. Imre — Sợi Chỉ"
+			x: 0.5d
+			y: -0.8d
+		}
+		{
+			dependencies: ["6BFFE27F15B156A3"]
+			description: [
+				"&bNăng lực:&r Đủ sức phá vỡ Lõi Cỗ Máy Vael-Khor. Sau khi cắt hết bảy sợi dây, Zhaal giữ ngươi khỏi chết thật."
+			]
+			icon: "minecraft:nether_star"
+			id: "61746F3A46AA9B71"
+			rewards: [
+				{
+					id: "1C7146E81B967E3A"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "hexagon"
+			size: 1.3d
+			subtitle: "\"Chín đêm đủ rồi. Đi tắt cái mặt trăng giả ấy đi.\""
+			tasks: [
+				{
+					id: "078F1FB80F3E2960"
+					stage: "abyssal_spirit_zhaal"
+					title: "Đánh thức Zhaal"
+					type: "gamestage"
+				}
+			]
+			title: "&49. Zhaal — Kẻ Đóng Tháng (Đêm Trụ 9)"
+			x: 2.0d
+			y: -0.8d
+		}
+		{
+			description: [
+				"Chế tạo Ba Lô và đặt Đá Dịch Chuyển nối giữa Hầm Mộ, Làng Đầu Tiên, Bến Tàu Oda và Nhà Tuyết Ines."
+			]
+			icon: "sophisticatedbackpacks:backpack"
+			id: "223031D4FC7B7603"
+			rewards: [
+				{
+					count: 2
+					id: "41285E80CB713673"
+					item: "waystones:warp_scroll"
+					type: "item"
+				}
+				{
+					id: "58902B9A92B66090"
+					type: "xp"
+					xp: 60
+				}
+			]
+			subtitle: "Ba lô và Đá Dịch Chuyển cho những chuyến đi xa"
+			tasks: [
+				{
+					id: "7599552D4BF1435A"
+					item: "sophisticatedbackpacks:backpack"
+					type: "item"
+				}
+			]
+			title: "Hành Trang Sinh Tồn"
+			x: -6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["223031D4FC7B7603"]
+			description: [
+				"Chế tạo hoặc kích hoạt một &eWaystone&r để di chuyển tức thời giữa các địa điểm cốt truyện."
+			]
+			icon: "waystones:waystone"
+			id: "37A1F6C13329B9EE"
+			rewards: [
+				{
+					id: "00016DABBC0BDF8C"
+					type: "xp"
+					xp: 75
+				}
+			]
+			subtitle: "Rút ngắn hành trình trước khi chuông báo nhiệt điểm"
+			tasks: [
+				{
+					id: "199A107B09867C3F"
+					item: "waystones:waystone"
+					type: "item"
+				}
+			]
+			title: "Mạng Lưới Waystone"
+			x: -4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["223031D4FC7B7603"]
+			description: [
+				"Đào thẳng xuống đáy giếng của Làng Đầu Tiên. Cứ khoảng 7 khối lại có một vòng giếng cũ chồng lên nhau — đúng &e7 lớp&r cho 7 chu kỳ trước, và dưới đáy cùng là xương mặc áo giống hệt nhau."
+			]
+			icon: "minecraft:mossy_cobblestone"
+			id: "2F1D0F0C6332DC34"
+			optional: true
+			rewards: [
+				{
+					command: "/abyssal grant_fragment @p frag_003"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "4BCD3E8ABCBEC9E2"
+					silent: true
+					title: "Nhận mảnh ghi chép đáy giếng (frag_003)"
+					type: "command"
+				}
+				{
+					id: "06A9699E15B35BC5"
+					type: "xp"
+					xp: 100
+				}
+			]
+			subtitle: "Đào xuống 7 khối... là giếng của ngôi làng trước"
+			tasks: [
+				{
+					id: "63245302DBC4A750"
+					title: "Khám phá bí mật bảy lớp giếng làng"
+					type: "checkmark"
+				}
+			]
+			title: "&8Đáy Giếng Bảy Lớp"
+			x: -2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["37A1F6C13329B9EE"]
+			description: [
+				"Tiến vào Nether, tìm Pháo Đài và thu thập que lửa Blaze cho xưởng Create cũng như hành trình săn boss Hồi III."
+			]
+			icon: "minecraft:blaze_rod"
+			id: "08436082500406A4"
+			rewards: [
+				{
+					count: 2
+					id: "2907541A7A0ADF16"
+					item: "minecraft:golden_apple"
+					type: "item"
+				}
+				{
+					id: "6A0B28B7BBB0C2B1"
+					type: "xp"
+					xp: 120
+				}
+			]
+			subtitle: "Lãnh địa của Veyra và bộ ba Bael · Belial · Malphas"
+			tasks: [
+				{
+					entity: "minecraft:blaze"
+					id: "77A5DE2E59AC1F8F"
+					title: "Đánh bại Quỷ Lửa"
+					type: "kill"
+					value: 8L
+				}
+			]
+			title: "Lò Rèn Địa Ngục (Nether)"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["08436082500406A4"]
+			description: [
+				"Khám phá Deep Dark. Hàng triệu khối sculk là &742 Tinh Linh&r bị nghiền nát — chúng lắng nghe mọi tiếng động chỉ để xem có ai gọi đúng tên mình hay không."
+			]
+			icon: "minecraft:sculk_catalyst"
+			id: "34F0A79889165ACF"
+			rewards: [
+				{
+					id: "31A2C40963FF973B"
+					item: "abyssal:hearth_charm"
+					type: "item"
+				}
+				{
+					id: "19C200FA8CA43C3F"
+					type: "xp"
+					xp: 150
+				}
+			]
+			subtitle: "Chỉ Thành Cổ dưới Hầm Mộ có Lõi Sống; nơi khác là trạm tản nhiệt"
+			tasks: [
+				{
+					id: "23586D14FC2BD695"
+					item: "minecraft:sculk_catalyst"
+					type: "item"
+				}
+			]
+			title: "Thành Cổ & Các Trạm Phụ Nguội"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["34F0A79889165ACF"]
+			description: [
+				"Bước qua cánh cổng sculk sang chiều không gian &5The Otherside&r — nơi các mảnh ký ức bị cắt bỏ tụ lại."
+			]
+			icon: "minecraft:echo_shard"
+			id: "54115878184F0B14"
+			optional: true
+			rewards: [
+				{
+					id: "479C7BE03ED88482"
+					type: "xp"
+					xp: 200
+				}
+			]
+			subtitle: "Deeper and Darker — Nơi Andras lẩn khuất"
+			tasks: [
+				{
+					dimension: "deeperdarker:otherside"
+					id: "6BEBCE6EA4B3B1EE"
+					title: "Đặt chân tới The Otherside"
+					type: "dimension"
+				}
+			]
+			title: "Chiều Không Gian Otherside"
+			x: 4.0d
+			y: 2.0d
+		}
+	]
+	title: "Chín Tinh Linh & Thế Giới"
+}

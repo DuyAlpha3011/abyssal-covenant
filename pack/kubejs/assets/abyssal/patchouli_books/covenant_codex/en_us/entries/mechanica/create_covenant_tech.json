@@ -1,13 +1,19 @@
 {
-  "name": "Cơ Khí Đồng Thau & Hơi Nước",
-  "icon": "abyssal:brass_resonance_key",
+  "name": "Công Nghệ Kỷ Nguyên II (Create)",
+  "icon": "abyssal:brass_compass",
   "category": "abyssal:mechanica",
   "sortnum": 0,
   "pages": [
     {
       "type": "patchouli:text",
-      "title": "Bánh Răng Giao Ước",
-      "text": "Công nghệ đồng thau trong Giao Ước Vực Thẳm bắt nguồn từ Xưởng Đúc cổ của Veyra. Ngươi cần hệ thống trục xoay, máy ép cơ học và máy pha trộn để chế tạo:$(br)- $(#ddaa33)Bánh Răng Tro Tàn$() (lễ vật Veyra)$(br)- $(#ddaa33)Phiến Ấn Goetia Trống$() (phôi ấn triệu hồi)$(br)- $(#ddaa33)Chìa Cộng Hưởng Đồng Thau$() (chìa khóa mở khóa lõi Hồi III)$(br)- $(#ddaa33)Thuốc Giải Độc Sculk$() (thuốc giải cứu làng Hồi II)"
+      "title": "Ba Điểm Gắn Kết Với Cốt Truyện",
+      "text": "Công nghệ Create là di sản của Kỷ Nguyên II — nơi bản thiết kế ban đầu xuất phát từ tay ngươi:$(br)1. $(#ddaa33)Máy Ép (Pressing):$() ép Bánh Răng Tro Tàn cho Đền Veyra.$(br)2. $(#44cc44)Máy Khuấy (Mixing):$() pha $(#44cc44)Thuốc Giải Độc Sculk$() cho Dịch Rỗng Tim.$(br)3. $(#ddaa33)Mechanical Crafting:$() lắp $(#ddaa33)La Bàn Đồng$() từ Bản Vẽ của Wren để tìm Lõi Sống.$(br2)Create $(#cc4444)không bắt buộc$() để phá lõi — chỉ 9 Tinh Linh mới làm được điều đó."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "abyssal:core_extractor",
+      "title": "Dụng Cụ Rút Lõi & Bùa Hộ Mệnh",
+      "text": "Bên cạnh công nghệ đồng thau, $(#ddaa33)Bùa Lò Sưởi Ấm$() và $(#ddaa33)Dầu Đèn Tĩnh Mịch$() giúp giữ chỉ số Kinh Hoàng thấp. Riêng $(#cc4444)Dụng Cụ Rút Lõi$() (từ Đền Veyra) chỉ dành cho nhánh Thu Hoạch ở Dịch Rỗng Tim."
     }
   ]
 }

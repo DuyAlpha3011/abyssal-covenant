@@ -1,0 +1,15 @@
+{
+  "name": "Hồi III: Lò Rèn & Đáy Sâu",
+  "icon": "abyssal:ash_cog_offering",
+  "category": "abyssal:goetia",
+  "advancement": "abyssal:act_3",
+  "secret": true,
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Sáu Lồng Hồi III",
+      "text": "- $(#dd8833)Bael$() (Ignis · Veyra · Đầu)$(br)- $(#dd8833)Belial$() (Netherite Monstrosity · Veyra · Đỉnh)$(br)- $(#dd8833)Malphas$() (Harbinger · Veyra · Cuối)$(br)- $(#88ddff)Astaroth$() (Wither · Nyxar · Đỉnh)$(br)- $(#aa55ff)Furcas$() (Warden · Malyth · Đầu — $(o)chỉ tính con đầu tiên$())$(br)- $(#aa55ff)Andras$() (Stalker · Malyth · Đỉnh)$(br2)$(7)[Dữ liệu giữ chỗ theo CONTRACT §18: lời thoại bậc 6 lấy từ boss_lines.json.]$()"
+    }
+  ]
+}

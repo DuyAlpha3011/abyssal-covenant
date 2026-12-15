@@ -1,0 +1,21 @@
+{
+  "name": "Hồi IV: Paimon & Orobas",
+  "icon": "abyssal:sky_memory",
+  "category": "abyssal:goetia",
+  "advancement": "abyssal:act_4",
+  "secret": true,
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Paimon (Kaelen · Cuối · Khóa)",
+      "text": "Ender Guardian canh cổng The End không phải để tiêu diệt ngươi — Kaelen đặt Paimon ở đó để chờ kẻ tới giải thoát.$(br2)Nếu ngươi đã đọc Sổ Chu Kỳ, đạt $(#ddaa33)Bậc Ác Quỷ ≥ 7$(), và $(#44cc44)không đánh trước$(), Paimon sẽ đứng yên nhường đường."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "abyssal:sky_memory",
+      "title": "Orobas (Aureth · Cuối · Khóa)",
+      "text": "Ender Dragon là chứng nhân cuối cùng của bầu trời thật. Nếu tới khi 6 cô (trừ Elin) đã chết thật, Orobas trao thẳng $(#44aaff)Ký Ức Bầu Trời$(). Nếu lỡ giết sớm và trả lõi, hãy triệu hồi lại rồng bằng tinh thể End vanilla."
+    }
+  ]
+}

@@ -47,88 +47,9 @@ def gen_options_background():
 
 
 def gen_moon_phases():
-    # 128x64: 4 cols x 2 rows of 32x32 blood-tinted lunar phases
-    # Row 0: Full, Waning Gibbous, Third Quarter, Waning Crescent
-    # Row 1: New Moon, Waxing Crescent, First Quarter, Waxing Gibbous
-    w, h = 128, 64
-    canvas = np.zeros((h, w, 4), dtype=np.uint8)
-    rng = np.random.default_rng(72)
-    craters = rng.normal(0.0, 1.0, (32, 32))
-
-    phases = [
-        (0, 0, "full"),
-        (1, 0, "waning_gibbous"),
-        (2, 0, "third_quarter"),
-        (3, 0, "waning_crescent"),
-        (0, 1, "new"),
-        (1, 1, "waxing_crescent"),
-        (2, 1, "first_quarter"),
-        (3, 1, "waxing_gibbous"),
-    ]
-
-    yy, xx = np.mgrid[0:32, 0:32].astype(np.float32)
-    nx = (xx - 15.5) / 11.5
-    ny = (yy - 15.5) / 11.5
-    rr = np.sqrt(nx * nx + ny * ny)
-    disc = rr <= 1.0
-
-    for col, row, kind in phases:
-        tile = np.zeros((32, 32, 4), dtype=np.float32)
-        nz = np.sqrt(np.maximum(0.0, 1.0 - nx * nx - ny * ny))
-
-        if kind == "full":
-            lit = np.ones_like(nx)
-            blood = 1.0
-        elif kind == "new":
-            lit = np.full_like(nx, 0.12)
-            blood = 0.35
-        elif kind == "waning_gibbous":
-            lit = np.clip((0.4 - nx) * 2.5 + 0.5, 0.12, 1.0)
-            blood = 0.75
-        elif kind == "third_quarter":
-            lit = np.clip((-nx) * 3.0 + 0.5, 0.12, 1.0)
-            blood = 0.6
-        elif kind == "waning_crescent":
-            lit = np.clip((-0.45 - nx) * 3.0 + 0.5, 0.12, 1.0)
-            blood = 0.5
-        elif kind == "waxing_crescent":
-            lit = np.clip((nx - 0.45) * 3.0 + 0.5, 0.12, 1.0)
-            blood = 0.5
-        elif kind == "first_quarter":
-            lit = np.clip((nx) * 3.0 + 0.5, 0.12, 1.0)
-            blood = 0.6
-        else:  # waxing_gibbous
-            lit = np.clip((nx + 0.4) * 2.5 + 0.5, 0.12, 1.0)
-            blood = 0.75
-
-        surf = 0.82 + 0.14 * np.sin(nx * 5.0 + ny * 4.0) + 0.06 * craters
-        surf = np.clip(surf, 0.4, 1.1)
-
-        # Blood-crimson + pale bone lunar palette
-        r_c = (185.0 + 55.0 * blood) * surf * lit
-        g_c = (155.0 - 95.0 * blood) * surf * lit
-        b_c = (150.0 - 88.0 * blood) * surf * lit
-
-        # Subtle eerie halo inside 32x32 frame
-        halo = np.exp(-np.maximum(0.0, rr - 0.95) ** 2 / 0.08) * (0.28 * blood)
-        tile[..., 0] = np.where(disc, r_c, 190.0 * halo)
-        tile[..., 1] = np.where(disc, g_c, 32.0 * halo)
-        tile[..., 2] = np.where(disc, b_c, 38.0 * halo)
-        tile[..., 3] = np.where(disc, 255.0, halo * 160.0)
-
-        # Dark crimson iris slit on Full Moon
-        if kind == "full":
-            iris = (np.abs(nx) < 0.12) & (np.abs(ny) < 0.48)
-            tile[..., 0] = np.where(iris, 85.0, tile[..., 0])
-            tile[..., 1] = np.where(iris, 12.0, tile[..., 1])
-            tile[..., 2] = np.where(iris, 18.0, tile[..., 2])
-
-        x0, y0 = col * 32, row * 32
-        canvas[y0:y0 + 32, x0:x0 + 32] = np.clip(tile, 0, 255).astype(np.uint8)
-
-    p = MC / "textures" / "environment" / "moon_phases.png"
-    p.parent.mkdir(parents=True, exist_ok=True)
-    Image.fromarray(canvas, "RGBA").save(p, "PNG")
+    # Delegated to gen_canon_v3.generate_moons() per CONTRACT v2.0.0 §14 (subtle gear-tooth moon)
+    from gen_canon_v3 import generate_moons
+    generate_moons()
 
 
 def gen_block_retextures():

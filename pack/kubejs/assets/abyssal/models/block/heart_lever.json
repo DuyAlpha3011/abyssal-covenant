@@ -1,0 +1,118 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "abyssal:block/heart_lever",
+    "base": "abyssal:block/heart_lever"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        4
+      ],
+      "to": [
+        12,
+        4,
+        12
+      ],
+      "faces": {
+        "down": {
+          "texture": "#base"
+        },
+        "up": {
+          "texture": "#base"
+        },
+        "north": {
+          "texture": "#base"
+        },
+        "south": {
+          "texture": "#base"
+        },
+        "west": {
+          "texture": "#base"
+        },
+        "east": {
+          "texture": "#base"
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        3,
+        7
+      ],
+      "to": [
+        9,
+        13,
+        9
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          4,
+          8
+        ],
+        "axis": "x",
+        "angle": -22.5
+      },
+      "faces": {
+        "down": {
+          "uv": [
+            3,
+            3,
+            5,
+            13
+          ],
+          "texture": "#base"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            5,
+            13
+          ],
+          "texture": "#base"
+        },
+        "north": {
+          "uv": [
+            3,
+            3,
+            5,
+            13
+          ],
+          "texture": "#base"
+        },
+        "south": {
+          "uv": [
+            3,
+            3,
+            5,
+            13
+          ],
+          "texture": "#base"
+        },
+        "west": {
+          "uv": [
+            3,
+            3,
+            5,
+            13
+          ],
+          "texture": "#base"
+        },
+        "east": {
+          "uv": [
+            3,
+            3,
+            5,
+            13
+          ],
+          "texture": "#base"
+        }
+      }
+    }
+  ]
+}

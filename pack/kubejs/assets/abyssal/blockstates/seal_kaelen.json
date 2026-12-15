@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "broken=false": {
+      "model": "abyssal:block/seal_kaelen"
+    },
+    "broken=true": {
+      "model": "abyssal:block/seal_kaelen_broken"
+    }
+  }
+}

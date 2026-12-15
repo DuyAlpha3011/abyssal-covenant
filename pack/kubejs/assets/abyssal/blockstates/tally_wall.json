@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "count=7": {
+      "model": "abyssal:block/tally_wall_7"
+    },
+    "count=8": {
+      "model": "abyssal:block/tally_wall_8"
+    },
+    "count=9": {
+      "model": "abyssal:block/tally_wall_9"
+    },
+    "count=10": {
+      "model": "abyssal:block/tally_wall_10"
+    },
+    "count=11": {
+      "model": "abyssal:block/tally_wall_11"
+    },
+    "count=12": {
+      "model": "abyssal:block/tally_wall_12"
+    },
+    "count=13": {
+      "model": "abyssal:block/tally_wall_13"
+    },
+    "count=14": {
+      "model": "abyssal:block/tally_wall_14"
+    },
+    "count=15": {
+      "model": "abyssal:block/tally_wall_15"
+    }
+  }
+}

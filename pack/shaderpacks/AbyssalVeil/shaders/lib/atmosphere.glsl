@@ -28,30 +28,64 @@ float calcUndergroundFactor(float skyLight) {
     return 1.0 - smoothstep(0.06, 0.42, skyLight);
 }
 
-// Blood Moon factor: full moon (moonPhase == 0) at night, OR Enhanced Celestials crimson sky/fog
-float calcBloodMoonFactor(int moonPhase, float nightFactor, float skyLight, vec3 skyCol, vec3 fogCol) {
-#ifdef BLOOD_MOON_TINT
-    float fullMoon = (moonPhase == 0) ? 1.0 : 0.0;
+// Overheat Red Moon factor (CONTRACT v2 §7/§14, Q-11):
+// - Never forces crimson on moonPhase == 0 (Full Moon is Aureth's clean false light).
+// - Never triggers on moonPhase == 4 (New Moon is the Player's deep blue-black night).
+// - Activates only from Enhanced Celestials / overheat crimson sky or fog at night.
+float calcOverheatMoonFactor(int moonPhase, float nightFactor, float skyLight, vec3 skyCol, vec3 fogCol) {
+#ifdef OVERHEAT_MOON_TINT
+    if (moonPhase == 4) {
+        return 0.0;
+    }
     float ecSky = step(max(skyCol.g, skyCol.b) * 1.40 + 0.02, skyCol.r) * step(0.15, skyLight);
     float ecFog = step(max(fogCol.g, fogCol.b) * 1.50 + 0.02, fogCol.r) * step(0.15, skyLight);
-    float ecBlood = clamp(max(ecSky, ecFog), 0.0, 1.0);
-    return clamp(max(fullMoon, ecBlood), 0.0, 1.0) * nightFactor;
+    float ecRed = clamp(max(ecSky, ecFog), 0.0, 1.0);
+    return ecRed * nightFactor;
 #else
     return 0.0;
 #endif
 }
 
-// Progressive Act weights from worldDay (0-indexed in MC -> +1.0 for 1-indexed days 11, 26, 46)
-void calcActWeights(int worldDay, out float act2, out float act3, out float act4) {
-#ifdef ACT_GRADING
-    float dayNum = float(worldDay) + 1.0;
-    act2 = smoothstep(9.5, 11.5, dayNum);
-    act3 = smoothstep(24.5, 26.5, dayNum);
-    act4 = smoothstep(44.5, 46.5, dayNum);
+// New Moon factor (moonPhase == 4: darker, colder, deep blue-black stillness, clearer stars)
+float calcNewMoonFactor(int moonPhase, float nightFactor) {
+#ifdef MOON_PHASE_GRADING
+    return ((moonPhase == 4) ? 1.0 : 0.0) * nightFactor;
 #else
-    act2 = 0.0;
-    act3 = 0.0;
-    act4 = 0.0;
+    return 0.0;
+#endif
+}
+
+// Full Moon factor (moonPhase == 0: Aureth's bright, clean, deceptively pure false light)
+float calcFullMoonFactor(int moonPhase, float nightFactor) {
+#ifdef MOON_PHASE_GRADING
+    return ((moonPhase == 0) ? 1.0 : 0.0) * nightFactor;
+#else
+    return 0.0;
+#endif
+}
+
+// Subtle per-phase nocturnal tint aligned with the 8 Moon Phases (CONTRACT v2 §5/§14)
+vec3 calcMoonPhaseTint(int moonPhase) {
+#ifdef MOON_PHASE_GRADING
+    if (moonPhase == 0) {
+        return vec3(1.04, 1.02, 0.97); // Aureth (Full): clean false gold-white
+    } else if (moonPhase == 1) {
+        return vec3(0.92, 0.98, 1.04); // Thalor (Waning Gibbous): deep sea slate-teal
+    } else if (moonPhase == 2) {
+        return vec3(1.02, 0.97, 0.93); // Veyra (Third Quarter): faint forge-ash brass
+    } else if (moonPhase == 3) {
+        return vec3(0.91, 0.97, 1.06); // Nyxar (Waning Crescent): pale frost-cyan
+    } else if (moonPhase == 4) {
+        return vec3(0.76, 0.85, 1.05); // Player (New Moon): deep blue-black stillness
+    } else if (moonPhase == 5) {
+        return vec3(0.96, 0.94, 1.05); // Kaelen (Waxing Crescent): faint dream-veil indigo
+    } else if (moonPhase == 6) {
+        return vec3(1.02, 0.99, 0.96); // Sereth (First Quarter): dim hearth dusk
+    } else {
+        return vec3(0.92, 0.97, 0.99); // Malyth (Waxing Gibbous): hushed sculk-ash
+    }
+#else
+    return vec3(1.0);
 #endif
 }
 

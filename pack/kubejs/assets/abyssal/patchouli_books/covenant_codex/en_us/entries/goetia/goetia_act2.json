@@ -1,0 +1,19 @@
+{
+  "name": "Hồi II: Tám Lồng & Stolas",
+  "icon": "abyssal:true_lexicon",
+  "category": "abyssal:goetia",
+  "advancement": "abyssal:act_2",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Tám Lồng Mở Rộng Hồi II",
+      "text": "- $(#ddaa33)Asmoday$() (Ancient Remnant · Aureth · Đỉnh)$(br)- $(#44aaff)Forneus$() (Leviathan · Thalor · Đầu)$(br)- $(#44aaff)Vepar$() (Captain Cornelia · Thalor · Đỉnh)$(br)- $(#44aaff)Sitri$() (Scylla · Thalor · Cuối)$(br)- $(#88ddff)Vassago$() (Frostmaw · Nyxar · Đầu)$(br)- $(#88ddff)Focalor$() (Hullbreaker · Nyxar · Cuối)$(br)- $(#cc6666)Amon$() (Maledictus · Sereth · Đầu)$(br)- $(#aa55ff)Bifrons$() (Forsaken · Malyth · Cuối)"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Cửa Khóa Hồi III: Stolas",
+      "text": "$(#aa55ff)Stolas$() (Dead King · Kaelen · Đầu pha) là boss khóa cứng của Hồi II. Hạ gục Stolas để đoạt $(#aa55ff)Chân Tự Điển Vaelith$() và bước vào Hồi III."
+    }
+  ]
+}

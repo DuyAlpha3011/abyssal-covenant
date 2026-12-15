@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-Synthesize original mono OGG Vorbis sound effects for all 18 CONTRACT.md §10 events
-(plus 3 horror-ambience utilities: ambient_footstep, ambient_breathing, distant_bell)
+Synthesize original mono OGG Vorbis sound effects for all 30 CONTRACT v2.0.0 §12.6 events
+(21 v1.1 events + 9 new CANON v3 events: bell_opening, bell_self_toll, bell_heat_toll,
+bell_reset, string_snap, seal_crack, spirit_wake, memory_flood, true_moon_rise)
 and write R/pack/kubejs/assets/abyssal/sounds.json (UTF-8 without BOM).
 """
 
@@ -319,6 +320,219 @@ def gen_breathing(var: int) -> np.ndarray:
     return simple_reverb(b_in + b_out, delays_ms=(33, 71), decay=0.25)
 
 
+# ---------------------------------------------------------------------------
+# CONTRACT v2.0.0 §12.6 — 9 New CANON v3 Sound Events (mono 44.1 kHz OGG)
+# ---------------------------------------------------------------------------
+
+def _single_bronze_toll(dur: float, f0: float, detune: float = 1.0, hot_shimmer: bool = False) -> np.ndarray:
+    """Realistic cast-bronze bell strike with inharmonic partials and wooden/iron clapper."""
+    n = int(dur * SR)
+    t = np.linspace(0.0, dur, n, endpoint=False)
+    # Bronze bell partial ratios (hum, prime, minor 3rd tierce, fifth, nominal, upper)
+    partials = [
+        (0.50, 0.55, 0.65),
+        (1.00, 1.00, 0.95),
+        (1.188 * detune, 0.68, 1.35),
+        (1.506, 0.42, 1.80),
+        (2.00 * detune, 0.50, 2.20),
+        (2.756, 0.24, 3.10),
+        (3.41, 0.14, 4.20),
+    ]
+    sig = np.zeros(n, dtype=np.float64)
+    for ratio, amp, dec in partials:
+        sig += amp * np.sin(2 * np.pi * (f0 * ratio) * t) * np.exp(-t * dec)
+    # Metallic clapper impact transient
+    clapper = (
+        np.sin(2 * np.pi * (f0 * 7.2) * t) * np.exp(-t * 110.0) * 0.35
+        + np.sin(2 * np.pi * (f0 * 4.5) * t) * np.exp(-t * 55.0) * 0.25
+    )
+    sig += clapper
+    if hot_shimmer:
+        # Subtle heated bronze/engine hiss shimmer for heat warning bell
+        shimmer = formant_noise(dur, [(1650, 420, 0.45), (3200, 650, 0.25)], seed=2071)
+        sig += shimmer * np.exp(-t * 1.6) * 0.32
+    return sig
+
+
+def gen_bell_opening() -> np.ndarray:
+    """8 slow solemn bronze tomb tolls in the dark (CONTRACT §11.1 / §12.6)."""
+    dur = 11.2
+    n = int(dur * SR)
+    out = np.zeros(n, dtype=np.float64)
+    strike_dur = 2.6
+    strike = _single_bronze_toll(strike_dur, f0=155.56)  # Eb3 deep tomb bronze
+    s_len = len(strike)
+    for k in range(8):
+        start = int((0.15 + k * 1.15) * SR)
+        end = min(n, start + s_len)
+        gain = 0.72 + 0.04 * k  # slightly swelling toward the 8th toll
+        out[start:end] += strike[:end - start] * gain
+    return simple_reverb(out, delays_ms=(67, 139, 233), decay=0.46)
+
+
+def gen_bell_self_toll() -> np.ndarray:
+    """1 sudden eerie village bell tolling on its own when New Moon enters the village."""
+    dur = 4.2
+    toll = _single_bronze_toll(dur, f0=233.08, detune=1.018)  # Bb3 slightly eerie detune
+    t = np.linspace(0.0, dur, len(toll), endpoint=False)
+    # Faint hollow wind stillness after strike
+    hollow = formant_noise(dur, [(420, 120, 0.35)], seed=2072) * np.exp(-t * 1.1) * 0.18
+    return simple_reverb(toll + hollow, delays_ms=(47, 97, 179), decay=0.44)
+
+
+def gen_bell_heat_toll() -> np.ndarray:
+    """1 heavy dawn warning toll when Machine Heat crosses 50/75/90%."""
+    dur = 4.0
+    toll = _single_bronze_toll(dur, f0=146.83, detune=0.988, hot_shimmer=True)  # D3 heavy heated bronze
+    return simple_reverb(toll, delays_ms=(53, 113, 197), decay=0.42)
+
+
+def gen_bell_reset() -> np.ndarray:
+    """8 fatal accelerating/heavy bronze tolls + rising Vael-Khor engine hum at Heat=100%."""
+    dur = 9.2
+    n = int(dur * SR)
+    t = np.linspace(0.0, dur, n, endpoint=False)
+    out = np.zeros(n, dtype=np.float64)
+    # 8 heavy tolls slightly tightening from 1.05s to 0.72s
+    times = [0.10, 1.15, 2.15, 3.10, 4.00, 4.85, 5.65, 6.40]
+    for k, st in enumerate(times):
+        strike = _single_bronze_toll(2.6, f0=138.59 * (1.0 - 0.008 * k), detune=1.022, hot_shimmer=(k >= 4))
+        s_idx = int(st * SR)
+        e_idx = min(n, s_idx + len(strike))
+        out[s_idx:e_idx] += strike[:e_idx - s_idx] * (0.75 + 0.05 * k)
+    # Rising deep mechanical drone beneath
+    drone = (
+        np.sin(2 * np.pi * (55.0 + 18.0 * (t / dur)) * t) * 0.42
+        + np.sin(2 * np.pi * (110.0 + 36.0 * (t / dur)) * t) * 0.22
+    ) * np.clip(t / 3.0, 0.0, 1.0) * np.exp(-np.maximum(0.0, t - 7.0) * 1.4)
+    return simple_reverb(out + drone, delays_ms=(61, 127, 223), decay=0.48)
+
+
+def gen_string_snap() -> np.ndarray:
+    """Sharp taut fate-string snapping ('phựt') + echoing hollow twang."""
+    dur = 1.9
+    n = int(dur * SR)
+    t = np.linspace(0.0, dur, n, endpoint=False)
+    rng = np.random.default_rng(2075)
+    # Instantaneous whip-snap burst
+    crack = rng.standard_normal(n) * np.exp(-t * 145.0) * 1.25
+    crack = fft_bandpass(crack, 900, 6500)
+    # Rapid downward pitch recoil of snapped string (660 Hz -> 140 Hz)
+    f_recoil = 140.0 + 520.0 * np.exp(-t * 32.0)
+    phase = 2 * np.pi * np.cumsum(f_recoil) / SR
+    twang = (
+        np.sin(phase) * np.exp(-t * 5.8) * 0.85
+        + 0.45 * np.sin(2.0 * phase) * np.exp(-t * 9.5)
+    )
+    # Faint mournful harmonic tail
+    tail = np.sin(2 * np.pi * 293.66 * t) * np.exp(-t * 2.4) * 0.22
+    return simple_reverb(crack + twang + tail, delays_ms=(37, 79, 149), decay=0.42)
+
+
+def gen_seal_crack() -> np.ndarray:
+    """Heavy carved stone & crystal Tomb seal fracturing and extinguishing."""
+    dur = 2.6
+    n = int(dur * SR)
+    t = np.linspace(0.0, dur, n, endpoint=False)
+    rng = np.random.default_rng(2076)
+    # Multi-stage stone fractures
+    cracks = np.zeros(n, dtype=np.float64)
+    for ct, amp in [(0.02, 1.0), (0.14, 0.72), (0.31, 0.85), (0.58, 0.48)]:
+        idx = int(ct * SR)
+        seg = min(2200, n - idx)
+        if seg > 0:
+            tt = np.arange(seg) / SR
+            burst = rng.standard_normal(seg) * np.exp(-tt * 38.0) * amp
+            cracks[idx:idx + seg] += burst
+    cracks = fft_bandpass(cracks, 280, 4200)
+    # Deep basalt impact + fading crystalline seal resonance
+    thud = np.sin(2 * np.pi * (86.0 * (1.0 + 1.2 * np.exp(-t * 25.0))) * t) * np.exp(-t * 3.5) * 0.8
+    ring = (
+        np.sin(2 * np.pi * 587.33 * t) * 0.25 + np.sin(2 * np.pi * 830.61 * t) * 0.18
+    ) * np.exp(-t * 3.8)
+    return simple_reverb(cracks * 0.9 + thud + ring, delays_ms=(43, 89, 163), decay=0.45)
+
+
+def gen_spirit_wake() -> np.ndarray:
+    """Ethereal New Moon Spirit awakening chord + breathy lunar shimmer."""
+    dur = 3.2
+    n = int(dur * SR)
+    t = np.linspace(0.0, dur, n, endpoint=False)
+    # Open nocturnal fifth + ninth chord (C#3, G#3, D#4, E4)
+    freqs = [138.59, 207.65, 311.13, 329.63]
+    choir = np.zeros(n, dtype=np.float64)
+    for idx, f in enumerate(freqs):
+        vibr = 1.0 + 0.004 * np.sin(2 * np.pi * (4.2 + 0.3 * idx) * t)
+        choir += (0.8 / (1.0 + 0.3 * idx)) * np.sin(2 * np.pi * f * vibr * t)
+    env = (1.0 - np.exp(-t * 2.8)) * np.exp(-np.maximum(0.0, t - 0.9) * 1.15)
+    breath = formant_noise(dur, [(580, 140, 0.55), (1380, 260, 0.35)], seed=2077) * env * 0.42
+    chime = np.sin(2 * np.pi * 622.25 * t) * np.exp(-t * 1.8) * 0.22
+    return simple_reverb(choir * env * 0.55 + breath + chime, delays_ms=(59, 127, 211), decay=0.52)
+
+
+def gen_memory_flood() -> np.ndarray:
+    """Elin's chest of memory vials shattering + 7 overlapping poignant echoes rushing back."""
+    dur = 5.4
+    n = int(dur * SR)
+    t = np.linspace(0.0, dur, n, endpoint=False)
+    rng = np.random.default_rng(2078)
+    # Glass vial shatter cascade in first 0.9s
+    glass = np.zeros(n, dtype=np.float64)
+    for k in range(18):
+        st = 0.03 + k * 0.045 + 0.015 * rng.random()
+        idx = int(st * SR)
+        seg = min(3000, n - idx)
+        if seg > 0:
+            tt = np.arange(seg) / SR
+            f_shard = 2400.0 + rng.random() * 3800.0
+            glass[idx:idx + seg] += (
+                np.sin(2 * np.pi * f_shard * tt) * np.exp(-tt * 28.0) * 0.35
+                + rng.standard_normal(seg) * np.exp(-tt * 90.0) * 0.25
+            )
+    glass = fft_bandpass(glass, 1400, 8000)
+    # 7 overlapping silver memory chimes (one for each past life/cycle!) swelling up
+    seven_notes = [293.66, 329.63, 349.23, 440.00, 523.25, 587.33, 659.25]
+    flood = np.zeros(n, dtype=np.float64)
+    for i, f in enumerate(seven_notes):
+        t0 = 0.35 + i * 0.26
+        dt = np.maximum(0.0, t - t0)
+        m = (t >= t0).astype(float)
+        sw = (1.0 - np.exp(-dt * 4.0)) * np.exp(-dt * 0.85) * m
+        flood += (np.sin(2 * np.pi * f * dt) + 0.35 * np.sin(2 * np.pi * (f * 2.0) * dt) * np.exp(-dt * 2.0)) * sw * 0.38
+    return simple_reverb(glass * 0.65 + flood * 0.85, delays_ms=(67, 139, 241), decay=0.56)
+
+
+def gen_true_moon_rise() -> np.ndarray:
+    """True Ending 'Tên': pure, serene, un-toothed silver harmonic chord & open lunar stillness."""
+    dur = 7.5
+    n = int(dur * SR)
+    t = np.linspace(0.0, dur, n, endpoint=False)
+    # Luminous pure D major 9 open voicing (D2, A2, D3, F#3, A3, E4, A4) — ZERO gears, ZERO dissonance!
+    chord = [
+        (73.42, 0.55, 0.0),
+        (110.00, 0.50, 0.2),
+        (146.83, 0.65, 0.5),
+        (185.00, 0.45, 0.9),
+        (220.00, 0.50, 1.3),
+        (329.63, 0.35, 1.8),
+        (440.00, 0.30, 2.3),
+    ]
+    pad = np.zeros(n, dtype=np.float64)
+    for f, amp, delay in chord:
+        dt = np.maximum(0.0, t - delay)
+        m = (t >= delay).astype(float)
+        env = (1.0 - np.exp(-dt * 1.1)) * np.exp(-np.maximum(0.0, t - 4.2) * 0.65) * m
+        pad += amp * np.sin(2 * np.pi * f * dt) * env
+    # Delicate crystal silver bell overtones
+    bell_notes = [(1.0, 587.33), (2.2, 739.99), (3.4, 880.00)]
+    bells = np.zeros(n, dtype=np.float64)
+    for t0, f in bell_notes:
+        dt = np.maximum(0.0, t - t0)
+        m = (t >= t0).astype(float)
+        bells += np.sin(2 * np.pi * f * dt) * np.exp(-dt * 1.05) * m * 0.22
+    return simple_reverb(pad * 0.72 + bells, delays_ms=(73, 151, 257), decay=0.58)
+
+
 def main():
     SOUNDS_DIR.mkdir(parents=True, exist_ok=True)
     sound_events = {}
@@ -363,6 +577,17 @@ def main():
     add_event("ambient_footstep", [(f"horror/footstep_{i}", gen_footstep(i)) for i in range(1, 4)], "subtitles.abyssal.ambient_footstep")
     add_event("ambient_breathing", [(f"horror/breathing_{i}", gen_breathing(i)) for i in range(1, 3)], "subtitles.abyssal.ambient_breathing")
     add_event("distant_bell", [("horror/distant_bell", gen_bell([220.0, 330.0, 443.0], 3.8))], "subtitles.abyssal.distant_bell")
+
+    # CONTRACT v2.0.0 §12.6 — 9 New CANON v3 Sound Events
+    add_event("bell_opening", [("bell/opening", gen_bell_opening())], "subtitles.abyssal.bell_opening")
+    add_event("bell_self_toll", [("bell/self_toll", gen_bell_self_toll())], "subtitles.abyssal.bell_self_toll")
+    add_event("bell_heat_toll", [("bell/heat_toll", gen_bell_heat_toll())], "subtitles.abyssal.bell_heat_toll")
+    add_event("bell_reset", [("bell/reset", gen_bell_reset())], "subtitles.abyssal.bell_reset")
+    add_event("string_snap", [("ritual/string_snap", gen_string_snap())], "subtitles.abyssal.string_snap")
+    add_event("seal_crack", [("ritual/seal_crack", gen_seal_crack())], "subtitles.abyssal.seal_crack")
+    add_event("spirit_wake", [("ritual/spirit_wake", gen_spirit_wake())], "subtitles.abyssal.spirit_wake")
+    add_event("memory_flood", [("ritual/memory_flood", gen_memory_flood())], "subtitles.abyssal.memory_flood")
+    add_event("true_moon_rise", [("ritual/true_moon_rise", gen_true_moon_rise())], "subtitles.abyssal.true_moon_rise")
 
     SOUNDS_JSON.parent.mkdir(parents=True, exist_ok=True)
     SOUNDS_JSON.write_text(json.dumps(sound_events, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

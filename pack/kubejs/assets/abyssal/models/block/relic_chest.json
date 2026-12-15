@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "abyssal:block/relic_chest_top",
+    "front": "abyssal:block/relic_chest_front",
+    "side": "abyssal:block/relic_chest_side"
+  }
+}

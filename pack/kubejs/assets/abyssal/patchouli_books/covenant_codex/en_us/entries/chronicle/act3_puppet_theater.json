@@ -1,0 +1,21 @@
+{
+  "name": "Hồi III: Nhà Hát Rối",
+  "icon": "abyssal:brass_compass",
+  "category": "abyssal:chronicle",
+  "advancement": "abyssal:act_3",
+  "secret": true,
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Sân Khấu Của Thất Thần",
+      "text": "Chân Tự Điển Vaelith đã phá tan bức màn dối trá. Giáo Hội không bảo vệ loài người — cả ngôi làng và bảy cô gái là một sân khấu dựng đi dựng lại qua các chu kỳ.$(br2)Wren trao cho ngươi $(#ddaa33)Bản Vẽ La Bàn Đồng$(). Hãy lắp ráp $(#ddaa33)La Bàn Đồng$() bằng Mechanical Crafter (Create) để tìm đúng Thành Cổ chứa $(#aa55ff)Lõi Sống$() nằm ngay dưới Hầm Mộ."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "abyssal:brass_compass",
+      "title": "La Bàn Đồng",
+      "text": "Đồng thau trong xưởng Wren đúc từ cùng một lò với tám ổ trục dưới lòng đất. Kim la bàn chỉ thẳng về tọa độ lõi máy — bỏ qua các Thành Cổ khác vốn chỉ là trạm tản nhiệt nguội."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Hồi I: Bốn Lồng Đầu Tiên",
+  "icon": "abyssal:solar_cinder",
+  "category": "abyssal:goetia",
+  "advancement": "abyssal:act_1",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Các Mục Tiêu Gợi Ý Hồi I",
+      "text": "- $(#ddaa33)Phenex$() (Umvuthi · Aureth · Đầu pha)$(br)- $(#ddaa33)Dantalion$() (Elder Guardian · Kaelen · Đỉnh pha — $(o)chỉ tính con đầu tiên$())$(br)- $(#ddaa33)Gremory$() (Lord Pumpkinhead · Sereth · Đỉnh pha)$(br)- $(#ddaa33)Buer$() (Ferrous Wroughtnaut · Sereth · Cuối pha)$(br2)Hạ bất kỳ 3 boss nào để kích hoạt Hồi II."
+    }
+  ]
+}

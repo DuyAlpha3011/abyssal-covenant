@@ -1,25 +1,38 @@
 // priority: 20
-// Abyssal Covenant — /abyssal Command Tree
+// Abyssal Covenant — /abyssal Command Tree (CONTRACT v2.0.0)
+// Note: `/abyssal choose` is REMOVED per CONTRACT v2 §3.4 (all choices are action-based).
 
-ServerEvents.commandRegistry(event => {
-  const { commands: Commands, arguments: Arguments } = event;
-  const A = global.Abyssal;
-  const CFG = global.AbyssalCfg;
+ServerEvents.commandRegistry(function (event) {
+  var Commands = event.commands;
+  var Arguments = event.arguments;
+  var A = global.Abyssal;
+  var CFG = global.AbyssalCfg;
 
   event.register(
     Commands.literal('abyssal')
       .then(
         Commands.literal('status')
-          .executes(ctx => {
-            const player = ctx.source.playerOrException;
-            const server = ctx.source.server;
-            const act = A.getCurrentAct(server);
-            const day = A.getEffectiveDay(server);
-            const intensity = A.getIntensity(server);
-            player.tell(Text.of('§6§l[Abyssal Covenant — Trạng Thái]'));
-            player.tell(Text.of('§7Hồi: §e' + act + ' §7| Ngày Hiệu Lực: §e' + day + ' §7| Cường Độ: §b' + intensity));
-            player.tell(Text.of('§7Karma: §a' + A.getKarma(player) + ' §7| Tha Hóa: §5' + A.getCorruption(player) + '% §7| Kinh Hoàng: §c' + A.getDread(player) + '%'));
-            player.tell(Text.of('§7Mảnh Lore Đã Đọc: §b' + A.getInt(player.persistentData, 'abyssal_fragments_read', 0)));
+          .executes(function (ctx) {
+            var player = ctx.source.playerOrException;
+            var server = ctx.source.server;
+            var cycle = A.getCycle(server);
+            var act = A.getAct(server);
+            var phase = server.overworld().moonPhase;
+            var phaseVi = CFG.MOON_PHASES_VI[phase] || String(phase);
+            var heat = A.getHeat(server);
+            var awake = A.countAwakeSpirits(server);
+            var demon = A.getDemonScore(player);
+            var tier = A.getDemonTier(player);
+            var dread = A.getDread(player);
+            var bosses = A.getInt(server.persistentData, 'abyssal_bosses_slain', 0);
+            var kneel = A.getString(player.persistentData, 'abyssal_kneel', 'chưa');
+            var hh = A.getString(server.persistentData, 'abyssal_choice_hollow_heart', 'chưa');
+
+            player.tell(Text.of('§6§l[Abyssal Covenant v2 — Trạng Thái]'));
+            player.tell(Text.of('§7Chu Kỳ: §e' + cycle + ' §7| Hồi: §e' + act + ' §7| Pha Trăng: §b' + phaseVi + ' (' + phase + ') §7| Cường Độ: §b' + A.getIntensity(server)));
+            player.tell(Text.of('§7Điểm Ác Quỷ: §5' + demon + '/90 (Bậc ' + tier + ') §7| Tinh Linh: §3' + awake + '/9 §7| Kinh Hoàng: §c' + dread + '%'));
+            player.tell(Text.of('§7Nhiệt Cỗ Máy: §c' + heat + '% §7| Sổ Đã Đọc: §e' + (A.isLedgerRead(server) ? 'Rồi' : 'Chưa') + ' §7| Boss: §e' + bosses + '/21'));
+            player.tell(Text.of('§7Cắt Dây: §c' + A.countAllTrueDead(server) + '/7 §7| Quỳ: §e' + kneel + ' §7| Rỗng Tim: §e' + hh));
             return 1;
           })
       )
@@ -27,14 +40,14 @@ ServerEvents.commandRegistry(event => {
         Commands.literal('intensity')
           .then(
             Commands.argument('level', Arguments.STRING.create(event))
-              .suggests((ctx, builder) => {
+              .suggests(function (ctx, builder) {
                 builder.suggest('low');
                 builder.suggest('normal');
                 builder.suggest('nightmare');
                 return builder.buildFuture();
               })
-              .executes(ctx => {
-                const lvl = String(Arguments.STRING.getResult(ctx, 'level')).toLowerCase();
+              .executes(function (ctx) {
+                var lvl = String(Arguments.STRING.getResult(ctx, 'level')).toLowerCase();
                 if (lvl !== 'low' && lvl !== 'normal' && lvl !== 'nightmare') {
                   ctx.source.sendFailure(Text.of('§cGiá trị hợp lệ: low | normal | nightmare'));
                   return 0;
@@ -46,34 +59,28 @@ ServerEvents.commandRegistry(event => {
           )
       )
       .then(
-        Commands.literal('choose')
+        Commands.literal('add_bond')
+          .requires(function (s) { return s.hasPermission(2); })
           .then(
-            Commands.argument('choiceId', Arguments.STRING.create(event))
+            Commands.argument('target', Arguments.PLAYER.create(event))
               .then(
-                Commands.argument('option', Arguments.STRING.create(event))
-                  .executes(ctx => {
-                    const player = ctx.source.playerOrException;
-                    const cid = String(Arguments.STRING.getResult(ctx, 'choiceId'));
-                    const opt = String(Arguments.STRING.getResult(ctx, 'option'));
-                    const res = global.AbyssalChoices.applyChoice(player, cid, opt);
-                    if (!res.ok) {
-                      ctx.source.sendFailure(Text.of('§c' + res.reason));
-                      return 0;
-                    }
-                    return 1;
+                Commands.argument('vesselId', Arguments.STRING.create(event))
+                  .suggests(function (ctx, builder) {
+                    for (var i = 0; i < CFG.VESSEL_IDS.length; i++) builder.suggest(CFG.VESSEL_IDS[i]);
+                    return builder.buildFuture();
                   })
                   .then(
-                    Commands.argument('target', Arguments.PLAYER.create(event))
-                      .requires(s => s.hasPermission(2))
-                      .executes(ctx => {
-                        const target = Arguments.PLAYER.getResult(ctx, 'target');
-                        const cid = String(Arguments.STRING.getResult(ctx, 'choiceId'));
-                        const opt = String(Arguments.STRING.getResult(ctx, 'option'));
-                        const res = global.AbyssalChoices.applyChoice(target, cid, opt);
-                        if (!res.ok) {
-                          ctx.source.sendFailure(Text.of('§c' + res.reason));
+                    Commands.argument('delta', Arguments.INTEGER.create(event))
+                      .executes(function (ctx) {
+                        var target = Arguments.PLAYER.getResult(ctx, 'target');
+                        var vid = String(Arguments.STRING.getResult(ctx, 'vesselId')).toLowerCase();
+                        var delta = Arguments.INTEGER.getResult(ctx, 'delta');
+                        if (!CFG.VESSELS[vid]) {
+                          ctx.source.sendFailure(Text.of('§cKhông có Vật Chứa: ' + vid));
                           return 0;
                         }
+                        var val = A.addBond(target, vid, delta);
+                        ctx.source.sendSuccess(Text.of('§d[Abyssal] §fThân thiết ' + target.username + ' ↔ ' + CFG.VESSELS[vid].nameVi + ' = §e' + val + '/100'), false);
                         return 1;
                       })
                   )
@@ -82,14 +89,14 @@ ServerEvents.commandRegistry(event => {
       )
       .then(
         Commands.literal('grant_fragment')
-          .requires(s => s.hasPermission(2))
+          .requires(function (s) { return s.hasPermission(2); })
           .then(
             Commands.argument('target', Arguments.PLAYER.create(event))
               .then(
                 Commands.argument('fragId', Arguments.STRING.create(event))
-                  .executes(ctx => {
-                    const target = Arguments.PLAYER.getResult(ctx, 'target');
-                    const fragId = String(Arguments.STRING.getResult(ctx, 'fragId'));
+                  .executes(function (ctx) {
+                    var target = Arguments.PLAYER.getResult(ctx, 'target');
+                    var fragId = String(Arguments.STRING.getResult(ctx, 'fragId'));
                     if (A.giveFragmentToPlayer(target, fragId)) {
                       ctx.source.sendSuccess(Text.of('§aĐã trao mảnh lore ' + fragId + ' cho ' + target.username), false);
                       return 1;
@@ -101,62 +108,145 @@ ServerEvents.commandRegistry(event => {
           )
       )
       .then(
-        Commands.literal('set_day')
-          .requires(s => s.hasPermission(2))
+        Commands.literal('set_act')
+          .requires(function (s) { return s.hasPermission(2); })
           .then(
-            Commands.argument('day', Arguments.INTEGER.create(event))
-              .executes(ctx => {
-                const targetDay = Math.max(1, Arguments.INTEGER.getResult(ctx, 'day'));
-                const server = ctx.source.server;
-                const worldDay = Math.floor(server.overworld().dayTime / 24000) + 1;
-                server.persistentData.putInt('abyssal_day_offset', targetDay - worldDay);
-                A.setServerFlag(server, 'abyssal_force_cap', targetDay);
-                server.persistentData.putInt('abyssal_effective_day', targetDay);
-                const newAct = A.getActForDay(targetDay);
-                server.persistentData.putInt('abyssal_current_act', newAct);
-                for (const p of server.players) {
-                  for (let a = 1; a <= newAct; a++) {
-                    A.grantStageAndAdv(p, 'abyssal_act_' + a, 'act_' + a);
-                  }
+            Commands.argument('act', Arguments.INTEGER.create(event))
+              .executes(function (ctx) {
+                var act = A.clamp(Arguments.INTEGER.getResult(ctx, 'act'), 1, 4);
+                var server = ctx.source.server;
+                server.persistentData.putInt('abyssal_act', act);
+                var players = server.players;
+                for (var i = 0; i < players.length; i++) {
+                  A.syncPlayerActStages(players[i], act);
                 }
-                ctx.source.sendSuccess(Text.of('§3[Abyssal] §fĐã đặt Ngày Hiệu Lực = §e' + targetDay + ' §f(Hồi ' + newAct + ')'), true);
+                ctx.source.sendSuccess(Text.of('§3[Abyssal] §fĐã đặt Hồi = §e' + act), true);
                 return 1;
               })
           )
       )
       .then(
+        Commands.literal('set_demon')
+          .requires(function (s) { return s.hasPermission(2); })
+          .then(
+            Commands.argument('target', Arguments.PLAYER.create(event))
+              .then(
+                Commands.argument('score', Arguments.INTEGER.create(event))
+                  .executes(function (ctx) {
+                    var target = Arguments.PLAYER.getResult(ctx, 'target');
+                    var score = Arguments.INTEGER.getResult(ctx, 'score');
+                    var v = A.setDemonScore(target, score);
+                    ctx.source.sendSuccess(Text.of('§5[Abyssal] §fĐiểm Ác Quỷ của ' + target.username + ' = §e' + v + ' (Bậc ' + Math.floor(v / 10) + ')'), true);
+                    return 1;
+                  })
+              )
+          )
+      )
+      .then(
+        Commands.literal('set_heat')
+          .requires(function (s) { return s.hasPermission(2); })
+          .then(
+            Commands.argument('heat', Arguments.INTEGER.create(event))
+              .executes(function (ctx) {
+                var val = A.clamp(Arguments.INTEGER.getResult(ctx, 'heat'), 0, 100);
+                ctx.source.server.persistentData.putInt('abyssal_heat', val);
+                ctx.source.sendSuccess(Text.of('§c[Abyssal] §fNhiệt Cỗ Máy = §e' + val + '%'), true);
+                return 1;
+              })
+          )
+      )
+      .then(
+        Commands.literal('set_vessel')
+          .requires(function (s) { return s.hasPermission(2); })
+          .then(
+            Commands.argument('vesselId', Arguments.STRING.create(event))
+              .suggests(function (ctx, builder) {
+                for (var i = 0; i < CFG.VESSEL_IDS.length; i++) builder.suggest(CFG.VESSEL_IDS[i]);
+                return builder.buildFuture();
+              })
+              .then(
+                Commands.argument('state', Arguments.STRING.create(event))
+                  .suggests(function (ctx, builder) {
+                    builder.suggest('alive');
+                    builder.suggest('true_dead');
+                    builder.suggest('reset');
+                    return builder.buildFuture();
+                  })
+                  .executes(function (ctx) {
+                    var vid = String(Arguments.STRING.getResult(ctx, 'vesselId')).toLowerCase();
+                    var st = String(Arguments.STRING.getResult(ctx, 'state')).toLowerCase();
+                    if (!CFG.VESSELS[vid]) {
+                      ctx.source.sendFailure(Text.of('§cKhông có Vật Chứa: ' + vid));
+                      return 0;
+                    }
+                    var server = ctx.source.server;
+                    if (st === 'true_dead') {
+                      A.setByte(server.persistentData, 'abyssal_ledger_read', 1);
+                      var p = null;
+                      try { p = ctx.source.playerOrException; } catch (e) {}
+                      global.AbyssalVessels.executeVesselTrueDeath(server, vid, p, null);
+                    } else {
+                      A.updateVesselState(server, vid, { alive: 1, true_dead: 0, respawn_at_dawn: 0, killer: '' });
+                    }
+                    ctx.source.sendSuccess(Text.of('§3[Abyssal] §fVật Chứa ' + vid + ' -> ' + st), true);
+                    return 1;
+                  })
+              )
+          )
+      )
+      .then(
         Commands.literal('trigger_horror')
-          .requires(s => s.hasPermission(2))
-          .executes(ctx => {
-            const p = ctx.source.playerOrException;
-            const kind = global.AbyssalHorror.trigger(ctx.source.server, p, null);
+          .requires(function (s) { return s.hasPermission(2); })
+          .executes(function (ctx) {
+            var p = ctx.source.playerOrException;
+            var kind = global.AbyssalHorror.trigger(ctx.source.server, p, null);
             ctx.source.sendSuccess(Text.of('§5[Abyssal] §fĐã kích hoạt sự kiện kinh dị: §e' + kind), false);
             return 1;
           })
           .then(
             Commands.argument('eventName', Arguments.STRING.create(event))
-              .suggests((ctx, builder) => {
-                for (const k of global.AbyssalHorror.keys) builder.suggest(k);
+              .suggests(function (ctx, builder) {
+                for (var i = 0; i < global.AbyssalHorror.keys.length; i++) builder.suggest(global.AbyssalHorror.keys[i]);
                 return builder.buildFuture();
               })
-              .executes(ctx => {
-                const p = ctx.source.playerOrException;
-                const name = String(Arguments.STRING.getResult(ctx, 'eventName'));
-                const res = global.AbyssalHorror.trigger(ctx.source.server, p, name);
+              .executes(function (ctx) {
+                var p = ctx.source.playerOrException;
+                var name = String(Arguments.STRING.getResult(ctx, 'eventName'));
+                var res = global.AbyssalHorror.trigger(ctx.source.server, p, name);
                 ctx.source.sendSuccess(Text.of('§5[Abyssal] §fTrigger ' + name + ': ' + res), false);
                 return 1;
               })
           )
       )
       .then(
-        Commands.literal('check_ending')
-          .executes(ctx => {
-            const p = ctx.source.playerOrException;
-            const endId = global.AbyssalChoices.evaluateEndings(p);
-            if (!endId) {
-              p.tell(Text.of('§7Chưa đủ điều kiện mở khóa kết cục (cần Hồi IV và phán quyết Orobas).'));
-              return 0;
-            }
+        Commands.literal('trigger_ending')
+          .requires(function (s) { return s.hasPermission(2); })
+          .then(
+            Commands.argument('endingId', Arguments.STRING.create(event))
+              .suggests(function (ctx, builder) {
+                var keys = Object.keys(CFG.ENDINGS);
+                for (var i = 0; i < keys.length; i++) builder.suggest(keys[i]);
+                return builder.buildFuture();
+              })
+              .executes(function (ctx) {
+                var eid = String(Arguments.STRING.getResult(ctx, 'endingId')).toLowerCase();
+                if (!CFG.ENDINGS[eid]) {
+                  ctx.source.sendFailure(Text.of('§cKết cục không hợp lệ: ' + eid));
+                  return 0;
+                }
+                var p = null;
+                try { p = ctx.source.playerOrException; } catch (e) {}
+                global.AbyssalEndings.triggerEnding(ctx.source.server, eid, p);
+                return 1;
+              })
+          )
+      )
+      .then(
+        Commands.literal('next_cycle')
+          .requires(function (s) { return s.hasPermission(2); })
+          .executes(function (ctx) {
+            global.AbyssalEndings.advanceToNewCycle(ctx.source.server);
+            ctx.source.sendSuccess(Text.of('§3[Abyssal] §fĐã chuyển sang Chu Kỳ ' + A.getCycle(ctx.source.server)), true);
             return 1;
           })
       )

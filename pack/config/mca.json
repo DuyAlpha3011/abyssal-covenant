@@ -191,7 +191,7 @@
     "giftMoodEffect":  0.5,
     "baseGiftMoodEffect":  2.0,
     "giftDesaturationReset":  24000,
-    "allowPlayerMarriage":  true,
+    "allowPlayerMarriage":  false,
     "minBuildingSize":  32,
     "maxBuildingSize":  8192,
     "maxBuildingRadius":  320,
@@ -204,7 +204,7 @@
                              "minecraft:grass_block",
                              "minecraft:dirt"
                          ],
-    "launchIntoDestiny":  true,
+    "launchIntoDestiny":  false,
     "allowDestinyCommandOnce":  true,
     "allowDestinyCommandMoreThanOnce":  false,
     "allowDestinyTeleportation":  true,

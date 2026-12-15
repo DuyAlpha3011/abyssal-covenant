@@ -11,7 +11,7 @@ uniform float darknessFactor;
 uniform float blindness;
 uniform float sunAngle;
 uniform float frameTimeCounter;
-uniform int worldDay;
+uniform int moonPhase;
 uniform ivec2 eyeBrightnessSmooth;
 
 varying vec2 texcoord;
@@ -55,16 +55,15 @@ void main() {
     float nightFactor = calcNightFactor(sunAngle);
     float skyLight = calcSkyLightFactor(eyeBrightnessSmooth);
     float underground = calcUndergroundFactor(skyLight);
-    float act2, act3, act4;
-    calcActWeights(worldDay, act2, act3, act4);
+    float newMoon = calcNewMoonFactor(moonPhase, nightFactor);
 
     vec2 centered = texcoord - 0.5;
     float radial = dot(centered, centered) * 2.2;
-    float baseVig = clamp(VIGNETTE_STRENGTH, 0.0, 1.5) * (0.28 + 0.10 * nightFactor + 0.10 * underground + 0.06 * act3);
+    float baseVig = clamp(VIGNETTE_STRENGTH, 0.0, 1.5) * (0.28 + 0.10 * nightFactor + 0.10 * underground + 0.08 * newMoon);
     float panicVig = lowHealth * (0.36 + 0.24 * beat) + darkPulse * (0.44 + 0.26 * beat);
     float vigAmount = clamp(radial * (baseVig + panicVig), 0.0, 0.92);
 
-    vec3 vigColor = vec3(0.01, 0.015, 0.02);
+    vec3 vigColor = mix(vec3(0.01, 0.015, 0.02), vec3(0.005, 0.012, 0.024), newMoon);
     float crimsonMix = clamp(lowHealth * (0.65 + 0.35 * beat) + darkPulse * beat * 0.35, 0.0, 1.0);
     vigColor = mix(vigColor, vec3(0.28, 0.015, 0.02), crimsonMix);
     color = mix(color, vigColor, vigAmount);

@@ -1,10 +1,10 @@
 {
-  "entity.cataclysm.ignis": "Bael — Vua Tro Tàn (Ignis)",
+  "entity.cataclysm.ancient_remnant": "Asmoday — Di Tích Sa Mạc Trắng (Ancient Remnant)",
+  "entity.cataclysm.the_leviathan": "Forneus — Hải Thú Vực Sâu (The Leviathan)",
+  "entity.cataclysm.scylla": "Sitri — Bão Tố Thủy Triều (Scylla)",
+  "entity.cataclysm.ignis": "Bael — Vua Lò Tro (Ignis)",
   "entity.cataclysm.netherite_monstrosity": "Belial — Quái Vật Lò Rèn (Netherite Monstrosity)",
   "entity.cataclysm.the_harbinger": "Malphas — Sứ Giả Cơ Giới (The Harbinger)",
-  "entity.cataclysm.the_leviathan": "Forneus — Hải Thú Vực Sâu (The Leviathan)",
-  "entity.cataclysm.ancient_remnant": "Asmoday — Di Tích Phán Xét (Ancient Remnant)",
-  "entity.cataclysm.ender_guardian": "Paimon — Vệ Thần Hư Không (Ender Guardian)",
-  "entity.cataclysm.maledictus": "Amon — Kỵ Sĩ Lời Thề (Maledictus)",
-  "entity.cataclysm.scylla": "Sitri — Bão Tố Vực Thẳm (Scylla)"
+  "entity.cataclysm.ender_guardian": "Paimon — Kẻ Gác Cổng Hư Không (Ender Guardian)",
+  "entity.cataclysm.maledictus": "Amon — Hiệp Sĩ Lời Thề (Maledictus)"
 }

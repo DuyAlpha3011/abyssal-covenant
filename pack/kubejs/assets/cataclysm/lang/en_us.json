@@ -1,10 +1,10 @@
 {
-  "entity.cataclysm.ignis": "Bael — Ash King (Ignis)",
-  "entity.cataclysm.netherite_monstrosity": "Belial — Forge Abomination (Netherite Monstrosity)",
-  "entity.cataclysm.the_harbinger": "Malphas — Clockwork Herald (The Harbinger)",
-  "entity.cataclysm.the_leviathan": "Forneus — Abyssal Scholar (The Leviathan)",
-  "entity.cataclysm.ancient_remnant": "Asmoday — Bone-Contract Judge (Ancient Remnant)",
-  "entity.cataclysm.ender_guardian": "Paimon — Void Warden (Ender Guardian)",
-  "entity.cataclysm.maledictus": "Amon — Oath-Cursed Knight (Maledictus)",
-  "entity.cataclysm.scylla": "Sitri — Storm-Vault Duelist (Scylla)"
+  "entity.cataclysm.ancient_remnant": "Asmoday — White-Desert Remnant (Ancient Remnant)",
+  "entity.cataclysm.the_leviathan": "Forneus — Deep Leviathan (The Leviathan)",
+  "entity.cataclysm.scylla": "Sitri — Tide Storm (Scylla)",
+  "entity.cataclysm.ignis": "Bael — Ash-Forge King (Ignis)",
+  "entity.cataclysm.netherite_monstrosity": "Belial — Forge Monstrosity (Netherite Monstrosity)",
+  "entity.cataclysm.the_harbinger": "Malphas — Clockwork Harbinger (The Harbinger)",
+  "entity.cataclysm.ender_guardian": "Paimon — Gatekeeper of the End (Ender Guardian)",
+  "entity.cataclysm.maledictus": "Amon — Oath-Bound Knight (Maledictus)"
 }

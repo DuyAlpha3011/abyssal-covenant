@@ -1,0 +1,404 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "05_act4_new_moon"
+	group: "64879C830080EA29"
+	icon: "abyssal:sky_memory"
+	id: "05475DC86E061AD8"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["4EC89320C11995E5"]
+			description: [
+				"Nếu Rosa còn sống, Sereth sẽ cất lời đòi nợ. Ngoài rìa Hư Không, &dPaimon&r và &eOrobas&r đang chờ câu trả lời cuối cùng của ngươi."
+				""
+				"Ngươi sẽ bước theo kịch bản của Thất Thần, lặp lại một trong bảy kiếp cũ, hay phá tan chiếc lồng mặt trăng giả?"
+			]
+			icon: "abyssal:memory_vial"
+			id: "35C031A3832255C9"
+			rewards: [
+				{
+					id: "29ABE8059B2A9F51"
+					type: "xp"
+					xp: 150
+				}
+			]
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Hồi kết của Chu kỳ 8 đã đến rất gần"
+			tasks: [
+				{
+					id: "45F5F7EB4FEE6B59"
+					stage: "abyssal_act_4"
+					title: "Đạt Hồi IV"
+					type: "gamestage"
+				}
+			]
+			title: "&4Hồi IV — Đêm Trăng Non"
+			x: -6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["35C031A3832255C9"]
+			description: [
+				"Kaelen đặt &dPaimon&r (`cataclysm:ender_guardian`) chặn cổng tới The End không phải để giam ngươi — mà để bảo vệ đường tới Orobas cho đúng người đến giải thoát."
+				""
+				"- Đủ &eđã đọc Sổ + Bậc Ác Quỷ ≥ 7 + không đánh trước&r → Paimon đứng yên và nhường đường."
+				"- Đánh trước hoặc thiếu điều kiện → chiến đấu như boss bình thường."
+			]
+			icon: "minecraft:ender_pearl"
+			id: "298ED402628B4EAC"
+			rewards: [
+				{
+					id: "1583C66D3F0D4EF1"
+					type: "xp"
+					xp: 160
+				}
+			]
+			subtitle: "Nhường đường khi đã đọc Sổ, đạt Bậc ≥ 7 và không đánh trước"
+			tasks: [
+				{
+					id: "7FC041469F223120"
+					title: "Đối diện Paimon tại cánh cổng The End"
+					type: "checkmark"
+				}
+			]
+			title: "&dNgười Gác Cổng: Paimon (Kaelen)"
+			x: -3.5d
+			y: -1.5d
+		}
+		{
+			dependencies: ["298ED402628B4EAC"]
+			description: [
+				"Tại The End, rồng &eOrobas&r (`minecraft:ender_dragon`) sẽ không tấn công và trực tiếp trao &bKý Ức Bầu Trời&r (`abyssal:sky_memory`) nếu cả 6 Vật Chứa (trừ Elin) đã chết thật."
+				""
+				"- Nếu ngươi đã hạ Orobas trước đó và &cnhặt lõi&r, ngươi đã giữ sẵn Ký Ức Bầu Trời."
+				"- Nếu đã &atrả lõi&r về đền, hãy triệu hồi lại Orobas bằng tinh thể End theo cách vanilla."
+			]
+			icon: "abyssal:sky_memory"
+			id: "08A2AB9FB6E8CF57"
+			rewards: [
+				{
+					id: "2C532F0B25C22708"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "rsquare"
+			subtitle: "Chứng nhân cuối cùng còn nhớ bầu trời trước mặt trời giả"
+			tasks: [
+				{
+					id: "71420C71D5E08FF2"
+					item: "abyssal:sky_memory"
+					type: "item"
+				}
+			]
+			title: "&bKý Ức Bầu Trời (Orobas)"
+			x: -1.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["35C031A3832255C9"]
+			description: [
+				"Khi 6 ấn trên cửa Hầm Mộ sụp đổ, Elin ngồi giữa bảy quan tài trống, ôm &eRương Lọ Ký Ức&r (`abyssal:memory_vial_chest`). Cô không chống cự."
+				""
+				"&cLUẬT TUYỆT ĐỐI:&r Elin chỉ chết thật vào đúng &dĐêm Trăng Non&r (`moonPhase == 4`, khoảng `13000–23000`) khi 6 cô kia đã chết thật. Vào đêm khác, cô sẽ đầu thai lại lúc bình minh — và cô luôn nhớ mọi thứ."
+			]
+			icon: "abyssal:memory_vial"
+			id: "2E00C757BCFBF1D2"
+			invisible: true
+			rewards: [
+				{
+					id: "6B62627E8B493B99"
+					type: "xp"
+					xp: 150
+				}
+			]
+			subtitle: "Chỉ có hiệu lực vào đúng Đêm Trăng Non (moonPhase == 4) sau khi vỡ 6 ấn"
+			tasks: [
+				{
+					id: "027E6B299CCB5419"
+					title: "Ghi nhớ điều kiện Đêm Trăng Non cho mảnh cuối cùng"
+					type: "checkmark"
+				}
+			]
+			title: "&5Mảnh Cuối Cùng: Hầm Mộ Đêm Trăng Non"
+			x: -3.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["08A2AB9FB6E8CF57", "2E00C757BCFBF1D2"]
+			description: [
+				"Sau khi cả 7 sợi chỉ đứt (`abyssal_all_strings_cut = 1`), hãy xuống Thành Cổ trước khi chuông điểm 100% và chuột phải vào &eLõi Cỗ Máy&r (`abyssal:machine_core`) khi:"
+				"1. Toàn server có đủ &d9 Tinh Linh Trăng Non đang thức&r."
+				"2. Ngươi đang mang theo &bKý Ức Bầu Trời&r (`abyssal:sky_memory`)."
+				""
+				"Mặt trời giả sẽ tắt. Vầng trăng thật tròn nguyên vẹn sẽ mọc lên."
+			]
+			icon: "minecraft:nether_star"
+			id: "1B3E1E20F9F31924"
+			invisible: true
+			rewards: [
+				{
+					id: "031D030FAB278BE8"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Đủ 7 mảnh + 9 Tinh Linh thức toàn server + Ký Ức Bầu Trời"
+			tasks: [
+				{
+					id: "413AF642075F2AA6"
+					stage: "abyssal_ending_name"
+					title: "Đạt Kết Cục Thật: \"Tên\""
+					type: "gamestage"
+				}
+			]
+			title: "&f&lPhá Vỡ Lõi Cỗ Máy Vael-Khor"
+			x: -1.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["35C031A3832255C9"]
+			description: [
+				"Uống Chén Thuốc Của Ines để khép mắt khỏi sự thật. Sổ Chu Kỳ mở lại trang Chu kỳ 4, rồi đưa ngươi về Hầm Mộ với 8 nhóm vạch trên tường."
+			]
+			icon: "abyssal:ines_mercy_cup"
+			id: "31BAF4D8CD5823DC"
+			invisible: true
+			optional: true
+			rewards: [
+				{
+					id: "1F4D53505CF1B7CC"
+					type: "xp"
+					xp: 200
+				}
+			]
+			subtitle: "Lặp lại Chu kỳ 4 (Nyxar / Ines) → Sang Chu kỳ 9"
+			tasks: [
+				{
+					id: "101AA9143BAE3BAC"
+					stage: "abyssal_ending_mercy"
+					title: "Đạt kết cục: Lòng Thương Xót"
+					type: "gamestage"
+				}
+			]
+			title: "&7Kết Cục: Lòng Thương Xót"
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["35C031A3832255C9"]
+			description: [
+				"Ngủ trong khoang tàu của Oda sau lời mời ra khơi (thân thiết ≥ 60). Biển sâu nuốt cả hai như Chu kỳ 2."
+			]
+			icon: "abyssal:abyssal_pearl_offering"
+			id: "7A03C0E220C2DC87"
+			invisible: true
+			optional: true
+			rewards: [
+				{
+					id: "333CAEDD80C10CC1"
+					type: "xp"
+					xp: 200
+				}
+			]
+			subtitle: "Lặp lại Chu kỳ 2 (Thalor / Oda) → Sang Chu kỳ 9"
+			tasks: [
+				{
+					id: "5DEC3B869C61F909"
+					stage: "abyssal_ending_sea"
+					title: "Đạt kết cục: Biển Nuốt"
+					type: "gamestage"
+				}
+			]
+			title: "&3Kết Cục: Biển Nuốt"
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["35C031A3832255C9"]
+			description: [
+				"Chuông điểm ở Nhiệt 100% khi không giết Vật Chứa nào và mọi người chơi đều ở Bậc Ác Quỷ ≤ 2."
+			]
+			icon: "abyssal:solar_cinder"
+			id: "3F928B99421E2477"
+			invisible: true
+			optional: true
+			rewards: [
+				{
+					id: "43A6D5FA11D6C288"
+					type: "xp"
+					xp: 250
+				}
+			]
+			subtitle: "Lặp lại Chu kỳ 1 (Aureth / Lucia) → Sang Chu kỳ 9"
+			tasks: [
+				{
+					id: "7F0F9C26E9547181"
+					stage: "abyssal_ending_warden"
+					title: "Đạt kết cục: Người Canh Gác"
+					type: "gamestage"
+				}
+			]
+			title: "&eKết Cục: Người Canh Gác"
+			x: 2.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["35C031A3832255C9"]
+			description: [
+				"Chuông điểm ở Nhiệt 100% khi tha cả 7 cô và chọn ở lại bên người có thân thiết cao nhất — như Chu kỳ 7 bên bếp bánh."
+			]
+			icon: "abyssal:blood_seal_wax"
+			id: "32B456FCD8232473"
+			invisible: true
+			optional: true
+			rewards: [
+				{
+					id: "7C889C8EFBB62A8C"
+					type: "xp"
+					xp: 250
+				}
+			]
+			subtitle: "Lặp lại Chu kỳ 7 (Sereth / Rosa) → Sang Chu kỳ 9"
+			tasks: [
+				{
+					id: "5402F83FF4871F15"
+					stage: "abyssal_ending_forty_one_days"
+					title: "Đạt kết cục: Bốn Mươi Mốt Ngày"
+					type: "gamestage"
+				}
+			]
+			title: "&cKết Cục: Bốn Mươi Mốt Ngày"
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["35C031A3832255C9"]
+			description: [
+				"Chuông điểm ở Nhiệt 100% khi đã giết thật ít nhất 1 Vật Chứa nhưng chưa đủ cả bảy mảnh. Ai đã chết sẽ sống lại ở Chu kỳ 9."
+			]
+			icon: "abyssal:cycle5_note"
+			id: "19D9337F95C21A86"
+			invisible: true
+			optional: true
+			rewards: [
+				{
+					id: "2861C8C2EA469AEB"
+					type: "xp"
+					xp: 300
+				}
+			]
+			subtitle: "Lặp lại Chu kỳ 5 (Trăng Non) → Sang Chu kỳ 9"
+			tasks: [
+				{
+					id: "56CE076A51D71D54"
+					stage: "abyssal_ending_six_strings"
+					title: "Đạt kết cục: Sáu Sợi Dây"
+					type: "gamestage"
+				}
+			]
+			title: "&8Kết Cục: Sáu Sợi Dây"
+			x: 2.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["35C031A3832255C9"]
+			description: [
+				"Chuông điểm ở Nhiệt 100% khi không giết Vật Chứa nào nhưng đã đánh thức đủ cả 9 Tinh Linh Trăng Non."
+			]
+			icon: "abyssal:dream_incense"
+			id: "3334455AFFA1EC4E"
+			invisible: true
+			optional: true
+			rewards: [
+				{
+					id: "6957F6B0F3146A3A"
+					type: "xp"
+					xp: 300
+				}
+			]
+			subtitle: "Lặp lại Chu kỳ 6 (Kaelen / Yara) → Sang Chu kỳ 9"
+			tasks: [
+				{
+					id: "21448648B8F77DA0"
+					stage: "abyssal_ending_hollow_symphony"
+					title: "Đạt kết cục: Giao Hưởng Rỗng"
+					type: "gamestage"
+				}
+			]
+			title: "&5Kết Cục: Giao Hưởng Rỗng"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["35C031A3832255C9"]
+			description: [
+				"Ngồi yên 10 giây vào &eỔ Trục Thứ Tám&r (`abyssal:eighth_axle`) sau khi đọc Sổ. Cỗ máy cân bằng mãi mãi, không còn chuông, đền luôn nhận lễ — và không ai còn được tự do."
+				""
+				"Thế giới tiếp tục chơi tự do hậu cốt truyện, dưới vầng trăng bánh răng quay chậm lại."
+			]
+			icon: "abyssal:ash_cog_offering"
+			id: "37BA709F304B409C"
+			invisible: true
+			optional: true
+			rewards: [
+				{
+					id: "7276364ED824E27F"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "diamond"
+			subtitle: "Cái bẫy hoàn hảo của Thất Thần — Thế giới ổn định vĩnh viễn"
+			tasks: [
+				{
+					id: "16EFF5B2BD34FFF5"
+					stage: "abyssal_ending_eighth_seat"
+					title: "Đạt kết cục: Ghế Thứ Tám"
+					type: "gamestage"
+				}
+			]
+			title: "&6Kết Cục: Ghế Thứ Tám"
+			x: 4.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["1B3E1E20F9F31924"]
+			description: [
+				"Khóa giọng Malyth vỡ tan. Lần đầu tiên và duy nhất trong toàn bộ câu chuyện, nhân vật chính cất tiếng gọi chính tên mình lên bầu trời lạnh giá."
+				""
+				"Không còn đền, chuông hay chu kỳ. Ngươi có thể tiếp tục sinh tồn tự do dưới vầng trăng tròn nguyên vẹn."
+			]
+			icon: "abyssal:sky_memory"
+			id: "28BA1F294267D32A"
+			invisible: true
+			rewards: [
+				{
+					id: "11AE3D9BB1B2E699"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "Lần đầu tiên sau nghìn năm, vầng trăng thật mọc lên"
+			tasks: [
+				{
+					id: "446FDC938A54FA39"
+					stage: "abyssal_ending_name"
+					title: "Hoàn tất Kết Cục Thật: \"Tên\""
+					type: "gamestage"
+				}
+			]
+			title: "&b&lTrang Sổ Trắng: \"Tên\""
+			x: 4.5d
+			y: 1.5d
+		}
+	]
+	title: "Hồi IV: Đêm Trăng Non & Tám Kết Cục"
+}

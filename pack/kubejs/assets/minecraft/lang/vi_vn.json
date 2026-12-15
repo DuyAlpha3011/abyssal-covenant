@@ -1,6 +1,6 @@
 {
-  "entity.minecraft.warden": "Furcas — Cai Ngục Thành Cổ (Warden)",
-  "entity.minecraft.wither": "Astaroth — Tam Đầu Tro Tàn (Wither)",
   "entity.minecraft.ender_dragon": "Orobas — Chứng Nhân Bầu Trời (Ender Dragon)",
-  "entity.minecraft.elder_guardian": "Dantalion — Nhãn Thần Ký Ức (Elder Guardian)"
+  "entity.minecraft.wither": "Astaroth — Tam Đầu Tro Lạnh (Wither)",
+  "entity.minecraft.elder_guardian": "Dantalion — Nhãn Thần Ký Ức (Elder Guardian)",
+  "entity.minecraft.warden": "Furcas — An Ninh Lõi Cỗ Máy (Warden)"
 }

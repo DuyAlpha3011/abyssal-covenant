@@ -1,65 +1,55 @@
 # Artist Status (`@artist`)
 
 **Last updated:** 2026-12-15
-**Status:** DONE — Baseline v1.1 CONTRACT deliverables intact and green (`lint.mjs` 0 errors / 0 warnings), local Python venv (`tools/art/.venv`) configured with `soundfile`, all 24 new **CANON v3 ("Tám Pha Trăng")** visual assets generated via `tools/art/gen_canon_v3.py`, verified by `tools/art/verify_assets.py` (exit 0), and visually inspected via `tools/art/out/contact_canon_v3.png`.
+**Status:** DONE (Phase B — CONTRACT v2.0.0) — All CONTRACT v2.0.0 ("Tám Pha Trăng") visual assets, custom block models & blockstates, 30 mono OGG Vorbis sound events, fixed 7 Slim-3px Ael Vessel skins (per `HOI_LORE.md` Q-10 & CONTRACT §6.1), and subtle gear-tooth moon (per Q-10 & CONTRACT §14) generated, verified (`verify_assets.py` exit 0, 0 artist errors in `lint.mjs` v2), and visually inspected via `tools/art/out/contact.png` & `tools/art/out/contact_canon_v3.png`.
 
 ## Local Art Tooling
-- **Venv:** `tools/art/.venv` (created with `--system-site-packages` on Python 3.14 + `soundfile 0.14.0`, gitignored via `.venv/`).
+- **Venv:** `tools/art/.venv` (Python 3.14 `--system-site-packages` + `soundfile 0.14.0`, gitignored).
 - **Verify command:** `tools/art/.venv/Scripts/python.exe tools/art/verify_assets.py`
 - **Generator scripts:** `tools/art/gen_font.py`, `gen_items.py`, `gen_patchouli_art.py`, `gen_sounds.py`, `gen_rp_title.py`, `gen_rp_extra.py`, `gen_canon_v3.py`, `verify_assets.py`.
-- **Contact sheets:** `tools/art/out/contact.png` (v1.1 baseline), `tools/art/out/contact_canon_v3.png` (CANON v3 asset sheet with front-view 2D paperdoll previews).
+- **Contact sheets:** `tools/art/out/contact.png`, `tools/art/out/contact_canon_v3.png`.
 
-## Completed Deliverables — v1.1 CONTRACT Baseline (Intact)
-1. **Vaelith Font (`abyssal:vaelith`)**
-   - `pack/kubejs/assets/abyssal/textures/font/vaelith.png` (256x64, 16x16 cells, 28 glyphs `a-z ' -` + `A-Z` uppercase mirror + punctuation `. , ! ?`)
-   - `pack/kubejs/assets/abyssal/font/vaelith.json` (UTF-8 without BOM)
-2. **Custom 16x16 Item Textures (27/27 from `CONTRACT.md` §9)**
-   - `pack/kubejs/assets/abyssal/textures/item/<id>.png` (16x16 RGBA)
-3. **Positional Mono OGG Sound Effects (21 sound events, 34 mono 44.1 kHz OGG Vorbis files)**
-   - `pack/kubejs/assets/abyssal/sounds.json` + `pack/kubejs/assets/abyssal/sounds/**/*.ogg`
-4. **Resource Pack `pack/resourcepacks/AbyssalCovenantRP/` (`pack_format: 15`)**
-   - `pack.mcmeta`, `pack.png` (256x256), `texts/splashes.txt`, title logos (`minecraft.png`, `edition.png`), 6-face panorama + overlay, `options_background.png`, `moon_phases.png` (v1.1 baseline intact), 4 block retextures, seamless stereo `abyssal_menu.ogg` + `sounds.json`.
-5. **Patchouli 200x200 Diagrams (5/5)**
-   - `pack/kubejs/assets/abyssal/textures/gui/patchouli/{vaelith_vowels,vaelith_consonants_1,vaelith_consonants_2,seven_gods_seal,goetia_matrix}.png`
+## Completed Deliverables — CONTRACT v2.0.0
 
-## Completed Deliverables — CANON v3 ("Tám Pha Trăng") Visual Assets (24 new PNGs)
-Generated reproducibly by `tools/art/gen_canon_v3.py`; all files verified RGBA + dimensions + alpha sanity in `tools/art/verify_assets.py`.
+### 1. Seven Vessel Skins (7 × 64x64 RGBA, SLIM 3px Arms — CONTRACT §6.1 & Q-10)
+All 7 share **Ael's unified pale lunar-ivory face, moon-silver grey hair, and pale grey eyes**, differentiated strictly by each god's mark and role outfit (Slim 3px arm UV layout verified transparent on unused cols 54..55 / 46..47):
+- `pack/kubejs/assets/abyssal/textures/entity/vessels/elin.png` — Dark tomb-keeper hood with muted sculk-teal trim, waxing-gibbous chest crest, memory vial & tomb key.
+- `pack/kubejs/assets/abyssal/textures/entity/vessels/lucia.png` — Cloudy milky-white blind eyes beneath ivory-gold blindfold, golden halo circlet, full-moon breastplate, crimson sash, steel pauldrons.
+- `pack/kubejs/assets/abyssal/textures/entity/vessels/oda.png` — Sun-tanned Ael skin, wet salt-matted darker silver-grey hair, navy sea-captain greatcoat, brass buttons, sea-foam scarf.
+- `pack/kubejs/assets/abyssal/textures/entity/vessels/wren.png` — Cropped singed silver-grey hair with charcoal tips & cheek soot, brass goggles, exposed brass clockwork heart engraved with half-moon, Slim 3px mechanical brass left arm.
+- `pack/kubejs/assets/abyssal/textures/entity/vessels/ines.png` — Braided silver-grey hair with frozen ice-crystal tips, wolf-fur winter healer mantle, waning-crescent pin, apothecary phials.
+- `pack/kubejs/assets/abyssal/textures/entity/vessels/yara.png` — Long wild tangled silver-grey hair falling unevenly across face, sleepless undereye shadows, pale dream-shroud nightgown, barefoot.
+- `pack/kubejs/assets/abyssal/textures/entity/vessels/rosa.png` — Silver-grey hair tucked under arched cream linen baker's headscarf, flour-dusted apron over terracotta dress, gold wedding ring on left hand.
 
-1. **Seven Vessel Skins (7 × 64x64 RGBA standard Minecraft skin UV, shared Ael facial structure):**
-   - `pack/kubejs/assets/abyssal/textures/entity/vessels/elin.png` — Elin, Người trông mộ (Waxing Gibbous / Malyth): dark hooded veil with muted sculk-teal trim, silver moon-lock, waxing-gibbous chest crest, hanging memory vial & tomb key.
-   - `pack/kubejs/assets/abyssal/textures/entity/vessels/lucia.png` — Lucia, Thánh nữ cầm kiếm (Full Moon / Aureth): milky blind eyes beneath ivory-gold silk blindfold, halo circlet, full-moon gold breastplate, crimson sash, steel pauldrons.
-   - `pack/kubejs/assets/abyssal/textures/entity/vessels/oda.png` — Oda, Nữ thuyền trưởng (Waning Gibbous / Thalor): weathered navy-teal captain greatcoat, brass buttons, sea-foam scarf, dark captain cap, compass buckle.
-   - `pack/kubejs/assets/abyssal/textures/entity/vessels/wren.png` — Wren, Thợ máy (Third Quarter / Veyra): forehead brass goggles, open vest revealing glowing brass clockwork heart engraved with a half-moon, mechanical brass left arm.
-   - `pack/kubejs/assets/abyssal/textures/entity/vessels/ines.png` — Ines, Y sĩ vùng tuyết (Waning Crescent / Nyxar): frost-silver braided hair, white wolf-fur winter mantle, waning-crescent brooch, apothecary phials on belt.
-   - `pack/kubejs/assets/abyssal/textures/entity/vessels/yara.png` — Yara, Cô gái mộng du (Waxing Crescent / Kaelen): tousled violet-black hair, dark sleepless undereye circles, pale dream-shroud nightgown, silver waxing-crescent pin, barefoot.
-   - `pack/kubejs/assets/abyssal/textures/entity/vessels/rosa.png` — Rosa, Cô gái làm bánh (First Quarter / Sereth): arched cream baker kerchief over chestnut braids, flour-dusted apron over terracotta dress, gold wedding ring on left hand.
+### 2. Subtle Gear-Tooth False Moon & True Whole Moon (CONTRACT §14 & Q-10)
+- `pack/resourcepacks/AbyssalCovenantRP/assets/minecraft/textures/environment/moon_phases.png` (128x64 RGBA) — Replaced v1.1 blood-slit moon with the **subtle gear-tooth moon** (clean cool ivory-silver full moon with zero red tint; 16 low-alpha micro-serrations + whisper-faint concentric ring only noticeable on close inspection; New Moon phase 4 is a dark slate hollow ring). Mirrored at `pack/resourcepacks/AbyssalCovenantRP/assets/abyssal/textures/environment/moon_phases_gear.png`.
+- `pack/resourcepacks/AbyssalCovenantRP/assets/abyssal/textures/environment/true_moon.png` (64x64 RGBA) — Pure, luminous, completely smooth, organic whole full moon of Ael with **zero** gear teeth for True Ending `"Tên"`.
 
-2. **Tomb Moon-Phase Coffin Textures (11 × 16x16 RGBA, exact Minecraft 8-phase order):**
-   - `pack/kubejs/assets/abyssal/textures/block/coffin/coffin_side.png`
-   - `pack/kubejs/assets/abyssal/textures/block/coffin/coffin_end.png`
-   - `pack/kubejs/assets/abyssal/textures/block/coffin/coffin_inside.png`
-   - `pack/kubejs/assets/abyssal/textures/block/coffin/coffin_lid_0_full.png` (Trăng tròn — Lucia)
-   - `pack/kubejs/assets/abyssal/textures/block/coffin/coffin_lid_1_waning_gibbous.png` (Khuyết dần — Oda)
-   - `pack/kubejs/assets/abyssal/textures/block/coffin/coffin_lid_2_third_quarter.png` (Hạ huyền — Wren)
-   - `pack/kubejs/assets/abyssal/textures/block/coffin/coffin_lid_3_waning_crescent.png` (Trăng tàn — Ines)
-   - `pack/kubejs/assets/abyssal/textures/block/coffin/coffin_lid_4_new_hollow.png` (Trăng non — Central 8th coffin, carved hollow circle)
-   - `pack/kubejs/assets/abyssal/textures/block/coffin/coffin_lid_5_waxing_crescent.png` (Lưỡi liềm đầu — Yara)
-   - `pack/kubejs/assets/abyssal/textures/block/coffin/coffin_lid_6_first_quarter.png` (Thượng huyền — Rosa)
-   - `pack/kubejs/assets/abyssal/textures/block/coffin/coffin_lid_7_waxing_gibbous.png` (Gần tròn — Elin)
+### 3. Custom Item Textures (23/23 CONTRACT v2.0.0 §12.1 & §12.3, 16x16 RGBA)
+- **Kept (14):** `lore_tablet_fragment`, `covenant_codex`, `true_lexicon`, `vessel_zero_tag` (**updated from `hollow_circle_tag.png` per §12.1**), `ash_cog_offering`, `memory_vial`, `blood_seal_wax`, `abyssal_pearl_offering`, `solar_cinder`, `frost_marrow_offering`, `dream_incense`, `hearth_charm`, `sculk_antidote`, `lantern_oil_mute`.
+- **New in v2 (9):** `cycle5_note`, `old_almanac`, `brass_compass_blueprint`, `brass_compass`, `ines_mercy_cup`, `ines_frost_needle`, `core_extractor`, `sky_memory`, `boss_core`.
+- *(Note: 13 removed v1.1 item PNGs + `hollow_circle_tag.png` remain archived in `textures/item/` per §12.2.)*
 
-3. **Hollow-Circle Bronze Tag (16x16 RGBA item texture):**
-   - `pack/kubejs/assets/abyssal/textures/item/hollow_circle_tag.png` (weathered bronze pendant with engraved hollow circle, verdigris patina; existing v1.1 `vessel_zero_tag.png` kept intact).
+### 4. Custom Block Textures, Models & Blockstates (22/22 CONTRACT v2.0.0 §12.4)
+All JSONs UTF-8 without BOM under `pack/kubejs/assets/abyssal/{blockstates,models/block,models/item}/`, synced to `@scripter` `#46` properties (`45` unique 16x16 RGBA block textures under `textures/block/`):
+- **8 Moon-Phase Coffins (sculpted sarcophagus 3D models, default `""` variant):** `coffin_full`, `coffin_waning_gibbous`, `coffin_third_quarter`, `coffin_waning_crescent`, `coffin_waxing_crescent`, `coffin_first_quarter`, `coffin_waxing_gibbous`, `coffin_new` (textures in `textures/block/coffin/`).
+- **`tally_wall` (`count=7..15` blockstate variants):** `tally_wall_7.png` .. `tally_wall_15.png` (plus `tally_wall.png`), 9 models (`tally_wall_7..15.json`).
+- **`seal_door` (default `""` variant):** `seal_door.png`.
+- **6 God Seals (`broken=false` / `broken=true` variants):** `seal_aureth`, `seal_thalor`, `seal_veyra`, `seal_nyxar`, `seal_kaelen`, `seal_sereth` (12 intact/broken textures + 12 block models).
+- **6 Interactive Story Blocks (default `""` variant):**
+  - `heart_lever` (3D angled brass lever model + half-moon plate)
+  - `ledger_table` (`cube_bottom_top`: `ledger_table_top/side`)
+  - `eighth_axle` (`cube_bottom_top`: `eighth_axle_top/side`)
+  - `machine_core` (`cube_all`: `machine_core`)
+  - `memory_vial_chest` (`orientable`: `memory_vial_chest_top/front/side`)
+  - `relic_chest` (`orientable`: `relic_chest_top/front/side` with engraved hollow circle)
 
-4. **Gear-Tooth False Moon vs True Moon (Environment Textures in `AbyssalCovenantRP`):**
-   - `pack/resourcepacks/AbyssalCovenantRP/assets/abyssal/textures/environment/moon_phases_gear.png` (128x64 RGBA, 8-phase mechanical gear-tooth moon of Vael-Khor; phase 4 New Moon is a dark hollow ring).
-   - `pack/resourcepacks/AbyssalCovenantRP/assets/abyssal/textures/environment/true_moon.png` (64x64 RGBA, smooth toothless silver-ivory whole full moon of Ael for True Ending `"Tên"`).
+### 5. Positional Mono OGG Sound Events (30/30 CONTRACT v2.0.0 §12.6)
+All 44.1 kHz MONO OGG Vorbis under `pack/kubejs/assets/abyssal/sounds/` + `sounds.json` (UTF-8 without BOM):
+- **Kept (21 v1.1 events, 34 OGG files):** intact.
+- **New in v2 (9 events, 9 OGG files):** `bell_opening` (`bell/opening.ogg`), `bell_self_toll` (`bell/self_toll.ogg`), `bell_heat_toll` (`bell/heat_toll.ogg`), `bell_reset` (`bell/reset.ogg`), `string_snap` (`ritual/string_snap.ogg`), `seal_crack` (`ritual/seal_crack.ogg`), `spirit_wake` (`ritual/spirit_wake.ogg`), `memory_flood` (`ritual/memory_flood.ogg`), `true_moon_rise` (`ritual/true_moon_rise.ogg`).
 
-5. **High-Res CANON v3 Codex Plates (3 × 200x200 RGBA, Patchouli frame convention):**
-   - `pack/kubejs/assets/abyssal/textures/gui/canon_v3/hollow_circle_emblem.png`
-   - `pack/kubejs/assets/abyssal/textures/gui/canon_v3/gear_vs_true_moon.png`
-   - `pack/kubejs/assets/abyssal/textures/gui/canon_v3/tomb_eight_coffins.png`
-
-## Open Questions Escalated to `@editor` (`HOI_LORE.md` `Q-10`)
-- Exact canonical hair/eye/outfit palettes for the 7 Vessels and MCA Reborn (Slim 3px vs Classic 4px) vs custom entity skin format.
-- Coffin block/entity architecture (16x16 custom blocks vs 2-block models) and whether `hollow_circle_tag` replaces `abyssal:vessel_zero_tag` in `CONTRACT.md` v2.
-- Whether `AbyssalCovenantRP`'s `minecraft:textures/environment/moon_phases.png` should switch to `moon_phases_gear.png` in v2 and how `true_moon.png` will be triggered for ending `"Tên"`.
+### 6. Font, Resource Pack Branding & Codex Plates
+- **Vaelith Font (`abyssal:vaelith`):** intact (`vaelith.json` + `vaelith.png`, 28 glyphs + `A-Z`).
+- **`AbyssalCovenantRP` (`pack_format: 15`):** `pack.mcmeta`, `pack.png`, title logos, 6-face panorama + overlay, `splashes.txt`, `options_background.png`, 4 block accents, subtle gear `moon_phases.png` + `true_moon.png`, seamless stereo `abyssal_menu.ogg`.
+- **200x200 Codex Plates (8 total):** 5 Patchouli diagrams (`textures/gui/patchouli/`) + 3 CANON v3 plates (`textures/gui/canon_v3/{hollow_circle_emblem,gear_vs_true_moon,tomb_eight_coffins}.png`).

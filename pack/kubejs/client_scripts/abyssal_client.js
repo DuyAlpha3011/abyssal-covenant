@@ -1,44 +1,53 @@
 // priority: 50
-// Abyssal Covenant — Client Tooltips (Vietnamese)
+// Abyssal Covenant — Client Tooltips (CONTRACT v2.0.0 — Vietnamese)
 
-ItemEvents.tooltip(event => {
-  const tooltips = {
-    'abyssal:lore_tablet_fragment': '§7Chuột phải để giải mã một mảnh ký ức Vaelith bị thất lạc.',
-    'abyssal:covenant_codex': '§6Chuột phải để xem Giao Ước, Hồi hiện tại và chỉ số tâm trí.',
-    'abyssal:true_lexicon': '§bChuột phải để mở khóa Chân Tự Điển Vaelith — nhìn thấu sự thật.',
-    'abyssal:vessel_zero_tag': '§7Tấm thẻ đồng rỉ sét khắc mã hiệu: "Vật Chứa Số 0".',
-    'abyssal:ash_memory_scroll': '§7Tro giấy còn ấm, lưu giữ lời thú tội của một Kiến Tạo Sư.',
-    'abyssal:sculk_ward_key': '§3Chìa khóa mở phong ấn Thành Cổ Deep Dark.',
-    'abyssal:brass_resonance_key': '§6Chìa đồng thau cộng hưởng dành cho Cỗ Máy Thực Tại.',
-    'abyssal:abyssal_seal_shard': '§5Mảnh ấn rơi từ Ma Vương Goetia.',
-    'abyssal:unbinding_key': '§bDi vật giải phóng Giao Ước tại đỉnh Hư Không.',
-    'abyssal:architect_signet': '§5Ấn tín chiếm quyền Cỗ Máy Thực Tại.',
-    'abyssal:ash_cog_offering': '§6Lễ vật dâng lên Điện Thờ Veyra (Khối Đồng Thau + Bánh Răng).',
-    'abyssal:memory_vial': '§3Lễ vật dâng lên Điện Thờ Malyth (Đá Deepslate Chạm + Đèn Linh Hồn).',
-    'abyssal:blood_seal_wax': '§4Lễ vật dâng lên Điện Thờ Sereth (Đá Đen Mạ Vàng + Chuông).',
-    'abyssal:abyssal_pearl_offering': '§bLễ vật dâng lên Điện Thờ Thalor (Lăng Kính Tối + Đèn Biển).',
-    'abyssal:solar_cinder': '§eLễ vật dâng lên Điện Thờ Aureth (Khối Vàng + Đá Phát Sáng).',
-    'abyssal:frost_marrow_offering': '§9Lễ vật dâng lên Điện Thờ Nyxar (Băng Nén + Khối Xương).',
-    'abyssal:dream_incense': '§dLễ vật dâng lên Điện Thờ Kaelen (Hắc Diện Thạch Khóc + Thạch Anh Tím).',
-    'abyssal:goetia_sigil_blank': '§7Phiến ấn trống để khắc triệu hồi Ma Vương.',
-    'abyssal:sigil_of_bael': '§4Chuột phải ở Hồi III+ để triệu hồi Bael (Ignis).',
-    'abyssal:sigil_of_malphas': '§cChuột phải ở Hồi III+ để triệu hồi Malphas (The Harbinger).',
-    'abyssal:sigil_of_stolas': '§5Chuột phải ở Hồi III+ để triệu hồi Stolas (Dead King).',
-    'abyssal:sigil_of_andras': '§3Chuột phải ở Hồi III+ để triệu hồi Andras (Stalker).',
-    'abyssal:sigil_of_orobas': '§dChuột phải ở Hồi IV để đưa ra Phán Quyết Cuối Cùng.',
-    'abyssal:hearth_charm': '§eChuột phải để giảm Kinh Hoàng (-25), hoặc tặng dân làng để trấn an.',
-    'abyssal:sculk_antidote': '§aChuột phải để thanh tẩy Tha Hóa (-5), hoặc chữa trị dân làng.',
-    'abyssal:oath_ring': '§dDùng lên người thương/dân làng để gắn kết ngoài vòng Cỗ Máy.',
-    'abyssal:lantern_oil_mute': '§7Chuột phải để giảm một nửa tốc độ tích tụ Kinh Hoàng trong 5 phút.'
+ItemEvents.tooltip(function (event) {
+  var tooltips = {
+    // 14 Kept v2 Items
+    'abyssal:lore_tablet_fragment': '§7Chuột phải để giải mã một mảnh ghi chép cổ.',
+    'abyssal:covenant_codex': '§6Kinh Thư Giáo Hội — Chuột phải để xem Chu Kỳ, Hồi, Pha Trăng và chỉ số.',
+    'abyssal:true_lexicon': '§bTừ Điển Thật Vaelith — Chuột phải để mở khóa nghĩa gốc của chữ cổ (+5 Điểm Ác Quỷ lần đầu).',
+    'abyssal:vessel_zero_tag': '§7Tấm thẻ đồng rỉ sét khắc một vòng tròn rỗng. Giáo Hội gọi nó là "thẻ số 0".',
+    'abyssal:ash_cog_offering': '§6Lễ vật dâng Đền Veyra (-3 Điểm Ác Quỷ, 1 lần/ngày).',
+    'abyssal:memory_vial': '§3Lễ vật dâng Đền Malyth (-3 Điểm Ác Quỷ, 1 lần/ngày).',
+    'abyssal:blood_seal_wax': '§4Lễ vật dâng Đền Sereth (-3 Điểm Ác Quỷ, 1 lần/ngày).',
+    'abyssal:abyssal_pearl_offering': '§bLễ vật dâng Đền Thalor (-3 Điểm Ác Quỷ, 1 lần/ngày).',
+    'abyssal:solar_cinder': '§eLễ vật dâng Đền Aureth (-3 Điểm Ác Quỷ, 1 lần/ngày).',
+    'abyssal:frost_marrow_offering': '§9Lễ vật dâng Đền Nyxar (-3 Điểm Ác Quỷ, 1 lần/ngày).',
+    'abyssal:dream_incense': '§dLễ vật dâng Đền Kaelen (-3 Điểm Ác Quỷ, 1 lần/ngày).',
+    'abyssal:hearth_charm': '§eChuột phải để giảm Kinh Hoàng (-25), hoặc tặng dân làng.',
+    'abyssal:sculk_antidote': '§aDùng lên dân làng nhiễm Dịch Rỗng Tim để chữa trị, hoặc tự uống thanh tẩy.',
+    'abyssal:lantern_oil_mute': '§7Chuột phải để giảm một nửa tốc độ tích tụ Kinh Hoàng trong 5 phút.',
+
+    // 9 Added v2 Items
+    'abyssal:cycle5_note': '§3Mảnh giấy viết bằng Vaelith gốc giấu trong Ổ Trục Thứ Tám. Cần Từ Điển Thật để đọc.',
+    'abyssal:old_almanac': '§eChuột phải để đọc: "Mỗi pha trăng dài 9 đêm..."',
+    'abyssal:brass_compass_blueprint': '§6Bản vẽ của Wren — Dùng với Create Mechanical Crafting để chế La Bàn Đồng.',
+    'abyssal:brass_compass': '§6Chuột phải để định hướng về Lõi Cỗ Máy dưới Thành Cổ.',
+    'abyssal:ines_mercy_cup': '§9Chén thuốc "ra đi êm" của Ines. Uống sẽ khép lại chu kỳ này.',
+    'abyssal:ines_frost_needle': '§bDụng cụ của Ines. Dùng lên cô sau khi đã đọc Sổ Chu Kỳ.',
+    'abyssal:core_extractor': '§4Dụng cụ từ Đền Veyra — Dùng lên dân làng nhiễm Dịch Rỗng Tim để rút lõi.',
+    'abyssal:sky_memory': '§bKý ức về bầu trời thật từ Orobas. Cần mang theo khi phá Lõi Cỗ Máy.',
+    'abyssal:boss_core': '§3Lõi Tinh Linh lơ lửng tại chỗ boss ngã xuống.',
+
+    // Key v2 Blocks
+    'abyssal:ledger_table': '§3Chuột phải để đọc Sổ Chu Kỳ.',
+    'abyssal:eighth_axle': '§6Ổ trục trống — Lần đầu lấy Ghi Chú Chu Kỳ 5; sau khi đọc Sổ có thể ngồi vào 10 giây.',
+    'abyssal:machine_core': '§bLõi Cỗ Máy Vael-Khor — Cần cắt đủ 7 sợi dây, 9 Tinh Linh thức và Ký Ức Bầu Trời.',
+    'abyssal:heart_lever': '§6Cần Gạt Tim của Wren — Chuột phải để kéo.',
+    'abyssal:relic_chest': '§7Rương di vật lưu giữ hành trang từ chu kỳ trước.'
   };
 
-  for (const [itemId, line] of Object.entries(tooltips)) {
-    event.add(itemId, Text.of(line));
+  var keys = Object.keys(tooltips);
+  for (var i = 0; i < keys.length; i++) {
+    event.add(keys[i], Text.of(tooltips[keys[i]]));
   }
 
-  event.addAdvanced('minecraft:written_book', (item, advanced, text) => {
+  event.addAdvanced('minecraft:written_book', function (item, advanced, text) {
     if (item.nbt && item.nbt.contains('abyssal_frag_id')) {
-      text.add(Text.of('§3[Mảnh Lore: ' + item.nbt.getString('abyssal_frag_id') + ']'));
+      text.add(Text.of('§3[Mảnh Ghi Chép: ' + item.nbt.getString('abyssal_frag_id') + ']'));
+    } else if (item.nbt && item.nbt.contains('abyssal_ledger_book')) {
+      text.add(Text.of('§8[Sổ Chu Kỳ — Nét chữ của Người Trông Mộ]'));
     }
   });
 });
