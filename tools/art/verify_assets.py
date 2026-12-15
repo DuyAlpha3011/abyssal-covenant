@@ -45,7 +45,7 @@ CONTRACT_V2_BLOCKS = [
     "heart_lever", "ledger_table", "eighth_axle", "machine_core", "memory_vial_chest", "relic_chest",
 ]
 
-# CONTRACT v2.0.0 §12.6 = 30 Sound Events (21 kept + 9 new)
+# CONTRACT v2.0.0 §12.6 (30) + False Treasure Room (2) = 32 Sound Events
 CONTRACT_V2_SOUNDS = [
     "whisper_act1", "whisper_act2", "whisper_act3", "whisper_act4",
     "dread_heartbeat", "dread_sting", "vaelith_chant_short",
@@ -57,6 +57,8 @@ CONTRACT_V2_SOUNDS = [
     # 9 new CANON v3 sounds
     "bell_opening", "bell_self_toll", "bell_heat_toll", "bell_reset",
     "string_snap", "seal_crack", "spirit_wake", "memory_flood", "true_moon_rise",
+    # 2 False Treasure Room (7:3 Mimic Vault) sounds
+    "mimic_creak", "mimic_ambush",
 ]
 
 CANON_V3_VESSELS = ["elin", "lucia", "oda", "wren", "ines", "yara", "rosa"]
@@ -344,7 +346,7 @@ def build_contact_sheet():
         if len(item_id) > 20:
             d.text((ix, iy + 90), item_id[20:], fill=(210, 205, 195, 255), font=font)
 
-    d.text((24, H - 36), "Verified CONTRACT v2.0.0: 28 Vaelith runes + A-Z | 23x 16x16 Items | 22 Custom Blocks | 30 Mono OGG Sound Events | 7 Slim Vessel Skins", fill=(160, 165, 175, 255), font=font)
+    d.text((24, H - 36), "Verified CONTRACT v2.0.0: 28 Vaelith runes + A-Z | 23x 16x16 Items | 22 Custom Blocks | 32 Mono OGG Sound Events | 7 Slim Vessel Skins", fill=(160, 165, 175, 255), font=font)
     sheet.save(OUT_CONTACT, "PNG")
 
 
@@ -490,7 +492,7 @@ def build_canon_v3_contact_sheet():
         sheet.alpha_composite(pi, (px0, py0))
         d.text((px0, py0 + 180), pname.replace(".png", "")[:22], fill=(210, 205, 195, 255), font=font)
 
-    d.text((24, H - 36), "Verified CONTRACT v2.0.0: 7 Slim Ael Skins | 23 Items | 22 Blocks + Blockstates/Models | 30 Mono OGG Sounds | Subtle Gear Moon & True Moon", fill=(160, 165, 175, 255), font=font)
+    d.text((24, H - 36), "Verified CONTRACT v2.0.0: 7 Slim Ael Skins | 23 Items | 22 Blocks + Blockstates/Models | 32 Mono OGG Sounds | Subtle Gear Moon & True Moon", fill=(160, 165, 175, 255), font=font)
     sheet.save(OUT_CONTACT_V3, "PNG")
 
 
@@ -506,7 +508,7 @@ def main():
     print("VERIFICATION PASSED!")
     print(f"  CONTRACT v2 items verified: {len(report['items'])}/23")
     print(f"  CONTRACT v2 blocks verified: {len(report['blocks'])}/22 ({len(report['block_textures'])} unique 16x16 block PNGs)")
-    print(f"  Sound events verified (mono Vorbis OGG): {len(report['sounds'])}/30")
+    print(f"  Sound events verified (mono Vorbis OGG): {len(report['sounds'])}/{len(CONTRACT_V2_SOUNDS)}")
     print(f"  Vessel skins verified (64x64 Slim 3px): {len(report['vessels'])}/7")
     print(f"  Patchouli + CANON v3 codex plates verified: {len(report['patchouli']) + len(report['canon_v3_extra'])}/8")
     print(f"  RP assets verified: {len(report['rp'])}")

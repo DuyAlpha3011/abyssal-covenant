@@ -1,7 +1,7 @@
 # Artist Status (`@artist`)
 
 **Last updated:** 2026-12-15
-**Status:** DONE (Phase B — CONTRACT v2.0.0) — All CONTRACT v2.0.0 ("Tám Pha Trăng") visual assets, custom block models & blockstates, 30 mono OGG Vorbis sound events, fixed 7 Slim-3px Ael Vessel skins (per `HOI_LORE.md` Q-10 & CONTRACT §6.1), and subtle gear-tooth moon (per Q-10 & CONTRACT §14) generated, verified (`verify_assets.py` exit 0, 0 artist errors in `lint.mjs` v2), and visually inspected via `tools/art/out/contact.png` & `tools/art/out/contact_canon_v3.png`.
+**Status:** DONE (Phase B — CONTRACT v2.0.0 + False Treasure Room Audio) — All CONTRACT v2.0.0 ("Tám Pha Trăng") visual assets, custom block models & blockstates, 32 mono OGG Vorbis sound events (30 CONTRACT v2 + 2 False Treasure Room Mimic Vault events `mimic_creak`/`mimic_ambush`), fixed 7 Slim-3px Ael Vessel skins (per `HOI_LORE.md` Q-10 & CONTRACT §6.1), and subtle gear-tooth moon (per Q-10 & CONTRACT §14) generated, verified (`verify_assets.py` exit 0), and visually inspected via `tools/art/out/contact.png` & `tools/art/out/contact_canon_v3.png`.
 
 ## Local Art Tooling
 - **Venv:** `tools/art/.venv` (Python 3.14 `--system-site-packages` + `soundfile 0.14.0`, gitignored).
@@ -44,10 +44,13 @@ All JSONs UTF-8 without BOM under `pack/kubejs/assets/abyssal/{blockstates,model
   - `memory_vial_chest` (`orientable`: `memory_vial_chest_top/front/side`)
   - `relic_chest` (`orientable`: `relic_chest_top/front/side` with engraved hollow circle)
 
-### 5. Positional Mono OGG Sound Events (30/30 CONTRACT v2.0.0 §12.6)
+### 5. Positional Mono OGG Sound Events (32/32: 30 CONTRACT v2.0.0 §12.6 + 2 False Treasure Room)
 All 44.1 kHz MONO OGG Vorbis under `pack/kubejs/assets/abyssal/sounds/` + `sounds.json` (UTF-8 without BOM):
 - **Kept (21 v1.1 events, 34 OGG files):** intact.
 - **New in v2 (9 events, 9 OGG files):** `bell_opening` (`bell/opening.ogg`), `bell_self_toll` (`bell/self_toll.ogg`), `bell_heat_toll` (`bell/heat_toll.ogg`), `bell_reset` (`bell/reset.ogg`), `string_snap` (`ritual/string_snap.ogg`), `seal_crack` (`ritual/seal_crack.ogg`), `spirit_wake` (`ritual/spirit_wake.ogg`), `memory_flood` (`ritual/memory_flood.ogg`), `true_moon_rise` (`ritual/true_moon_rise.ogg`).
+- **False Treasure Room (7:3 Mimic Vault, 2 events, 2 OGG files):**
+  - `mimic_creak` (`pack/kubejs/assets/abyssal/sounds/mimic_creak.ogg`, subtitle `subtitles.abyssal.mimic_creak`) — eerie low wooden chest lid creak + faint metallic latch rattle for the 36.88s frozen tension window.
+  - `mimic_ambush` (`pack/kubejs/assets/abyssal/sounds/mimic_ambush.ogg`, subtitle `subtitles.abyssal.mimic_ambush`) — sharp wooden jaw snap + deep guttural lunge + low dread sting for room-wide Mimic ambush.
 
 ### 6. Font, Resource Pack Branding & Codex Plates
 - **Vaelith Font (`abyssal:vaelith`):** intact (`vaelith.json` + `vaelith.png`, 28 glyphs + `A-Z`).

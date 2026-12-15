@@ -210,11 +210,11 @@ hash = "3c14fcb5bbd4b2ce1b9d8f1bd87a084c6f309a846b99450ff2f30b8341e7b7c8"
 
 [[files]]
 file = "kubejs/assets/abyssal/lang/en_us.json"
-hash = "4db870914da1e1281f2ddfde3ab016dffb0aecbeebef8778cd82d1fed0854d09"
+hash = "0f892fc0c2802909501ec9544738353b209782211c1f491c7377b6d02ab43879"
 
 [[files]]
 file = "kubejs/assets/abyssal/lang/vi_vn.json"
-hash = "5a37bd7ac7c6948aa7a71026593076c885c5b4e5048ff7c3f255f613f1193765"
+hash = "0d510b8945c9251f79905eeb4dab3abe8950a9e564650175fff9cbd85eda4a0e"
 
 [[files]]
 file = "kubejs/assets/abyssal/models/block/coffin_first_quarter.json"
@@ -618,183 +618,191 @@ hash = "9ad5fadcdfa0090f6529cc802e863176cf34d6cdcb33234be3e54a14edb2c4be"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds.json"
-hash = "b27dc7bb7cf0bfcb1c59d01a2448b5765c059ffab864c31141a0832ae67e8244"
+hash = "da5adaa1b72176ba0ac8f4e86d7824f62855b21e04dce5ba8f1cc6af50435312"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/bell/heat_toll.ogg"
-hash = "183a2c576e9cc045c6b00dce2bd5f12480f89bd4e6f6c96e4a647a4c287b3df2"
+hash = "fbe409be8fd4c8f485cf6358a8afc85f087fc03cc50d38cd8573088ddf02c9f1"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/bell/opening.ogg"
-hash = "ecbbba8e20b948d688d3b7ae567a7bf4d7b1110c113e667ea450f5bc1c0913e2"
+hash = "8a3d20f071089a29eaee2d88e8c1a98d0577ae6c31e84b5a6968182f1464f299"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/bell/reset.ogg"
-hash = "c48ea135ebec8a0556b1bb230648888c7a0cc3e1cc198319b120bdbbd378118d"
+hash = "7154aefca532dfec3918d8be968da22459d4fc6ceecb4363a42bb0f667c577fe"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/bell/self_toll.ogg"
-hash = "e59bf12da78fdb60870ced31743b9c911d2a7494082e13aa98993c2303575855"
+hash = "de9c7ca658762f2209261fe3e0a0953de5e7875b3fdfa535243c385374b0dcd1"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/boss/awaken_fire.ogg"
-hash = "518be08597f3ecefd7b5f160abc88270a1047e3243119bb3c1ef323a58d301c2"
+hash = "12fc87b9f5bd421931e1dd75b9ae7de402cd536bb8004478c88119cbe9704b7c"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/boss/awaken_frost.ogg"
-hash = "3c5940f4d273c24a0893a8e54ab4f73f329a2dc39adbab3d324e07e82f777d1d"
+hash = "a3f398875f1918ec457e52843876b27f64f633d922850b3d663fed40d44e32fc"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/boss/awaken_tide.ogg"
-hash = "4a491678cc4e8b9286a62a192880f60f7f4eee94142b2e756917d4cb6f25dd6c"
+hash = "65782e4e0470938fef429aac2a547c71f50b77f194f7e0dd6039eb50f11c4022"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/boss/awaken_void.ogg"
-hash = "6c926b629c0b36893bdfb5a00e23ef384b0b317e699bf690cf7fd464ac670d9c"
+hash = "49e07903d1db2180dabb272a5e67ab1284c5c9e792069f6b0d1d4d23c56c7dc1"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/engine/overload.ogg"
-hash = "745e2faaf3c49f8b25c0692320b51bce47af228cc6396b64c3a0a3e6a4e2ec69"
+hash = "e867fcfd2fe337562d2c9be4b5dcff8b7863f79969a3722c84337fb0d790848b"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/engine/tick_1.ogg"
-hash = "85520538e515a2b69edd3d10b3154c87ed9436c32faafdfb018926d42ea8b2ce"
+hash = "fdb30508b16a6620a44caef443293f88a55c326806f3da4feaee52ee69b5de91"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/engine/tick_2.ogg"
-hash = "b6c530d4de0303a1d04cd59f8c036805c1ac0bfb217efc0e22a070fad9e7b109"
+hash = "3e02ccd11185da36be0f5b53c0e495fc86095421fb713b38bf434592a43fc117"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/engine/tick_3.ogg"
-hash = "a6e4ffaa9fa02db377b10a9b9743e1bd8acc68bc8eb7cfbfb6086229b3c40aa6"
+hash = "ca5a76693b11c731d40a3ff3d5386691cf1ab6075332761c44c3cdde92203516"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/horror/breathing_1.ogg"
-hash = "f8f5049724de1b2eec9e647e7294b42757935f7aa53cd29a3ea6924270e950c5"
+hash = "915e719af6afe8460671a56f281dd5c769f0c77e68e597938283cdf72402a892"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/horror/breathing_2.ogg"
-hash = "3e3851edfb72e2b7939726b4c162bbe5034ec89ae9e4d75c010cd71d9a941e4c"
+hash = "777288a53f716fef74db2950ee011f4a44359a7fa85f2f43eaaa18db4d6de64f"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/horror/distant_bell.ogg"
-hash = "c8cd8d1578be2aac3b285790fe45c7e99f5b7733677d14b01fb1888ac690feec"
+hash = "87e68dbd3ba6a75b53deab96d11bacfb6195c27babe10512890e130bec2bcb1b"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/horror/footstep_1.ogg"
-hash = "cfb2c16cff627f6d02a11ec0bef186f1c23df051472bc261feeaebfc44562429"
+hash = "396d4199b6f02b85666b001b2fa7b8e6d3292239093298719f6d14c6d006caa4"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/horror/footstep_2.ogg"
-hash = "e216557050cbd8589b992d4876a54a9745df8aa54a2e58007460f7883c3266aa"
+hash = "2e94afb8c281933ed1a005e220b28be9342da0f766e44c31d75b64ed0601ea7d"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/horror/footstep_3.ogg"
-hash = "220fe4e9ffebf82e26149450b9a2af0ab0a92a3442cebd6bbf62fcaca3aff246"
+hash = "951af500df5021911b6b368eb1489292b9267646ff615488b0efac0826853244"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/horror/heartbeat_1.ogg"
-hash = "44733111dd142261b12a4a3e1b6b454fa3b23d100e60802cbc9c5464a81046dd"
+hash = "0bb8d85cfa5b6d1923c2686d5013ef3505ee5cf33c587598fcc962cbfdbcc261"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/horror/heartbeat_2.ogg"
-hash = "3c8869c99f7d2ab8a7a1783230f473a96b19716edaf98b283a0e943d8aa8299f"
+hash = "90f7f6f11ed9a55795ce35c0f5c9496a989ab242883ce07d373b1722ce3f97ff"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/horror/sting_1.ogg"
-hash = "301982d9a45539b8decda9de4cdba2da45afef775c3598a15ed0eede17fae53c"
+hash = "160137040f434e7943fafdbfb08b4e89d406ec50f60835dd398a6008ee90e1f1"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/horror/sting_2.ogg"
-hash = "e7be1af6a605a4951879121ea2c645999d455278b63c63de382410133808a75b"
+hash = "f52a4da86edabb947ff468632486058605a343c69216f9923d72cb48ef115df7"
+
+[[files]]
+file = "kubejs/assets/abyssal/sounds/mimic_ambush.ogg"
+hash = "33a1d09807723c4ea2575568723edbc5a7b333686fe693560e07c6a775079d7f"
+
+[[files]]
+file = "kubejs/assets/abyssal/sounds/mimic_creak.ogg"
+hash = "93eaf562d21538e5755c842a02b351d6534668f42e8ef26d9769ae4ab62a4d95"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/ritual/covenant_seal.ogg"
-hash = "028f59b47da8fb3b7398663ff7c3932085a51b40ebb5b359a62e602353dd6ae2"
+hash = "f244bbd76af053ae2135833b39a221a282032eab09ac5ba59d787eab20b9e25c"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/ritual/ending_requiem.ogg"
-hash = "cd2b84d08494ec1321dd790115f9af4277a616f14d72c60336564f3f40c5cc3d"
+hash = "689d9ec8674f540d5765489ba47514ea7bb0c73c69cf8f456c8b6508bbd057e9"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/ritual/lexicon_unlock.ogg"
-hash = "f4596160be78ef2b47af65ea033ee50a4c252370f41598b4209ee77d47d7cbe9"
+hash = "de2127c1edbdc96600557d625aa9b2cdfc038e63f6fd06dbd0d4e5f04c637c2f"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/ritual/memory_flood.ogg"
-hash = "50c63142d9151ae3d84107bd532f975622983b63e3d5b3c69f0b54e8d8057a5e"
+hash = "8dc4fb7ce94c34bac76579cf300249e008e7fe10cf831d9274ef8c3bed955087"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/ritual/seal_crack.ogg"
-hash = "7e4bc7bd6c054f1c8cc97cbe511280db3174ef5d82474f147fc92fa811d5a992"
+hash = "2efa49004a77260c8f811f4c4cdac4c3b0cb0c5b7e24f2a2991c146a12df3f26"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/ritual/shrine_accept.ogg"
-hash = "76934973a582363f11b2c154df49373431826b13d842f06e63a2aefd2eb6104a"
+hash = "7d68c65ea79f2d38ac46ed0a35ab04a76bcab34c57d008f5465ae8fc8927697b"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/ritual/shrine_reject.ogg"
-hash = "9763cdaedc2068bac5e3e673fad84b52c93cfb81f7891c0f31662c8ba2ba262b"
+hash = "205b163226f85d834c9362cf435dd9150b4c0a8bceb198b28b97022eb24a53e4"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/ritual/spirit_wake.ogg"
-hash = "d6f1b9e78f77be2f328825cc02e2325a937ec92570a927acce2c801a2e491570"
+hash = "c5e9b62195580540d4ff621620de120b86e2ec1f6d82726dc0a1b29d9b7116d8"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/ritual/string_snap.ogg"
-hash = "fd74ab32f714fca4836cb4a8259762eeede4793cf3dd693088fdd1ea453df9a2"
+hash = "1b07f7c2fa967a35e32807f224149bf9ff15c258eedb4032d617f320080d750a"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/ritual/true_moon_rise.ogg"
-hash = "3053ce67ac7112045586f0676339875af4ebb82e00bb83681ac56894e905a2ec"
+hash = "2d819f484fd27b7581c3a32ad3de55fb2980cec7b4a71267ed3853af032cf516"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/ritual/vaelith_chant_1.ogg"
-hash = "0c8bd02f7bd7387a9a1ef18fc1909a87a2c7b49670af57aa2dc41cf9a4db45ea"
+hash = "6810d07dcda8bbff65a1105b2dd34a920c4d0453d9219b1cffe226d63fb70850"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/ritual/vaelith_chant_2.ogg"
-hash = "9c002f21999647c7e0d046f29484bbfc5f19f0c7cbf6238a66ea56d3ee1887e4"
+hash = "b38330c685a6229718a6111cdf85abe6b4a641c9ecb56454b5dcb4412673c9e6"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/whisper/act1_1.ogg"
-hash = "96e3390800558acf983b984857efea5897a8fbf3e9b192ab1b6d15cdc5c8f2b4"
+hash = "17f4ab1dc758f0b195b61f25f0b4b1c4b65ff8ff7894a6de75a13ef0acf9ef4d"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/whisper/act1_2.ogg"
-hash = "3a93ed6d7457840163c5fa696bf27488146d6755912d86673cf042cc5221e3f0"
+hash = "cbcdcf42734af882e8b3d8a09f7831e865c5c96748fd763bf2af2335b96cb31e"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/whisper/act1_3.ogg"
-hash = "5adcf858d8bbb8b1cbfdbafc0cf33529cfb44de08a6268200daa9e39732d24d3"
+hash = "504737d3423eb9aa091fff57bebb0e98fe5277b3c33bd027a447f13fc982a233"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/whisper/act2_1.ogg"
-hash = "af870021b2eaa9cb0a7a499c5e5e09406393fa997e8194bebc1770922b1e2a5e"
+hash = "d5cfddfd0043d3ca02665acf35ad4210b0b383858ef1a2e2b78618324cb527ae"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/whisper/act2_2.ogg"
-hash = "e15574d4ff7c0a704baf069cb5981fc4d65345e00b6ce0a381883ddf134b6788"
+hash = "7ce6073b4f7445aeb0f7fa18f58c5e357a5ea624debed2d4c9b5b081937809c5"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/whisper/act2_3.ogg"
-hash = "403f5819201c9d7eb5416ff1a4733aa13a1abe1389701de95e0e754cc4ba66b4"
+hash = "b75e27e602fa75d1ff962f7cbd515c8111dff35b3df625351a91ef08822191e0"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/whisper/act3_1.ogg"
-hash = "26ae45f6c9a50e02d2c89b585ee559e8413b854e66871e422d873691543e4929"
+hash = "99b1b9ff7d2088662e8a169340db939c5e9cb44b4528ee12df30242f93048a1b"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/whisper/act3_2.ogg"
-hash = "fe6670eb4d560000eefda743bf5720e6b1cb872ffeacf417832404239944b07e"
+hash = "8debc8af63defd6000a7618dcd04e6b705096d708e39fd0395f35d5415d0f36d"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/whisper/act4_1.ogg"
-hash = "09866848bd9ed18c7dfa255460fe5a7f1428699273db2ee725c4f462ae3c286c"
+hash = "64c9b5454996e5f20be72089ead0abea1db00788f61cc611f42f7ac3e3459221"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds/whisper/act4_2.ogg"
-hash = "d1bbf32fb50a2f06bec39bc00a886d43964576591292d71d27d49236bfa9a60e"
+hash = "ab152b0cbbfabc6966cb5db68a8430105654c80aa86aacf3dab428ceb62d4f5b"
 
 [[files]]
 file = "kubejs/assets/abyssal/textures/block/coffin/coffin_end.png"
@@ -1486,15 +1494,19 @@ hash = "1d9bc479b58a47201d9d3fccd0d831b48e0fb12bb4a964e80e6cfd1ee6395e41"
 
 [[files]]
 file = "kubejs/server_scripts/abyssal/07_commands.js"
-hash = "041e2092bb338b91273e858d16248dfe4d679a59d432f18f4eb1e3409d7cd3cb"
+hash = "1f86d0300dd599bc16e6faf5d6f6fc6483dcac9f0bd2213cb550ba99884d62e2"
+
+[[files]]
+file = "kubejs/server_scripts/abyssal/08_false_vault.js"
+hash = "4915ab325ff7458df66dc5e28e0f6dd6522435f2e48a14597368de1b09e91993"
 
 [[files]]
 file = "kubejs/startup_scripts/abyssal_registry.js"
-hash = "898144b41984708afb0fb81db18c5efbeb4acbca15521e7a5fa22bb30d764d4e"
+hash = "53f71f2ba1bc83ab7cd67090c911084ac7f62f347124c7fbdd549ba7d0d87b74"
 
 [[files]]
 file = "kubejs/sync-lore.mjs"
-hash = "fde6a388756f29cfd34e4acf0b73a3b7d2382bb3f05774dfeedc066e9a066578"
+hash = "fcb261cdcba53e78faebcccb0db68ed9ccf294f0c08bcb4d92379d468b4441a0"
 
 [[files]]
 file = "mods/ai-improvements.pw.toml"

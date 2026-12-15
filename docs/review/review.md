@@ -69,5 +69,21 @@
 ---
 
 ## 7. Honest Verification Gaps / Next Items for Kenji
-1. **Manual v0.2.0 Client Spot-Check (Kenji):** Live client visual/audio verification for v0.2.0 (new `AbyssalVeil` 8-moon-phase grading, subtle gear-tooth moon, 7 unified Ael Vessel skins, 22 custom blocks, 9 new sound events, 117 quests, 35 Patchouli entries) was not automated due to non-interactive desktop constraints (`#34`–`#36`). Recommend importing `dist/abyssal-covenant-0.2.0.mrpack` in PrismLauncher for a quick in-world visual/audio pass.
-2. **Git Commit / Push:** All Phase B changes are verified clean on disk and ready for Kenji's approval before `@packdev` commits and pushes `0.2.0`.
+1. **Manual v0.2.0 Client Spot-Check (Kenji):** Live client visual/audio verification for v0.2.0 (new `AbyssalVeil` 8-moon-phase grading, subtle gear-tooth moon, 7 unified Ael Vessel skins, 22 custom blocks, 9 new sound events + 2 Mimic Vault sounds, 117 quests, 35 Patchouli entries) was not automated due to non-interactive desktop constraints (`#34`–`#36`). Recommend importing `dist/abyssal-covenant-0.2.0.mrpack` in PrismLauncher for a quick in-world visual/audio pass.
+2. **Git Commit / Push:** All Phase B + False Treasure Room changes are verified clean on disk and ready for Kenji's approval before `@packdev` commits and pushes.
+
+---
+
+## 8. Post-v0.2.0 Feature Review — Phòng Chiến Lợi Phẩm Giả (7:3 Mimic Vault, `#68`–`#78`)
+- **Lore Governance (`docs/lore/HOI_LORE.md` `Q-12`):** Appended `Q-12` (status `CHỜ`, UTF-8 without BOM) notifying Claude Code of the new 7:3 False Treasure Room encounter & 2 sound events (`abyssal:mimic_creak`, `abyssal:mimic_ambush`) for optional integration into `CANON.md` / `CONTRACT.md` v2.1. ZERO edits to any other `docs/lore/**` or `design/**` file.
+- **Audio (`@artist`, `#73`):** `verify_assets.py` **PASS** (`32/32` mono 44.1 kHz OGG Vorbis sound events incl. `mimic_creak.ogg` 2.35s & `mimic_ambush.ogg` 2.45s, `sounds.json` + subtitles).
+- **Gameplay & Code Review (`@scripter`, `#74` -> `#76`):**
+  - `pack/kubejs/server_scripts/abyssal/08_false_vault.js`: 11×6×11 deepslate/stone-brick vault with 10 indistinguishable `minecraft:chest` pedestals randomized to exact **7 fake (Mimics) : 3 real (medium-rarity loot)**.
+  - **Trigger A (Real chest):** Exact **36.88s (`738 ticks`)** frozen window with `abyssal:mimic_creak` cues; non-resettable on 2nd/3rd real chest; awakens all remaining Mimics on expiry.
+  - **Trigger B (Fake chest — open, tool-break, or explosion):** Cancels timer, plays `abyssal:mimic_ambush`, awakens all 7 Mimics (`artifacts:mimic`, `30 HP`, `5.5 dmg`, `4.0 armor`, `0.29 speed`, `0.35 KB res`, `DeathLootTable: "minecraft:empty"` + balanced vault salvage), applies `Darkness` 8s + `Blindness` 2s + `Nausea` 7s + `Slowness II` 6s + `5.5` damage (`2.75` hearts) + `+15` Dread (lighter co-op splash within 6.5 blocks).
+  - **Resolved Edge Cases (`#75` -> `#76`):** Guarded explosion anti-cheese block check behind 32-block player proximity (zero unloaded-chunk loads / `void_air` false triggers), applied explosion curse to nearest player within 16 blocks, and prefixed `particle` commands with `execute in <dim> run` for multi-dimension safety.
+  - **Spawning & Test Command:** Natural underground region-spaced caves (`y = -44..32`, 35% per `256×256` region) + `/abyssal spawn_false_vault` (and `/abyssal spawn_false_vault debug` to print the 3 real chest coordinates).
+- **Verification Gate (`@packdev` `#78` + `@editor`):**
+  - `node tools/lint/lint.mjs`: **PASS** (`205` JSON/mcmeta, `11` JS, `11` SNBT, **`0` warnings, `0` errors**).
+  - `node --check` on `08_false_vault.js`, `07_commands.js`, `abyssal_registry.js`: `0` errors; `16/16` modified/new text files UTF-8 without BOM (`BOM_FAILS=0`).
+  - `dist/abyssal-covenant-0.2.0.mrpack` rebuilt (`4,940,974` B); port `25565` fresh-world boot smoke test **PASSED** (`Done` in 68s, KubeJS Startup `1/1` 32 sounds `0` err/`0` warn, Server `9/9` incl. `08_false_vault.js` `0` err/`0` warn).

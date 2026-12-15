@@ -280,5 +280,21 @@
         "name": "abyssal:ritual/true_moon_rise"
       }
     ]
+  },
+  "mimic_creak": {
+    "subtitle": "subtitles.abyssal.mimic_creak",
+    "sounds": [
+      {
+        "name": "abyssal:mimic_creak"
+      }
+    ]
+  },
+  "mimic_ambush": {
+    "subtitle": "subtitles.abyssal.mimic_ambush",
+    "sounds": [
+      {
+        "name": "abyssal:mimic_ambush"
+      }
+    ]
   }
 }

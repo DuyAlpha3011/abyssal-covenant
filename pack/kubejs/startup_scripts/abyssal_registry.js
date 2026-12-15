@@ -97,7 +97,11 @@ var ABYSSAL_SOUNDS = [
   'abyssal:seal_crack',
   'abyssal:spirit_wake',
   'abyssal:memory_flood',
-  'abyssal:true_moon_rise'
+  'abyssal:true_moon_rise',
+
+  // False Treasure Room (7:3 Mimic Vault) (2)
+  'abyssal:mimic_creak',
+  'abyssal:mimic_ambush'
 ];
 
 StartupEvents.registry('item', function (event) {

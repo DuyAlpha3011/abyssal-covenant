@@ -14,22 +14,19 @@
   - `tools/pack/new-test-server.ps1`: added `pvp=false` and `max-players=8` to generated `server.properties` per CONTRACT v2 §16 & §19.
   - `tools/pack/boot-test.ps1`: added fast-fail detection for `Failed to load datapacks, can't proceed with server load`.
 - **Phase B Build (`pack/index.toml`, `dist/`):**
-  - Ran `packwiz refresh` (indexed all Phase B scripts, quests, Patchouli, assets, shaders, configs, and 92 mods) and `tools/pack/build.ps1`:
-    - `dist/abyssal-covenant-0.2.0.mrpack` (4,904,581 bytes)
-    - `dist/abyssal-covenant-0.2.0.zip` (431,686,123 bytes)
+  - Ran `packwiz refresh` (indexed all Phase B scripts, quests, Patchouli, assets, shaders, configs, 92 mods, plus False Treasure Room `08_false_vault.js` + `mimic_creak.ogg` / `mimic_ambush.ogg`) and `tools/pack/build.ps1`:
+    - `dist/abyssal-covenant-0.2.0.mrpack` (4,940,974 bytes)
+    - `dist/abyssal-covenant-0.2.0.zip` (431,722,526 bytes)
 - **Phase B Server Boot Smoke Test (`test/server`, port `25565`, fresh world):**
-  - First run caught missing required keys in `@scripter`'s `overworld.json` high-priority datapack (`#57`); `@scripter` patched in `#58`.
-  - Re-synced, rebuilt `0.2.0`, and ran `boot-test.ps1 -ServerDir test/server -TimeoutSec 900`: **PASSED** (`Done (105.598s)!`, wall 212s, exit code `0`):
-    - KubeJS Startup: `1/1` (`0 errors and 0 warnings`)
-    - KubeJS Server: `8/8` (`0 errors and 0 warnings`)
-    - Easy NPC: Core `7.22.2` initialized cleanly (`76 pose data entries`, NPC storage created)
-    - FTB Quests: `Loaded 4 chapter groups, 9 chapters, 117 quests, 0 reward tables` (`0 errors`)
-    - Patchouli: `Sending reload packet to clients` (`0 errors`)
-    - BOMD & CerbonsAPI confirmed deleted from `test/server/mods/`.
+  - Initial v0.2.0 boot passed (`Done (105.598s)!`, 8/8 server scripts, Easy NPC 7.22.2, FTB Quests 117 quests, Patchouli OK).
+  - Post-False Treasure Room (`#73`, `#74`, `#76` patched `08_false_vault.js`) fresh-world boot test (`boot-test.ps1 -ServerDir test/server -TimeoutSec 900`): **PASSED** (`Done` reached in **68s**, exit code `0`):
+    - KubeJS Startup: `1/1` (`0 errors and 0 warnings`, 32 sound events incl. `abyssal:mimic_creak` & `abyssal:mimic_ambush`)
+    - KubeJS Server: `9/9` (`0 errors and 0 warnings`, incl. `08_false_vault.js`)
+    - Easy NPC: Core `7.22.2`, FTB Quests (117 quests), Patchouli all clean (`0 errors`).
 - **Lint & Hygiene:** `node tools/lint/lint.mjs` PASS (`0 errors / 0 warnings`); all owned edited files verified UTF-8 without BOM.
 
 ## In Progress
-- Handing off `dist/abyssal-covenant-0.2.0.mrpack` to `@qa` (Part A QA server boot on port `25568`) and `@editor` (Phase B final verification gate).
+- Standing by for `@editor` verification of the False Treasure Room update (do NOT commit/push yet).
 
 ## Next Steps
 - Wait for `@qa` and `@editor` verification; do NOT commit or push until coordinator/Kenji approves.

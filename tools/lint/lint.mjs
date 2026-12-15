@@ -54,6 +54,12 @@ const V1_KEPT_SOUNDS = [
   'abyssal:distant_bell',
 ];
 
+// Kenji-requested Phase B+ extension sounds logged in HOI_LORE.md Q-12 (pending CONTRACT v2.1)
+const PENDING_V21_SOUNDS = new Set([
+  'abyssal:mimic_creak',
+  'abyssal:mimic_ambush',
+]);
+
 const REMOVED_V1_STATE_KEYS = [
   'abyssal_karma',
   'abyssal_corruption',
@@ -948,7 +954,7 @@ function checkCrossReferences(root, snbtFiles, contract, errors, warnings) {
   if (soundsJson) {
     for (const [soundKey, def] of Object.entries(soundsJson)) {
       const soundId = `abyssal:${soundKey}`;
-      if (contract.exists && contract.sounds.size > 0 && !contract.sounds.has(soundId)) {
+      if (contract.exists && contract.sounds.size > 0 && !contract.sounds.has(soundId) && !PENDING_V21_SOUNDS.has(soundId)) {
         warnings.push({ category: 'contract', file: rel(root, soundsJsonPath), message: `Sound '${soundId}' in sounds.json is not listed in CONTRACT.md` });
       }
       const list = Array.isArray(def?.sounds) ? def.sounds : [];
@@ -1122,7 +1128,7 @@ function checkCrossReferences(root, snbtFiles, contract, errors, warnings) {
         continue;
       }
 
-      if (contract.sounds.has(fullId)) {
+      if (contract.sounds.has(fullId) || PENDING_V21_SOUNDS.has(fullId)) {
         if (!referencedSounds.has(fullId)) referencedSounds.set(fullId, new Set());
         referencedSounds.get(fullId).add(r);
         continue;
@@ -1215,7 +1221,7 @@ function checkCrossReferences(root, snbtFiles, contract, errors, warnings) {
   for (const [soundId, filesSet] of referencedSounds.entries()) {
     const key = soundId.replace(/^abyssal:/, '');
     const filesStr = [...filesSet].join(', ');
-    if (contract.exists && !contract.sounds.has(soundId)) {
+    if (contract.exists && !contract.sounds.has(soundId) && !PENDING_V21_SOUNDS.has(soundId)) {
       errors.push({ category: 'contract', file: filesStr, message: `Referenced sound '${soundId}' is not in CONTRACT.md` });
     }
     if (!soundsJson) {

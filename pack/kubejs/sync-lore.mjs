@@ -402,7 +402,9 @@ const abyssalVi = {
   'subtitles.abyssal.seal_crack': 'Một ấn niêm phong nứt vỡ',
   'subtitles.abyssal.spirit_wake': 'Tinh Linh Đêm Trăng Non thức giấc',
   'subtitles.abyssal.memory_flood': 'Rương lọ ký ức vỡ tan',
-  'subtitles.abyssal.true_moon_rise': 'Vầng trăng thật mọc lên'
+  'subtitles.abyssal.true_moon_rise': 'Vầng trăng thật mọc lên',
+  'subtitles.abyssal.mimic_creak': 'Nắp rương khẽ cọt kẹt trong bóng tối',
+  'subtitles.abyssal.mimic_ambush': 'Hàm rương quái giả bật mở tấn công'
 };
 
 const abyssalEn = {
@@ -485,7 +487,9 @@ const abyssalEn = {
   'subtitles.abyssal.seal_crack': 'A crypt seal cracks open',
   'subtitles.abyssal.spirit_wake': 'A New Moon Spirit awakens',
   'subtitles.abyssal.memory_flood': 'Memory vials shatter and flood back',
-  'subtitles.abyssal.true_moon_rise': 'The True Moon rises'
+  'subtitles.abyssal.true_moon_rise': 'The True Moon rises',
+  'subtitles.abyssal.mimic_creak': 'Wooden chest lid creaks eerily',
+  'subtitles.abyssal.mimic_ambush': 'Mimic chest snaps open in ambush'
 };
 
 writeJsonNoBom(path.join(ASSETS_DIR, 'abyssal', 'lang', 'vi_vn.json'), abyssalVi);
@@ -509,5 +513,5 @@ for (const ns of Object.keys(modLangVi)) {
 }
 
 console.log(`Generated ${advIds.length} CONTRACT v2 mirror advancements (cleaned stale v1.1 advancements).`);
-console.log(`Generated lang files: 23 items + 22 blocks + 30 sounds + ${Object.keys(modLangVi).length} boss namespaces.`);
+console.log(`Generated lang files: 23 items + 22 blocks + 32 sounds + ${Object.keys(modLangVi).length} boss namespaces.`);
 console.log('Data sync:', syncedStatus.join(' | '));

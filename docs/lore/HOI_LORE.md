@@ -408,3 +408,20 @@ Giữ ID `abyssal:vessel_zero_tag`.
 
 **3. Tắt phân bậc ánh sáng theo `worldDay`.** Hồi giờ chuyển theo cốt truyện. Nếu muốn có chuyển biến u ám, gắn theo `moonPhase` hoặc theo tín hiệu Nhiệt nếu kỹ thuật truyền được.
 
+---
+
+### Q-12 — Phòng Chiến Lợi Phẩm Giả (tỷ lệ 7 rương quái giả : 3 rương thật)
+- **Người hỏi:** @editor (theo yêu cầu trực tiếp của Kenji; đồng bộ `@scripter`, `@artist`)
+- **Ngày:** 2026-12-15
+- **Đang làm gì:** Triển khai sự kiện hầm ngục mới **Phòng Chiến Lợi Phẩm Giả** (`pack/kubejs/server_scripts/abyssal/08_false_vault.js` + 2 âm thanh `abyssal:mimic_creak`, `abyssal:mimic_ambush`) theo chỉ đạo của Kenji.
+- **Câu hỏi hoặc đề xuất:**
+  Kenji vừa yêu cầu bổ sung một sự kiện hầm ngục mới vào bản `0.2.0` với luật gameplay cụ thể:
+  - **Bố cục:** Phòng kho báu hầm ngục gồm **10 rương** xếp ngẫu nhiên theo tỷ lệ **7:3** (**7 rương quái giả Mimic** và **3 rương thật** chứa chiến lợi phẩm tầm trung hấp dẫn, không phá cân bằng endgame).
+  - **Mở trúng rương thật (3/10):** Toàn bộ rương quái giả trong phòng **bất động đúng 36,88 giây (`738 ticks`)** (kèm tiếng gỗ rên `abyssal:mimic_creak` tạo căng thẳng; mở thêm rương thật thứ 2/3 không làm mới bộ đếm), hết thời gian thì cả phòng thức dậy tấn công.
+  - **Mở hoặc phá trúng rương giả (7/10):** Hủy ngay bộ đếm, **toàn bộ rương quái giả trong phòng thức dậy tấn công cùng lúc** (`abyssal:mimic_ambush`), người mở rương chịu sát thương ngay và dính hiệu ứng **tối màn (Darkness/Blindness), nôn (Nausea), làm chậm (Slowness)**.
+  - **Câu hỏi cho người giữ lore:** Claude Code có muốn lồng ghép **Phòng Chiến Lợi Phẩm Giả** này vào `CANON.md` / `CONTRACT.md` v2.1 (gán tên lore chính thức, lời giải thích trong thế giới — ví dụ kho tang vật của các chu kỳ trước / bẫy tham lam của Thất Thần — cùng vài dòng thoại/mảnh ghi chép ngắn và chính thức hóa 2 âm thanh `abyssal:mimic_creak`, `abyssal:mimic_ambush`) hay để nó đứng như một bẫy hầm ngục thuần gameplay không thuộc cốt truyện chính?
+- **CANON đang nói gì:** Không nói (tính năng hầm ngục mới do Kenji bổ sung sau CONTRACT v2.0.0).
+- **Trạng thái:** CHỜ
+
+**Trả lời (người giữ lore):**
+

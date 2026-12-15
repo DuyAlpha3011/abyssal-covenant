@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Synthesize original mono OGG Vorbis sound effects for all 30 CONTRACT v2.0.0 §12.6 events
-(21 v1.1 events + 9 new CANON v3 events: bell_opening, bell_self_toll, bell_heat_toll,
-bell_reset, string_snap, seal_crack, spirit_wake, memory_flood, true_moon_rise)
+(21 v1.1 events + 9 new CANON v3 events) plus 2 False Treasure Room dungeon events
+(mimic_creak, mimic_ambush) = 32 sound events total,
 and write R/pack/kubejs/assets/abyssal/sounds.json (UTF-8 without BOM).
 """
 
@@ -533,6 +533,113 @@ def gen_true_moon_rise() -> np.ndarray:
     return simple_reverb(pad * 0.72 + bells, delays_ms=(73, 151, 257), decay=0.58)
 
 
+# ---------------------------------------------------------------------------
+# False Treasure Room (7:3 Mimic Vault) — 2 Horror Sound Events (mono 44.1 kHz)
+# ---------------------------------------------------------------------------
+
+def gen_mimic_creak() -> np.ndarray:
+    """Eerie, low wooden chest lid creak (stick-slip oak resonance) + faint metallic latch rattle."""
+    dur = 2.35
+    n = int(dur * SR)
+    t = np.linspace(0.0, dur, n, endpoint=False)
+    rng = np.random.default_rng(3071)
+
+    # Stick-slip wooden hinge pulse train: uneven slowing micro-ticks exciting a hollow oak chest cavity
+    creak_exc = np.zeros(n, dtype=np.float64)
+    # Two eerie creak swells (0.10..0.95s and 1.15..1.90s)
+    pulse_times = []
+    cur = 0.08
+    while cur < 0.92:
+        pulse_times.append((cur, 0.75 + 0.25 * rng.random()))
+        cur += 0.028 + 0.022 * ((cur - 0.08) / 0.84) + 0.006 * rng.random()
+    cur = 1.18
+    while cur < 1.88:
+        pulse_times.append((cur, 0.55 + 0.35 * rng.random()))
+        cur += 0.036 + 0.028 * ((cur - 1.18) / 0.70) + 0.008 * rng.random()
+
+    for pt, amp in pulse_times:
+        idx = int(pt * SR)
+        seg = min(900, n - idx)
+        if seg > 0:
+            tt = np.arange(seg) / SR
+            grain = (
+                np.sin(2 * np.pi * (195.0 + 35.0 * rng.random()) * tt) * 0.65
+                + np.sin(2 * np.pi * (460.0 + 70.0 * rng.random()) * tt) * 0.45
+                + rng.standard_normal(seg) * 0.35
+            ) * np.exp(-tt * 55.0) * amp
+            creak_exc[idx:idx + seg] += grain
+
+    # Hollow oak chest body formant filtering
+    wood_body = (
+        fft_bandpass(creak_exc, 150, 340) * 0.90
+        + fft_bandpass(creak_exc, 420, 780) * 0.75
+        + fft_bandpass(creak_exc, 980, 1650) * 0.35
+    )
+
+    # Faint metallic iron latch rattle at t=1.42s, 1.56s, 1.72s
+    latch = np.zeros(n, dtype=np.float64)
+    for lt, l_amp in [(1.42, 0.48), (1.56, 0.62), (1.72, 0.36)]:
+        idx = int(lt * SR)
+        seg = min(3600, n - idx)
+        if seg > 0:
+            tt = np.arange(seg) / SR
+            clink = (
+                np.sin(2 * np.pi * 2420.0 * tt) * 0.45
+                + np.sin(2 * np.pi * 3890.0 * tt) * 0.35
+                + np.sin(2 * np.pi * 1140.0 * tt) * 0.30
+                + rng.standard_normal(seg) * 0.20
+            ) * np.exp(-tt * 38.0) * l_amp
+            latch[idx:idx + seg] += clink
+    latch = fft_bandpass(latch, 950, 5200)
+
+    # Subtle dark room tension undertone
+    sub = np.sin(2 * np.pi * 58.0 * t) * np.sin(np.pi * np.clip(t / dur, 0.0, 1.0)) * 0.14
+    return simple_reverb(wood_body * 0.92 + latch * 0.52 + sub, delays_ms=(37, 73, 131), decay=0.38)
+
+
+def gen_mimic_ambush() -> np.ndarray:
+    """Sharp wooden jaw snap + deep guttural lunge + low dread sting for room-wide Mimic ambush."""
+    dur = 2.45
+    n = int(dur * SR)
+    t = np.linspace(0.0, dur, n, endpoint=False)
+    rng = np.random.default_rng(3072)
+
+    # 1. Sharp wooden jaw snap & chest lid slam at t=0.015s (plus double bite click at 0.24s)
+    snap = np.zeros(n, dtype=np.float64)
+    for st, s_amp in [(0.015, 1.0), (0.24, 0.58)]:
+        idx = int(st * SR)
+        seg = min(4400, n - idx)
+        if seg > 0:
+            tt = np.arange(seg) / SR
+            wood_crack = rng.standard_normal(seg) * np.exp(-tt * 95.0) * 1.1
+            lid_thump = np.sin(2 * np.pi * (145.0 * (1.0 + 1.4 * np.exp(-tt * 45.0))) * tt) * np.exp(-tt * 18.0)
+            clack = np.sin(2 * np.pi * 880.0 * tt) * np.exp(-tt * 65.0) * 0.65
+            snap[idx:idx + seg] += (wood_crack + lid_thump + clack) * s_amp
+    snap = fft_bandpass(snap, 90, 5400)
+
+    # 2. Deep guttural lunge snarl (0.05..1.25s)
+    lunge_t = np.maximum(0.0, t - 0.05)
+    lunge_mask = (t >= 0.05).astype(float)
+    f_growl = 66.0 + 62.0 * np.exp(-lunge_t * 3.2) + 8.0 * np.sin(2 * np.pi * 24.0 * lunge_t)
+    phase = 2 * np.pi * np.cumsum(f_growl) / SR
+    saw = sum((1.0 / k) * np.sin(k * phase) for k in range(1, 8))
+    gravel = formant_noise(dur, [(240, 110, 0.9), (660, 220, 0.75), (1420, 380, 0.45)], seed=3073)
+    lunge_env = (1.0 - np.exp(-lunge_t * 35.0)) * np.exp(-lunge_t * 2.1) * lunge_mask
+    lunge = np.tanh((saw * 0.65 + gravel * 0.85) * 1.8) * lunge_env * 0.80
+
+    # 3. Low dissonant dread horror sting (tritone + minor 2nd sub cluster)
+    sting_t = np.maximum(0.0, t - 0.04)
+    sting_mask = (t >= 0.04).astype(float)
+    sting_freqs = [61.74, 65.41, 87.31, 174.61, 246.94]
+    sting = np.zeros(n, dtype=np.float64)
+    for i, f in enumerate(sting_freqs):
+        wobble = 1.0 + 0.008 * np.sin(2 * np.pi * (5.5 + i) * sting_t)
+        sting += (0.75 / (1.0 + 0.35 * i)) * np.sin(2 * np.pi * f * wobble * sting_t) * np.exp(-sting_t * (0.95 + 0.35 * i))
+    sting *= (1.0 - np.exp(-sting_t * 40.0)) * sting_mask * 0.62
+
+    return simple_reverb(snap * 0.95 + lunge + sting, delays_ms=(41, 89, 163), decay=0.45)
+
+
 def main():
     SOUNDS_DIR.mkdir(parents=True, exist_ok=True)
     sound_events = {}
@@ -588,6 +695,10 @@ def main():
     add_event("spirit_wake", [("ritual/spirit_wake", gen_spirit_wake())], "subtitles.abyssal.spirit_wake")
     add_event("memory_flood", [("ritual/memory_flood", gen_memory_flood())], "subtitles.abyssal.memory_flood")
     add_event("true_moon_rise", [("ritual/true_moon_rise", gen_true_moon_rise())], "subtitles.abyssal.true_moon_rise")
+
+    # False Treasure Room (7:3 Mimic Vault) — 2 Horror Sound Events
+    add_event("mimic_creak", [("mimic_creak", gen_mimic_creak())], "subtitles.abyssal.mimic_creak")
+    add_event("mimic_ambush", [("mimic_ambush", gen_mimic_ambush())], "subtitles.abyssal.mimic_ambush")
 
     SOUNDS_JSON.parent.mkdir(parents=True, exist_ok=True)
     SOUNDS_JSON.write_text(json.dumps(sound_events, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

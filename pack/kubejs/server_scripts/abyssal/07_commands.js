@@ -250,5 +250,22 @@ ServerEvents.commandRegistry(function (event) {
             return 1;
           })
       )
+      .then(
+        Commands.literal('spawn_false_vault')
+          .requires(function (s) { return s.hasPermission(2); })
+          .executes(function (ctx) {
+            var p = ctx.source.playerOrException;
+            global.AbyssalFalseVault.spawnNearPlayer(ctx.source.server, p, false);
+            return 1;
+          })
+          .then(
+            Commands.literal('debug')
+              .executes(function (ctx) {
+                var p = ctx.source.playerOrException;
+                global.AbyssalFalseVault.spawnNearPlayer(ctx.source.server, p, true);
+                return 1;
+              })
+          )
+      )
   );
 });
