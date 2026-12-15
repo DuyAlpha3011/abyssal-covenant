@@ -1,0 +1,22 @@
+{
+  "name": "Tổng Quan Thất Thần",
+  "icon": "abyssal:blood_seal_wax",
+  "category": "abyssal:pantheon",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "title": "Ấn Ký Bảy Vị Thần",
+      "images": [
+        "abyssal:textures/gui/patchouli/seven_gods_seal.png"
+      ],
+      "border": true,
+      "text": "Mỗi vị Thần giữ một bánh răng của Giao Ước. Hãy xây $(#ddaa33)Đền Thờ$() bằng cặp khối đặc trưng và dâng lễ vật để nhận phước lành hoặc thăm dò thái độ của họ."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Cách Hành Lễ Đền Thờ",
+      "text": "Đặt hai khối biểu tượng của vị Thần cạnh nhau (trong phạm vi 1 ô), cầm $(#ddaa33)lễ vật tương ứng$() trên tay chính và nhấp chuột phải vào một trong hai khối.$(br2)Phản ứng của Thất Thần sẽ thay đổi tùy thuộc vào mức $(#44aaff)Favor$(), $(#44aa44)Karma$() và việc ngươi đã giải mã Chân Tự Điển hay chưa."
+    }
+  ]
+}

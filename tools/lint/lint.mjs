@@ -413,8 +413,18 @@ function checkCrossReferences(root, snbtFiles, contract, errors, warnings) {
     const r = rel(root, file);
     const text = fs.readFileSync(file, 'utf8');
 
-    // Detect sound calls in scripts/commands
-    for (const m of text.matchAll(/(?:playSound|playsound)\s*\(?\s*['"]abyssal:([a-z0-9_.-]+)['"]/gi)) {
+    // Detect sound calls in scripts/commands (skip string-concat prefixes like 'abyssal:whisper_act' + act)
+    for (const m of text.matchAll(/(?:playSound|playsound)\s*\(?\s*['"]abyssal:([a-z0-9_.-]+)['"](\s*\+)?/gi)) {
+      if (m[2]) {
+        if (m[1] === 'whisper_act') {
+          for (let a = 1; a <= 4; a++) {
+            const id = `abyssal:whisper_act${a}`;
+            if (!referencedSounds.has(id)) referencedSounds.set(id, new Set());
+            referencedSounds.get(id).add(r);
+          }
+        }
+        continue;
+      }
       const id = `abyssal:${m[1]}`;
       if (!referencedSounds.has(id)) referencedSounds.set(id, new Set());
       referencedSounds.get(id).add(r);
@@ -435,9 +445,28 @@ function checkCrossReferences(root, snbtFiles, contract, errors, warnings) {
     }
 
     // Scan quoted abyssal:<id> references
-    for (const m of text.matchAll(/['"]abyssal:([a-z0-9_./-]+)['"]/g)) {
+    for (const m of text.matchAll(/['"]abyssal:([a-z0-9_./-]+)['"](\s*\+)?/g)) {
       const sub = m[1];
       const fullId = `abyssal:${sub}`;
+      const isConcatPrefix = Boolean(m[2]);
+
+      if (isConcatPrefix) {
+        // Expand known dynamic prefix 'abyssal:whisper_act' + act
+        if (sub === 'whisper_act') {
+          for (let a = 1; a <= 4; a++) {
+            const sId = `abyssal:whisper_act${a}`;
+            if (!referencedSounds.has(sId)) referencedSounds.set(sId, new Set());
+            referencedSounds.get(sId).add(r);
+          }
+        }
+        continue;
+      }
+
+      // Skip KubeJS recipe IDs: .id('abyssal:...')
+      const prefixSlice = text.slice(Math.max(0, m.index - 8), m.index);
+      if (/\.id\s*\(\s*$/.test(prefixSlice)) {
+        continue;
+      }
 
       // Skip paths (textures, advancement/loot_table/recipe/patchouli category/entry paths), fonts, and book IDs
       if (
@@ -456,17 +485,17 @@ function checkCrossReferences(root, snbtFiles, contract, errors, warnings) {
         continue;
       }
 
-      // Skip or verify advancement IDs (abyssal:act_1, abyssal:boss_*_slain, etc.)
-      if (advancements.ids.has(fullId) || isCanonicalAdvancementSubId(sub)) {
-        if (advancements.exists && !advancements.ids.has(fullId)) {
-          errors.push({ category: 'advancement', file: r, message: `Referenced advancement '${fullId}' missing JSON under pack/kubejs/data/abyssal/advancements/` });
-        }
-        continue;
-      }
-
       if (contract.sounds.has(fullId)) {
         if (!referencedSounds.has(fullId)) referencedSounds.set(fullId, new Set());
         referencedSounds.get(fullId).add(r);
+        continue;
+      }
+
+      // Skip or verify advancement IDs (abyssal:act_1, abyssal:boss_*_slain, etc.)
+      if (!contract.allIds.has(fullId) && (advancements.ids.has(fullId) || isCanonicalAdvancementSubId(sub))) {
+        if (advancements.exists && !advancements.ids.has(fullId)) {
+          errors.push({ category: 'advancement', file: r, message: `Referenced advancement '${fullId}' missing JSON under pack/kubejs/data/abyssal/advancements/` });
+        }
         continue;
       }
 

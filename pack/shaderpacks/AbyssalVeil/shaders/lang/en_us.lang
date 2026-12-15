@@ -1,0 +1,52 @@
+# AbyssalVeil Shader Options (English)
+
+profile.LOW=Low (Default - GTX 1650)
+profile.MEDIUM=Medium (Shadows)
+profile.HIGH=High (Soft Shadows)
+profile.comment=Low disables shadows for maximum FPS (<15% cost). Medium/High enable dynamic sun/moon shadows.
+
+screen.ATMOSPHERE=Atmosphere & Fog
+screen.ATMOSPHERE.comment=Depth fog, sculk underground tint, abyssal water darkening, and night grading.
+screen.HORROR=Horror & Timeline
+screen.HORROR.comment=Blood moon tints, Act I-IV worldDay progression, darkness heartbeat, and low-health effects.
+screen.POST=Post-Processing
+screen.POST.comment=Vignette and film grain intensity.
+screen.SHADOWS=Shadows (Optional)
+screen.SHADOWS.comment=Dynamic shadows (OFF on Low profile for performance).
+
+option.ENABLE_SHADOWS=Dynamic Shadows
+option.ENABLE_SHADOWS.comment=Renders sun and moon shadows. Disable for best performance.
+option.SHADOW_QUALITY=Shadow Filtering
+option.SHADOW_QUALITY.comment=0 = Off, 1 = Fast 1-tap, 2 = Soft 4-tap PCF.
+value.SHADOW_QUALITY.0=Off
+value.SHADOW_QUALITY.1=Fast
+value.SHADOW_QUALITY.2=Soft (PCF)
+option.shadowMapResolution=Shadow Resolution
+option.shadowMapResolution.comment=Resolution of the shadow map texture.
+option.shadowDistance=Shadow Distance
+option.shadowDistance.comment=Maximum shadow render distance in blocks.
+
+option.FOG_DENSITY=Depth Fog Density
+option.FOG_DENSITY.comment=Controls distance fog density outdoors and underground.
+option.SCULK_FOG_TINT=Sculk Underground Tint
+option.SCULK_FOG_TINT.comment=Strength of the deep sculk-teal fog tint in caves and Deep Dark.
+option.WATER_DARKENING=Water Darkening
+option.WATER_DARKENING.comment=Darkens water surfaces and underwater visibility into abyssal teal-black.
+option.NIGHT_COLD_GRADE=Night Cold Grading
+option.NIGHT_COLD_GRADE.comment=Desaturation and cold slate tint at night.
+
+option.BLOOD_MOON_TINT=Blood Moon Tint
+option.BLOOD_MOON_TINT.comment=Crimson tint on full moon nights (moonPhase 0) and Enhanced Celestials Blood Moons.
+option.ACT_GRADING=Act Timeline Grading
+option.ACT_GRADING.comment=Slowly shifts atmosphere as worldDay crosses Acts II (11), III (26), and IV (46).
+option.DARKNESS_HEARTBEAT=Darkness Heartbeat
+option.DARKNESS_HEARTBEAT.comment=Amplifies Darkness and Blindness with a radial heartbeat pulse.
+option.LOW_HEALTH_EFFECTS=Low-Health Vignette
+option.LOW_HEALTH_EFFECTS.comment=Crimson heartbeat vignette when player health drops low.
+option.ENABLE_CHROMATIC_ABERRATION=Low-Health Aberration
+option.ENABLE_CHROMATIC_ABERRATION.comment=Subtle edge chromatic aberration when critically injured or blinded.
+
+option.VIGNETTE_STRENGTH=Vignette Strength
+option.VIGNETTE_STRENGTH.comment=Dark edge framing around the screen.
+option.GRAIN_STRENGTH=Film Grain
+option.GRAIN_STRENGTH.comment=Subtle animated film grain texture.

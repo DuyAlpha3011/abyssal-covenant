@@ -1,0 +1,19 @@
+{
+  "name": "Ấn Hồi IV: Paimon & Orobas",
+  "icon": "abyssal:sigil_of_orobas",
+  "category": "abyssal:goetia",
+  "advancement": "abyssal:act_4",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Cổng Hư Không & Bầu Trời Mất",
+      "text": "- $(#aa44ff)Paimon (Vua #9):$() $(o)cataclysm:ender_guardian$() — canh giữ cánh cổng Hư Không để Thất Thần không thể rút cạn The End.$(br2)- $(#ddaa33)Orobas (Thân Vương #55):$() $(o)minecraft:ender_dragon$() — nhân chứng cuối cùng còn nhớ bầu trời xanh thật sự."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Phán Quyết Cuối Cùng",
+      "text": "Dùng $(#ddaa33)abyssal:sigil_of_orobas$() tại Cổng End hoặc hoàn thành nhiệm vụ Phán Quyết để chọn giữa $(o)seal$() (tái phong ấn), $(o)unmake$() (phá hủy Giao Ước bằng $(o)unbinding_key$()), hoặc $(o)ascend$() (chiếm ngai thứ tám bằng $(o)architect_signet$())."
+    }
+  ]
+}

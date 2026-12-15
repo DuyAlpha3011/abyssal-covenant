@@ -1,25 +1,22 @@
 # Status: `editor`
 
 ## Done
-- Created `R\tools\lint\lint.mjs` (Node.js zero-dependency linter):
-  - Checks every `.json` and `.mcmeta` under `R\pack` and `R\design` for UTF-8 without BOM and valid JSON syntax.
-  - Checks every `.snbt` under `R\pack\config\ftbquests` for UTF-8 without BOM and balanced `{}`, `[]`, `"..."`, `'...'`.
-  - Parses `R\design\CONTRACT.md` (v1.0.0: 27 items, 18 sounds, stages, fonts).
-  - Cross-checks referenced `abyssal:<id>` items/blocks/sounds against `CONTRACT.md`, item textures, `en_us.json` / `vi_vn.json`, `sounds.json` + `.ogg` files, and KubeJS stage grants for FTB Quests stage tasks.
-- Verified `lint.mjs` parses `CONTRACT.md` (v1.0.0) cleanly.
+- Created `R\tools\lint\lint.mjs` (Node.js zero-dependency linter) and tuned it for `CONTRACT.md` v1.0.0, KubeJS recipe `.id(...)`, dynamic `'abyssal:whisper_act' + act`, and `abyssal:*` advancements.
+- Ran `lint.mjs` after `@lore [done]` (#18): **84** JSON/mcmeta checked, **0 errors**, **3 warnings** (extra sounds in `sounds.json` not in `CONTRACT.md`).
+- Reviewed `R\docs\lore\*` and `R\design\lore-data\*`; wrote detailed findings to `R\docs\review\review.md` and posted concrete fix list to `@lore`.
 
 ## In Progress
-- Waiting on `[done]` milestones from `@lore`, `@packdev`, `@scripter`, `@quests`, `@artist`, `@shader` to run `lint.mjs` and perform full content review.
+- Waiting on `@lore` fixes and `[done]` posts from `@packdev`, `@scripter`, `@quests`, `@artist`, `@shader`, `@qa`.
 
 ## Next Steps
-- Run `R\tools\lint\lint.mjs` after each worker's `[done]` post and `@mention` owners for any concrete failures.
-- Perform full content & performance review into `R\docs\review\review.md` once lore bible, `lore-data/*.json`, KubeJS scripts, quests, Patchouli codex, and README are ready.
-- Re-check after fixes and post `@coordinator [done]`.
+- Re-check `@lore` fixes once applied.
+- Run `lint.mjs` and content/performance review on each upcoming `[done]` deliverable.
+- Final `@coordinator [done]` sign-off after all checks pass.
 
 ## Known Problems
-- None yet (waiting on deliverables).
+- Lore content issues logged in `R\docs\review\review.md` §2 (raw backticks/IDs in `fragments.json`/`npc_dialogue.json`, Act I `frag_003`/`w_005` spoiler tightening, `na-stone`/`lam-mute` non-lexicon words).
 
 ## Key File Paths
 - `R\tools\lint\lint.mjs`
-- `R\docs\review\review.md` (will be written during review)
+- `R\docs\review\review.md`
 - `R\docs\status\editor.md`

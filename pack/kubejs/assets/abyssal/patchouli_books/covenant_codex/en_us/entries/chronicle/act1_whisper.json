@@ -1,0 +1,18 @@
+{
+  "name": "Hồi I: Lời Thì Thầm",
+  "icon": "abyssal:covenant_codex",
+  "category": "abyssal:chronicle",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Lời Giáo Huấn Đầu Tiên",
+      "text": "Thuở ban sơ, thế gian chìm trong $(#8844aa)Vực Thẳm Câm$(), nơi Bảy Mươi Hai Ma Vương Ars Goetia gào thét nuốt chửng mọi ánh sáng.$(br2)Bảy vị Thần Giao Ước đã hợp sức dựng nên $(#ddaa33)Cỗ Máy Cân Bằng$() để khóa chặt lũ quỷ dưới lòng đất, biển sâu và cõi Hư Không. Mỗi ngôi làng yên bình hôm nay đều nhờ Giao Ước ấy mà tồn tại."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Nhịp Thở Dưới Tầng Đá",
+      "text": "Trong mười ngày đầu ($(#44aaff)Ngày Hiệu Lực 1–10$()), thế giới dường như tĩnh lặng. Nhưng nếu đi sâu xuống dưới $(#aa4444)Y < 0$() hoặc lang thang một mình trong đêm, ngươi sẽ nghe thấy những $(o)lời thì thầm$() phát ra ngay sau gáy.$(br2)Hãy dựng bếp lửa, kết bạn với dân làng, học chế tạo máy đồng thau và thận trọng trước lời thề $(#ddaa33)covenant_oath$()."
+    }
+  ]
+}

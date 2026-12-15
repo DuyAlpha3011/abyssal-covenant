@@ -1,0 +1,13 @@
+name = "Colorwheel"
+filename = "colorwheel-forge-1.3.3+mc1.20.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/BzHgFoGz/versions/L3RPouTA/colorwheel-forge-1.3.3%2Bmc1.20.1.jar"
+hash-format = "sha512"
+hash = "5c18c96dac8a06c3527ffe22b5c956920039ee1c4b802773eb2d2d2832f1dd2cfc898914828961e67908cf477907f98d27ea597bd4ea7d64cd6719fa24331712"
+
+[update]
+[update.modrinth]
+mod-id = "BzHgFoGz"
+version = "L3RPouTA"

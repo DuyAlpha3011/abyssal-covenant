@@ -1,0 +1,14 @@
+#version 120
+
+uniform float alphaTestRef;
+
+varying vec4 glcolor;
+
+/* DRAWBUFFERS:0 */
+void main() {
+    vec4 color = glcolor;
+    if (color.a < alphaTestRef) {
+        discard;
+    }
+    gl_FragData[0] = color;
+}

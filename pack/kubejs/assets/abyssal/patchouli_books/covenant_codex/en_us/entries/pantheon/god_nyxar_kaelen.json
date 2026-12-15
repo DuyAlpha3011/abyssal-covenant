@@ -1,0 +1,18 @@
+{
+  "name": "Nyxar & Kaelen — Băng Giá & Giấc Mơ",
+  "icon": "abyssal:dream_incense",
+  "category": "abyssal:pantheon",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "abyssal:frost_marrow_offering",
+      "text": "$(#ddaa33)Nyxar (nyxar-oth):$() Thần Cơn Đói & Băng Giá.$(br)Đền Thờ: Packed Ice + Bone Block.$(br)Nyxar hứa hẹn sự yên nghỉ lạnh lẽo khỏi mọi đau đớn của chu kỳ."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "abyssal:dream_incense",
+      "text": "$(#ddaa33)Kaelen (kaelen-mir):$() Thần Giấc Mơ & Mạng Che.$(br)Đền Thờ: Crying Obsidian + Amethyst Block.$(br)Kaelen nói bằng ẩn dụ và câu đố — kẻ duy nhất thỉnh thoảng để lộ sự thật qua những cơn mê."
+    }
+  ]
+}

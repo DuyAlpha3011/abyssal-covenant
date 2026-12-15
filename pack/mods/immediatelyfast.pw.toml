@@ -1,0 +1,13 @@
+name = "ImmediatelyFast"
+filename = "ImmediatelyFast-Forge-1.5.6+1.20.4.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/5ZwdcRci/versions/6XSg01MA/ImmediatelyFast-Forge-1.5.6%2B1.20.4.jar"
+hash-format = "sha512"
+hash = "7fe3a5a42c72c220e4aad0f7e525d491fbc3efd90365c69dee45fe3bd68c84d3f12293200850aa919b599faf780d811c72b11b329aef1c1e9a6808bcf789a1a9"
+
+[update]
+[update.modrinth]
+mod-id = "5ZwdcRci"
+version = "6XSg01MA"

@@ -1,0 +1,7 @@
+{
+  "criteria": {
+    "abyssal_trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

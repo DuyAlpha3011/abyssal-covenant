@@ -1,0 +1,22 @@
+{
+  "name": "Bảng Chữ I: Nguyên Âm & Dấu",
+  "icon": "abyssal:lore_tablet_fragment",
+  "category": "abyssal:vaelith",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "title": "Nguyên Âm & Dấu Ngắt Vaelith",
+      "images": [
+        "abyssal:textures/gui/patchouli/vaelith_vowels.png"
+      ],
+      "border": true,
+      "text": "Năm nguyên âm dài ($(o)a, e, i, o, u$()) cùng dấu ngắt thanh hầu ($(o)'$()) và dấu nối căn tự ($(o)-$())."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Quy Tắc Ghép Chữ",
+      "text": "Cổ ngữ Vaelith luôn viết bằng chữ thường $(o)a-z$(), nối gốc danh từ với hướng tác động bằng dấu $(o)-$(), và chỉ quan hệ sở hữu bằng dấu $(o)'$().$(br2)Ví dụ: $(o)seth'ael$() (X của Y), $(o)sol-mir$() (mặt trời + màn che)."
+    }
+  ]
+}

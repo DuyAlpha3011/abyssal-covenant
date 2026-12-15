@@ -1,0 +1,52 @@
+# Tuy chon Shader AbyssalVeil (Tieng Viet)
+
+profile.LOW=Thấp (Mặc định - GTX 1650)
+profile.MEDIUM=Trung bình (Đổ bóng)
+profile.HIGH=Cao (Bóng mềm)
+profile.comment=Mức Thấp tắt đổ bóng để giữ FPS cao. Trung bình/Cao bật đổ bóng mặt trời & mặt trăng.
+
+screen.ATMOSPHERE=Sương Mù & Khí Quyển
+screen.ATMOSPHERE.comment=Sương mù chiều sâu, sắc sculk dưới hang, nước tối vực thẳm và sắc lạnh ban đêm.
+screen.HORROR=Kinh Dị & Dòng Thời Gian
+screen.HORROR.comment=Ánh trăng máu, biến chuyển Hồi I-IV theo ngày, nhịp tim trong bóng tối và hiệu ứng thấp máu.
+screen.POST=Hậu Kỳ
+screen.POST.comment=Độ tối viền màn hình và nhiễu hạt phim.
+screen.SHADOWS=Đổ Bóng (Tùy chọn)
+screen.SHADOWS.comment=Đổ bóng động (tắt ở mức Thấp để tối ưu hiệu năng).
+
+option.ENABLE_SHADOWS=Đổ Bóng Động
+option.ENABLE_SHADOWS.comment=Bật/tắt đổ bóng từ mặt trời và mặt trăng. Tắt để đạt FPS cao nhất.
+option.SHADOW_QUALITY=Lọc Đổ Bóng
+option.SHADOW_QUALITY.comment=0 = Tắt, 1 = Nhanh (1 mẫu), 2 = Mềm (4 mẫu PCF).
+value.SHADOW_QUALITY.0=Tắt
+value.SHADOW_QUALITY.1=Nhanh
+value.SHADOW_QUALITY.2=Mềm (PCF)
+option.shadowMapResolution=Độ Phân Giải Bóng
+option.shadowMapResolution.comment=Độ phân giải bản đồ bóng.
+option.shadowDistance=Khoảng Cách Bóng
+option.shadowDistance.comment=Khoảng cách tối đa hiển thị đổ bóng (block).
+
+option.FOG_DENSITY=Mật Độ Sương Mù
+option.FOG_DENSITY.comment=Điều chỉnh độ dày sương mù ngoài trời và trong hang động.
+option.SCULK_FOG_TINT=Sắc Sculk Hang Động
+option.SCULK_FOG_TINT.comment=Độ đậm sắc xanh sculk trong sương mù khi xuống lòng đất.
+option.WATER_DARKENING=Làm Tối Mặt Nước
+option.WATER_DARKENING.comment=Biến mặt nước và tầm nhìn dưới nước thành màu xanh đen vực thẳm.
+option.NIGHT_COLD_GRADE=Sắc Lạnh Ban Đêm
+option.NIGHT_COLD_GRADE.comment=Giảm bão hòa màu và phủ sắc lạnh vào ban đêm.
+
+option.BLOOD_MOON_TINT=Ánh Trăng Máu
+option.BLOOD_MOON_TINT.comment=Phủ sắc đỏ máu vào đêm trăng tròn và Trăng Máu (Enhanced Celestials).
+option.ACT_GRADING=Sắc Thái Theo Hồi
+option.ACT_GRADING.comment=Biến chuyển không khí dần theo ngày (Hồi II ngày 11, Hồi III ngày 26, Hồi IV ngày 46).
+option.DARKNESS_HEARTBEAT=Nhịp Tim Bóng Tối
+option.DARKNESS_HEARTBEAT.comment=Khuếch đại hiệu ứng Darkness/Blindness với nhịp đập tim dồn dập.
+option.LOW_HEALTH_EFFECTS=Viền Máu Khi Yếu
+option.LOW_HEALTH_EFFECTS.comment=Viền màn hình đỏ thẫm đập theo nhịp tim khi máu xuống thấp.
+option.ENABLE_CHROMATIC_ABERRATION=Tán Sắc Khi Nguy Kịch
+option.ENABLE_CHROMATIC_ABERRATION.comment=Tán sắc nhẹ ở rìa màn hình khi gần chết hoặc bị mù.
+
+option.VIGNETTE_STRENGTH=Độ Tối Viền (Vignette)
+option.VIGNETTE_STRENGTH.comment=Làm tối nhẹ bốn góc màn hình để tăng chiều sâu u ám.
+option.GRAIN_STRENGTH=Nhiễu Hạt Phim
+option.GRAIN_STRENGTH.comment=Nhiễu hạt phim mảnh tạo cảm giác kinh dị cổ điển.

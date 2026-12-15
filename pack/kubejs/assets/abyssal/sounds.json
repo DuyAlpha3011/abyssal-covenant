@@ -1,0 +1,212 @@
+{
+  "whisper_act1": {
+    "subtitle": "subtitles.abyssal.whisper_act1",
+    "sounds": [
+      {
+        "name": "abyssal:whisper/act1_1"
+      },
+      {
+        "name": "abyssal:whisper/act1_2"
+      },
+      {
+        "name": "abyssal:whisper/act1_3"
+      }
+    ]
+  },
+  "whisper_act2": {
+    "subtitle": "subtitles.abyssal.whisper_act2",
+    "sounds": [
+      {
+        "name": "abyssal:whisper/act2_1"
+      },
+      {
+        "name": "abyssal:whisper/act2_2"
+      },
+      {
+        "name": "abyssal:whisper/act2_3"
+      }
+    ]
+  },
+  "whisper_act3": {
+    "subtitle": "subtitles.abyssal.whisper_act3",
+    "sounds": [
+      {
+        "name": "abyssal:whisper/act3_1"
+      },
+      {
+        "name": "abyssal:whisper/act3_2"
+      }
+    ]
+  },
+  "whisper_act4": {
+    "subtitle": "subtitles.abyssal.whisper_act4",
+    "sounds": [
+      {
+        "name": "abyssal:whisper/act4_1"
+      },
+      {
+        "name": "abyssal:whisper/act4_2"
+      }
+    ]
+  },
+  "dread_heartbeat": {
+    "subtitle": "subtitles.abyssal.dread_heartbeat",
+    "sounds": [
+      {
+        "name": "abyssal:horror/heartbeat_1"
+      },
+      {
+        "name": "abyssal:horror/heartbeat_2"
+      }
+    ]
+  },
+  "dread_sting": {
+    "subtitle": "subtitles.abyssal.dread_sting",
+    "sounds": [
+      {
+        "name": "abyssal:horror/sting_1"
+      },
+      {
+        "name": "abyssal:horror/sting_2"
+      }
+    ]
+  },
+  "vaelith_chant_short": {
+    "subtitle": "subtitles.abyssal.vaelith_chant_short",
+    "sounds": [
+      {
+        "name": "abyssal:ritual/vaelith_chant_1"
+      },
+      {
+        "name": "abyssal:ritual/vaelith_chant_2"
+      }
+    ]
+  },
+  "shrine_accept": {
+    "subtitle": "subtitles.abyssal.shrine_accept",
+    "sounds": [
+      {
+        "name": "abyssal:ritual/shrine_accept"
+      }
+    ]
+  },
+  "shrine_reject": {
+    "subtitle": "subtitles.abyssal.shrine_reject",
+    "sounds": [
+      {
+        "name": "abyssal:ritual/shrine_reject"
+      }
+    ]
+  },
+  "covenant_seal": {
+    "subtitle": "subtitles.abyssal.covenant_seal",
+    "sounds": [
+      {
+        "name": "abyssal:ritual/covenant_seal"
+      }
+    ]
+  },
+  "engine_tick": {
+    "subtitle": "subtitles.abyssal.engine_tick",
+    "sounds": [
+      {
+        "name": "abyssal:engine/tick_1"
+      },
+      {
+        "name": "abyssal:engine/tick_2"
+      },
+      {
+        "name": "abyssal:engine/tick_3"
+      }
+    ]
+  },
+  "engine_overload": {
+    "subtitle": "subtitles.abyssal.engine_overload",
+    "sounds": [
+      {
+        "name": "abyssal:engine/overload"
+      }
+    ]
+  },
+  "boss_awaken_fire": {
+    "subtitle": "subtitles.abyssal.boss_awaken_fire",
+    "sounds": [
+      {
+        "name": "abyssal:boss/awaken_fire"
+      }
+    ]
+  },
+  "boss_awaken_void": {
+    "subtitle": "subtitles.abyssal.boss_awaken_void",
+    "sounds": [
+      {
+        "name": "abyssal:boss/awaken_void"
+      }
+    ]
+  },
+  "boss_awaken_tide": {
+    "subtitle": "subtitles.abyssal.boss_awaken_tide",
+    "sounds": [
+      {
+        "name": "abyssal:boss/awaken_tide"
+      }
+    ]
+  },
+  "boss_awaken_frost": {
+    "subtitle": "subtitles.abyssal.boss_awaken_frost",
+    "sounds": [
+      {
+        "name": "abyssal:boss/awaken_frost"
+      }
+    ]
+  },
+  "lexicon_unlock": {
+    "subtitle": "subtitles.abyssal.lexicon_unlock",
+    "sounds": [
+      {
+        "name": "abyssal:ritual/lexicon_unlock"
+      }
+    ]
+  },
+  "ending_requiem": {
+    "subtitle": "subtitles.abyssal.ending_requiem",
+    "sounds": [
+      {
+        "name": "abyssal:ritual/ending_requiem"
+      }
+    ]
+  },
+  "ambient_footstep": {
+    "subtitle": "subtitles.abyssal.ambient_footstep",
+    "sounds": [
+      {
+        "name": "abyssal:horror/footstep_1"
+      },
+      {
+        "name": "abyssal:horror/footstep_2"
+      },
+      {
+        "name": "abyssal:horror/footstep_3"
+      }
+    ]
+  },
+  "ambient_breathing": {
+    "subtitle": "subtitles.abyssal.ambient_breathing",
+    "sounds": [
+      {
+        "name": "abyssal:horror/breathing_1"
+      },
+      {
+        "name": "abyssal:horror/breathing_2"
+      }
+    ]
+  },
+  "distant_bell": {
+    "subtitle": "subtitles.abyssal.distant_bell",
+    "sounds": [
+      {
+        "name": "abyssal:horror/distant_bell"
+      }
+    ]
+  }
+}

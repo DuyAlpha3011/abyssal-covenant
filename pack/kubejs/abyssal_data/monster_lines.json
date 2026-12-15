@@ -1,0 +1,152 @@
+{
+  "version": "1.0.0",
+  "temperaments": {
+    "cowardly": {
+      "name_vi": "Nhút Nhát / Sợ Ánh Sáng",
+      "description": "Những linh hồn mới bị kéo vào xác sống; run rẩy trước ánh lửa và bùa bình an, thường van xin hoặc hoảng loạn tháo chạy.",
+      "entity_examples": [
+        "minecraft:zombie_villager",
+        "minecraft:skeleton",
+        "minecraft:creeper"
+      ],
+      "act_1_2_lines": [
+        "Đừng... đừng giơ đuốc vào mặt tôi! Tôi vừa mới ngủ dậy mà!",
+        "Ánh sáng đó làm bỏng ký ức của tôi... làm ơn đi khuất đi!",
+        "Tôi nhớ mình từng có một ngôi nhà... hay đó chỉ là chu kỳ trước?",
+        "Đừng giết tôi, bánh răng sẽ nuốt mất phần còn lại mất!"
+      ],
+      "act_3_4_lines": [
+        "Ngươi mang mùi của Lò Tro! Tránh xa ra, Vật Chứa Số 0!",
+        "Ngay cả cái chết cũng không cho chúng tôi yên thân... Cỗ Máy lại kéo về rồi!",
+        "Làm ơn đừng trả tôi về với Veyra!"
+      ],
+      "vaelith_mutterings": [
+        "crel sol-mir",
+        "na-vael morn",
+        "crel ash-khor"
+      ]
+    },
+    "vengeful": {
+      "name_vi": "Báo Thù / Thù Hận Kiến Tạo Sư",
+      "description": "Chiến binh và cựu tù nhân nhận ra dấu ấn Vật Chứa Số 0 trên người chơi; tấn công dữ dội vì coi người chơi là tay sai của Thất Thần.",
+      "entity_examples": [
+        "minecraft:wither_skeleton",
+        "minecraft:pillager",
+        "minecraft:piglin_brute"
+      ],
+      "act_1_2_lines": [
+        "Kẻ mang dấu ấn Giao Ước! Tao nhận ra mùi máu trên tay mày!",
+        "Lại một con chó săn của Thất Thần xuống đây thu nợ à?",
+        "Mày tưởng mình là người hùng? Nhìn kỹ mặt mày dưới nước đi!"
+      ],
+      "act_3_4_lines": [
+        "Vật Chứa Số 0! Lần này tao sẽ chặt đứt đầu mày trước khi chu kỳ kịp reset!",
+        "Bảy kẻ phản bội cử mày xuống dọn rác sao? Chết chung đi!",
+        "Mỗi giọt tro của chúng tao đều ghi tên Thất Thần!"
+      ],
+      "vaelith_mutterings": [
+        "seth'on varn",
+        "vael-zero korv",
+        "sep khor-va"
+      ]
+    },
+    "curious_stalker": {
+      "name_vi": "Kẻ Rình Rập Tò Mò",
+      "description": "Sinh vật bóng đêm thích đứng ngoài rìa tầm nhìn, quan sát hành vi của người chơi và đặt những câu hỏi rợn người.",
+      "entity_examples": [
+        "minecraft:enderman",
+        "minecraft:spider",
+        "born_in_chaos_v1:nightmare_stalker"
+      ],
+      "act_1_2_lines": [
+        "Gương mặt hôm nay của ngươi... hình như khác với lần trước ta gặp.",
+        "Sao ngươi cứ nhìn xuống đất? Thứ ngươi sợ đang ở ngay sau gáy kìa.",
+        "Ngươi cầm đèn để tìm đường, hay để không thấy bọn ta?"
+      ],
+      "act_3_4_lines": [
+        "Ồ, cuối cùng ngươi cũng ngửi thấy mùi dầu máy dưới lớp da thế giới rồi à?",
+        "Đừng quay lại. Ta chỉ muốn xem khoảnh khắc ngươi nhớ ra tên mình.",
+        "Ánh mắt ngươi tối dần rồi đấy... giống hệt cái ngày ngươi bị xóa tên."
+      ],
+      "vaelith_mutterings": [
+        "dhal qor-mir",
+        "zhan na-vael",
+        "nyct veth"
+      ]
+    },
+    "mournful": {
+      "name_vi": "Ai Oán / Thương Tiếc",
+      "description": "Những xác chết chìm hoặc lạc lối giữa băng tuyết; không mang ác ý thuần túy mà chỉ lặp lại nỗi đau mất mát.",
+      "entity_examples": [
+        "minecraft:drowned",
+        "minecraft:stray",
+        "minecraft:husk",
+        "aquamirae:tortured_soul"
+      ],
+      "act_1_2_lines": [
+        "Nước lạnh quá... con tàu của chúng tôi lẽ ra đã cập bến từ lâu rồi.",
+        "Cát đã lấp kín tên ngôi làng, sao không ai tới tìm chúng tôi?",
+        "Nếu ngươi thấy chiếc chuông đồng dưới biển... đừng rung nó."
+      ],
+      "act_3_4_lines": [
+        "Thalor hứa sẽ giữ yên mặt biển, rồi ngài dìm cả hạm đội xuống đáy!",
+        "Chúng tôi vẫn còn nợ người thân một lời tạm biệt trước khi chu kỳ tắt.",
+        "Hãy nhớ lấy mặt chúng tôi... đừng để Malyth nuốt nốt cái tên cuối cùng."
+      ],
+      "vaelith_mutterings": [
+        "zul-vael morn",
+        "lorn bell-ship",
+        "na-vael tear"
+      ]
+    },
+    "zealot": {
+      "name_vi": "Cuồng Tín Giao Ước",
+      "description": "Tín đồ bị tẩy não hoặc vệ binh nhân tạo tôn thờ Aureth/Sereth/Veyra, coi việc hành quyết kẻ hoài nghi là công lý.",
+      "entity_examples": [
+        "minecraft:blaze",
+        "minecraft:evoker",
+        "minecraft:vindicator",
+        "born_in_chaos_v1:missioner"
+      ],
+      "act_1_2_lines": [
+        "Nhân danh Ánh Sáng Mù, mọi câu hỏi thừa thãi đều phải thiêu rụi!",
+        "Giao Ước là vĩnh cửu! Kẻ nào nghi ngờ Thất Thần là tay sai Ma Vương!",
+        "Đóng ấn lên trán ngươi đi, hoặc gục xuống dưới ngọn lửa!"
+      ],
+      "act_3_4_lines": [
+        "Kẻ phản bội Vật Chứa Số 0! Ngươi dám mở cuốn Từ Điển Cấm sao?!",
+        "Nếu Cỗ Máy cần máu để quay tiếp, chúng ta sẵn sàng hiến cả máu ngươi!",
+        "Ánh sáng không thể sai! Thất Thần không thể dối trá!"
+      ],
+      "vaelith_mutterings": [
+        "aureth soren",
+        "khor-seth nai'on",
+        "fals cod shael"
+      ]
+    },
+    "silent_predator": {
+      "name_vi": "Thợ Săn Im Lặng",
+      "description": "Thực thể gắn với Sculk và Otherside; hiếm khi đối thoại trực tiếp, chủ yếu phát ra mô tả cảm giác lạnh sống lưng.",
+      "entity_examples": [
+        "minecraft:warden",
+        "deeperdarker:stalker",
+        "deeperdarker:shattered"
+      ],
+      "act_1_2_lines": [
+        "...[Nó nghiêng đầu, đếm chính xác từng nhịp đập lồng ngực của ngươi]...",
+        "...[Hơi thở lạnh ngắt phả sát gáy, không kèm theo bất kỳ tiếng bước chân nào]...",
+        "Im... lặng..."
+      ],
+      "act_3_4_lines": [
+        "...[Từng sợi sculk rung lên theo tần số tim của Vật Chứa Số 0]...",
+        "Thứ dưới sâu không săn mồi. Nó đang dọn sạch những kẻ nhớ quá nhiều.",
+        "Tắt... nhịp tim... đi..."
+      ],
+      "vaelith_mutterings": [
+        "thal'on pulse",
+        "skul veth",
+        "oth-ael"
+      ]
+    }
+  }
+}

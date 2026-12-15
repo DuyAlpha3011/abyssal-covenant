@@ -1,0 +1,18 @@
+{
+  "name": "Sereth — Giao Ước & Huyết Thệ",
+  "icon": "abyssal:blood_seal_wax",
+  "category": "abyssal:pantheon",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "abyssal:blood_seal_wax",
+      "text": "$(#ddaa33)Tên Vaelith:$() sereth-nai$(br)$(#ddaa33)Lĩnh vực:$() Lời thề, hôn ước, huyết mạch làng MCA.$(br)$(#ddaa33)Đền Thờ:$() Gilded Blackstone + Bell / Lectern.$(br2)Sereth chứng giám mọi lời thề trung thành và hôn nhân nơi các ngôi làng."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Ghi Chú Quan Sát",
+      "text": "Sáp đỏ của Sereth cứng như đá và không bao giờ chảy dưới lửa thường. Trong những ngôi làng cổ, dân làng gọi hôn ước là \"sợi chỉ trói hai đời vào chuông đồng\"."
+    }
+  ]
+}

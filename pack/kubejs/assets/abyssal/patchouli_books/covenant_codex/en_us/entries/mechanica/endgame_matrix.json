@@ -1,0 +1,19 @@
+{
+  "name": "Chìa Khóa Hồi IV",
+  "icon": "abyssal:architect_signet",
+  "category": "abyssal:mechanica",
+  "advancement": "abyssal:act_3",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "abyssal:unbinding_key",
+      "text": "Được rèn từ ít nhất 4 $(o)abyssal_seal_shard$() cùng $(o)true_lexicon$(). Dùng để phá vỡ ma trận Giao Ước trong kết cục $(#44aaff)Bình Minh Gỡ Ấn$()."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "abyssal:architect_signet",
+      "text": "Con dấu khắc tên Vật Chứa Số 0. Dùng sau khi chiếm quyền Cỗ Máy để bước lên ngai thứ tám trong kết cục $(#aa44ff)Kiến Tạo Sư Thứ Tám$()."
+    }
+  ]
+}

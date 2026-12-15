@@ -1,0 +1,17 @@
+{
+  "name": "Bảng Chữ II: Phụ Âm (B–M)",
+  "icon": "abyssal:lore_tablet_fragment",
+  "category": "abyssal:vaelith",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "title": "Phụ Âm Nhóm I (b c d f g h j k l m)",
+      "images": [
+        "abyssal:textures/gui/patchouli/vaelith_consonants_1.png"
+      ],
+      "border": true,
+      "text": "Mười phụ âm khắc đá đầu tiên: Bhor, Cael, Dhur, Fyr, Ghal, Heth, Jhor, Khor, Laen, Myr."
+    }
+  ]
+}

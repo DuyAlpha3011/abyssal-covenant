@@ -1,0 +1,18 @@
+{
+  "name": "Aureth — Ánh Sáng Mù",
+  "icon": "abyssal:solar_cinder",
+  "category": "abyssal:pantheon",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "abyssal:solar_cinder",
+      "text": "$(#ddaa33)Tên Vaelith:$() aureth-sol$(br)$(#ddaa33)Lĩnh vực:$() Bình minh thanh tẩy, săn diệt Ma Vương.$(br)$(#ddaa33)Đền Thờ:$() Gold Block + Glowstone.$(br2)Aureth là vị thần được Giáo Hội Ánh Sáng Mù tôn sùng bậc nhất, ban lửa thiêu rụi mọi dấu vết Vực Thẳm."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Ghi Chú Quan Sát",
+      "text": "Ánh sáng từ tháp Aureth chói tới mức làm mờ cả sao đêm. Thợ rèn từng thắc mắc vì sao mặt trời của Aureth lại có mùi ozon và đồng cháy."
+    }
+  ]
+}

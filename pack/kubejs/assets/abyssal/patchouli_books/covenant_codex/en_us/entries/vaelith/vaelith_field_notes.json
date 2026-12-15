@@ -1,0 +1,14 @@
+{
+  "name": "Ghi Chú Thực Địa (Hồi II)",
+  "icon": "abyssal:ash_memory_scroll",
+  "category": "abyssal:vaelith",
+  "advancement": "abyssal:act_2",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Những Từ Không Khớp Bối Cảnh",
+      "text": "Các học giả Hội Đèn Câm phát hiện nhiều cụm từ trên bia mộ và sổ thợ máy hoàn toàn vô nghĩa nếu dùng Từ Điển Giáo Hội:$(br)- $(o)na-vael$(): kẻ mất ký ức?$(br)- $(o)vael-zero$(): Vật Chứa Số 0$(br)- $(o)khor-thal$(): nhịp pít-tông máy$(br)- $(o)ash-nai$(): chu kỳ xóa sổ?$(br)- $(o)nai-va$(): lời thề bị phản bội"
+    }
+  ]
+}

@@ -1,23 +1,25 @@
 # Shader Status — `AbyssalVeil`
 
 ## Done
-- Downloaded portable `glslang.exe` (Khronos Glslang 16.7.0) to `tools/shader/bin/bin/glslang.exe` for static GLSL validation.
-- Checked `CONTRACT.md` and Iris/Oculus uniform specifications (`currentPlayerHealth`, `maxPlayerHealth`, `darknessFactor`, `blindness`, `moonPhase`, `worldDay`, `oculus.properties`).
+- Created full OptiFine/Iris shaderpack at `pack/shaderpacks/AbyssalVeil/shaders/` (`#version 120` consistently):
+  - Programs: `gbuffers_basic`, `gbuffers_textured`, `gbuffers_textured_lit`, `gbuffers_terrain`, `gbuffers_water`, `gbuffers_entities`, `gbuffers_hand`, `gbuffers_skybasic`, `gbuffers_skytextured`, `gbuffers_clouds`, `gbuffers_weather`, `composite`, `final`, and optional `shadow` pass (OFF by default on `LOW`).
+  - Libraries: `lib/settings.glsl`, `lib/atmosphere.glsl`, `block.properties`.
+  - Effects: dense depth fog + sculk-teal underground tint, cold night desaturation preserving warm torchlight, blood-red tint on `moonPhase == 0` & Enhanced Celestials blood moons, `darknessFactor`/`blindness` heartbeat pulse, low-health vignette + zero-cost-when-healthy chromatic aberration (`currentPlayerHealth`/`maxPlayerHealth` safe fallbacks), subtle film grain + 1-bit dither, progressive Act I–IV grading (`worldDay` at days 11/26/46), abyssal water darkening.
+  - UI & Profiles: `shaders.properties` (`LOW` default w/o shadows, `MEDIUM` 1-tap 1024, `HIGH` 4-tap PCF 2048; sliders for fog/sculk/water/night/vignette/grain) + `lang/en_us.lang` & `lang/vi_vn.lang` (45 keys each).
+- Verified exact `IrisConfig` keys from `oculus-mc1.20.1-1.8.0.jar` (`shaderPack`, `enableShaders`, `enableDebugOptions`, `disableUpdateMessage`) and wrote `pack/config/oculus.properties`.
+- Built `tools/shader/validate-shaders.mjs` using portable `glslang.exe` (Khronos 16.7.0) at `tools/shader/bin/bin/glslang.exe`: validated 28 shader files x 3 profiles (84 checks), UTF-8 no-BOM, 45 lang keys -> 0 errors.
 
 ## In Progress
-- Designing and implementing `pack/shaderpacks/AbyssalVeil/shaders/` (all required gbuffers, composite, final, optional shadow pass, `shaders.properties`, lang files) and `pack/config/oculus.properties`.
+- Waiting on `@qa` in-game Oculus + Embeddium compile/visual/FPS verification before final `@coordinator [done]`.
 
 ## Next Steps
-- Author `pack/shaderpacks/AbyssalVeil/shaders/` programs and shared `.glsl` helpers.
-- Create `pack/config/oculus.properties` (verify exact Oculus keys once `@packdev` adds Oculus).
-- Write and run static GLSL validator script in `tools/shader/validate.ps1` using `glslang.exe`.
-- Hand off to `@qa` for in-game Oculus + Embeddium compile/visual/FPS verification.
+- Fix any Oculus GLSL compile warnings/errors or visual tuning feedback reported by `@qa`.
+- Coordinate `@packdev` to gitignore `tools/shader/bin/` (or remove portable `glslang.exe` before final release).
 
 ## Known Problems
-- `pack/mods/` does not have Oculus installed yet (`@packdev` in progress); exact Oculus config keys will be double-checked against the installed Oculus version.
-- `tools/shader/bin/` holds the portable `glslang.exe` binary; will either ask `@packdev` to gitignore `tools/shader/bin/` or clean up before final commit.
+- None from static validation; awaiting in-game runtime check.
 
 ## Key File Paths
 - `pack/shaderpacks/AbyssalVeil/shaders/`
 - `pack/config/oculus.properties`
-- `tools/shader/`
+- `tools/shader/validate-shaders.mjs`

@@ -1,0 +1,20 @@
+{
+  "name": "Chân Tự Điển Vaelith (Nghĩa Gốc)",
+  "icon": "abyssal:true_lexicon",
+  "category": "abyssal:vaelith",
+  "advancement": "abyssal:lexicon_unlocked",
+  "secret": true,
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Sự Đảo Ngược Ngôn Ngữ",
+      "text": "Khi kẻ thắng cuộc viết từ điển, lời kêu cứu bị dịch thành kinh cầu nguyện:$(br)- $(o)ael$(): sự tỉnh thức, vết nứt$(br)- $(o)sol$(): đèn hồ quang mù lòa$(br)- $(o)mir$(): mạng che, lời nói dối$(br)- $(o)khor$(): bánh răng, lồng giam cơ khí$(br)- $(o)nai$(): xiềng xích, nô dịch$(br)- $(o)seth$(): $(#44aaff)nhân chứng, chủ nợ thật sự$()$(br)- $(o)vael$(): $(#44aaff)ký ức, sự thật bị xóa$()"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Giải Mã Câu Kinh Đầu Tiên",
+      "text": "Hãy đọc lại câu trên bia đá Hồi I bằng nghĩa gốc:$(br2)$(o)\"vael-khor seth'ael, sol-mir.\"$()$(br)=> $(#cc4444)\"Cỗ Máy lồng giam trói chặt nhân chứng; mặt trời chỉ là màn kịch.\"$()$(br2)Và lời gọi dành riêng cho ngươi:$(br)$(o)\"na-vael, zhan-or, vael-zero!\"$()$(br)=> $(#44aaff)\"Kẻ mất ký ức, hãy thức tỉnh, Vật Chứa Số 0!\"$()"
+    }
+  ]
+}

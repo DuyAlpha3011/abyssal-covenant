@@ -53,10 +53,11 @@ def make_frame(title: str) -> tuple[Image.Image, ImageDraw.ImageDraw]:
     return img, d
 
 
-def tint_glyph(ch: str, color: tuple[int, int, int, int], scale: int = 2) -> Image.Image:
+def tint_glyph(ch: str, color: tuple[int, int, int, int], size_px: int = 32) -> Image.Image:
     g = draw_glyph(ch)
-    if scale != 1:
-        g = g.resize((16 * scale, 16 * scale), Image.Resampling.NEAREST)
+    if size_px != 16:
+        resample = Image.Resampling.NEAREST if size_px % 16 == 0 else Image.Resampling.LANCZOS
+        g = g.resize((size_px, size_px), resample)
     r, gr, b, a = color
     px = g.load()
     w, h = g.size
@@ -72,30 +73,30 @@ def make_glyph_grid(filename: str, title: str, chars: list[str], cols: int = 3):
     img, d = make_frame(title)
     font = ImageFont.load_default()
     rows = math.ceil(len(chars) / cols)
-    margin_x = 14
-    top_y = 30
+    margin_x = 12
+    top_y = 28
     cell_w = (SIZE - 2 * margin_x) // cols
-    cell_h = (SIZE - top_y - 12) // rows
+    cell_h = (SIZE - top_y - 10) // rows
 
+    glyph_px = 28 if cell_h >= 54 else (24 if cell_h >= 46 else 16)
     for idx, ch in enumerate(chars):
         r = idx // cols
         c = idx % cols
         x0 = margin_x + c * cell_w + 2
         y0 = top_y + r * cell_h + 2
-        x1 = x0 + cell_w - 6
-        y1 = y0 + cell_h - 6
+        x1 = x0 + cell_w - 5
+        y1 = y0 + cell_h - 4
         d.rectangle([x0, y0, x1, y1], fill=PANEL, outline=TEAL_DIM, width=1)
 
-        scale = 2 if cell_h >= 40 else 1
-        glyph = tint_glyph(ch, TEAL, scale=scale)
+        glyph = tint_glyph(ch, TEAL, size_px=glyph_px)
         gx = x0 + (x1 - x0 - glyph.width) // 2
-        gy = y0 + 4
+        gy = y0 + 3
         img.alpha_composite(glyph, (gx, gy))
 
-        label = f"{ch}  {RUNE_NAMES.get(ch, '')}"
+        label = f"{ch} {RUNE_NAMES.get(ch, '')}"
         bbox = d.textbbox((0, 0), label, font=font)
         lw = bbox[2] - bbox[0]
-        ly = y1 - 13
+        ly = y1 - 12
         d.text((x0 + (x1 - x0 - lw) // 2, ly), label, fill=BONE, font=font)
 
     img.save(OUT_DIR / filename, "PNG")
@@ -134,7 +135,7 @@ def make_seven_gods_seal():
     font = ImageFont.load_default()
     for px, py, code, ch, col in pts:
         d.ellipse([px - 14, py - 14, px + 14, py + 14], fill=PANEL, outline=col, width=2)
-        g = tint_glyph(ch, col, scale=1)
+        g = tint_glyph(ch, col, size_px=16)
         img.alpha_composite(g, (px - 8, py - 8))
         # Tiny label outward
         lx = px - 9
@@ -176,7 +177,7 @@ def make_goetia_matrix():
     # 4 cardinal runes (v a e l)
     for ch, dx, dy in [("v", 0, -49), ("a", 49, 0), ("e", 0, 49), ("l", -49, 0)]:
         d.rectangle([cx + dx - 9, cy + dy - 9, cx + dx + 9, cy + dy + 9], fill=PANEL, outline=TEAL)
-        img.alpha_composite(tint_glyph(ch, TEAL, scale=1), (cx + dx - 8, cy + dy - 8))
+        img.alpha_composite(tint_glyph(ch, TEAL, size_px=16), (cx + dx - 8, cy + dy - 8))
 
     # Central Engine Core
     d.ellipse([cx - 10, cy - 10, cx + 10, cy + 10], fill=(16, 48, 52, 255), outline=TEAL, width=2)

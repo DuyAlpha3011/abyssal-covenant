@@ -1,5 +1,6 @@
 # Portable binaries and downloads
 tools/bin/
+tools/shader/bin/
 tools/**/bin/
 *.exe
 

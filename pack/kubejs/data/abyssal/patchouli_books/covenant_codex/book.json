@@ -1,0 +1,10 @@
+{
+  "name": "Kinh Điển Giao Ước",
+  "landing_text": "Tài liệu ghi chép lại lịch sử Giao Ước Vực Thẳm, Thất Thần bảo hộ, Bảy Mươi Hai Ấn và cổ ngữ Vaelith.$(br2)$(o)\"Hãy giữ ánh đèn bên mình, kẻo những gì dưới lớp đá sâu nhớ tên ngươi trước khi ngươi kịp nhớ ra.\"$()$(br2)Các chương mục mới sẽ tự mở khóa theo $(#44aaff)Ngày Hiệu Lực$(), các cuộc săn Boss và hành trình giải mã Vaelith của ngươi.",
+  "version": 1,
+  "book_texture": "patchouli:textures/gui/book_purple.png",
+  "model": "patchouli:book_purple",
+  "show_progress": true,
+  "use_resource_pack": true,
+  "i18n": false
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Về Bảy Mươi Hai Ấn",
+  "icon": "abyssal:goetia_sigil_blank",
+  "category": "abyssal:goetia",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Những Vỏ Bọc Sống",
+      "text": "Theo kinh điển bề mặt, hai mươi đại thủ lĩnh rải rác khắp thế giới là những $(#cc4444)Ma Vương Ars Goetia$() đang tìm cách xé rách Giao Ước.$(br2)Khi hạ gục chúng, ngươi sẽ thu được $(#44aaff)abyssal:abyssal_seal_shard$() — mảnh phong ấn cần thiết cho những nghi thức tối hậu ở Hồi IV."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Ân Sủng Hay Cạm Bẫy?",
+      "text": "Hãy lắng nghe kỹ lời chúng nói trước khi chết. Một số kẻ như $(#ddaa33)Stolas$(), $(#ddaa33)Vassago$() hay $(#ddaa33)Orobas$() dường như không hề muốn hủy diệt thế giới — chúng đang cố trao lại cho ngươi thứ gì đó đã bị cướp mất."
+    }
+  ]
+}

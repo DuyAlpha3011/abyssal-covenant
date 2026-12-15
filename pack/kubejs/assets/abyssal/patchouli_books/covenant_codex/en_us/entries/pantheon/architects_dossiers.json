@@ -1,0 +1,20 @@
+{
+  "name": "Bản Cáo Trạng Thất Kiến Tạo",
+  "icon": "abyssal:ash_memory_scroll",
+  "category": "abyssal:pantheon",
+  "advancement": "abyssal:lexicon_unlocked",
+  "secret": true,
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "Bảy Kẻ Phản Bội",
+      "text": "- $(#ddaa33)Veyra:$() Thiết kế bánh răng nghiền linh hồn.$(br)- $(#ddaa33)Malyth:$() Trực tiếp tẩy ký ức của ngươi.$(br)- $(#ddaa33)Sereth:$() Biến hôn ước làng MCA thành khế ước thu nợ.$(br)- $(#ddaa33)Thalor:$() Nhấn chìm đảo học giả Vaelith và đội tàu Vepar."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Bảy Kẻ Phản Bội (Tiếp)",
+      "text": "- $(#ddaa33)Aureth:$() Dùng đèn hồ quang khổng lồ che bầu trời thật đã chết.$(br)- $(#ddaa33)Nyxar:$() Bộ phận làm lạnh của Cỗ Máy, tin rằng đóng băng là nhân từ.$(br)- $(#ddaa33)Kaelen:$() Hối hận nửa vời, lén thả manh mối vào giấc mơ để thử xem ngươi có đủ tỉnh táo để phá bỏ mọi thứ."
+    }
+  ]
+}
