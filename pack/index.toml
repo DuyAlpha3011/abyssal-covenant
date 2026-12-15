@@ -1,0 +1,17 @@
+hash-format = "sha256"
+
+[[files]]
+file = "kubejs/assets/abyssal/font/vaelith.json"
+hash = "3c14fcb5bbd4b2ce1b9d8f1bd87a084c6f309a846b99450ff2f30b8341e7b7c8"
+
+[[files]]
+file = "kubejs/assets/abyssal/textures/font/vaelith.png"
+hash = "a85be598f2dc7e6cfd0ddcbabadbb432fc4861474d81770e012bcdcfe8d4a7f9"
+
+[[files]]
+file = "resourcepacks/AbyssalCovenantRP/assets/minecraft/texts/splashes.txt"
+hash = "8d6850abee5ef8a3d914202232280bd97055fb71d397970b1b0e2a36650096fe"
+
+[[files]]
+file = "resourcepacks/AbyssalCovenantRP/pack.mcmeta"
+hash = "408bfee6a9745fc1e87f78ee0b30cde8130538bae325be4ab4003872034c9db3"

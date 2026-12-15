@@ -1,0 +1,13 @@
+name = "Abyssal Covenant"
+author = "DuyAlpha3011"
+version = "0.1.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "c7b9ffb9ffb2a8af76ff030e8a476937f6cda2d5e2e6746a1df9711c641962b1"
+
+[versions]
+forge = "47.4.29"
+minecraft = "1.20.1"

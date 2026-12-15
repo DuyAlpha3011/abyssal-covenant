@@ -1,0 +1,22 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        " ": 4
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "abyssal:font/vaelith.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "abcdefghijklmnop",
+        "qrstuvwxyz'-.,!?",
+        "ABCDEFGHIJKLMNOP",
+        "QRSTUVWXYZ\u0000\u0000\u0000\u0000\u0000\u0000"
+      ]
+    }
+  ]
+}

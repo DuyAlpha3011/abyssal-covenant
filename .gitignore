@@ -1,0 +1,25 @@
+# Portable binaries and downloads
+tools/bin/
+tools/**/bin/
+*.exe
+
+# Local test servers and QA screenshots/instances
+test/
+
+# Build outputs
+dist/
+
+# Never commit mod jars or archives
+*.jar
+*.mrpack
+*.zip
+
+# Logs and runtime artifacts
+logs/
+*.log
+crash-reports/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.tmp

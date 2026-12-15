@@ -1,0 +1,9 @@
+.git/
+.gitignore
+*.log
+*.tmp
+*.bak
+logs/
+crash-reports/
+saves/
+screenshots/
