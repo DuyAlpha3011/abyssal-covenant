@@ -249,3 +249,23 @@ Khóa giọng đã vỡ. Lần đầu tiên, nhân vật chính nói:
 - **Giết boss** = thay pin cho cỗ máy. Lõi boss: nhặt (điểm ác quỷ tăng) hoặc để bay về đền.
 - **Nhiều người chơi:** tối đa 8 người, mỗi người là một mảnh linh hồn (mục 9).
 - **Giữ nguyên:** Thất Thần hai mặt, Vaelith hai nghĩa (`01-vaelith-language.md` vẫn dùng được), mảnh ghi chép kiểu người kể không đáng tin, Orobas và bầu trời thật, tính cách quái vật.
+
+---
+
+## 11. Luật bổ sung (chốt qua `HOI_LORE.md` Q-1 → Q-11, ngày 2026-12-15)
+
+Mục này **đè lên** các mục trước nếu có chỗ khác nhau. Chi tiết và lý do nằm trong câu trả lời của từng câu hỏi.
+
+1. **Chết không phải bởi tay Trăng Non:** mảnh trăng quay về đền của thần mình, đầu thai lại **lúc bình minh hôm sau** ngay trong chu kỳ, và không nhớ mình đã chết. *(Q-1)*
+2. **Trăng Non trong người chơi chỉ thức khi người chơi đọc Sổ Chu Kỳ.** Trước đó, giết một cô thì cô vẫn quay lại lúc bình minh. *(Q-1)*
+3. **Hầm Mộ nằm ngay phía trên lõi cỗ máy** (dự phòng: Thành Cổ gần Hầm Mộ nhất). Các Thành Cổ khác là trạm phụ nguội. Giếng làng có **7 lớp**, mỗi lớp một chu kỳ trước. Đường tới lõi: **La Bàn Đồng** do Wren đưa bản vẽ. *(Q-2)*
+4. **9 Tinh Linh Trăng Non:** Uun, Sael, Tiir, Wyth, Oru, Lhen, Vosk, Imre, Zhaal. Đêm 1, 5, 9 là đêm trụ. Thang điểm 0–90; mốc phản ứng: bậc 2 khóa cửa, bậc 4 đền từ chối, bậc 5 Lucia săn, bậc 6 boss nói, bậc 7 trục xuất và Paimon nhường, bậc 9 phá lõi. Mốc này **thay mốc 25/50/75/100** ở mục 2 và 6. *(Q-4)*
+5. **Bỏ thiện cảm của thần.** Thêm **thân thiết** với từng cô, để xác định "người thương". *(Q-4)*
+6. **Hồi chuyển theo cột mốc truyện:** 3 boss đầu → Hồi II; Từ Điển Thật → Hồi III; Nhiệt ≥ 70% hoặc vỡ 6 ấn → Hồi IV. *(Q-5)*
+7. **Nhiệt Cỗ Máy** thay cho hạn ngày. Nhiệt chỉ tăng sau khi đọc Sổ Chu Kỳ. Chuông báo trước lúc bình minh ở 50%, 75% và 90%. Tới 100% thì chuông điểm 8 tiếng. *(Q-5)*
+8. **Quỳ trước Lucia:** Lucia đếm to từ 1 tới 10. *(Q-6)*
+9. **Thứ tự xét kết cục khi chuông điểm:** đã giết thật ít nhất một cô → Sáu Sợi Dây; đủ 9 vị thức → Giao Hưởng Rỗng; bậc ≤ 2 → Người Canh Gác; còn lại → Bốn Mươi Mốt Ngày. Elin chết không đúng đêm trăng non thì cô đầu thai lại. *(Q-7)*
+10. **Chu kỳ 9:** thế giới giữ nguyên; người chơi tỉnh dậy tay trắng, đồ cũ nằm trong rương di vật ở Hầm Mộ; Aureth dựng chu kỳ. *(Q-7)*
+11. **Nhiều người chơi:** cả server chỉ có 9 Tinh Linh; số vị thức = min(9, tổng bậc). PvP bị chặn tuyệt đối. *(Q-8)*
+12. **Ngoại hình:** cả 7 cô cùng tóc bạc ánh xám, mắt xám nhạt (màu của Ael), chỉ khác nhau ở dấu của thần. Trăng bánh răng có từ đầu nhưng tinh tế. *(Q-10)*
+13. **Bosses of Mass Destruction** không có chỗ trong truyện. *(Q-3)*
