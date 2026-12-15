@@ -2,107 +2,107 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/ambientsounds.json"
-hash = "fb48fe7913c6e9d5f332832a105aa35b6644a55f23c94f2fc6be21ea675835e0"
+hash = "c68b8aa9ea601f5273dd3d8455f95f5242fae87a676814ecfca2214e2d2a1904"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
-hash = "9d3e9ae9c684c0dd7feb91f971eb39b44cdb145ddd25ab5952765dbe224e5b13"
+hash = "5a29c2f56805ec8d7ca472e7ca8f67b826d0464dec8ef55bf6a7d4f6419fabfa"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/01_prologue.snbt"
-hash = "f36a41ad97385c84de616514ee4bf7dfc080d1c70c57d5ba37a9b13e48e3121c"
+hash = "247c341ee53e700c3c4b6f8a6264a0005fcd40759231384aa02f1393eee54434"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/02_act1_whisper.snbt"
-hash = "8ada0f5e74bc01a657d3ce8e1f00c54394d85a30da6d7588c778c416383a67e9"
+hash = "ab12bbbcfbe578b7c1cbead28c8e825fe4fdc79189b95413474dd294dc192580"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/03_act2_fracture.snbt"
-hash = "e3d0de25ec48bfc8e47d4be8d938652ccc30bf813d11ced34dd4e89bdb908f44"
+hash = "d842e34b08246f295e49f351f490a32a762a8e80b86f7c05bdc477ca9e89897d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/04_act3_tide.snbt"
-hash = "d7d56871472b88b9d0c8bd6e854add49ba77a6a226a8f971e7c13b3703955ad7"
+hash = "1d0808b6b45ab0253d85562f04251c28476e668197bd168e40589ef2d5defa0b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/05_act4_requiem.snbt"
-hash = "d94d7554b4820e2dced77c50902b129f2755e7807319733b60b136ac5c713b97"
+hash = "803d59be3318295d2541b6d09379b34352c4289e90f8a9c0fc68722d15e25046"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/06_create_industry.snbt"
-hash = "21dc7955031120cae5dce01c79454a881ca26e229c3631abd9e68e46f9047ef5"
+hash = "6f1be1bec59784bb72e8d8760106006983369fcbc5cbb40bc62c04ca47d23d0b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/07_goetia_bosses.snbt"
-hash = "7432b8116011d43f620d706fc7c1ffad4d9dfe68d11b9fcddfd5419f522416ee"
+hash = "f66c4961f3128ae959e19d126d207a977513c80b7510564b5596bf440e1dfffd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/08_hearts_mca.snbt"
-hash = "e2c358a015fce537f3e8bf046336d716ddd541ddc6a54d067ed3341382b23513"
+hash = "6c80202e33c826799aa392b86b273983341312eb410776e9c755faf8b0428756"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/09_open_world.snbt"
-hash = "667d699c9431e5c7e8db0c959fdfc2d9c6e8f149cb542a235ebd9113c2015338"
+hash = "48afc996514b58cc47b9dc907277d0255b901d47d5896e7a3253986e0eedb069"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
-hash = "02c82d2bdb150da19626908794e13a1c01656ee976be9cbec00a770f82387197"
+hash = "c79e4c545da58d07ec97c57328eb9627f95c336f8f7400d718f53c809cb5308a"
 
 [[files]]
 file = "config/man_config.toml"
-hash = "629d0996fd5cb4723041d5bdff4bffa129337aa32d00abf015c60fb228794c7a"
+hash = "a714c6d0909b106e77e097589e639cfc32ddfa4ad7a4a1a67f09ba47fd438a6b"
 
 [[files]]
 file = "config/mca.json"
-hash = "24f907a72ba996725ff26364c104728fe77c10a5acaaa74aa25f63c8206a02bb"
+hash = "186fa959102961105b4a193edc91fa9258eda88b41cbb679489399d25d8c60d5"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
-hash = "d2c492a0f90699963ccc230b23002de9b498494f8cd1074352ceb062c6e96756"
+hash = "f341951e967aedd0b87fe22d007a00fe91dc66cb9d5c25a0e73afa2be14c4aa9"
 
 [[files]]
 file = "config/oculus.properties"
-hash = "b9a1248bcccd234d70de80dcd3c941702684c695c662c73c76d1877d3e708916"
+hash = "f50b452681a587b259b1da0ff5062c80a23afa61bf4a6d6a6a00aa862afb517a"
 
 [[files]]
 file = "config/sanitydim/default.toml"
-hash = "5a8277bec43cc1ffe45e24abec96e1b1c55360a9c6287e041d6da7453dec29ec"
+hash = "4c6573f7a77ed4976f4e0ace05090e956b95c7bcad2da49e000222d1a71a50eb"
 
 [[files]]
 file = "config/sound_physics_remastered/soundphysics.properties"
-hash = "809ed7863dffed7cd29ffe1bb6f08a58c17ce785b5fcea6c41a1ac6c55160bdb"
+hash = "f4bd5da5f4f28ac274ce33ee4f5b2266b3dd45f700dd021c77e6a21911ec7617"
 
 [[files]]
 file = "config/weeping_angels-common.toml"
-hash = "2951001d20d31128e629948503f072ad7449e824e1a487df7b32a0063d2a71bd"
+hash = "126c36ae688c9254e4c3148ea4417d9dbded356c7f5fc119fd9872af38b4632e"
 
 [[files]]
 file = "config/xaeroworldmap-common.txt"
-hash = "fdbdb9383cf7a055d2a43c2b7e7ec9f19e6a6178d1c7414170bf206fa6286064"
+hash = "93deb93a8b6c4252053a1bce345233a798d0a830494664938ea4298abba93fc5"
 
 [[files]]
 file = "defaultconfigs/cave_dweller-server.toml"
-hash = "f9f18938b923bf596e182c20cca4e7eb1e91caec7ed900c37a37f6a36f22474b"
+hash = "2d9c72ba521cb4a402816b5cf2a2e9d5df710b6ba7b0ce6a818e924f5fe80705"
 
 [[files]]
 file = "kubejs/abyssal_data/boss_lines.json"
-hash = "f0c11d7b6b9418a8f2d5c2449b75ba5379ffc8153cbbe9bb231f451c9aa35b6f"
+hash = "0b27cee326de4bd90876b25ad19db6799b33a0f17fef5896ccc7985f6776db9d"
 
 [[files]]
 file = "kubejs/abyssal_data/fragments.json"
-hash = "7995cd2dfedfff2db06ef239422135454fb6a3521a18dd3720f3ddae1c7d6f2d"
+hash = "ffe7317d29362fff66910ffb61f0f7d544e5f5369e8ecefece311416b35e14b3"
 
 [[files]]
 file = "kubejs/abyssal_data/monster_lines.json"
-hash = "5e171c62c00c0594c4b1f5d435543dba879882166b92d55987db5e10dbea3b7a"
+hash = "e7ac87fed31e9e6da8fdc857ce2705774235daa2a0025d1c5c6ecd00ff681486"
 
 [[files]]
 file = "kubejs/abyssal_data/npc_dialogue.json"
-hash = "51f791e732da1ac7e914310d708c715faa0ff37f894de849745499a4a2f9bd12"
+hash = "ccb172355c543119d82aa6ce7a13ca504cff356b78bfe1a4c71fbf04b6f81374"
 
 [[files]]
 file = "kubejs/abyssal_data/whispers.json"
-hash = "41ff0eddb50d19a0420d362e957cf30a793849bd32a90cd21b4f1f0ededcdcd3"
+hash = "c769556873f87c3d1bc62cfecef24efb9b7c5f98169a1cd9653bc3cb4f5718a6"
 
 [[files]]
 file = "kubejs/assets/abyssal/font/vaelith.json"
@@ -110,143 +110,143 @@ hash = "3c14fcb5bbd4b2ce1b9d8f1bd87a084c6f309a846b99450ff2f30b8341e7b7c8"
 
 [[files]]
 file = "kubejs/assets/abyssal/lang/en_us.json"
-hash = "664f5d4e2dae6c4fc2167417884c27fb3b2778e100cc201c319d26fae9b3b295"
+hash = "107c94978fbbc32a8bcc6e690a9529ca94862595b41a84a4ec9baba6619cba77"
 
 [[files]]
 file = "kubejs/assets/abyssal/lang/vi_vn.json"
-hash = "f2dcd6e94186624d888c9f0721936112a989fd581a9a0be35ed0bbe10a42cbdb"
+hash = "ace281c2fc55779a02224a48694ca2334bd313558a47851dddce66354c3c3377"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/categories/chronicle.json"
-hash = "25bc453ea56ebed6df91cf21fc1ddcb1b628c2bb196130ec523528ae91c59fab"
+hash = "84480b8d8d6a26b6d28705931d5a451b199ea2e3e8dfbefb26090a3b414e8927"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/categories/goetia.json"
-hash = "abff580bfd7c14acb67ffec9940d08a02a91cf7e9a3721fb7e71e1862559a9aa"
+hash = "6475140d592fa3d2fa96268f036a585bb32480bb6f13411c17809089bf90d237"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/categories/mechanica.json"
-hash = "a9d897dedeaec3a1c17530a60100f093b60c9af1e9a38b989e29be2ed3e92530"
+hash = "b144c3f39bc5d622bbd4f817a22650849e1156ba34e19130a7388df00d8e2946"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/categories/pantheon.json"
-hash = "8a7dd6df5bc06d5b653f163d9ad77dc045ecfd53d037e419887ab3304c932ec0"
+hash = "73bc75e26dcc1a81dd7af8e9561872333ced65dc99ac55ae65fc8a4067e54adc"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/categories/vaelith.json"
-hash = "01b9d727328a5ff84a1b39c8c6c549a3c4d0b3c20f43b3e7ae9329d45895a061"
+hash = "5120ec71aee4d44562682e8d1a2c1d1b05b94d09d48a1dcb910318dd61407cb3"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/chronicle/act1_whisper.json"
-hash = "8e13482d5028352eacbc736d00c544ddf7f114a484d554a750bb4de9d2752aad"
+hash = "a6077d0c6ae1e81cdedc36ff2ea3a98cd5feba8a169e9fccdd1af89ac8e8b4ab"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/chronicle/act2_fracture.json"
-hash = "02354f9e397df965c3d64696527c54fc689e031367a3ba5dbeee85720ba29adc"
+hash = "42342b251fec4377b02c736bc54acacf9f02019d77097d77d23895003c4641bc"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/chronicle/act3_tide.json"
-hash = "410d0bcc332089136d3f90022926655b950fbc76c88867b0f2245f3cb4d2ca0e"
+hash = "b552149fcdd8edc1e84ffd3e9007170514cc7b433884db9c306e3a46039e33d5"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/chronicle/act4_requiem.json"
-hash = "b9763d8662dad04fe5177c882e3206c2afdacc99216b7e894428eabc57a48a6b"
+hash = "7a6ae7e8e1cce40e689c0e31db64b06cbb9661b83b5139ad355380a512531dbe"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/chronicle/truth_architects.json"
-hash = "ca9f94090a3f0d3d5d201adfcc536de4330313e6a2bb2759ce961c0958ef2bd1"
+hash = "106ddd1ec516f1458e7964b4f864d48694b83c22f87f30cc47ad75da3a55089f"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/goetia/act2_regents.json"
-hash = "0403e149243ecdb618ccb931d38ced8dab2c88ca68d01619956556cd4f7f6684"
+hash = "e00079ae1edd8667d42de473749e4947af4dc6d1720fe847579ce5f806943555"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/goetia/act3_cataclysm.json"
-hash = "69177f5821f9fc34f8bae2a4271c1a7e8a51d94a1f5ac84e44ed13d566e043c9"
+hash = "7b2db7c5c132e75898e5150eb3dcfebb754b8b7831305ba716e4891a94f9d6aa"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/goetia/act3_deep_regents.json"
-hash = "30c1ea88eb211cb7ae52df811952583b340c57293788490b47d8d9242c7d1e4b"
+hash = "e61b2f706c8a8495cf664fd3810befb3ef75ad72159f1d54147e770153d4c1c1"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/goetia/act4_end_regents.json"
-hash = "24792b0b88cad26d782aa38fab315cbce61d738193b2e3f19e841e20365989c5"
+hash = "97263887d3c0a23883e48448da8588f55b8afb5efbd4656d65476941e7e0c584"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/goetia/goetia_overview.json"
-hash = "18375e23c032bf08ecc190862499fd5196b24a22618fb9716b0750652263bdbb"
+hash = "1eddb2f8c91a65ca17ba6e43dea25bead5372fc7eeb9ccfb23a145dd20e70754"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/goetia/secret_bael_stolas.json"
-hash = "581790836296debf5b4e8cd5c9946d07920b55c5a651c25137ef76ba2f78fe17"
+hash = "e3a266447b242bb3352fdafa6102155caf1f1c3652690bb4ad46a25e57c5d589"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/mechanica/create_covenant_tech.json"
-hash = "155312196290841b0ba36818619d79ee56389c08a558aa7d5ff6f84c17125ce8"
+hash = "16421529d1ba75037515d46115cae1b9c5c67a66d5683b0c8bc32c926ea52ca4"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/mechanica/endgame_matrix.json"
-hash = "533c811eab567e61f195c306d25d16ca582751d7faada4edc125c6f0ed760b48"
+hash = "52bba5b071fef8b3a1b58109e7fe77613e698f8203615d8b2c8d5cc375ee8b8f"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/mechanica/shrines_and_dread.json"
-hash = "fd1861213b4f741571db47a6a429ac5ab7859e2be927b95ae98d5ac82e8fd8ec"
+hash = "2ae5dad19667b0d7d45fb899c49b2437fbc3ee450f1a619e75305304c5082ea0"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/pantheon/architects_dossiers.json"
-hash = "5db1880bb38785bc6458c69a07e6ed870bb04558f86f411142e03f9cd5c7c54a"
+hash = "20e1eb0bd03283a6b660ca89f28a85ff0b87aeb335ff4e9fe0b0b983c6724635"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/pantheon/god_aureth.json"
-hash = "ede28a5f005fdd2a19799a55c4903895803669209a5b0d4a5d4b255d7d1207d9"
+hash = "5e7f1e96c9470f0800ddea630878676768fd5383beec3df8ef0dbedfd7cc1dde"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/pantheon/god_malyth.json"
-hash = "0af10c23001df241041beccae58a4c804f7bad20e5a672af7b51fe265974a053"
+hash = "ef3faa2b6938f5e287eb860db96798d88a90cabde49a3587b4a7b43188603f3c"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/pantheon/god_nyxar_kaelen.json"
-hash = "6a03f64a694a61ef35d58b5a5db78115cf634a5b33d2f1fe921f8df04e21db12"
+hash = "96b86b2c4089c6b6dcc86da0666f76ca2f6b1afbc86717477e639d6dd4de2e8a"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/pantheon/god_sereth.json"
-hash = "4e3e04b53d56aecb794bf8134f09de91fdae4d67b0f4796cb6f953a759a7ca5b"
+hash = "9b0b3de2a156736122109357a8c39147fea0d8cb7930a985a0401d1d5ba6a48e"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/pantheon/god_thalor.json"
-hash = "8b16cbd69bf35709224e0df678c9b592dbc47cb8d960e08d3332652625e3a2b3"
+hash = "19851ce3ae0e1fcf47f2b63156d03e78dae1e20c2f3e6c0a9d85c805e1679867"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/pantheon/god_veyra.json"
-hash = "a8b1ae123333ec2f63e5008a141689c76151911d28bf8be3d0127703c5d15d8e"
+hash = "86d442481b13c1bfd30aa92c26cb9b89c2391f20d2aa10fd9f244ccffb043f66"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/pantheon/gods_overview.json"
-hash = "fee13f574e8a21167e4d4268488f02217e70d4218ef8cf2a536f4bde74ae4721"
+hash = "160f406e5196c8ac8960c84ba7b45de876ea2c47d11210a433ca2cf872e2017a"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/vaelith/vaelith_church_gloss.json"
-hash = "81e374e45a88fa0429bba738a1a20f67147e4f0a2f059d5cd50a363af9711b3a"
+hash = "31e6822a0787a9b2ec141218b9df2ed76431fcafc8f416cc65a0e322fc3126a7"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/vaelith/vaelith_consonants_1.json"
-hash = "567fbd75d7433dc79f2589cb8dae6600d3a0dd127078e60dcf72e550499e25e9"
+hash = "0bc3ff8eea60e00f0799ffae0c2e1a7fa3e2ed7750eca3fb72b0d72161a10b57"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/vaelith/vaelith_consonants_2.json"
-hash = "4d5069413c62038f4952db6a8366bd0d1a0803e8e9950b898c182256b7a888d5"
+hash = "d09a10290da8cda7b869a7dcb263ed1ccbfb587dd7e758e3875e4a01f0e3629f"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/vaelith/vaelith_field_notes.json"
-hash = "60c8c8e6f0da1c6188c7b7c2cbd782c75b79593b134b3c1205403c3c20c0a1b8"
+hash = "f8dde4b8ea0a3db9c2822d391d7799df25a8156eb05597054f3f7856b4486657"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/vaelith/vaelith_true_lexicon.json"
-hash = "5e0a205ccdb6f16447cf01728a1e895186c2debd3f2d2ef251b645686f5ba309"
+hash = "df6483c858fecc229cb5972bc8712929a06429d1d176071c43128fdd2871518a"
 
 [[files]]
 file = "kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/entries/vaelith/vaelith_vowels.json"
-hash = "fae45d954d6cabace3eede1cb968dc218c13575c6b54b2d9cb5c635fa3e0ad25"
+hash = "86b341d858c7937ee87f49fdf582c35339d3baa8af18f86744018fda066fa91b"
 
 [[files]]
 file = "kubejs/assets/abyssal/sounds.json"
@@ -393,8 +393,92 @@ file = "kubejs/assets/abyssal/sounds/whisper/act4_2.ogg"
 hash = "b91b906e8f9daa686feb43de49c50b2a64b298fd1040572a8d6d2d775b540afd"
 
 [[files]]
+file = "kubejs/assets/abyssal/textures/block/coffin/coffin_end.png"
+hash = "7fcedb60e5e35fd005f68421ae77a2bb3d4f3acc7f13bb3a8f95ceb78de82646"
+
+[[files]]
+file = "kubejs/assets/abyssal/textures/block/coffin/coffin_inside.png"
+hash = "c719687c704cf686d4659607e93cbd6560dfafef66517869365016395587fb01"
+
+[[files]]
+file = "kubejs/assets/abyssal/textures/block/coffin/coffin_lid_0_full.png"
+hash = "2935b908690c91abb9a9de00f6c42b7e0bb3ef3725a2a9f9ca4e52246bc4561f"
+
+[[files]]
+file = "kubejs/assets/abyssal/textures/block/coffin/coffin_lid_1_waning_gibbous.png"
+hash = "d73a91d3b5c89743b6452cbf1545103d82f4dee702417752d7cc67d01b7aa95a"
+
+[[files]]
+file = "kubejs/assets/abyssal/textures/block/coffin/coffin_lid_2_third_quarter.png"
+hash = "15b2df8814ec61b3dc1ee8c0d7ee699b69d9ba90b30c5824dd8bc0616f9cf0cb"
+
+[[files]]
+file = "kubejs/assets/abyssal/textures/block/coffin/coffin_lid_3_waning_crescent.png"
+hash = "8ee760062e0d2d7fd3b85dce1c44a8f36cbc95bd16e81b1b8bf5db0a5e3b00ac"
+
+[[files]]
+file = "kubejs/assets/abyssal/textures/block/coffin/coffin_lid_4_new_hollow.png"
+hash = "eeb00596a62e60009e6375175ed9886aef01ac837e2163cf85b0b5c33fff4957"
+
+[[files]]
+file = "kubejs/assets/abyssal/textures/block/coffin/coffin_lid_5_waxing_crescent.png"
+hash = "f13195025407eb995b20646deb13fcc70f3ae7273358bb5d78f3f83d92a3b033"
+
+[[files]]
+file = "kubejs/assets/abyssal/textures/block/coffin/coffin_lid_6_first_quarter.png"
+hash = "47f712aeaddc03fbe77c0d5295b7b2a1679fcec1d0e0e11038b24c22cf917528"
+
+[[files]]
+file = "kubejs/assets/abyssal/textures/block/coffin/coffin_lid_7_waxing_gibbous.png"
+hash = "555a2d6cd740d2bf1ce3aef8b1498cbdd4479e0a3d3078e7e70a368f159cb1f0"
+
+[[files]]
+file = "kubejs/assets/abyssal/textures/block/coffin/coffin_side.png"
+hash = "46ac3f13375a3252a457cea0b1c737961623d34048343bf1033037020f17c902"
+
+[[files]]
+file = "kubejs/assets/abyssal/textures/entity/vessels/elin.png"
+hash = "90ecabcb62b80faddf437e513b4bd583922ef0785bac15d92784c651ee29083c"
+
+[[files]]
+file = "kubejs/assets/abyssal/textures/entity/vessels/ines.png"
+hash = "e2f737e912d2b9ffe76d1bd36a631ba1b95e7e0376c005cb96110a6938fcd54b"
+
+[[files]]
+file = "kubejs/assets/abyssal/textures/entity/vessels/lucia.png"
+hash = "e72ead4da9a81c659278e6c112c940b775d8a2e537b2c456b30812182df75920"
+
+[[files]]
+file = "kubejs/assets/abyssal/textures/entity/vessels/oda.png"
+hash = "622bdbd2bdb2a07d4672bda3d24f5077fd1198fe40617e82f26f79dcb5632d15"
+
+[[files]]
+file = "kubejs/assets/abyssal/textures/entity/vessels/rosa.png"
+hash = "de85b26af75b92f881261e84dcb9ed2bf809c61bff3144f743b131c5f08bae55"
+
+[[files]]
+file = "kubejs/assets/abyssal/textures/entity/vessels/wren.png"
+hash = "58ac2768f50e3dc6d584d8682c014e9117bc95dc7522b1a4138f9b609fb25b22"
+
+[[files]]
+file = "kubejs/assets/abyssal/textures/entity/vessels/yara.png"
+hash = "05c434a2f0099547cc1c8c7ac8cf1a5585458094d2299769e3d8b2ef650e9878"
+
+[[files]]
 file = "kubejs/assets/abyssal/textures/font/vaelith.png"
 hash = "c03feec267db1766db3d1a90f9d3f9daf819071b65b9c618004a1e0a748fcd17"
+
+[[files]]
+file = "kubejs/assets/abyssal/textures/gui/canon_v3/gear_vs_true_moon.png"
+hash = "940cb17f1b626d45b40cc5dee6a7d4d6e03ef608f69075c7d62899802b871bfa"
+
+[[files]]
+file = "kubejs/assets/abyssal/textures/gui/canon_v3/hollow_circle_emblem.png"
+hash = "b6a11fd9ae3f2868cdd9bac834d59b778c89e22af181999563576f6030400f99"
+
+[[files]]
+file = "kubejs/assets/abyssal/textures/gui/canon_v3/tomb_eight_coffins.png"
+hash = "37dc5d5fe63793a51024da4afc9ac4d7aded20ddb99f52f49afcdc86156856ae"
 
 [[files]]
 file = "kubejs/assets/abyssal/textures/gui/patchouli/goetia_matrix.png"
@@ -465,6 +549,10 @@ file = "kubejs/assets/abyssal/textures/item/hearth_charm.png"
 hash = "23ecb1d8ba319a24d106a2d30a03c52f14d66b454f5c29ab9b9c81af48ee6d53"
 
 [[files]]
+file = "kubejs/assets/abyssal/textures/item/hollow_circle_tag.png"
+hash = "de0b1df4d032cb9ca02e15effaf574a243c26887991aaee8081229d1397a5838"
+
+[[files]]
 file = "kubejs/assets/abyssal/textures/item/lantern_oil_mute.png"
 hash = "f184464ef714644c93811cbe9d55d00e52cc05f0620767693488c3f7b3ae85a3"
 
@@ -526,782 +614,790 @@ hash = "cfe9f751d4355a998ce96b35fc8b4005e3b5d389eec33deeb550b036896748da"
 
 [[files]]
 file = "kubejs/assets/alexscaves/lang/en_us.json"
-hash = "8fefc46158f623ce831cd5d243efcdfa91c77ec02a5a34a5be5386f8543b34a3"
+hash = "580f47f41f7f22185fd9dca81cdeda435666de25c2b0411eec5e25474641212d"
 
 [[files]]
 file = "kubejs/assets/alexscaves/lang/vi_vn.json"
-hash = "024b25f38420319b2b4cf4d98ebc781c2b5297cf0f79b921f5c409f7cb91feb2"
+hash = "c637f8216c6936af73b67734d2266a66070092f080808376b5d301661dffe9a3"
 
 [[files]]
 file = "kubejs/assets/aquamirae/lang/en_us.json"
-hash = "38f6ab3eb5fd18df99b8e6b4bb385520a31d8d5b7e6067c29317a3020a36db70"
+hash = "b3bdd72bb5beb6fcccc5ac601e8ebeb5a9ac93b8ae08c84cd5d78cf0b46013fa"
 
 [[files]]
 file = "kubejs/assets/aquamirae/lang/vi_vn.json"
-hash = "eb50616d8355372cbba903ca244d57fbdf4c8030560e843f26b76005466e01dd"
+hash = "53fd21981a414c5ccbbdee5a53c9afc6bbd0a5090853c4e53a3c7631e169a2b7"
 
 [[files]]
 file = "kubejs/assets/born_in_chaos_v1/lang/en_us.json"
-hash = "736c6b486c0fef671300f8b910152d8ebdcd2944ca05b8558505b8d7f7d979c4"
+hash = "e18fb0499cbcdf41b3a0de5091fe9f7aa18637509d0d16a6e60bc1c95ecaa3b6"
 
 [[files]]
 file = "kubejs/assets/born_in_chaos_v1/lang/vi_vn.json"
-hash = "dd9e89ba5327186e6471ef5d3568e376b1799173d97f328200b4e4b6013964c0"
+hash = "0f2b816e0ae7a8d837746c8d7ffe15253e14c9a6affc44b006f10a3db4fddae5"
 
 [[files]]
 file = "kubejs/assets/cataclysm/lang/en_us.json"
-hash = "50b205cd7540c4ef1d02874f3a6ca11918b0a0c86b10b6158b46bfef9b8cf0fb"
+hash = "4a1a22ad2ad00d9352ce2face811f3064e8960554f63ea1731c33c9f573c5969"
 
 [[files]]
 file = "kubejs/assets/cataclysm/lang/vi_vn.json"
-hash = "4ac2c8226a53d1c981f880389f222b29ffb66403f37f2496e16c7117bb252534"
+hash = "344980142a605e5cafa3b6d3d3170a5d675fa42468219b23f27cc5bb59774b91"
 
 [[files]]
 file = "kubejs/assets/deeperdarker/lang/en_us.json"
-hash = "fd6b1bb98f5f6daf5c4fc544416bde482a85cd581bf6b17ea446a266ad10badf"
+hash = "6ef4d3a8ec2b56540ec06f220a7a7119e173f2c595cb444ef516245af66b58ef"
 
 [[files]]
 file = "kubejs/assets/deeperdarker/lang/vi_vn.json"
-hash = "607cb3154cabe236c019a7c74f0297104243e7993636cc0b7b5f19f293b40b5d"
+hash = "267e651bcd610a332bb3e5154e3f7b0bfea18e326484aa5e4324803e17456db2"
 
 [[files]]
 file = "kubejs/assets/irons_spellbooks/lang/en_us.json"
-hash = "3901f16833741e1ce3a0466dce6b15f60d6ad175c3384df7cedf6d1316c696d4"
+hash = "5a3dc026c3f146eed39863400bec95a92c79783a6956447b78238283b0b5cd48"
 
 [[files]]
 file = "kubejs/assets/irons_spellbooks/lang/vi_vn.json"
-hash = "06d20a4e65a8ed5114cc8e221b84e4e636af119b89287ec5256822d931f54566"
+hash = "ebed5707ebc07f75bc8c8310d92cbb991f1e46ade1f9821f27888b853ac80277"
 
 [[files]]
 file = "kubejs/assets/minecraft/lang/en_us.json"
-hash = "ecf21be2fa3ca30a55de40555b1e26b6595643826e03d149a7da75bcf059ac27"
+hash = "615c31c551f75271b2ca4972d854e8ee1412339993c2b25b52794a482ebffdbc"
 
 [[files]]
 file = "kubejs/assets/minecraft/lang/vi_vn.json"
-hash = "662f28dfdc23aea73f5a444a490d37afcb6ab08f57a0e7276ccb7bc7e2df09c4"
+hash = "f25d269d67c7747a90f190f8f1f5f55f33dba3df1dd9498d383ce0a4d00ba016"
 
 [[files]]
 file = "kubejs/assets/mowziesmobs/lang/en_us.json"
-hash = "c300e92dfd09298aa89dbb68809865bff30d2efa4e553c4756875c0deb453ee9"
+hash = "3b6c07691ce9fffe0d69c1cfb22ffef1d917f702691ae446aa9bade9a032294b"
 
 [[files]]
 file = "kubejs/assets/mowziesmobs/lang/vi_vn.json"
-hash = "a41979658379c269c9b14e5a4636db3022acf55d9ba18a65525878c0d252d7b7"
+hash = "a70996bf73bc5391610e110ae6d1aa046d538175b9b2765bbbac4196aa5dfa0d"
 
 [[files]]
 file = "kubejs/client_scripts/abyssal_client.js"
-hash = "c17422406791c7784736e79d92a67b8633cda08588f79a427d2ff493e903183f"
+hash = "a6f1adb7118b452e3a1b97cfc92054ab4cc436e364775efc458c1722671ea009"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/act_1.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/act_2.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/act_3.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/act_4.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/boss_amon_slain.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/boss_andras_slain.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/boss_asmoday_slain.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/boss_astaroth_slain.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/boss_bael_slain.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/boss_belial_slain.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/boss_bifrons_slain.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/boss_buer_slain.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/boss_dantalion_slain.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/boss_focalor_slain.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/boss_forneus_slain.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/boss_furcas_slain.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/boss_gremory_slain.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/boss_malphas_slain.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/boss_orobas_slain.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/boss_orobas_spared.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/boss_paimon_slain.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/boss_phenex_slain.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/boss_sitri_slain.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/boss_stolas_slain.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/boss_stolas_spared.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/boss_vassago_slain.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/boss_vassago_spared.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/boss_vepar_slain.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/choice_architect_engine_fuel.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/choice_architect_engine_hijack.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/choice_architect_engine_sabotage.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/choice_beloved_fate_bind.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/choice_beloved_fate_protect.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/choice_beloved_fate_sacrifice.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/choice_covenant_oath_profane.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/choice_covenant_oath_skeptic.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/choice_covenant_oath_sworn.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/choice_hollow_village_harvest.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/choice_hollow_village_purge.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/choice_hollow_village_shelter.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/choice_orobas_verdict_ascend.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/choice_orobas_verdict_seal.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/choice_orobas_verdict_unmake.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/choice_true_lexicon_burn.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/choice_true_lexicon_hoard.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/choice_true_lexicon_publish.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/ending_covenant_warden.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/ending_eighth_architect.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/ending_hollow_symphony.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/ending_silent_hearth.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/ending_unbinding_dawn.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/advancements/lexicon_unlocked.json"
-hash = "27a3ed074b77284a0d36a8ea98de3822b5f00d53c8f5aba89fe43b59af4029a9"
+hash = "6f9e684b8fc24a938910d8bb146a0a288e94dc35145b7bf11c78dcd32157f181"
 
 [[files]]
 file = "kubejs/data/abyssal/patchouli_books/covenant_codex/book.json"
-hash = "42c392fac7b842903ce3079cdd4d09ebb1fc08607aa23580c6e07ce3726539b2"
+hash = "53e86d3a82c7175aecda9381726a0818c06f07c5a3d472001a951c56a574bfb0"
 
 [[files]]
 file = "kubejs/server_scripts/abyssal/00_config.js"
-hash = "839de024badb5c4c20934913251d4910505c1a0bfa70ac1447a20e1c16acdf29"
+hash = "0d34df7c344cd64b55753e8950881a62f90de9c79d4b65dbb26a445bcf026050"
 
 [[files]]
 file = "kubejs/server_scripts/abyssal/01_state_helpers.js"
-hash = "bb7508c2bc0853f4d1cda18599c2d0c520ad333a8a334ebe0b13b5101cbc41e7"
+hash = "90d4e997c2322fd4f78d9f46bb6ecc8bfe85e5a88ecfa8ce6ca96b4d8bdea06c"
 
 [[files]]
 file = "kubejs/server_scripts/abyssal/02_director.js"
-hash = "99e5583ab99f085b42108715640a241a73005ae3126379cf5cb04fa4819b14ab"
+hash = "a1e514f23afe5012d26c02b0ad0de4044e7f10f19470d3ccaf66f77aba4a692c"
 
 [[files]]
 file = "kubejs/server_scripts/abyssal/03_horror_events.js"
-hash = "841430cba235d4e7ed396cc51ce0b237bc9ea032497c18f797ea62a9bffc74aa"
+hash = "abf0260766dec377506134866c87f0ca7f144185f10691a0181bca823779f506"
 
 [[files]]
 file = "kubejs/server_scripts/abyssal/04_personalities.js"
-hash = "a627a06e4710d45edd6fef5da386c7058973912a20260b23c2b09c76cdec87c4"
+hash = "2dad3bf77e9fae9a67d80b5897eb06ee35f56520fcb97788135dd202758fc5a9"
 
 [[files]]
 file = "kubejs/server_scripts/abyssal/05_choices_shrines_dialogue.js"
-hash = "6853c3dc14e239eac598238d5d5ebf556fa22ad567953ae61cdac76818bda4b8"
+hash = "c06ae4c0dca302a857daf19accf1a5267a5139244604857d0d08ef5b22b52280"
 
 [[files]]
 file = "kubejs/server_scripts/abyssal/06_items_recipes_loot.js"
-hash = "34e8aa87ded4763dfb5cc16676337d175702e5c2b0c2a0a985556b5cc6171658"
+hash = "37a2e1c02d65611e7322207ae071a2d7be76cf4958a3bfbbefed78a5591d9d56"
 
 [[files]]
 file = "kubejs/server_scripts/abyssal/07_commands.js"
-hash = "4ff86daa669f5be1c922c1e26121ad4623839218ea21dcf1f8b2caae8bf13b11"
+hash = "d6712c4a11b158df2a49a2e1e96da99df004561940264346e27dbf85fa81dd3d"
 
 [[files]]
 file = "kubejs/startup_scripts/abyssal_registry.js"
-hash = "9d9d6932502a1db3de376dd5b5dd012ffdc9b424626257124e8e0fce0cb4dda2"
+hash = "b5bdb7bae2898916538dada0cd835924efe087354e7fe5093a5af9ee1beeac0c"
 
 [[files]]
 file = "kubejs/sync-lore.mjs"
-hash = "9597310a0bf7cf3b7c0055869d220505f0fddd2add136ecd04bd8f6bec6ee462"
+hash = "c82407e67d4a755d8bc5c16c826dc6c524b5c5a12c070ecc775d2f8a32c89e3b"
 
 [[files]]
 file = "mods/ai-improvements.pw.toml"
-hash = "a2c8b09b27514ebbf069afb6b28e5adb643c333dda0668b118e54bd949910ec5"
+hash = "ce8ee00131f296fedd9a4e99434650b72a71240379d3df311d8274cf6438e0d1"
 metafile = true
 
 [[files]]
 file = "mods/alexs-caves.pw.toml"
-hash = "0cbc4b2c6b58b7a94f030ae84f18057e5dc78a17bad429f40b8884926a6ab233"
+hash = "97c7bb52f05ded32ce64a4c9df083d59e0d17943bba28b213edfd341f10a6ae9"
 metafile = true
 
 [[files]]
 file = "mods/almanac.pw.toml"
-hash = "e9f5bfa10a5e00b98493e7c8d1c1068cdbc2f0209f8aaed498fa59196c763e42"
+hash = "2c3ff8cf860b7d6162fd120a69cb0f5a2663431bf253850f51f4b05a6931b570"
 metafile = true
 
 [[files]]
 file = "mods/ambientsounds.pw.toml"
-hash = "a480d2c76afa8b80df4ac3cc318267d8bb652fbd851649645705ea32cc4c536b"
+hash = "03527279157803a0dcea1097a6fbf9c3b4d72c6b3027ea5e957086fe21f4fed8"
 metafile = true
 
 [[files]]
 file = "mods/apotheosis.pw.toml"
-hash = "9879628ffc31444830369bca2acb00ce0bde37a092ac2ee3f53447b28a6f6f04"
+hash = "6943993659fd2b5e14fa35963fd2bb80c8717ec906ff726586b29102efdf960a"
 metafile = true
 
 [[files]]
 file = "mods/apothic-attributes.pw.toml"
-hash = "1dc9e1a184ade4918dad17ef20de026053c841bd5a50f122fb783bb3f9185b89"
+hash = "7d00e89a114df44a68585293d9375fdcd70fd2c5c28af87dd340376f9cafff18"
 metafile = true
 
 [[files]]
 file = "mods/appleskin.pw.toml"
-hash = "793693a85f3c87d4e899ee0c58deabc53690bf5a70f17343f28fd5063ce8a1e1"
+hash = "f33810d5961a90de469504fbe8c2058f807bebffc663385347d419bde3a147ac"
 metafile = true
 
 [[files]]
 file = "mods/aquamirae.pw.toml"
-hash = "a7fd2f5b6c173e0a6fe5aa0e49dbd7cb39821b052cee6441898ad58b6a1170a0"
+hash = "c3adff382466195af8f3a1a4d44efa485036da6813a534d3493fbf3bda89e982"
 metafile = true
 
 [[files]]
 file = "mods/architectury-api.pw.toml"
-hash = "4e81241ba2da06f425efc5e09fb6b38470125c1581c39e1310c5843a0b96ec76"
+hash = "da11742acdabd86fc663fecce6c8f99482208dca5f16e558e3801d96624aea1e"
 metafile = true
 
 [[files]]
 file = "mods/artifacts.pw.toml"
-hash = "f2cfd748f6563a086f3194561b54e02728d26d1d53584fbb5ca0901baa4c229e"
+hash = "626732aa0020f1f5ae812b3f2be81a599e5138ff764b8cb2055e00ca8824d505"
 metafile = true
 
 [[files]]
 file = "mods/balm.pw.toml"
-hash = "92eef137f9ea740673053ec3604ddf3ed197f22fdf5e5da35c8364f88ad31650"
+hash = "68ee64e8e6c5874b10bfb02ec70cb20113de4b96a3f574c64c5707836d4b4cc6"
 metafile = true
 
 [[files]]
 file = "mods/better-combat.pw.toml"
-hash = "52b4f29eb4a4392ef085617292842dc9fc84d86c318da5ce470b24eab77f6bdc"
+hash = "55de0e4189b0dff4e449658f14c6cd73499e0dfcb2d7095ae38445aba99faab7"
 metafile = true
 
 [[files]]
 file = "mods/borninchaos.pw.toml"
-hash = "f908d8ee3c83f1c9ec7a5f7170b750fa2834203beaf5226bf4116458e14b9f44"
+hash = "c1cfd72499e018a150d524b77145d1f3b159a98bd001309026f3aebd87c1a60d"
 metafile = true
 
 [[files]]
 file = "mods/bosses-of-mass-destruction-forge.pw.toml"
-hash = "a748351943c09e8cb6e90e56b7419c9420d76072c822a2c8c7b0f7f6f636648c"
+hash = "aa6a2c907fe09c466c048016004b17c182a8b500fef849b92bc66cfc1b3789d9"
 metafile = true
 
 [[files]]
 file = "mods/caelus.pw.toml"
-hash = "8a8ea0af79b88d9c192d208aa5be4bacd934e2b92d4721566e2e796eb9761e10"
+hash = "cd55f213db37564d6718a7aff5627d2af667943f1aad916ae7fd9e16058de095"
 metafile = true
 
 [[files]]
 file = "mods/catalogue.pw.toml"
-hash = "a7ba514a40fce692ccd896b49727ff1db3975aa284a2adf3c04f9dd7b6fdc82f"
+hash = "7165662b02207394f7fa61c878e0c7228837c8a0c6074aeb56a23139da1673ea"
 metafile = true
 
 [[files]]
 file = "mods/cave-dweller-reimagined.pw.toml"
-hash = "8b38c7c647bcfd170764ef08603578451839edd2318726b951aa592eda299ca7"
+hash = "a4af1e9640afb86b608c001db2baf2ae5704b03e3570d30c169990288adccc6a"
 metafile = true
 
 [[files]]
 file = "mods/cerbons-api.pw.toml"
-hash = "b04f3690005952fb2f0d93b742a00d4b25547cbb4e2975aaca89fb0af58a9539"
+hash = "2ae80bc928576275fd37274a5636866b051d59288274eeb6c5baf1fc94ee6e32"
 metafile = true
 
 [[files]]
 file = "mods/citadel.pw.toml"
-hash = "c7ac7f84731a0ca1fefb3491c3f65c2767afd4be207e094fcb65c4cea99c9549"
+hash = "ddce444854aa66a1faaaac512fd40dccaa30c62d05677e1d9c7f8b9cd9524f1c"
 metafile = true
 
 [[files]]
 file = "mods/cloth-config.pw.toml"
-hash = "053abf86370543c8a257205ee12332db38ab0d856782cd7cbd7193d4a2974d06"
+hash = "7c15aeb87280169cb666628495e329c46560da1bfae3c1159cb3986841114aea"
 metafile = true
 
 [[files]]
 file = "mods/clumps.pw.toml"
-hash = "903352ffbd84d4b95fed905893f4715d9c3f88ec9fff6fb06f6e359e0b839dc3"
+hash = "1339de8f4cab5df9d953ce0bc0bc07b5a35e7aba65fb92191539b98eb40fbf8e"
 metafile = true
 
 [[files]]
 file = "mods/colorwheel-patcher.pw.toml"
-hash = "76ec14cebc50297fd843a32ef4444c02fea6eee78db0540512a1264f5f877e06"
+hash = "256c6c18966105221050baa0d098919fab98f6c9e0b6b77cf687d4db5ea87931"
 metafile = true
 
 [[files]]
 file = "mods/colorwheel.pw.toml"
-hash = "c56e4ce70531594143c36b3226ebce8ad2208fef4ce9f764f23c3694a7a10faa"
+hash = "aab89e3435ecf587e46a7dbe82c25e87ef03254306d4214cc8d116b137dcc34d"
 metafile = true
 
 [[files]]
 file = "mods/configured.pw.toml"
-hash = "c1bdeff356cd2ac164e2c0e6d0ceeda234db9774c2df44fb9f0e71d3960cc3f1"
+hash = "94201ec1da8a148b3da55476be54eafd3f62303d3fda84327e4ad9c05b553ae2"
 metafile = true
 
 [[files]]
 file = "mods/controlling.pw.toml"
-hash = "4063abe583282834b2f78e3b3e6b9ee4d231a680f74c020e405a4ef196f21ee4"
+hash = "ae0a3a2ada91088822989239b896b1ab0e4b870537bdcf46b2c7c0a5eea46e1f"
 metafile = true
 
 [[files]]
 file = "mods/corgilib.pw.toml"
-hash = "3a04e507c1411b97bf5aa3ce3f238249de5f43b876997d7bfb4d98e325231494"
+hash = "717920777e8f361a0e0a53427080bb48672332c11fbf621c48b1d5ae7b81cc0a"
 metafile = true
 
 [[files]]
 file = "mods/corpse.pw.toml"
-hash = "2fba2317a375669ccb1376525d4d4e0d1903cc5dc44fc70dce1d0e3dbb6aacb1"
+hash = "e4312318fca7bb2adc422776b4e56ba37e9f160dc1f5b73a046358a7c5fa8cd8"
 metafile = true
 
 [[files]]
 file = "mods/create.pw.toml"
-hash = "fb5c251cf4997fa65ca043bab7c9ecbd02e108031584a3e26276b77d212de23c"
+hash = "e408c93a8ce2b0cc8ecb1b9b8ae6dc5e51075f27a6ad06958551ee3a6edc750b"
 metafile = true
 
 [[files]]
 file = "mods/createaddition.pw.toml"
-hash = "e6d1f36e9e0193fe410d136e0cda8a7f6dbbc809c0644f06a601bddf5b38a395"
+hash = "6a0ab2c1ced16243dc8a724cc5d86c48ce0cba1a2b4f30e4c4b4e6b60793f9da"
 metafile = true
 
 [[files]]
 file = "mods/creativecore.pw.toml"
-hash = "5714e3c18aa49a7384f4bf7b36f2fe141abbd3e1ed9919ad551946039a76b958"
+hash = "5128b9b2f0276f45d8c2cf66ad588783aad34681e85d6787055256d203b3337b"
 metafile = true
 
 [[files]]
 file = "mods/ct-overhaul-village.pw.toml"
-hash = "c6d0dde1d74cfbab934a8b47744814980329d76cda57a61fa8ac0468c0f06ff1"
+hash = "6f563777252d540784904714471db32ee5e5b70129fe958b14d02dd918dde968"
 metafile = true
 
 [[files]]
 file = "mods/curios.pw.toml"
-hash = "9eefd607e0d54ec444e798ccdeede1a09a3939440bd1e11c11b84c07a5134be2"
+hash = "0c36aaee77acc61474ca5b509e18c09dae3a6a28766134d8b7ac6150dc3bb9e8"
 metafile = true
 
 [[files]]
 file = "mods/data-anchor.pw.toml"
-hash = "62472a60936379eed43ebc923d32ecc8b17521db391a49ea687d38a5e47a047f"
+hash = "f04734809dc4968ec0a8dbf152c235e48b64bdfb2b6394ad4d484c8a6e75fdf9"
 metafile = true
 
 [[files]]
 file = "mods/deeperdarker.pw.toml"
-hash = "eb60f70cc84efa111a51c35311a44ae352b3b9c98ec7ba4e64595ae627e33006"
+hash = "5e86d34887cab92c3a394f2ab4248ea04fa517dc45361c40c2f9ca0423aa71b1"
 metafile = true
 
 [[files]]
 file = "mods/dungeons-and-taverns.pw.toml"
-hash = "a6af059766ea70358690d048898d19e493108e2e06a97542fac696fd5e03589a"
+hash = "ba4a9b2d7a69e66e37338d3518ae5a37587e5c253b6cc5a47a692b2513048c30"
 metafile = true
 
 [[files]]
 file = "mods/dynamic-fps.pw.toml"
-hash = "b67251b53eb4685d349bda68fde30b021e99900fe4d445e6c0f3e9fa0a908580"
+hash = "71f45c3aba6eec24dd08d3df917f202b7880ccd68c61c13e171c54490ede170e"
 metafile = true
 
 [[files]]
 file = "mods/embeddium.pw.toml"
-hash = "5ec0c37f3f4ad07a40c10376668bca80334ddb7ad2bab06eb4de8f7aac339c8e"
+hash = "9ddb37809dbf50f17ccfca4039149524ec0ed8f5838441a94fbb1de3a780c9b5"
 metafile = true
 
 [[files]]
 file = "mods/enhanced-celestials.pw.toml"
-hash = "83d47d0556bae400118973eed53c20e87bc81536f70af1c8add6cd5ef9f7cbb7"
+hash = "3c33bb65a84aa7734e6735741b97a112a024cd37074870839b03b6e71c29e693"
 metafile = true
 
 [[files]]
 file = "mods/entityculling.pw.toml"
-hash = "0b1fe390c21461432aa4fbd4a7f861b6d7c9c53d5f1797aec3b6ed31c9c58472"
+hash = "b8be914495e1a2ea7d27915a5803300ae4c3085c5db4a82886447ead49b565ef"
 metafile = true
 
 [[files]]
 file = "mods/ferrite-core.pw.toml"
-hash = "902bac905b93271f02bd0951a22bac06a3da24f5c237fcaeb469e14a7679e508"
+hash = "3b026ffc2963974cc8252d83e91587b5ac357ab2b59eb1e77e74e82eb3d635d6"
 metafile = true
 
 [[files]]
 file = "mods/fragmentum.pw.toml"
-hash = "30fdfebd69586a1ccad63720bf885341977de93b75624088175e3006dcf0950b"
+hash = "15633de78b0906b567d6212cdeb7010f6e876cdae66317b45cefc1660e09706a"
 metafile = true
 
 [[files]]
 file = "mods/ftb-library-forge.pw.toml"
-hash = "efa75ee4aae90dea11316b6e61aecaf9433eeb3d0821f78b4eca41acbbd73e8f"
+hash = "f52198d9f2f13c6a7caa8900c75c08cbf49c10e0670a5ece7daf23ba0f8bda6d"
 metafile = true
 
 [[files]]
 file = "mods/ftb-quests-forge.pw.toml"
-hash = "7b2cc450f553b82439ae9422b8c2b4406dae1af3c48f7ce791a3576acff1d122"
+hash = "6208abf10a8baf16ac99a7380376e8c9160ba370d231ef482850f8d51ce336a1"
 metafile = true
 
 [[files]]
 file = "mods/ftb-teams-forge.pw.toml"
-hash = "efda76423b21f9bfab4ad8d0411f0b06a199ab7e3e12ca16dc0586c1828b8f07"
+hash = "e2431ef382b9808a4427c01e77b3c1f2b88aac260768aa06eb25d34e081eee29"
 metafile = true
 
 [[files]]
 file = "mods/ftb-xmod-compat.pw.toml"
-hash = "39e65bf3c47517cdb2f9b4b49c6632dd56db797744faaf8b1a3726b1b95aacb4"
+hash = "81999cec5055a718ac93787b10a635c0804112794b39b369822642fb4c7845d2"
 metafile = true
 
 [[files]]
 file = "mods/geckolib.pw.toml"
-hash = "853f2039732e29bee9d6a2654df5b3e7d24c65f4a2e036e80016391d7d7cc7b8"
+hash = "fb9224fb50171e19b37b0d2e3b26388bd459565ece5a7bb5db222316bdc92bc5"
 metafile = true
 
 [[files]]
 file = "mods/immediatelyfast.pw.toml"
-hash = "c873980cc4df2765285197be769b722189f95d28bfac65c7c57663ccc5d4a29e"
+hash = "6d735aad14639812bd011253b6ae659ce9aa4c9a23b7188797b783733f7582d0"
 metafile = true
 
 [[files]]
 file = "mods/irons-lib.pw.toml"
-hash = "6dce06d5283be9d59bdcf6fc23f219f4e6692423d323169f15ad0847997ee4ef"
+hash = "223a1cb39a3504346977f07e857fb27506fb42da2f1f03955f55692667a316cd"
 metafile = true
 
 [[files]]
 file = "mods/irons-spells-n-spellbooks.pw.toml"
-hash = "6fc7f6ca09b034c81402321a7d8439e4233741d3d04673060e9ab15ca715f668"
+hash = "8ac262c3a8f62101299e61641ef76cc40c9999e045f20c19f8c6c91797e68bea"
 metafile = true
 
 [[files]]
 file = "mods/jade.pw.toml"
-hash = "5d03d20b037a8b7a4765ded0e25146fc970964be46401dff5f9b1059875084e8"
+hash = "4ce07685ac8003ad09a32e87813d21fe50d06f82c6170b4176e217cc4cb49284"
 metafile = true
 
 [[files]]
 file = "mods/jei.pw.toml"
-hash = "3800e75f8e663c44bb5714d3400d0edfb751163494eaf1db05b57ebd7af46e93"
+hash = "db5d268fb96cdb1f7ba1acc9801a974847df3ca45debdc28174284e55bc0fe07"
 metafile = true
 
 [[files]]
 file = "mods/kubejs.pw.toml"
-hash = "9ec37ad87c0c174bdafe7d52fc98f96b83aaef0ad42ae59e196655d3d784f31f"
+hash = "645ac59bea5dbfa39e5c34c1e278d4e10b6bb08f3fc90b0572c5c08cc193495c"
 metafile = true
 
 [[files]]
 file = "mods/l_enders-cataclysm.pw.toml"
-hash = "dfdd246954f9bcfbff66668558b17ba5b3e75a12ba6031c441750a472670fbd8"
+hash = "0829a25fc7316e6fec629d470853b6f40c92c46d159bde23a457118ffba87590"
 metafile = true
 
 [[files]]
 file = "mods/lionfish-api.pw.toml"
-hash = "f3b6b7cd660a91a34a4e18010c9eaacaeb7ff306cadfee14431fa25a15b041ec"
+hash = "6d13a996ffbc52c5018e7b4279c3dbdca0f0375ddb83af55b2da483411dbdb97"
 metafile = true
 
 [[files]]
 file = "mods/lithostitched.pw.toml"
-hash = "9d5803fdca0759e3b94133ae7cfb6cd5f766aa5780935a6607a7a4d165041245"
+hash = "9e6c226a51550b035f19df4c10ace2f861687c2b098cc8c01d74267bc9c931d4"
 metafile = true
 
 [[files]]
 file = "mods/lmd.pw.toml"
-hash = "de6a270edf45c1cd6745ce5916944fd8a643e789f96c790856bab00de92e35c8"
+hash = "ee235bfdd0d0a9646eab7fee882b97e3a06e1d0d57047f319f3bec3f127f641d"
 metafile = true
 
 [[files]]
 file = "mods/lootjs.pw.toml"
-hash = "3e33e0b6b8e3344678161758972264b069d8dbed72ae2ac3791843aa661bde5b"
+hash = "98366b18f27436ffa24d589eece3f4d4d0e3ec4e29aebd609ae823d3f18aa1bf"
 metafile = true
 
 [[files]]
 file = "mods/memoryleakfix.pw.toml"
-hash = "ade41e4315735aa9116a0222b332e03d3f8df6eea301764d40d0bdc40f5e8689"
+hash = "77fa53a8466d39da52d38565818ead2df35fdc358a2af8d83e041b7863d87deb"
 metafile = true
 
 [[files]]
 file = "mods/mezzconfig.pw.toml"
-hash = "1ec6404bf7c852cb2c98979ca7e9dfe0db83c88b5a5ac4df4eb62a51b632c6d9"
+hash = "695f253a2a85d2a7acf096187d327c2fe35b33db718c3a24ecbc87b3808d3b9c"
 metafile = true
 
 [[files]]
 file = "mods/minecraft-comes-alive-reborn.pw.toml"
-hash = "f510bab16bc48e9433c5fec25a104f3e4d722218276cb98ca5f7043982ed7dc1"
+hash = "0cdcdc5bb8e648ec9ded8f1ec1cceef0dd1c749139ede01001433bb674612f0b"
 metafile = true
 
 [[files]]
 file = "mods/modernfix.pw.toml"
-hash = "e67b43824f485b624ab18d922f87678b31cd09039bb35846f265c9a139033565"
+hash = "4a05a5be163adade19d47dce6342c89a96650cce033b42b2bc01799f07c5ecaa"
 metafile = true
 
 [[files]]
 file = "mods/mouse-tweaks.pw.toml"
-hash = "679fa8f3b49b9ed3fbcb29d6ccdb99bce465faa01f9cec000464ac8d4fbe134f"
+hash = "919300e0236bdad52e6951ab20a6d2b529af3614d9ccfe491c2b44dfe39f6daf"
 metafile = true
 
 [[files]]
 file = "mods/mowzies-mobs.pw.toml"
-hash = "0e6b04ea03c95a193b564aee5c67b8912c52c1de61cd2bd43222c494e26bbbe9"
+hash = "b8ff85d055c288c8186a94c4a93b64e8613aeaca74cdb0e2ae21f5beb9c7fcec"
 metafile = true
 
 [[files]]
 file = "mods/noisium.pw.toml"
-hash = "2448ee89974f5934aa9114270f3e6666cbe203bffe5be6c2905231bb5dc1af81"
+hash = "1c579b1d44a79570e87a73d445d007b34b386623a8e8bc46285149e623cf76eb"
 metafile = true
 
 [[files]]
 file = "mods/nyfs-spiders.pw.toml"
-hash = "cf5268ed8ccfbb42839632548def74826e9fc284b2c6c5e9306208d870dc295d"
+hash = "1252415127e4982d8edf8c673e9cd47a856c2d838039f828613654d8c58c4a58"
 metafile = true
 
 [[files]]
 file = "mods/oculus.pw.toml"
-hash = "f83b253ca6a8e6f2f847952704da0e1fb00e65cbb10b7c9cb15d1a1780618da0"
+hash = "ea0949d24e6f1861d818def09246e20302a2ac2fa6038aa2089eea3567588956"
 metafile = true
 
 [[files]]
 file = "mods/patchouli.pw.toml"
-hash = "2242b76f7c4ee6d7f396a2d1380bee615d78408d00bff5cca38e4df777b18dc5"
+hash = "408bf5ebc6210026d0bc3ae6606d497b0ba635d8c1c37becbd4fffce51cea304"
 metafile = true
 
 [[files]]
 file = "mods/placebo.pw.toml"
-hash = "969078b157cd783f7c38ac33407abc4f532c244c973d52810d559f02be06db90"
+hash = "96a1bb3cca9dd78c763b0f88a28b48563992580d634840b4b4b79c1eacb9b3c4"
 metafile = true
 
 [[files]]
 file = "mods/playeranimator.pw.toml"
-hash = "765987a78e5d8c782d0da2de99998b43b5907d6c41347d3804045ad109e4a586"
+hash = "aefb7caf7025ca19c5a701703155197ad62de258b1fccd214aa46c757f83779c"
 metafile = true
 
 [[files]]
 file = "mods/rhino.pw.toml"
-hash = "5b92406160d9ea8a61ddf111caaecb7f6283678e2c40b08b72dce3eeaf20dc96"
+hash = "3426d4f4061466c7379b0f7f76a2bb2a582ce8362e07ea9412b9a69bb9e0c339"
 metafile = true
 
 [[files]]
 file = "mods/sanity-descent-into-madness.pw.toml"
-hash = "2297e5ef425cbcfe1cc941083389fc5d3a48e2c1c6bee98e521d4cca1673ad18"
+hash = "b8c5404399be995ddd20105faaabc4db04c29c48a2c5cd755ffa524d8dcc9ea6"
 metafile = true
 
 [[files]]
 file = "mods/searchables.pw.toml"
-hash = "b8c7497acbf4890b4609b6b20de7affdd3482fc99af975d9ff6b29c075e1d8a7"
+hash = "b453964c97825e80e139bcbac6c61f6b2bbddd1a2a898b807499e12b55e19c98"
 metafile = true
 
 [[files]]
 file = "mods/smooth-boot-reloaded.pw.toml"
-hash = "daf32b14b2274f7aae1cfc76dabd879a4a7f249fa41d039afab48d1d038d6aed"
+hash = "36de2a8f7f3e5141a7b6980c49dd88b0fce8745d1a1dc6fa050955b4d7848537"
 metafile = true
 
 [[files]]
 file = "mods/sophisticated-backpacks.pw.toml"
-hash = "86a8342a11a6d7a0d5333ea6a2c80ff3d6aafc61ac4c950ba8313f950f74bf42"
+hash = "a275d64beb2d445d14e048d7dba67dc745b8c123f76db6a3ad6360a84df84e78"
 metafile = true
 
 [[files]]
 file = "mods/sophisticated-core.pw.toml"
-hash = "be28847a25d31cddc4bf0ab97d1495178e91c15b2c713f8cd365f60ca450fd0d"
+hash = "eaa3cda9d57257ec7bad59f466e2f02d1fc7b06231511c992e2c814d4f3d2d87"
 metafile = true
 
 [[files]]
 file = "mods/sound-physics-remastered.pw.toml"
-hash = "aa662713661e95a7fdd6bd4fc3bb8231a615dc144b7825fde504355dc0698a31"
+hash = "f3e549c9bf475158e3a631abf1cbcec1bcdb2009ea69e9640c2b4956228d0ad7"
 metafile = true
 
 [[files]]
 file = "mods/the-graveyard-forge.pw.toml"
-hash = "b99e208155449b24be66d9c233c2f85988d744cfd274a9c5713be3d47882af7e"
+hash = "df5d686c28eafb5039f5b7fca38ac043047349a135a4ca325a0d95554e679d12"
 metafile = true
 
 [[files]]
 file = "mods/the-man-from-the-fog.pw.toml"
-hash = "ee2c3631dbbb9e01ee2455c10111c661a118fb6ed91fbc0aa11fbdc2ae411ed0"
+hash = "670bd2d282ad62c19c3b29d6f6ab61343c96dbe81adc228e8b348156f2764dad"
 metafile = true
 
 [[files]]
 file = "mods/villagerstradingplus.pw.toml"
-hash = "fb50e9b1f925453bbbaed3fb99eaba22fcd490822da9c9a142e9aa3f1a6c1a67"
+hash = "db667468fbf9d4da19423265f272a06bbf518ee1a67fa3e0446f2058294e6151"
 metafile = true
 
 [[files]]
 file = "mods/waystones.pw.toml"
-hash = "1dc6ca31c7b6912c494caa2a4f5f9f7250af50fbeb9ce9141ae9b741f9861987"
+hash = "747931525d5d4d28afd36834cd5f90b9c4bff9eedaa6946d29f39268b03e81e5"
 metafile = true
 
 [[files]]
 file = "mods/weeping-angels.pw.toml"
-hash = "2699f5b73cbe574c398e927a20fed2ad22abf4480c6427c3cd4940bc1b18d238"
+hash = "6c68df947247ab6d89ee311c58ef21d3352d291b3921d352922442df681d3f41"
 metafile = true
 
 [[files]]
 file = "mods/xaeros-world-map.pw.toml"
-hash = "71934b873e9d341f5b5c65cf63aec4289b37db3ac1cb06d8c7268b18cac67f9b"
+hash = "ac532099041bdec8ff942f9846db08f1b3e832e5edfafdbb7cceab0d54f72b43"
 metafile = true
 
 [[files]]
 file = "mods/yungs-api.pw.toml"
-hash = "152c6732da180e958fb29f492bae2e468d4dfd423ce4d3d0d31ef31c2eec6c61"
+hash = "60ea4e22774b8e5223397ea9187874a2ac7899420994f307da64901ee5a71a79"
 metafile = true
 
 [[files]]
 file = "mods/yungs-better-desert-temples.pw.toml"
-hash = "7db9f54055379da4817571a66ab3e5c17ec03f55cafc8ef157e3fa585b20e1ee"
+hash = "88d2b02821249cdc720ff9a2e72c43d264124e52812afd1fc72d9d97ed0ad76b"
 metafile = true
 
 [[files]]
 file = "mods/yungs-better-dungeons.pw.toml"
-hash = "3b896ddf7389ad7d403b354cd94966c65f4989c9675ec245681b5c78d5208317"
+hash = "f3f3e0bb0a809ebf3312a87ae553b2b57075bc7dee9b00926c5da03120d1a8f7"
 metafile = true
 
 [[files]]
 file = "mods/yungs-better-jungle-temples.pw.toml"
-hash = "ad5edce3b2c6d7eb7a260f4b712ef43583eec3a5e83638fd44f11e6d583e7366"
+hash = "20771ce06ecbab9ea62f20159f99c4bc8542fc72d2c57f04106eed3b0c7c211f"
 metafile = true
 
 [[files]]
 file = "mods/yungs-better-mineshafts.pw.toml"
-hash = "4ce517d9069d08501f48e928692dc2f4617980683a2c4521f22c1ec538f34dcc"
+hash = "54a11b93876109de89334f988a811bae495f5de934e6c9e00a4471baf882f402"
 metafile = true
 
 [[files]]
 file = "mods/yungs-better-nether-fortresses.pw.toml"
-hash = "3ca605850961bbfb53cd2737349acb6cff01e452cce9f32c2da6c0593d89eda7"
+hash = "069547496d9fa313af7518e50e4c300058acaa13b78977541bf4e561f9985cce"
 metafile = true
 
 [[files]]
 file = "mods/yungs-better-ocean-monuments.pw.toml"
-hash = "49e2bdc9e40c50894dff3013463f5236e7d40c8df3db6ece0a81c00f7c34de48"
+hash = "bb5d4f708a8e1298988421fbd2e6f164e82c10b8af0368e1cb2142c7b0c4522a"
 metafile = true
 
 [[files]]
 file = "mods/yungs-better-strongholds.pw.toml"
-hash = "aa463005ddcc4f556053f9e897393c358a070fef3669598a7850f3e7e9865a64"
+hash = "a0cc536441a4f52c5c52c9121c9a9cf0c76a3aaf4fb715c310736dd2eb816803"
 metafile = true
 
 [[files]]
 file = "mods/yungs-better-witch-huts.pw.toml"
-hash = "35e69603e8b8b3c999f2054d34949578088c40d0042e13678fd1f85d793add34"
+hash = "52f3930ba1033bd8cf12286b9142b14b64d4e5326cf2f0f01bd7a7c6dd46a5c9"
 metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "56e0dc49afc9e59a7ec3f4432c05ed52cfce52e69a7000e338295ab14f1729d4"
+hash = "37fa9eb48557cdb0a00bfcad16bd00b8262e13f84c343d320fca264fe009453a"
+
+[[files]]
+file = "resourcepacks/AbyssalCovenantRP/assets/abyssal/textures/environment/moon_phases_gear.png"
+hash = "b225d337f4fea47e9a2c268298c96fdc779d78f00bf669797767671eba6d9140"
+
+[[files]]
+file = "resourcepacks/AbyssalCovenantRP/assets/abyssal/textures/environment/true_moon.png"
+hash = "21ff226344098071a7237f339b2adb846e0f69a0bd02377a00b215f31b23ad76"
 
 [[files]]
 file = "resourcepacks/AbyssalCovenantRP/assets/minecraft/sounds.json"
@@ -1313,7 +1409,7 @@ hash = "adb9c8b3502dd236e5111d605f15eb12b9f5467e41746d6cc89af94bae9cab9a"
 
 [[files]]
 file = "resourcepacks/AbyssalCovenantRP/assets/minecraft/texts/splashes.txt"
-hash = "c39ad7c62cbf25c17c21d27985538062a2b3ee6c8a3a65f70a9609b1b1581208"
+hash = "e7a931728d1ca910763048ed778c73660cb1c9c5c8f08f3fbff38730a7ad69f3"
 
 [[files]]
 file = "resourcepacks/AbyssalCovenantRP/assets/minecraft/textures/block/crying_obsidian.png"
@@ -1377,7 +1473,7 @@ hash = "3052f869ad54b1804b6165f7b5283191060d222a5b957ce4457ce0bbe917d3eb"
 
 [[files]]
 file = "resourcepacks/AbyssalCovenantRP/pack.mcmeta"
-hash = "408bfee6a9745fc1e87f78ee0b30cde8130538bae325be4ab4003872034c9db3"
+hash = "95920710f658f2ad9a6900ad61a38f1f21f428f55b2fa7accfcf66ee8901f148"
 
 [[files]]
 file = "resourcepacks/AbyssalCovenantRP/pack.png"
@@ -1385,136 +1481,136 @@ hash = "a59562630dc959da303c011c4377216e9cc10e9c861510eb5724c056891c1d2c"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/block.properties"
-hash = "3d3cffbde045534ce6a07c06b80b0d1de4d22cf7b423b3228f20a87ba3116689"
+hash = "92c38429a82e5fa25baa47da17fa9a2ad4f634a1fd8d765019811c2c18ff4028"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/composite.fsh"
-hash = "e92fa12d306907df9b919ab6a6467310d5442916bd54aec10f5de594ec0942d4"
+hash = "54e754d853508ff620a4abbc0ff8ad3e4b1edfae8b10c6ac372dede22e9e5cec"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/composite.vsh"
-hash = "94e6c81d42a35150e51eceff7ee3bc5590bb1765f0dd0a34749644416dce04ba"
+hash = "5a5655febc499589639257b39c2c98e7b8ce36e9fef5ae49bb6058eb29e12274"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/final.fsh"
-hash = "3971e61abbee1c11a50c65e0717d37c557873623707a7d367f5d3ffbc7585114"
+hash = "209a705f2655af834145dfc7ac1983e785deaf853d6a985874ac2f8f1b1e65c8"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/final.vsh"
-hash = "94e6c81d42a35150e51eceff7ee3bc5590bb1765f0dd0a34749644416dce04ba"
+hash = "5a5655febc499589639257b39c2c98e7b8ce36e9fef5ae49bb6058eb29e12274"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/gbuffers_basic.fsh"
-hash = "4b3982746f57eeee51416e6f1e071f993ec66df4ce0dc2f59b4c0bc1f4a19b99"
+hash = "9ecafeede048ad62f26a68350e19781cc93985b3f1204944178618a09e21272f"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/gbuffers_basic.vsh"
-hash = "ed5c9c70b124b54db33f45278af3ae1d9b36b88919191e2cfd44fbf1d00e3a68"
+hash = "5bacda22671b1871c4b7118d8ec1fdaa78c88299f297f4c9a81add1085266066"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/gbuffers_clouds.fsh"
-hash = "bf727dcc6804fe1b54b2bffa0957fa40372d654299b22028c3a8f2e5debcec88"
+hash = "0c8a7027c11d6b897745d542e33a600bcc100b59a50533a57c9708a9293c6584"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/gbuffers_clouds.vsh"
-hash = "b01d60c18b9a142bb356b20ac26a7f69e854770dbd5e9f3f28c33f0a78df3ad4"
+hash = "51c86c2c1ff2169f9ae11a45ab1d4099d5f55c50188f51c423595d1b1cb32ac0"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/gbuffers_entities.fsh"
-hash = "b2c1d9f0ee12300b9b7c6f0d6e177c7e6eee263a24c3d5aa782b1a275a1dd104"
+hash = "464f4ed9c4b2ff4ff91d3715fe8a4f6edc190198301665d0d731c465963374a8"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/gbuffers_entities.vsh"
-hash = "16123489af652e35952bdde56a392549be8f0f63c27443e952894edd79532275"
+hash = "eaacfffbb25c7a3ac6dd9baf6567fd555ed04725799ef35f3afa014fc426c71d"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/gbuffers_hand.fsh"
-hash = "03e08367f44254e8ce3792273cdba00edc35143e3a2e3fb453bd151e4fcf6105"
+hash = "c9805daeca3ab0bff9b333755c5951372cfd68222646b6e676bd3d687ea7b59d"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/gbuffers_hand.vsh"
-hash = "16123489af652e35952bdde56a392549be8f0f63c27443e952894edd79532275"
+hash = "eaacfffbb25c7a3ac6dd9baf6567fd555ed04725799ef35f3afa014fc426c71d"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/gbuffers_skybasic.fsh"
-hash = "0e100c2ffc48fc781ae9f11cbe30fde438db9d4b28aac8b5cdd4d06c172547b6"
+hash = "6578baff27aa8c6d5d53c9b23af33522a5e19c0ff2156177b56e2b2b361a6af7"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/gbuffers_skybasic.vsh"
-hash = "ed5c9c70b124b54db33f45278af3ae1d9b36b88919191e2cfd44fbf1d00e3a68"
+hash = "5bacda22671b1871c4b7118d8ec1fdaa78c88299f297f4c9a81add1085266066"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/gbuffers_skytextured.fsh"
-hash = "d3616d9e57277488c2453033395b0f2a3be85a1e04a1742e7597bf37e9da0bb2"
+hash = "0095db7517c70b3b6a9f7d949a5537c9f0beb6d76211145b8f393b5764ee8348"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/gbuffers_skytextured.vsh"
-hash = "b01d60c18b9a142bb356b20ac26a7f69e854770dbd5e9f3f28c33f0a78df3ad4"
+hash = "51c86c2c1ff2169f9ae11a45ab1d4099d5f55c50188f51c423595d1b1cb32ac0"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/gbuffers_terrain.fsh"
-hash = "03e08367f44254e8ce3792273cdba00edc35143e3a2e3fb453bd151e4fcf6105"
+hash = "c9805daeca3ab0bff9b333755c5951372cfd68222646b6e676bd3d687ea7b59d"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/gbuffers_terrain.vsh"
-hash = "16123489af652e35952bdde56a392549be8f0f63c27443e952894edd79532275"
+hash = "eaacfffbb25c7a3ac6dd9baf6567fd555ed04725799ef35f3afa014fc426c71d"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/gbuffers_textured.fsh"
-hash = "c11f8a9c2024e7e93e24ef51f65675399254271d07495a2d08f9d88205ebb43c"
+hash = "fa07889130d421d29c108128c33a2e6819a4c3ed10d8bd4c0dbff9e5d0f3c303"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/gbuffers_textured.vsh"
-hash = "b01d60c18b9a142bb356b20ac26a7f69e854770dbd5e9f3f28c33f0a78df3ad4"
+hash = "51c86c2c1ff2169f9ae11a45ab1d4099d5f55c50188f51c423595d1b1cb32ac0"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/gbuffers_textured_lit.fsh"
-hash = "03e08367f44254e8ce3792273cdba00edc35143e3a2e3fb453bd151e4fcf6105"
+hash = "c9805daeca3ab0bff9b333755c5951372cfd68222646b6e676bd3d687ea7b59d"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/gbuffers_textured_lit.vsh"
-hash = "16123489af652e35952bdde56a392549be8f0f63c27443e952894edd79532275"
+hash = "eaacfffbb25c7a3ac6dd9baf6567fd555ed04725799ef35f3afa014fc426c71d"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/gbuffers_water.fsh"
-hash = "6921eb2c94f59bcf5f387134070c902c2c06fe3534eb5fc94e142e471a0ee3dd"
+hash = "6c1543d8f9ab624b1de2ff652a8a684d333887052d2051ff5daaf385ada3cf57"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/gbuffers_water.vsh"
-hash = "85c5a37acd17ef00014cc1ce6800cc3d16d7e09196439e3f4b7e0f3e23f055fd"
+hash = "33174316c49343042a9c1c48fca53681bb75745c03c5fe96c08f543fc09ec13f"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/gbuffers_weather.fsh"
-hash = "78704c9c8eab7b28475afdf0f3827bbab18e0859780134063e49a4392bf61b3b"
+hash = "fb3d3ecadabf5315decc9249b33d6af8809f010eed9615076073e712fe0593c7"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/gbuffers_weather.vsh"
-hash = "16123489af652e35952bdde56a392549be8f0f63c27443e952894edd79532275"
+hash = "eaacfffbb25c7a3ac6dd9baf6567fd555ed04725799ef35f3afa014fc426c71d"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/lang/en_us.lang"
-hash = "7e2ddf0c171868b65dec77b30154de861b2a31affb079c996c3b7626a10b344e"
+hash = "7d1601dd3744501e8a8cd96192558fcedf72d6c43a087810d804ec6d4be34060"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/lang/vi_vn.lang"
-hash = "9a4f3fb9653b5f8cb860286a8d913b2481f0736e6200f8e8dccface646f32bb5"
+hash = "033d2ff9a1b6c592705ba1d45ec2787ef70557f269dfecf2d90477a7fecf27ef"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/lib/atmosphere.glsl"
-hash = "a6f64246b0a4149328cb6bb1767e51eb9c1a5d359503e45a641d28c00584fa5c"
+hash = "2cf9502f653c951908738f4306d8049b4248a85d870c27dbe839774e07360ed5"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/lib/settings.glsl"
-hash = "d31ef01138c86968cb11ae1d66771aff39ad19a9a084f84253e4d920ec0b381f"
+hash = "9b90c640fcb64e4b00f3e2ea05b82f80960a65fcefb90f9cb4ef0d78f7e81d38"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/shaders.properties"
-hash = "289bf412e92955d6051e108b9c05e1a32b33d73b62aaa9ff30583166469523a3"
+hash = "945b3654912c69858acd7d88b86643f36a834b47dc16bfab784ea39cbdc17971"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/shadow.fsh"
-hash = "3e9a7f8493d86869948149941c84f5f38d06c577ccc9762c15443b866d1df13c"
+hash = "67f71f54d38df459144ccdb503392d410ea7b40b733c903ef32bfd2a53a7565b"
 
 [[files]]
 file = "shaderpacks/AbyssalVeil/shaders/shadow.vsh"
-hash = "94e6c81d42a35150e51eceff7ee3bc5590bb1765f0dd0a34749644416dce04ba"
+hash = "5a5655febc499589639257b39c2c98e7b8ce36e9fef5ae49bb6058eb29e12274"

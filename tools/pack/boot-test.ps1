@@ -2,16 +2,18 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$ServerDir,
 
-    [int]$TimeoutSec = 900
+    [int]$TimeoutSec = 900,
+
+    [string]$JavaExe
 )
 
 $ErrorActionPreference = "Stop"
 
+. (Join-Path $PSScriptRoot "_common.ps1")
+
 $FullDir = [System.IO.Path]::GetFullPath($ServerDir)
-$Java17 = Join-Path $env:APPDATA "PrismLauncher\java\java-runtime-gamma\bin\java.exe"
-if (!(Test-Path $Java17)) {
-    throw "Java 17 not found at $Java17"
-}
+$Java17 = Resolve-Java17 -OverridePath $JavaExe
+Write-Host "Using Java 17: $Java17"
 
 $WinArgsFile = Get-ChildItem -Path (Join-Path $FullDir "libraries\net\minecraftforge\forge") -Filter "win_args.txt" -Recurse | Select-Object -First 1
 if (!$WinArgsFile) {

@@ -11,9 +11,10 @@
 - **Custom resource pack** (`AbyssalCovenantRP`) and **custom shader** (`AbyssalVeil`, Oculus + Embeddium)
 - **Mid-range PC performance target**: 16 GB system RAM, GTX 1650-class GPU, 6 GB allocated RAM
 
-**Repository Root (`R`):** `C:\Users\duyhi\.gemini\antigravity\scratch\abyssal-covenant`  
+**Repository Root (`R`):** Auto-detected relative to script locations (current PC: `e:\Kenji Space\abyssal-covenant`; avoid hardcoding user-specific paths in scripts)  
 **Packwiz Root:** `R\pack`  
-**Canonical Contract:** `R\design\CONTRACT.md` (published by `@lore` in `#10`, v1.0.0)  
+**Canonical Lore:** `R\docs\lore\CANON.md` (v3 "Tám Pha Trăng", owned by Claude Code; see `AGENTS.md`)  
+**Canonical Contract:** `R\design\CONTRACT.md` (v1.1 baseline; v2 pending Claude Code per `AGENTS.md`)  
 **Living Worker Status Files:** `R\docs\status\<agent>.md`
 
 ---
@@ -116,7 +117,7 @@ All workers share `R` and must only edit paths they own (or `@mention` the owner
    - `packwiz.exe` (pack management & `.mrpack` / `.zip` export)
    - `packwiz-installer-bootstrap.jar` (server mod sync)
    - `gh.exe` (GitHub CLI, authenticated as `DuyAlpha3011`)
-   - **Java 17:** `%APPDATA%\PrismLauncher\java\java-runtime-gamma\bin\java.exe`
+   - **Java 17:** Auto-discovered by `R\tools\pack\_common.ps1` (`-JavaExe` / `$env:ABYSSAL_JAVA17` / `$env:JAVA_HOME` / `%APPDATA%\PrismLauncher\java\*` / standard Windows JDK paths / `PATH`)
 2. **Pack Management (`R\pack`):**
    - `..\tools\bin\packwiz.exe refresh` after manual config/script edits
    - `..\tools\pack\build.ps1` exports `.mrpack` and `.zip` into `R\dist\`

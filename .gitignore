@@ -6,6 +6,12 @@ tools/qa/.cache/
 .cache/
 *.exe
 
+# Python virtual environments and bytecode
+.venv/
+**/.venv/
+__pycache__/
+*.pyc
+
 # Local test servers and QA screenshots/instances
 test/
 

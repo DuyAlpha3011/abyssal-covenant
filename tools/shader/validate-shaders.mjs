@@ -1,14 +1,32 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
-const ROOT = 'C:\\Users\\duyhi\\.gemini\\antigravity\\scratch\\abyssal-covenant';
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT = path.resolve(__dirname, '..', '..');
 const SHADERS_DIR = path.join(ROOT, 'pack', 'shaderpacks', 'AbyssalVeil', 'shaders');
-const GLSLANG = path.join(ROOT, 'tools', 'shader', 'bin', 'bin', 'glslang.exe');
 const TMP_DIR = path.join(ROOT, 'tools', 'shader', '.tmp_validate');
 
-if (!fs.existsSync(GLSLANG)) {
-    console.error('Missing glslang.exe at', GLSLANG);
+function resolveGlslang() {
+    const candidates = [
+        process.env.GLSLANG,
+        path.join(ROOT, 'tools', 'shader', 'bin', 'bin', 'glslang.exe'),
+        path.join(ROOT, 'tools', 'shader', 'bin', 'glslang.exe'),
+        path.join(ROOT, 'tools', 'shader', 'bin', 'bin', 'glslangValidator.exe'),
+        path.join(ROOT, 'tools', 'shader', 'bin', 'glslangValidator.exe'),
+    ].filter(Boolean);
+    for (const c of candidates) {
+        if (fs.existsSync(c)) return c;
+    }
+    return null;
+}
+
+const GLSLANG = resolveGlslang();
+
+if (!GLSLANG) {
+    console.error('Missing glslang.exe / glslangValidator.exe under', path.join(ROOT, 'tools', 'shader', 'bin'));
     process.exit(1);
 }
 

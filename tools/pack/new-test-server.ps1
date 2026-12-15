@@ -3,22 +3,23 @@ param(
     [string]$Dest,
 
     [Parameter(Mandatory = $true)]
-    [int]$Port
+    [int]$Port,
+
+    [string]$JavaExe
 )
 
 $ErrorActionPreference = "Stop"
 
-$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$RootDir = Resolve-Path (Join-Path $ScriptDir "..\..")
+. (Join-Path $PSScriptRoot "_common.ps1")
+
+$RootDir = Get-AbyssalRepoRoot -ScriptDir $PSScriptRoot
 $PackDir = Join-Path $RootDir "pack"
 $BinDir = Join-Path $RootDir "tools\bin"
 $PackwizExe = Join-Path $BinDir "packwiz.exe"
 $BootstrapJar = Join-Path $BinDir "packwiz-installer-bootstrap.jar"
 
-$Java17 = Join-Path $env:APPDATA "PrismLauncher\java\java-runtime-gamma\bin\java.exe"
-if (!(Test-Path $Java17)) {
-    throw "Java 17 not found at $Java17"
-}
+$Java17 = Resolve-Java17 -OverridePath $JavaExe
+Write-Host "Using Java 17: $Java17"
 if (!(Test-Path $PackwizExe)) {
     throw "packwiz.exe not found at $PackwizExe"
 }
@@ -40,10 +41,11 @@ if (!(Test-Path $WinArgs)) {
     if (!(Test-Path $InstallerPath)) {
         $ForgeUrl = "https://maven.minecraftforge.net/net/minecraftforge/forge/$McVer-$ForgeVer/$InstallerName"
         Write-Host "Downloading Forge $McVer-$ForgeVer installer..."
-        Invoke-WebRequest -Uri $ForgeUrl -OutFile $InstallerPath
+        [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+        Invoke-WebRequest -Uri $ForgeUrl -OutFile $InstallerPath -UseBasicParsing
     }
     Write-Host "Installing Forge server into $FullDest..."
-    $proc = Start-Process -FilePath $Java17 -ArgumentList @("-jar", $InstallerPath, "--installServer", $FullDest) -Wait -PassThru -NoNewWindow
+    $proc = Start-Process -FilePath $Java17 -ArgumentList @("-jar", "`"$InstallerPath`"", "--installServer", "`"$FullDest`"") -Wait -PassThru -NoNewWindow
     if ($proc.ExitCode -ne 0) {
         throw "Forge server installation failed with exit code $($proc.ExitCode)"
     }
