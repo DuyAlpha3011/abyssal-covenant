@@ -8,12 +8,12 @@
     {
       "type": "patchouli:text",
       "title": "Buer, Vassago & Phenex",
-      "text": "- $(#ddaa33)Buer (Chủ Tịch #10):$() $(o)mowziesmobs:ferrous_wroughtnaut$() — vệ binh thép cổ canh hầm ngục dưới lòng đất.$(br)- $(#ddaa33)Vassago (Thân Vương #3):$() $(o)mowziesmobs:frostmaw$() — quái thú băng giữ pha lê ký ức ở vùng tuyết.$(br)- $(#ddaa33)Phenex (Hầu Tước #37):$() $(o)mowziesmobs:umvuthi$() — kẻ nhại lại mặt trời giữa thảo nguyên."
+      "text": "- $(#ddaa33)Buer (Chủ Tịch #10):$() $(o)Hộ Vệ Thép Cổ$() — vệ binh thép cổ canh hầm ngục dưới lòng đất.$(br)- $(#ddaa33)Vassago (Thân Vương #3):$() $(o)Hàm Băng Ai Oán$() — quái thú băng giữ pha lê ký ức ở vùng tuyết.$(br)- $(#ddaa33)Phenex (Hầu Tước #37):$() $(o)Chim Mặt Trời Tro$() — kẻ nhại lại mặt trời giữa thảo nguyên."
     },
     {
       "type": "patchouli:text",
       "title": "Gremory & Dantalion",
-      "text": "- $(#ddaa33)Gremory (Công Tước #56):$() $(o)born_in_chaos_v1:lord_pumpkinhead$() — chủ rạp xiếc đêm thu hoạch giễu cợt đạo đức giả của làng mạc.$(br)- $(#ddaa33)Dantalion (Công Tước #71):$() $(o)minecraft:elder_guardian$() — con mắt dưới đền biển đọc thấu những lựa chọn ngươi che giấu."
+      "text": "- $(#ddaa33)Gremory (Công Tước #56):$() $(o)Chúa Tể Bí Ngô$() — chủ rạp xiếc đêm thu hoạch giễu cợt đạo đức giả của làng mạc.$(br)- $(#ddaa33)Dantalion (Công Tước #71):$() $(o)Nhãn Thần Ký Ức$() — con mắt dưới đền biển đọc thấu những lựa chọn ngươi che giấu."
     }
   ]
 }

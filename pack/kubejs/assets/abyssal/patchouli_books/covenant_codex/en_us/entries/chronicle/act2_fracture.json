@@ -13,7 +13,7 @@
     {
       "type": "patchouli:text",
       "title": "Dịch Bệnh Rỗng Tim",
-      "text": "Nhiều ngôi làng ven rừng báo cáo căn bệnh $(#22aaaa)Rỗng Tim (Sculk lặng)$() khiến dân làng nói mớ bằng cổ ngữ Vaelith vào ban đêm.$(br2)Đó cũng là lúc những mảnh vỡ cổ sử đầu tiên tự mâu thuẫn với sách kinh của Giáo Hội. Đừng tin vào chữ ký trên bìa sách — ngay cả $(o)Thánh Ký Giả Malakor$() cũng có thể không phải một người."
+      "text": "Nhiều ngôi làng ven rừng báo cáo căn bệnh $(#22aaaa)Rỗng Tim$() khiến dân làng nói mớ bằng cổ ngữ Vaelith vào ban đêm.$(br2)Đó cũng là lúc những mảnh vỡ cổ sử đầu tiên tự mâu thuẫn với sách kinh của Giáo Hội. Đừng tin vào chữ ký trên bìa sách — ngay cả $(o)Thánh Ký Giả Malakor$() cũng có thể không phải một người."
     }
   ]
 }

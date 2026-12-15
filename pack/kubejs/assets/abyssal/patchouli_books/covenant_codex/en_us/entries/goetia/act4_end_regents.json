@@ -8,12 +8,12 @@
     {
       "type": "patchouli:text",
       "title": "Cổng Hư Không & Bầu Trời Mất",
-      "text": "- $(#aa44ff)Paimon (Vua #9):$() $(o)cataclysm:ender_guardian$() — canh giữ cánh cổng Hư Không để Thất Thần không thể rút cạn The End.$(br2)- $(#ddaa33)Orobas (Thân Vương #55):$() $(o)minecraft:ender_dragon$() — nhân chứng cuối cùng còn nhớ bầu trời xanh thật sự."
+      "text": "- $(#aa44ff)Paimon (Vua #9):$() $(o)Vệ Thần Hư Không$() — canh giữ cánh cổng Hư Không để Thất Thần không thể rút cạn cõi tận cùng.$(br2)- $(#ddaa33)Orobas (Thân Vương #55):$() $(o)Chứng Nhân Bầu Trời$() — nhân chứng cuối cùng còn nhớ bầu trời xanh thật sự."
     },
     {
       "type": "patchouli:text",
       "title": "Phán Quyết Cuối Cùng",
-      "text": "Dùng $(#ddaa33)abyssal:sigil_of_orobas$() tại Cổng End hoặc hoàn thành nhiệm vụ Phán Quyết để chọn giữa $(o)seal$() (tái phong ấn), $(o)unmake$() (phá hủy Giao Ước bằng $(o)unbinding_key$()), hoặc $(o)ascend$() (chiếm ngai thứ tám bằng $(o)architect_signet$())."
+      "text": "Dùng $(#ddaa33)Ấn Triệu Hồi Orobas$() tại Cổng End hoặc hoàn thành nhiệm vụ Phán Quyết để chọn giữa $(o)Tái Phong Ấn$(), $(o)Giải Ấn Giao Ước$() bằng $(o)Chìa Khóa Giải Ấn$(), hoặc $(o)Lên Ngôi Thứ Tám$() bằng $(o)Ấn Tín Kiến Tạo Sư$()."
     }
   ]
 }

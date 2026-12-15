@@ -131,7 +131,7 @@
         "2": "Đo áp suất cho thấy mạch sculk dưới làng đang đập cùng tần số với lò hơi của Veyra. Có thứ gì đó không ổn.",
         "3_hidden": "Ta chế ra thuốc giải sculk rồi! Nhưng nguyên liệu đòi hơi thở của chính thứ máy bên dưới.",
         "3_lexicon": "Trời đất ơi... cả hệ thống máy của chúng ta từ trước tới giờ đều chạy ké nguồn linh hồn của Cỗ Máy Vael-Khor sao?!",
-        "4": "Nếu con định làm quá tải lõi Cỗ Máy (`sabotage`) hoặc chiếm quyền (`hijack`), bánh răng đồng thau của ta sẽ đứng về phía con."
+        "4": "Nếu con định làm quá tải phá hủy lõi Cỗ Máy hoặc chiếm lấy quyền điều khiển nó, bánh răng đồng thau của ta sẽ đứng về phía con."
       },
       "karma_branches": {
         "high": "Con sửa đồ để bảo vệ người sống, không phải để nghiền họ. Ta tôn trọng điều đó.",
@@ -144,7 +144,7 @@
       "by_act": {
         "1": "Suỵt... tắt bớt đuốc đi. Ánh sáng quá gắt sẽ thu hút ánh nhìn của những kẻ ở trên cao.",
         "2": "Đừng tin tên tác giả ghi trên mấy cuốn sách cũ. Đôi khi người ta mượn tên tu sĩ để giấu đi lời cảnh báo thật.",
-        "3_hidden": "Cầm lấy thẻ đồng `vessel_zero_tag` rỉ sét này đi. Chúng ta tìm thấy nó cạnh sáu bộ xương giống hệt dáng người của ngươi.",
+        "3_hidden": "Cầm lấy Thẻ Đồng Số 0 rỉ sét này đi. Chúng ta tìm thấy nó cạnh sáu bộ xương giống hệt dáng người của ngươi.",
         "3_lexicon": "Ngươi nhớ ra rồi... Kiến Tạo Sư Thứ Tám. Hội Đèn Câm chờ ngày ngươi cầm Chìa Khóa Gỡ Ấn suốt bốn trăm năm nay.",
         "4": "Dầu đèn câm đã cạn. Phần còn lại trên đỉnh Hư Không là của riêng ngươi."
       },
@@ -165,7 +165,7 @@
       },
       "karma_branches": {
         "high": "Cậu là thủy thủ tử tế nhất từng ghé bến băng này.",
-        "low": "Ánh mắt cậu lạnh hơn cả băng của Aquamirae."
+        "low": "Ánh mắt cậu lạnh hơn cả băng giá nơi mê cung biển bắc."
       }
     }
   },

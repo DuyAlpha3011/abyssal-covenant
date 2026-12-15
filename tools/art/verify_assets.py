@@ -38,6 +38,7 @@ CONTRACT_SOUNDS = [
     "engine_tick", "engine_overload",
     "boss_awaken_fire", "boss_awaken_void", "boss_awaken_tide", "boss_awaken_frost",
     "lexicon_unlock", "ending_requiem",
+    "ambient_footstep", "ambient_breathing", "distant_bell",
 ]
 
 

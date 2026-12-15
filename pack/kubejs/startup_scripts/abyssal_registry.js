@@ -59,7 +59,10 @@ const ABYSSAL_SOUNDS = [
   'abyssal:boss_awaken_tide',
   'abyssal:boss_awaken_frost',
   'abyssal:lexicon_unlock',
-  'abyssal:ending_requiem'
+  'abyssal:ending_requiem',
+  'abyssal:ambient_footstep',
+  'abyssal:ambient_breathing',
+  'abyssal:distant_bell'
 ];
 
 StartupEvents.registry('item', event => {

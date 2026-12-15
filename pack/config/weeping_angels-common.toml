@@ -1,0 +1,23 @@
+[behaviour]
+	#Range for player visibility check.
+	#Range: 1 ~ 100
+	stalk_range = 65
+	#Disable breaking player lights to avoid frustrating griefing
+	block_breaking = false
+
+[damage]
+	#Allowed Values: PICKAXE, PICKAXE_AND_GENERATOR, NONE, GENERATOR, ANYTHING
+	hurt_type = "PICKAXE_AND_GENERATOR"
+
+[teleporting]
+	teleport_range = 300
+	interdimensional_teleporting = false
+	angel_theft = false
+	teleport_chance = 40
+	banned_dimensions = ["minecraft:the_end"]
+
+[spawns]
+	max_nearby = 3
+	nearby_radius = 56
+	spawn_dimension_blacklist = []
+	snow_angels = true

@@ -7,7 +7,7 @@
     {
       "type": "patchouli:text",
       "title": "Bánh Răng Giao Ước",
-      "text": "Công nghệ $(#ddaa33)Create$() trong Giao Ước Vực Thẳm bắt nguồn từ Xưởng Đúc cổ của Veyra. Ngươi cần hệ thống trục xoay, máy ép ($(o)Mechanical Press$()) và máy pha trộn ($(o)Mechanical Mixer$()) để chế tạo:$(br)- $(#ddaa33)abyssal:ash_cog_offering$() (lễ vật Veyra)$(#br)- $(#ddaa33)abyssal:goetia_sigil_blank$() (phôi ấn triệu hồi)$(#br)- $(#ddaa33)abyssal:brass_resonance_key$() (chìa khóa mở khóa lõi Hồi III)$(#br)- $(#ddaa33)abyssal:sculk_antidote$() (thuốc giải cứu làng Hồi II)"
+      "text": "Công nghệ đồng thau trong Giao Ước Vực Thẳm bắt nguồn từ Xưởng Đúc cổ của Veyra. Ngươi cần hệ thống trục xoay, máy ép cơ học và máy pha trộn để chế tạo:$(br)- $(#ddaa33)Bánh Răng Tro Tàn$() (lễ vật Veyra)$(br)- $(#ddaa33)Phiến Ấn Goetia Trống$() (phôi ấn triệu hồi)$(br)- $(#ddaa33)Chìa Cộng Hưởng Đồng Thau$() (chìa khóa mở khóa lõi Hồi III)$(br)- $(#ddaa33)Thuốc Giải Độc Sculk$() (thuốc giải cứu làng Hồi II)"
     }
   ]
 }

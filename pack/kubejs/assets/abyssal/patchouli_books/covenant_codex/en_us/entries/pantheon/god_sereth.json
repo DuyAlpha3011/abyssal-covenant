@@ -7,7 +7,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "abyssal:blood_seal_wax",
-      "text": "$(#ddaa33)Tên Vaelith:$() sereth-nai$(br)$(#ddaa33)Lĩnh vực:$() Lời thề, hôn ước, huyết mạch làng MCA.$(br)$(#ddaa33)Đền Thờ:$() Gilded Blackstone + Bell / Lectern.$(br2)Sereth chứng giám mọi lời thề trung thành và hôn nhân nơi các ngôi làng."
+      "text": "$(#ddaa33)Tên Vaelith:$() sereth-nai$(br)$(#ddaa33)Lĩnh vực:$() Lời thề, hôn ước, huyết mạch làng mạc.$(br)$(#ddaa33)Đền Thờ:$() Đá Đen Mạ Vàng + Chuông Làng / Bục Đọc Sách.$(br2)Sereth chứng giám mọi lời thề trung thành và hôn nhân nơi các ngôi làng."
     },
     {
       "type": "patchouli:text",

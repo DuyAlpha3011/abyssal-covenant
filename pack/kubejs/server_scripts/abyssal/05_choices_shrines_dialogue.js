@@ -21,7 +21,7 @@
     }
 
     if (choiceId === 'beloved_fate' && option === 'bind' && !player.stages.has('abyssal_lexicon_unlocked')) {
-      return { ok: false, reason: 'Cần mở khóa Chân Tự Điển Vaelith (abyssal_lexicon_unlocked) trước khi khâu linh hồn.' };
+      return { ok: false, reason: 'Cần mở khóa Chân Tự Điển Vaelith trước khi khâu linh hồn ngoài vòng Cỗ Máy.' };
     }
 
     const stageName = 'abyssal_choice_' + choiceId + '_' + option;
@@ -239,10 +239,25 @@
     return null;
   }
 
-  function getGodDialogue(godId, key) {
+  function getGodDialogue(godId, mode, favor, hasLexicon) {
     const gods = (CFG.npcDialogue && CFG.npcDialogue.gods) || {};
     const entry = gods[godId] || {};
-    return entry[key] || entry.greeting_early || '...';
+    if (mode === 'reject') {
+      return entry.reject_line || entry.reject || 'Điện thờ quay lưng lại với ngươi.';
+    }
+    if (mode === 'accept') {
+      if (entry.accept_lines) {
+        if (favor < -10) return entry.accept_lines.hostile || entry.accept_lines.neutral;
+        if (favor >= 30) return entry.accept_lines.devoted || entry.accept_lines.neutral;
+        return entry.accept_lines.neutral;
+      }
+      return entry.accept || 'Lễ vật đã được tiếp nhận.';
+    }
+    if (hasLexicon && Array.isArray(entry.post_lexicon_lines) && entry.post_lexicon_lines.length > 0) {
+      return entry.post_lexicon_lines[Math.floor(Math.random() * entry.post_lexicon_lines.length)];
+    }
+    if (entry.accept_lines) return entry.accept_lines.neutral || '...';
+    return entry.greeting_early || '...';
   }
 
   BlockEvents.rightClicked(event => {
@@ -266,35 +281,49 @@
     if (heldId === god.offering) {
       if (favor < -30) {
         A.playSoundForPlayer(player, 'abyssal:shrine_reject', 0.9, 0.85, 0);
-        player.tell(Text.of('§c[' + god.nameVi + '] §f' + getGodDialogue(god.id, 'reject')));
+        player.tell(Text.of('§c[' + god.nameVi + '] §f' + getGodDialogue(god.id, 'reject', favor, hasLexicon)));
       } else {
         held.count -= 1;
-        A.addFavor(player, god.id, 15);
+        const newFavor = A.addFavor(player, god.id, 15);
         A.addDread(player, -10);
         player.potionEffects.add(god.effect, 2400, 0, false, false);
         A.playSoundForPlayer(player, 'abyssal:shrine_accept', 0.9, 1.0, 0);
-        player.tell(Text.of('§6[' + god.nameVi + '] §f' + getGodDialogue(god.id, 'accept')));
+        player.tell(Text.of('§6[' + god.nameVi + '] §f' + getGodDialogue(god.id, 'accept', newFavor, hasLexicon)));
       }
       event.cancel();
     } else if (held.empty && player.crouching) {
-      const lineKey = hasLexicon ? 'greeting_lexicon' : 'greeting_early';
-      player.tell(Text.of('§3[' + god.nameVi + '] §o"' + getGodDialogue(god.id, lineKey) + '"'));
+      player.tell(Text.of('§3[' + god.nameVi + '] §o"' + getGodDialogue(god.id, 'greet', favor, hasLexicon) + '"'));
       player.tell(Text.of(god.vaelith).font('abyssal:vaelith').color(god.color));
       A.addDread(player, -3);
       event.cancel();
     }
   });
 
-  // MCA Reborn / Villager Interactions (hearth_charm, sculk_antidote, oath_ring)
+  // MCA Reborn / Villager Interactions (hearth_charm, sculk_antidote, oath_ring, sneak dialogue)
   ItemEvents.entityInteracted(event => {
     const player = event.player;
     const target = event.target;
     if (!player || !target || player.level.isClientSide()) return;
+    if (String(event.hand) !== 'MAIN_HAND') return;
     const targetType = String(target.type);
-    if (targetType.indexOf('villager') === -1) return;
+    if (targetType.indexOf('villager') === -1 || targetType.indexOf('zombie') !== -1) return;
 
     const item = event.item;
-    if (!item || item.empty) return;
+    if (!item || item.empty) {
+      if (player.crouching && CFG.npcDialogue && CFG.npcDialogue.villager_archetypes) {
+        const archetypes = Object.keys(CFG.npcDialogue.villager_archetypes);
+        const hash = Math.abs(String(target.uuid).charCodeAt(0) + String(target.uuid).charCodeAt(1));
+        const archKey = archetypes[hash % archetypes.length];
+        const arch = CFG.npcDialogue.villager_archetypes[archKey];
+        const act = A.getCurrentAct(player.server);
+        const dread = A.getDread(player);
+        const lineKey = (act <= 2 ? 'act_1_2_' : 'act_3_4_') + (dread >= 40 ? 'high_dread' : 'low_dread');
+        const line = arch[lineKey] || arch.act_1_2_low_dread;
+        player.tell(Text.of('§e[' + arch.name_vi + '] §o"' + line + '"'));
+        event.cancel();
+      }
+      return;
+    }
     const itemId = String(item.id);
 
     if (itemId === 'abyssal:hearth_charm') {

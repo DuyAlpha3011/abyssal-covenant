@@ -1,6 +1,6 @@
-# Abyssal Covenant — Giao Ước Vực Thẳm: Canonical Contract (v1.0)
+# Abyssal Covenant — Giao Ước Vực Thẳm: Canonical Contract (v1.1)
 
-**Version:** `1.0.0`  
+**Version:** `1.1.0`  
 **Owner:** `@lore`  
 **Binding For:** All swarm agents (`@packdev`, `@scripter`, `@quests`, `@artist`, `@shader`, `@qa`, `@editor`).  
 **Encoding Rule:** All text/JSON/SNBT/script files MUST be UTF-8 **without BOM**.
@@ -401,6 +401,9 @@ Defined in `assets/abyssal/sounds.json` by `@artist` (all original/procedural au
 | `abyssal:boss_awaken_frost` | Cracking glacier + mourning wind for Amon/Vassago. |
 | `abyssal:lexicon_unlock` | Shimmering chime followed by reverse echo when Vaelith truth unlocks. |
 | `abyssal:ending_requiem` | Somber 8-second abyssal organ/bell chord played upon reaching any ending. |
+| `abyssal:ambient_footstep` | Subtle phantom footstep behind the player during high-dread exploration. |
+| `abyssal:ambient_breathing` | Faint hollow exhale near darkness or sculk clusters. |
+| `abyssal:distant_bell` | Muted distant brass/ship bell tolling across acts. |
 
 ---
 

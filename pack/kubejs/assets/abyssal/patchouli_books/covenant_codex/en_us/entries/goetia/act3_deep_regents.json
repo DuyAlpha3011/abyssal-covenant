@@ -8,12 +8,12 @@
     {
       "type": "patchouli:text",
       "title": "Thủ Thư, Thuyền Trưởng & Nỗi Sợ",
-      "text": "- $(#aa44ff)Stolas (#36):$() $(o)irons_spellbooks:dead_king$() — giữ bản sao $(o)true_lexicon$() ($(o)sigil_of_stolas$()).$(br)- $(#44aaff)Vepar (#42):$() $(o)aquamirae:captain_cornelia$() — hồn ma thuyền trưởng tìm thủy thủ đoàn.$(br)- $(#22aaaa)Andras (#63):$() $(o)deeperdarker:stalker$() — khuếch đại cơn kinh hoàng ($(o)sigil_of_andras$())."
+      "text": "- $(#aa44ff)Stolas (#36):$() $(o)Vua Tử Vong$() — giữ bản sao $(o)Chân Tự Điển Vaelith$() ($(o)Ấn Triệu Hồi Stolas$()).$(br)- $(#44aaff)Vepar (#42):$() $(o)Thuyền Trưởng Cornelia$() — hồn ma tìm thủy thủ đoàn giữa mê cung băng.$(br)- $(#22aaaa)Andras (#63):$() $(o)Kẻ Rình Rập$() — khuếch đại cơn kinh hoàng ($(o)Ấn Triệu Hồi Andras$())."
     },
     {
       "type": "patchouli:text",
       "title": "Hang Quên Lãng & Cổ Thành",
-      "text": "- $(#888888)Bifrons (#46):$() $(o)alexscaves:forsaken$() — kẻ đào mộ chu kỳ cũ.$(br)- $(#4488cc)Focalor (#41):$() $(o)alexscaves:hullbreaker$() — tuần tra đáy đại dương.$(br)- $(#22aaaa)Furcas (#50):$() $(o)minecraft:warden$() — cỗ máy dập nhịp tim Thành Cổ.$(br)- $(#cc4444)Astaroth (#29):$() $(o)minecraft:wither$() — ba nạn nhân bị khâu chung."
+      "text": "- $(#888888)Bifrons (#46):$() $(o)Kẻ Bị Ruồng Bỏ$() — kẻ đào mộ chu kỳ cũ dưới hang sâu.$(br)- $(#4488cc)Focalor (#41):$() $(o)Kẻ Nghiền Thân Tàu$() — tuần tra đáy đại dương.$(br)- $(#22aaaa)Furcas (#50):$() $(o)Cai Ngục Thành Cổ$() — cỗ máy dập nhịp tim Thành Cổ.$(br)- $(#cc4444)Astaroth (#29):$() $(o)Tam Đầu Tro Tàn$() — ba nạn nhân bị khâu chung."
     }
   ]
 }

@@ -123,14 +123,21 @@
     for (let i = 0; i < fragPages.length; i++) {
       const pg = fragPages[i];
       const parts = [];
-      if (pg.vaelith_line) {
-        parts.push({ text: sanitizeVaelith(pg.vaelith_line) + '\n\n', font: 'abyssal:vaelith', color: 'dark_aqua' });
+      const vaelStr = pg.vaelith || pg.vaelith_line;
+      if (vaelStr) {
+        parts.push({ text: sanitizeVaelith(vaelStr) + '\n', font: 'abyssal:vaelith', color: 'dark_aqua' });
+        if (!hasLexicon && pg.vaelith_surface_gloss) {
+          parts.push({ text: '(' + pg.vaelith_surface_gloss + ')\n\n', font: 'minecraft:default', color: 'dark_gray', italic: true });
+        } else {
+          parts.push({ text: '\n', font: 'minecraft:default' });
+        }
       }
       if (pg.text_vi) {
         parts.push({ text: pg.text_vi, font: 'minecraft:default', color: 'black' });
       }
-      if (hasLexicon && pg.true_translation_after_lexicon) {
-        parts.push({ text: '\n\n[Chân Tự Điển]\n' + pg.true_translation_after_lexicon, font: 'minecraft:default', color: 'dark_red', italic: true });
+      const trueMean = pg.vaelith_true_meaning || pg.true_translation_after_lexicon;
+      if (hasLexicon && trueMean) {
+        parts.push({ text: '\n\n[Chân Tự Điển]\n' + trueMean, font: 'minecraft:default', color: 'dark_red', italic: true });
       }
       if (parts.length === 0) {
         parts.push({ text: '...', color: 'black' });

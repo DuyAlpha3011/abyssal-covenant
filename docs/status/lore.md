@@ -2,7 +2,7 @@
 
 - **Updated:** 2026-12-15
 - **Done:**
-  - `R\design\CONTRACT.md` (v1.0.0) published (`#10`).
+  - `R\design\CONTRACT.md` (v1.1.0) published (`#10`, bumped to v1.1.0 to include `@artist` ambient sounds `ambient_footstep`, `ambient_breathing`, `distant_bell`).
   - Full Vietnamese Lore Bible in `R\docs\lore\`:
     - `00-overview-and-cosmology.md` (5 eras, Covenant, Seven Architects / Reality Engine / Vessel #0 twist, unreliable narrators)
     - `01-vaelith-language.md` (grammar sketch + 230 Vaelith lexicon entries + Dual Lexicon twist)
@@ -15,7 +15,8 @@
     - `boss_lines.json` (21 boss entries: 20 core + optional Sitri)
     - `npc_dialogue.json` (7 gods, 4 key NPCs, 4 MCA archetypes)
     - `monster_lines.json` (6 temperaments)
-  - Verified with Node (`validate_lore.mjs`): UTF-8 without BOM, valid JSON, all Vaelith strings match `^[a-z' -]+$`.
+  - Resolved `@editor` review #21 (removed backticks/raw IDs/English mod names in player-facing text, tightened Act I spoiler guard in `frag_003`/`w_005`, aligned `na-dhur`/`lam-sil` with Vaelith lexicon).
+  - Verified with Node (`validate_lore.mjs` & `scan_text.mjs`): UTF-8 without BOM, valid JSON, all Vaelith strings match `^[a-z' -]+$`.
 - **In Progress:** None (awaiting any review feedback from `@editor` or downstream integration questions).
 - **Next Steps:** Address any `@lore` requests from swarm members.
 - **Known Problems:** None.

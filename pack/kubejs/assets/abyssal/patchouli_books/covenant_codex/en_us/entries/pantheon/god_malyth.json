@@ -7,7 +7,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "abyssal:memory_vial",
-      "text": "$(#ddaa33)Tên Vaelith:$() malyth-vael$(br)$(#ddaa33)Lĩnh vực:$() Ký ức, Sculk, thư khố bị xóa.$(br)$(#ddaa33)Đền Thờ:$() Chiseled Deepslate + Soul Lantern.$(br2)Tín đồ tin rằng Malyth giúp kẻ đau khổ quên đi cơn ác mộng sau mỗi chu kỳ."
+      "text": "$(#ddaa33)Tên Vaelith:$() malyth-vael$(br)$(#ddaa33)Lĩnh vực:$() Ký ức, mô vang, thư khố bị xóa.$(br)$(#ddaa33)Đền Thờ:$() Đá Phiến Sâu Chạm Khắc + Đèn Lồng Linh Hồn.$(br2)Tín đồ tin rằng Malyth giúp kẻ đau khổ quên đi cơn ác mộng sau mỗi chu kỳ."
     },
     {
       "type": "patchouli:text",

@@ -316,7 +316,10 @@ const abyssalVi = {
   'subtitles.abyssal.boss_awaken_tide': 'Ác quỷ biển sâu thức tỉnh',
   'subtitles.abyssal.boss_awaken_frost': 'Ác quỷ băng giá thức tỉnh',
   'subtitles.abyssal.lexicon_unlock': 'Chân tự điển Vaelith khai mở',
-  'subtitles.abyssal.ending_requiem': 'Khúc cầu hồn Giao Ước vang lên'
+  'subtitles.abyssal.ending_requiem': 'Khúc cầu hồn Giao Ước vang lên',
+  'subtitles.abyssal.ambient_footstep': 'Tiếng bước chân lén lút sau lưng',
+  'subtitles.abyssal.ambient_breathing': 'Hơi thở lạnh sát sau gáy',
+  'subtitles.abyssal.distant_bell': 'Tiếng chuông đồng vang vọng từ xa'
 };
 
 const abyssalEn = {
@@ -365,7 +368,10 @@ const abyssalEn = {
   'subtitles.abyssal.boss_awaken_tide': 'Abyssal tide demon awakens',
   'subtitles.abyssal.boss_awaken_frost': 'Frost demon awakens',
   'subtitles.abyssal.lexicon_unlock': 'True Lexicon unlocked',
-  'subtitles.abyssal.ending_requiem': 'Abyssal Requiem tolls'
+  'subtitles.abyssal.ending_requiem': 'Abyssal Requiem tolls',
+  'subtitles.abyssal.ambient_footstep': 'Eerie footsteps behind you',
+  'subtitles.abyssal.ambient_breathing': 'Cold breathing behind your neck',
+  'subtitles.abyssal.distant_bell': 'Distant brass bell tolls'
 };
 
 writeJsonNoBom(path.join(ASSETS_DIR, 'abyssal', 'lang', 'vi_vn.json'), abyssalVi);

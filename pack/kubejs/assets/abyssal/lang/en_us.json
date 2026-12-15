@@ -43,5 +43,8 @@
   "subtitles.abyssal.boss_awaken_tide": "Abyssal tide demon awakens",
   "subtitles.abyssal.boss_awaken_frost": "Frost demon awakens",
   "subtitles.abyssal.lexicon_unlock": "True Lexicon unlocked",
-  "subtitles.abyssal.ending_requiem": "Abyssal Requiem tolls"
+  "subtitles.abyssal.ending_requiem": "Abyssal Requiem tolls",
+  "subtitles.abyssal.ambient_footstep": "Eerie footsteps behind you",
+  "subtitles.abyssal.ambient_breathing": "Cold breathing behind your neck",
+  "subtitles.abyssal.distant_bell": "Distant brass bell tolls"
 }

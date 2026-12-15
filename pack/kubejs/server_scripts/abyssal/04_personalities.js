@@ -44,28 +44,44 @@
     return pool[Math.floor(Math.random() * pool.length)];
   }
 
-  function extractBossLine(entry, phase) {
+  function findBossLineEntry(demonKey) {
+    const bosses = CFG.bossLines && CFG.bossLines.bosses;
+    if (!bosses) return {};
+    if (Array.isArray(bosses)) {
+      for (let i = 0; i < bosses.length; i++) {
+        if (bosses[i].demonKey === demonKey) return bosses[i];
+      }
+      return {};
+    }
+    return bosses[demonKey] || {};
+  }
+
+  function extractBossLine(entry, phase, hasLexicon) {
     if (!entry) return null;
-    // Supports flat fields (intro_vi / intro_vaelith) OR nested (lines.intro.vi / intro.text_vi)
+    if (phase === 'taunt') {
+      if (hasLexicon && entry.post_lexicon_vi) {
+        return { vi: entry.post_lexicon_vi, vaelith: '' };
+      }
+      if (Array.isArray(entry.taunts) && entry.taunts.length > 0) {
+        const t = entry.taunts[Math.floor(Math.random() * entry.taunts.length)];
+        return { vi: t.text_vi || t.vi || '', vaelith: t.vaelith || '' };
+      }
+    }
     const vi = entry[phase + '_vi'] ||
-      (entry[phase] && (entry[phase].text_vi || entry[phase].vi)) ||
-      (entry.lines && entry.lines[phase] && (entry.lines[phase].text_vi || entry.lines[phase].vi)) || '';
+      (entry[phase] && (entry[phase].text_vi || entry[phase].vi)) || '';
     const vael = entry[phase + '_vaelith'] ||
-      (entry[phase] && entry[phase].vaelith) ||
-      (entry.lines && entry.lines[phase] && entry.lines[phase].vaelith) || '';
+      (entry[phase] && entry[phase].vaelith) || '';
     return { vi: vi, vaelith: vael };
   }
 
   function broadcastBossLine(entity, bossDef, phase) {
-    const bossesMap = (CFG.bossLines && CFG.bossLines.bosses) || {};
-    const entry = bossesMap[bossDef.key] || {};
-    const line = extractBossLine(entry, phase);
-    if (!line || (!line.vi && !line.vaelith)) return;
-
+    const entry = findBossLineEntry(bossDef.key);
     const players = entity.level.players;
     for (let i = 0; i < players.length; i++) {
       const p = players[i];
       if (p.distanceToEntity(entity) <= 64) {
+        const line = extractBossLine(entry, phase, p.stages.has('abyssal_lexicon_unlocked'));
+        if (!line) continue;
         if (line.vi) {
           p.tell(Text.of('§4[' + bossDef.name + ' — ' + bossDef.rank + '] §f' + line.vi));
         }

@@ -7,7 +7,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "abyssal:ash_cog_offering",
-      "text": "$(#ddaa33)Tên Vaelith:$() veyra-khor$(br)$(#ddaa33)Lĩnh vực:$() Công nghiệp Create, bánh răng, lò hơi.$(br)$(#ddaa33)Đền Thờ:$() Brass Block + Cogwheel / Soul Campfire.$(br2)Giáo hội ca ngợi Veyra là Mẹ Lò Rèn ban hơi ấm cho mọi cối xay và xưởng đồng thau."
+      "text": "$(#ddaa33)Tên Vaelith:$() veyra-khor$(br)$(#ddaa33)Lĩnh vực:$() Công nghiệp đồng thau, bánh răng, lò hơi.$(br)$(#ddaa33)Đền Thờ:$() Khối Đồng Thau + Bánh Răng / Lửa Trại Linh Hồn.$(br2)Giáo hội ca ngợi Veyra là Mẹ Lò Rèn ban hơi ấm cho mọi cối xay và xưởng rèn."
     },
     {
       "type": "patchouli:text",

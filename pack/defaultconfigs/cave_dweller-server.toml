@@ -1,0 +1,78 @@
+[Timers]
+	surface_timer_multiplier = 1.25
+
+	[Timers.Spawn]
+		#Minimum time between spawns in seconds (moderate early rate)
+		#Range: 0 ~ 86400
+		can_spawn_min = 480
+		#Maximum time between spawns in seconds
+		#Range: 0 ~ 86400
+		can_spawn_max = 960
+		#Chance for a spawn cooldown to occur
+		#Range: 0.0 ~ 1.0
+		can_spawn_cooldown_chance = 0.5
+		#Spawn cooldown length in seconds
+		#Range: 0 ~ 86400
+		can_spawn_cooldown = 1500
+
+	[Timers.Noise]
+		#Minimum time between noise occurrences in seconds
+		#Range: 0 ~ 86400
+		reset_noise_min = 240
+		#Maximum time between noise occurrences in seconds
+		#Range: 0 ~ 86400
+		reset_noise_max = 420
+
+	[Timers.Leave]
+		#Time (in seconds) it takes for the Cave Dweller to leave
+		#Range: 1 ~ 6000
+		time_until_leave = 240
+		#Time (in seconds) it takes for the Cave Dweller to leave once a chase begins
+		#Range: 1 ~ 600
+		time_until_leave_chase = 30
+
+["Spawn Conditions"]
+	#The spawn chance per tick (once the spawn timer is finished)
+	#Range: 0.0 ~ 1.0
+	spawn_chance_per_tick = 0.0025
+	#Depth at which the Cave Dweller can start to spawn
+	spawn_height = 40
+	#Whether the Cave Dweller can spawn on the surface or not
+	allow_surface_spawn = false
+	#The maximum sky light level the Cave Dweller can spawn at
+	#Range: 0 ~ 15
+	sky_light_level = 6
+	#The maximum block light level the Cave Dweller can spawn at
+	#Range: 0 ~ 15
+	block_light_level = 12
+	#The maximum amount of cave dwellers which can exist at the same time
+	#Range: 0 ~ 100
+	maximum_amount = 2
+	#How close to players the cave dweller is allowed to spawn (in blocks)
+	#Range: 0 ~ 64
+	spawn_distance = 18
+	#If set to true the cave dweller will try to find a spawn position with a possible path to the player
+	check_path_to_spawn = true
+
+	["Spawn Conditions".Dimensions]
+		dimension_whitelist = ["minecraft:overworld"]
+
+	["Spawn Conditions".Biomes]
+		override_biome_datapack_config = false
+		surface_biomes_is_whitelist = true
+		surface_biomes = []
+
+[Behaviour]
+	spotting_range = 60
+	can_climb = true
+	can_break_door = true
+	break_door_time = 6
+	allow_riding = false
+	target_invisible = true
+
+[Attributes]
+	maximum_health = 60.0
+	attack_damage = 6.0
+	attack_speed = 0.35
+	movement_speed = 0.48
+	depth_strider_bonus = 1.5

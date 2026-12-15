@@ -89,7 +89,7 @@
       for (let step = 0; step < 4; step++) {
         server.scheduleInTicks(step * 10, () => {
           if (player.isAlive()) {
-            A.playSoundForPlayer(player, 'minecraft:block.stone.step', 0.45 + step * 0.1, 0.75, 3.5 - step * 0.7);
+            A.playSoundForPlayer(player, 'abyssal:ambient_footstep', 0.55 + step * 0.1, 0.9, 3.5 - step * 0.7);
           }
         });
       }
@@ -97,7 +97,7 @@
     },
 
     breathing_behind: (server, player, act) => {
-      A.playSoundForPlayer(player, 'abyssal:whisper_act' + act, 0.95, 0.7, 1.2);
+      A.playSoundForPlayer(player, 'abyssal:ambient_breathing', 0.95, 0.85, 1.2);
       player.potionEffects.add('minecraft:slowness', 30, 0, false, false);
       A.addDread(player, 4);
       return true;
@@ -251,6 +251,11 @@
 
     engine_echo: (server, player) => {
       A.playSoundForPlayer(player, 'abyssal:engine_tick', 0.75, 0.85, 0);
+      server.scheduleInTicks(25, () => {
+        if (player.isAlive()) {
+          A.playSoundForPlayer(player, 'abyssal:distant_bell', 0.65, 0.85, 6.0);
+        }
+      });
       player.displayClientMessage(Text.of('§3§oTừ sâu dưới lòng đất, một bánh răng khổng lồ khẽ nhích...'), true);
       return true;
     },

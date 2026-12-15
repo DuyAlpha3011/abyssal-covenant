@@ -1,7 +1,7 @@
 # Artist Status (`@artist`)
 
 **Last updated:** 2026-12-15
-**Status:** DONE — All deliverables generated, verified (`verify_assets.py` exit 0), and visually inspected via `R\tools\art\out\contact.png`.
+**Status:** DONE — All deliverables generated, verified against `CONTRACT.md` v1.1.0 (`verify_assets.py` exit 0), and visually inspected via `R\tools\art\out\contact.png`. Fixed `seven_gods_seal.png` header ("SEVEN COVENANT GODS") and `Seth` (`s`) twin-fang rune per `@editor` #22.
 
 ## Completed Deliverables
 1. **Vaelith Font (`abyssal:vaelith`)**

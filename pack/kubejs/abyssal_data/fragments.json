@@ -31,10 +31,10 @@
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Ngày 6 dưới độ sâu Y -28. Cúp sắt hôm nay gõ vào lớp đá phát ra tiếng ngân giống hệt đồng thau chứ không phải đá vôi.",
-          "vaelith": "brin dros na-stone",
+          "text_vi": "Ngày 6 ở tầng đá âm hai mươi tám. Cúp sắt hôm nay gõ vào lớp đá phát ra tiếng ngân giống hệt đồng thau chứ không phải đá vôi.",
+          "vaelith": "brin dros na-dhur",
           "vaelith_surface_gloss": "Mạch khoáng thánh ẩn trong lòng đất.",
-          "vaelith_true_meaning": "Lớp vỏ đồng thau không phải đá tự nhiên."
+          "vaelith_true_meaning": "Lớp vỏ đồng thau không phải cột đá tự nhiên."
         },
         {
           "text_vi": "Thằng nhóc đào phụ cứ khăng khăng nghe thấy tiếng ai đếm nhịp ba-hai-một phía sau bức vách. Ta bảo nó tắt bớt đèn dầu để khỏi hoa mắt."
@@ -51,10 +51,10 @@
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Phúc thay cho thanh sắt chịu nằm yên trong lò nung của Veyra. Nó không bao giờ biết rằng hơi ấm sưởi làng chính là tiếng gào của những kẻ bị nấu chảy.",
-          "vaelith": "veyra ash-khor ghor",
-          "vaelith_surface_gloss": "Veyra rèn tro thành sức sống.",
-          "vaelith_true_meaning": "Veyra nuốt xác người trong lò phản ứng."
+          "text_vi": "Phúc thay cho thanh sắt chịu nằm yên trong lò nung của Veyra. Ngọn lửa không bao giờ nhớ tên những thanh củi đã giúp mình cháy sáng suốt mùa đông.",
+          "vaelith": "veyra ash-khor khel",
+          "vaelith_surface_gloss": "Veyra dùng tro xây dựng sự sống.",
+          "vaelith_true_meaning": "Veyra khóa tro tàn trong lò phản ứng."
         },
         {
           "text_vi": "(Bên dưới trang giấy có vết cháy xém hình vương miện vỡ, nét chữ viết trái tay đầy giận dữ mà giáo hội đã bỏ sót khi sao chép.)"
@@ -148,7 +148,7 @@
       "pages": [
         {
           "text_vi": "Nếu ngươi thấy đuốc sáng khiến tim đập nhanh hơn thay vì an tâm, hãy thử tắt lửa đi. Đôi khi thứ rình rập ngươi chỉ nhìn thấy kẻ đứng trong ánh đèn chói.",
-          "vaelith": "lam-mute umbr ward",
+          "vaelith": "lam-sil umbr ward",
           "vaelith_surface_gloss": "Ngọn đèn câm che giấu trong bóng râm.",
           "vaelith_true_meaning": "Đèn câm làm kết giới tránh mắt máy quét."
         }
@@ -206,7 +206,7 @@
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Lũ Enderman dạo này kỳ lắm. Hôm qua một con đứng ngoài mưa suốt hai phút, không đánh tôi, chỉ nghiêng đầu nhìn mặt tôi như cố nhớ xem tôi từng là ai."
+          "text_vi": "Lũ bóng đen cao lêu nghêu từ Hư Không dạo này kỳ lắm. Hôm qua một con đứng ngoài mưa suốt hai phút, không đánh tôi, chỉ nghiêng đầu nhìn mặt tôi như cố nhớ xem tôi từng là ai."
         }
       ]
     },
@@ -411,7 +411,7 @@
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Đơn vị Furcas (Warden) hoạt động ổn định. Tuy nhiên khi phát hiện mẫu vật mang dấu Vật Chứa Số 0, đề nghị xóa nhịp tim ngay lập tức để tránh kích hoạt ký ức phần cứng."
+          "text_vi": "Đơn vị canh gác Furcas hoạt động ổn định. Tuy nhiên khi phát hiện mẫu vật mang dấu Vật Chứa Số 0, đề nghị xóa nhịp tim ngay lập tức để tránh kích hoạt ký ức lõi đồng."
         }
       ]
     },
@@ -594,7 +594,7 @@
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Ngươi nghĩ phá hủy Cỗ Máy là nhân đạo sao? Nếu van xả mở toang, hàng trăm năm năng lượng tích tụ sẽ dội ngược lại mặt đất. Hãy chọn tiếp tục nạp lõi (`fuel`) để cứu lấy phần còn lại."
+          "text_vi": "Ngươi nghĩ phá hủy Cỗ Máy là nhân đạo sao? Nếu van xả mở toang, hàng trăm năm năng lượng tích tụ sẽ dội ngược lại mặt đất. Hãy chọn tiếp tục nạp lõi để cứu lấy phần còn lại."
         }
       ]
     },
@@ -608,7 +608,7 @@
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Chu kỳ cần một mỏ neo cảm xúc để ổn định pha cuối. Người thương của ngươi đang mang nhẫn của ta. Hoặc đưa linh hồn họ làm mỏ neo, hoặc tự gánh lời nguyền—nếu không ngươi có đủ `oath_ring` để bẻ khóa?"
+          "text_vi": "Chu kỳ cần một mỏ neo cảm xúc để ổn định pha cuối. Người thương của ngươi đang mang nhẫn của ta. Hoặc đưa linh hồn họ làm mỏ neo, hoặc tự gánh lời nguyền—nếu không ngươi có đủ Nhẫn Thề để bẻ khóa?"
         }
       ]
     },
@@ -636,7 +636,7 @@
       "contradicts": "frag_004",
       "pages": [
         {
-          "text_vi": "Trước khi Aureth dựng màn đèn giả `sol-mir`, bầu trời đêm có dải ngân hà tự nhiên và gió không hề có mùi đồng thau cháy. Ta vẫn giữ ký ức đó trong lồng ngực để trao lại cho ngươi."
+          "text_vi": "Trước khi Aureth dựng Màn Đèn Giả (sol-mir), bầu trời đêm có dải ngân hà tự nhiên và gió không hề có mùi đồng thau cháy. Ta vẫn giữ ký ức đó trong lồng ngực để trao lại cho ngươi."
         }
       ]
     },
@@ -650,7 +650,7 @@
       "contradicts": null,
       "pages": [
         {
-          "text_vi": "Trong bản vẽ gốc của Vael-Khor luôn có một ổ trục thứ tám để trống—đó là khóa an toàn tối cao của ta. Ta có thể dùng `unbinding_key` để tháo tung toàn bộ, hoặc dùng `architect_signet` để tự mình ngồi lên ngai."
+          "text_vi": "Trong bản vẽ gốc của Vael-Khor luôn có một ổ trục thứ tám để trống—đó là khóa an toàn tối cao của ta. Ta có thể dùng Chìa Khóa Gỡ Ấn để tháo tung toàn bộ, hoặc dùng Ấn Chương Kiến Tạo để tự mình ngồi lên ngai."
         }
       ]
     },

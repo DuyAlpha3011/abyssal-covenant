@@ -73,14 +73,15 @@ $listener.Stop()
 $StageDir = Join-Path ([System.IO.Path]::GetTempPath()) ("abyssal-pw-stage-" + [System.Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $StageDir -Force | Out-Null
 Copy-Item (Join-Path $PackDir "pack.toml") $StageDir -Force
+Copy-Item (Join-Path $PackDir "index.toml") $StageDir -Force
 if (Test-Path (Join-Path $PackDir ".packwizignore")) {
     Copy-Item (Join-Path $PackDir ".packwizignore") $StageDir -Force
 }
 Copy-Item (Join-Path $PackDir "mods") (Join-Path $StageDir "mods") -Recurse -Force
 Push-Location $StageDir
 try {
-    & $PackwizExe refresh | Out-Null
-    if ($LASTEXITCODE -ne 0) { throw "Staged packwiz refresh failed" }
+    $pwOut = & $PackwizExe refresh 2>&1
+    if ($LASTEXITCODE -ne 0) { throw "Staged packwiz refresh failed: $pwOut" }
 } finally {
     Pop-Location
 }

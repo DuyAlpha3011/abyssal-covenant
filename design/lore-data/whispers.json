@@ -5,7 +5,7 @@
     { "id": "w_002", "act": 1, "min_dread": 0, "text_vi": "Tiếng cuốc chim vang lại chậm hơn nửa nhịp so với cú vung tay của ngươi.", "vaelith": "khor-thal veth" },
     { "id": "w_003", "act": 1, "min_dread": 10, "text_vi": "Ngọn đuốc vừa chớp tắt một phần nghìn giây. Hình như có cái bóng không quay theo hướng lửa.", "vaelith": "sol-mir dhal" },
     { "id": "w_004", "act": 1, "min_dread": 10, "text_vi": "Đừng nhìn vào bức tường đá phía sau. Nó vừa thở.", "vaelith": "thal'on dhal" },
-    { "id": "w_005", "act": 1, "min_dread": 15, "text_vi": "Ngươi từng đi qua hành lang này rồi. Bảy lần trước, ngươi cũng dừng lại ở đúng ô đá này.", "vaelith": "rel vael-zero" },
+    { "id": "w_005", "act": 1, "min_dread": 15, "text_vi": "Ngươi từng đi qua hành lang này rồi. Cả vết sứt trên viên gạch góc kia cũng quen đến rợn người.", "vaelith": "rel na-vael" },
     { "id": "w_006", "act": 1, "min_dread": 15, "text_vi": "Tiếng thì thầm từ kẽ đá nghe giống giọng của chính ngươi khi đang ngủ.", "vaelith": "vor na-zhan" },
     { "id": "w_007", "act": 1, "min_dread": 20, "text_vi": "Mặt đất dưới chân ngươi ấm hơn bình thường. Như thể có lò rèn nằm ngay bên dưới.", "vaelith": "ash-khor mel" },
     { "id": "w_008", "act": 1, "min_dread": 20, "text_vi": "Đếm lại số bậc thang đi xuống xem. Khi nãy chỉ có mười hai bậc thôi mà.", "vaelith": "mir-khor lorn" },

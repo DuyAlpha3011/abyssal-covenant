@@ -297,6 +297,20 @@ function discoverPatchouliBookIds(patchouliDataDir) {
   return ids;
 }
 
+function discoverPatchouliCategories(patchouliAssetsDir) {
+  const ids = new Set();
+  if (!fs.existsSync(patchouliAssetsDir)) return ids;
+  const files = walkFiles(patchouliAssetsDir, (full, name) => {
+    const norm = full.replace(/\\/g, '/');
+    return norm.includes('/categories/') && name.endsWith('.json');
+  });
+  for (const f of files) {
+    const base = path.basename(f, '.json');
+    ids.add(`abyssal:${base}`);
+  }
+  return ids;
+}
+
 function discoverAdvancements(kubejsDir) {
   const advDir = path.join(kubejsDir, 'data', 'abyssal', 'advancements');
   const ids = new Set();
@@ -325,6 +339,7 @@ function checkCrossReferences(root, snbtFiles, contract, errors, warnings) {
   const patchouliDataDir = path.join(kubejsDir, 'data', 'abyssal', 'patchouli_books');
   const patchouliAssetsDir = path.join(kubejsDir, 'assets', 'abyssal', 'patchouli_books');
   const patchouliBookIds = discoverPatchouliBookIds(patchouliDataDir);
+  const patchouliCategoryIds = discoverPatchouliCategories(patchouliAssetsDir);
   const advancements = discoverAdvancements(kubejsDir);
 
   const soundsJsonPath = path.join(kubejsDir, 'assets', 'abyssal', 'sounds.json');
@@ -480,8 +495,8 @@ function checkCrossReferences(root, snbtFiles, contract, errors, warnings) {
         continue;
       }
 
-      // Skip Patchouli internal advancement/flag strings if clearly non-item
-      if (r.includes('patchouli_books/') && (sub.endsWith('_book') || sub.endsWith('_codex'))) {
+      // Skip Patchouli internal book/category IDs when in patchouli_books
+      if (r.includes('patchouli_books/') && (sub.endsWith('_book') || sub.endsWith('_codex') || patchouliCategoryIds.has(fullId))) {
         continue;
       }
 

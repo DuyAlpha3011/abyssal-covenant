@@ -103,7 +103,7 @@ def make_glyph_grid(filename: str, title: str, chars: list[str], cols: int = 3):
 
 
 def make_seven_gods_seal():
-    img, d = make_frame("SEVEN ARCHITECTS")
+    img, d = make_frame("SEVEN COVENANT GODS")
     cx, cy = 100, 110
     d.ellipse([cx - 72, cy - 72, cx + 72, cy + 72], outline=BORDER_OUTER, width=2)
     d.ellipse([cx - 64, cy - 64, cx + 64, cy + 64], outline=TEAL_DIM, width=1)

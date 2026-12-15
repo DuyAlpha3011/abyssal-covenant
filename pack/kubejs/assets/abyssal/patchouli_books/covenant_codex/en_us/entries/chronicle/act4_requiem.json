@@ -8,12 +8,12 @@
     {
       "type": "patchouli:text",
       "title": "Chuông Điểm Hồi Cuối",
-      "text": "Từ $(#44aaff)Ngày Hiệu Lực 46 trở đi$(), Cỗ Máy Thực Tại bước vào pha quá tải cuối cùng. Thất Thần đòi một linh hồn thân cận từ ngôi làng của ngươi để ổn định lõi máy ($(#ddaa33)beloved_fate$()).$(br2)Phía sau Cổng End là $(#aa44ff)Vua Paimon$() và $(#aa44ff)Orobas$() — nhân chứng cuối cùng còn nhớ bầu trời thật trước khi ánh sáng giả tạo phủ lên thế gian."
+      "text": "Từ $(#44aaff)Ngày Hiệu Lực 46 trở đi$(), Cỗ Máy Thực Tại bước vào pha quá tải cuối cùng. Thất Thần đòi một linh hồn thân cận từ ngôi làng của ngươi để ổn định lõi máy ($(#ddaa33)Định Mệnh Người Thương$()).$(br2)Phía sau Cổng End là $(#aa44ff)Vua Paimon$() và $(#aa44ff)Orobas$() — nhân chứng cuối cùng còn nhớ bầu trời thật trước khi ánh sáng giả tạo phủ lên thế gian."
     },
     {
       "type": "patchouli:text",
       "title": "Năm Ngã Rẽ Số Phận",
-      "text": "Mọi lựa chọn từ Hồi I đến Hồi IV — độ $(#44aa44)Karma$(), mức $(#aa33aa)Tha Hóa$(), sự giữ gìn $(#ddaa33)Chân Tự Điển$() và số phận người thương — sẽ khóa lại một trong năm kết cục:$(br)- $(o)Người Canh Gác Giao Ước$()$(br)- $(o)Bình Minh Gỡ Ấn$()$(br)- $(o)Kiến Tạo Sư Thứ Tám$()$(br)- $(o)Giao Hưởng Rỗng$()$(br)- $(o)Ngọn Lửa Tĩnh Lặng$()"
+      "text": "Mọi lựa chọn từ Hồi I đến Hồi IV — lòng trắc ẩn, mức độ tha hóa, sự giữ gìn $(#ddaa33)Chân Tự Điển$() và số phận người thương — sẽ khóa lại một trong năm kết cục:$(br)- $(o)Người Canh Gác Giao Ước$()$(br)- $(o)Bình Minh Gỡ Ấn$()$(br)- $(o)Kiến Tạo Sư Thứ Tám$()$(br)- $(o)Giao Hưởng Rỗng$()$(br)- $(o)Ngọn Lửa Tĩnh Lặng$()"
     }
   ]
 }

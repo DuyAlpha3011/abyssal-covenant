@@ -16,7 +16,7 @@
     {
       "type": "patchouli:text",
       "title": "Cách Hành Lễ Đền Thờ",
-      "text": "Đặt hai khối biểu tượng của vị Thần cạnh nhau (trong phạm vi 1 ô), cầm $(#ddaa33)lễ vật tương ứng$() trên tay chính và nhấp chuột phải vào một trong hai khối.$(br2)Phản ứng của Thất Thần sẽ thay đổi tùy thuộc vào mức $(#44aaff)Favor$(), $(#44aa44)Karma$() và việc ngươi đã giải mã Chân Tự Điển hay chưa."
+      "text": "Đặt hai khối biểu tượng của vị Thần cạnh nhau (trong phạm vi 1 ô), cầm $(#ddaa33)lễ vật tương ứng$() trên tay chính và nhấp chuột phải vào một trong hai khối.$(br2)Phản ứng của Thất Thần sẽ thay đổi tùy thuộc vào mức $(#44aaff)Thiện Cảm$(), $(#44aa44)Nghiệp Lực$() và việc ngươi đã giải mã Chân Tự Điển hay chưa."
     }
   ]
 }

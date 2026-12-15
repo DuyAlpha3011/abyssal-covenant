@@ -7,7 +7,7 @@
     {
       "type": "patchouli:spotlight",
       "item": "abyssal:abyssal_pearl_offering",
-      "text": "$(#ddaa33)Tên Vaelith:$() thalor-zul$(br)$(#ddaa33)Lĩnh vực:$() Đại dương sâu, thủy triều, bí mật chìm.$(br)$(#ddaa33)Đền Thờ:$() Dark Prismarine + Sea Lantern.$(br2)Thalor giữ mặt biển phẳng lặng để tàu thuyền không trôi dạt tới vùng băng giá phương Bắc."
+      "text": "$(#ddaa33)Tên Vaelith:$() thalor-zul$(br)$(#ddaa33)Lĩnh vực:$() Đại dương sâu, thủy triều, bí mật chìm.$(br)$(#ddaa33)Đền Thờ:$() Lăng Kính Sẫm + Đèn Biển.$(br2)Thalor giữ mặt biển phẳng lặng để tàu thuyền không trôi dạt tới vùng băng giá phương Bắc."
     },
     {
       "type": "patchouli:text",

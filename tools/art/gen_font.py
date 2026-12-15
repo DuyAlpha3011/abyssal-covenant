@@ -150,10 +150,12 @@ def draw_glyph(ch: str) -> Image.Image:
         line(d, 9, 10, 12, 14, 2, ACCENT)
     elif c == "s":
         # Seth: Twin opposing fangs (upper/lower)
-        line(d, 4, 2, 12, 2, 2)
-        line(d, 5, 2, 7, 7, 2)
-        line(d, 4, 14, 12, 14, 2)
-        line(d, 11, 14, 9, 9, 2)
+        line(d, 3, 2, 13, 2, 2)
+        line(d, 5, 2, 8, 7, 2)
+        line(d, 11, 2, 8, 7, 2)
+        line(d, 3, 14, 13, 14, 2)
+        line(d, 5, 14, 8, 9, 2)
+        line(d, 11, 14, 8, 9, 2)
     elif c == "t":
         # Thal: Hammer cross with drooping right arm
         line(d, 8, 3, 8, 14, 2)
