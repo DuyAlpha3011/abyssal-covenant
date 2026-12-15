@@ -1,3 +1,5 @@
+> **LORE CŨ, CHỈ ĐỂ THAM KHẢO.** Lore chính thức là [`CANON.md`](CANON.md). Phần nào trong file này trái với CANON thì bỏ. Người giữ lore: Claude Code. Xem [`README.md`](README.md).
+
 # Abyssal Covenant — Giao Ước Vực Thẳm: Vũ Trụ Quan, Lịch Sử & Sự Thật Bị Chôn Vùi
 
 > *"Ánh sáng đầu tiên không sinh ra để sưởi ấm thế gian. Nó được thắp lên để che giấu vết máu trên bánh răng."*  

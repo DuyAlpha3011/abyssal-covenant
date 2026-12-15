@@ -1,3 +1,5 @@
+> **LORE CŨ, CHỈ ĐỂ THAM KHẢO.** Lore chính thức là [`CANON.md`](CANON.md). Phần nào trong file này trái với CANON thì bỏ. Người giữ lore: Claude Code. Xem [`README.md`](README.md).
+
 # Thất Thần Giao Ước & Nhị Thập Ma Vương Ars Goetia
 
 > *"Mỗi ngôi đền trên mặt đất là một chiếc van xả khí. Mỗi con quái vật dưới vực sâu là một chiếc bình ắc-quy đang khóc."*

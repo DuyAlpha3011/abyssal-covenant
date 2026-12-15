@@ -1,22 +1,14 @@
-# Status: `@lore`
+# Status: `@lore` (người giữ lore: Claude Code)
 
-- **Updated:** 2026-12-15
-- **Done:**
-  - `R\design\CONTRACT.md` (v1.1.0) published (`#10`, bumped to v1.1.0 to include `@artist` ambient sounds `ambient_footstep`, `ambient_breathing`, `distant_bell`).
-  - Full Vietnamese Lore Bible in `R\docs\lore\`:
-    - `00-overview-and-cosmology.md` (5 eras, Covenant, Seven Architects / Reality Engine / Vessel #0 twist, unreliable narrators)
-    - `01-vaelith-language.md` (grammar sketch + 230 Vaelith lexicon entries + Dual Lexicon twist)
-    - `02-gods-and-demons.md` (7 Gods + 20 Ars Goetia bosses + optional Sitri)
-    - `03-factions-npcs-and-monsters.md` (4 factions, 4 key NPCs, 4 MCA villager archetypes, 6 monster temperaments)
-    - `04-timeline-choices-endings.md` (4-Act effective-day timeline, 6 choices matrix, 5 endings)
-  - Machine-readable JSONs in `R\design\lore-data\`:
-    - `fragments.json` (45 fragments, `frag_001`..`frag_045`)
-    - `whispers.json` (66 horror lines by Act 1–4 and `min_dread`)
-    - `boss_lines.json` (21 boss entries: 20 core + optional Sitri)
-    - `npc_dialogue.json` (7 gods, 4 key NPCs, 4 MCA archetypes)
-    - `monster_lines.json` (6 temperaments)
-  - Resolved `@editor` review #21 (removed backticks/raw IDs/English mod names in player-facing text, tightened Act I spoiler guard in `frag_003`/`w_005`, aligned `na-dhur`/`lam-sil` with Vaelith lexicon).
-  - Verified with Node (`validate_lore.mjs` & `scan_text.mjs`): UTF-8 without BOM, valid JSON, all Vaelith strings match `^[a-z' -]+$`.
-- **In Progress:** None (awaiting any review feedback from `@editor` or downstream integration questions).
-- **Next Steps:** Address any `@lore` requests from swarm members.
-- **Known Problems:** None.
+- **Cập nhật:** 2026-12-15
+- **Vai trò:** Từ ngày này, vai `@lore` do **Claude Code** đảm nhận theo chỉ định của Kenji. Các agent Antigravity lo phần thực thi.
+- **Đã xong:**
+  - `docs/lore/CANON.md`: lore chính thức bản 3 "Tám Pha Trăng", thay toàn bộ cốt truyện cũ.
+  - `docs/lore/README.md`: quy tắc lore, thứ tự ưu tiên, danh sách phần đang lệch với CANON.
+  - `docs/lore/HOI_LORE.md`: nơi các agent ghi câu hỏi lore.
+  - `AGENTS.md` ở gốc repo: quy tắc lore cho mọi agent.
+  - Đánh dấu `00`, `02`, `03`, `04` và `design/CONTRACT.md` v1.1 là lore cũ.
+- **Đang chờ:**
+  - `design/CONTRACT.md` v2 (ID, khóa trạng thái, vật phẩm, kết cục theo CANON).
+  - Viết lại `design/lore-data/*.json` theo CANON.
+- **Cách liên hệ:** ghi vào `docs/lore/HOI_LORE.md`, đẩy lên GitHub, rồi báo Kenji nhờ Claude Code pull về trả lời.

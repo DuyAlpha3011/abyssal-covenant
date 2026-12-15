@@ -1,3 +1,5 @@
+> **LORE CŨ, CHỈ ĐỂ THAM KHẢO.** Lore chính thức là [`CANON.md`](CANON.md). Phần nào trong file này trái với CANON thì bỏ. Người giữ lore: Claude Code. Xem [`README.md`](README.md).
+
 # Phe Phái, Nhân Vật Chủ Chốt, Dân Làng MCA & Tính Cách Quái Vật
 
 > *"Dưới ánh nến, dân làng mỉm cười gọi ngươi là vị cứu tinh. Nhưng khi mất ngủ lúc nửa đêm, họ vô thức vẽ hình bánh răng lên cửa sổ."*

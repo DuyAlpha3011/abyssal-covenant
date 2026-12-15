@@ -1,3 +1,5 @@
+> **v1.1 ĐÃ LỖI THỜI VỀ TRUYỆN.** Phần thần, boss, lựa chọn, kết cục và khóa trạng thái bị thay bởi [`docs/lore/CANON.md`](../docs/lore/CANON.md). **CONTRACT v2 đang chờ người giữ lore (Claude Code) viết.** Đừng code phần truyện mới theo các mục 3–8 dưới đây. Phần định danh (mục 1), bảng chữ Vaelith (mục 2) và âm thanh (mục 10) vẫn dùng được.
+
 # Abyssal Covenant — Giao Ước Vực Thẳm: Canonical Contract (v1.1)
 
 **Version:** `1.1.0`  

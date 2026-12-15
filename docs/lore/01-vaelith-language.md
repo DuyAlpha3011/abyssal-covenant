@@ -1,3 +1,5 @@
+> **Vẫn dùng được** (ngữ pháp và từ điển Vaelith), trừ chỗ trái với [`CANON.md`](CANON.md). Mới thêm theo CANON: *ael* = "lặng", tên nàng Ael; *Aureth* bắt nguồn từ *ael-reth* = "kẻ khoác ánh sáng của Ael"; ký hiệu "số 0" thật ra là vòng tròn rỗng của Trăng Non.
+
 # Ngôn Ngữ Cổ Vaelith — Ngữ Pháp & Từ Điển Song Nghĩa
 
 > *"Khi kẻ thắng cuộc viết từ điển, ngay cả lời kêu cứu cũng bị dịch thành lời cầu nguyện."*

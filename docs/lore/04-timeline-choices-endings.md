@@ -1,3 +1,5 @@
+> **LORE CŨ, CHỈ ĐỂ THAM KHẢO.** Lore chính thức là [`CANON.md`](CANON.md). Phần nào trong file này trái với CANON thì bỏ. Người giữ lore: Claude Code. Xem [`README.md`](README.md).
+
 # Dòng Thời Gian Theo Ngày Hiệu Lực, Ma Trận Lựa Chọn & 5 Kết Cục
 
 ---
