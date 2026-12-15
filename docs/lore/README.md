@@ -8,7 +8,8 @@
 ## Thứ tự ưu tiên khi các nguồn mâu thuẫn
 1. [`CANON.md`](CANON.md): lore chính thức, bản 3 "Tám Pha Trăng". **Luôn thắng.**
 2. [`01-vaelith-language.md`](01-vaelith-language.md): ngữ pháp và từ điển Vaelith, vẫn dùng được, trừ chỗ trái với CANON.
-3. `00`, `02`, `03`, `04` và `design/CONTRACT.md` v1.1: **lore cũ, chỉ để tham khảo.** Phần nào trái với CANON thì bỏ.
+3. [`design/CONTRACT.md`](../../design/CONTRACT.md) **v2**: ID, khóa trạng thái, con số. Về truyện thì CANON thắng; về ID và con số thì CONTRACT thắng.
+4. `00`, `02`, `03`, `04`: **lore cũ, chỉ để tham khảo.** Phần nào trái với CANON thì bỏ.
 
 ## Khi agent cần hỏi hoặc muốn đổi gì về truyện
 1. **Không tự quyết, không tự bịa.** Nếu CANON không nói rõ điều cần làm, đó là câu hỏi cho người giữ lore.
@@ -20,8 +21,8 @@
 ## Những gì đang lệch với CANON (cần làm lại)
 | Phần | Lệch ở đâu | Ai làm |
 |---|---|---|
-| `design/CONTRACT.md` | Thần, boss (21, chia 3 mỗi thần), lựa chọn, kết cục, khóa trạng thái (karma/corruption thành điểm ác quỷ 9 bậc), vật phẩm mới | **Người giữ lore viết CONTRACT v2.** Đừng code phần truyện mới trước khi có v2. |
+| `design/CONTRACT.md` | **Đã xong v2** (2026-12-15) | — |
 | `design/lore-data/*.json` (mảnh ghi chép, thì thầm, thoại boss, thoại NPC) | Dựa trên truyện cũ: chu kỳ 7, Seraphina, Kaelith, Vaelen | Người giữ lore viết lại |
-| `pack/kubejs/server_scripts/abyssal/*` | Lựa chọn bấm chat, 5 kết cục cũ, karma/corruption | `@scripter`, sau khi có CONTRACT v2 |
-| `pack/config/ftbquests/**`, Patchouli | Chương cũ, kết cục cũ | `@quests`, sau khi có CONTRACT v2 |
-| Skin 7 nhân vật nữ, quan tài khắc pha trăng, thẻ đồng vòng tròn rỗng | Chưa có | `@artist`, theo mô tả trong CANON |
+| `pack/kubejs/server_scripts/abyssal/*` | Lựa chọn bấm chat, 5 kết cục cũ, karma/corruption | `@scripter`, theo CONTRACT v2 |
+| `pack/config/ftbquests/**`, Patchouli | Chương cũ, kết cục cũ | `@quests`, theo CONTRACT v2 |
+| Skin 7 nhân vật nữ, trăng bánh răng | Đã có bản đầu, nhưng 7 màu tóc khác nhau và răng trăng lộ quá | `@artist`, theo CONTRACT v2 mục 6.1 và 14 |

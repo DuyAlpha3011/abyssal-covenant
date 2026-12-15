@@ -1,28 +1,26 @@
-> **v1.1 ĐÃ LỖI THỜI VỀ TRUYỆN.** Phần thần, boss, lựa chọn, kết cục và khóa trạng thái bị thay bởi [`docs/lore/CANON.md`](../docs/lore/CANON.md). **CONTRACT v2 đang chờ người giữ lore (Claude Code) viết.** Đừng code phần truyện mới theo các mục 3–8 dưới đây. Phần định danh (mục 1), bảng chữ Vaelith (mục 2) và âm thanh (mục 10) vẫn dùng được.
+# Abyssal Covenant — Giao Ước Vực Thẳm: CONTRACT v2.0
 
-# Abyssal Covenant — Giao Ước Vực Thẳm: Canonical Contract (v1.1)
+**Phiên bản:** `2.0.0` (thay toàn bộ v1.1)
+**Chủ sở hữu:** người giữ lore, tức Claude Code (xem `AGENTS.md`)
+**Ràng buộc với:** mọi agent (`@packdev`, `@scripter`, `@quests`, `@artist`, `@shader`, `@qa`, `@editor`)
+**Nguồn truyện:** [`docs/lore/CANON.md`](../docs/lore/CANON.md) và các câu trả lời trong [`docs/lore/HOI_LORE.md`](../docs/lore/HOI_LORE.md). Khi CONTRACT và CANON khác nhau về **truyện**, CANON thắng; khi khác nhau về **ID, khóa, con số**, CONTRACT thắng. Gặp chỗ không rõ thì hỏi qua `HOI_LORE.md`, **không tự bịa**.
+**Mã hóa:** mọi file văn bản, JSON, SNBT, script đều UTF-8 **không BOM**.
 
-**Version:** `1.1.0`  
-**Owner:** `@lore`  
-**Binding For:** All swarm agents (`@packdev`, `@scripter`, `@quests`, `@artist`, `@shader`, `@qa`, `@editor`).  
-**Encoding Rule:** All text/JSON/SNBT/script files MUST be UTF-8 **without BOM**.
-
----
-
-## 1. Identity & Localization
-
-- **Pack Name:** `Abyssal Covenant — Giao Ước Vực Thẳm`
-- **Namespace:** `abyssal`
-- **Primary Player-Facing Language:** Vietnamese (`vi_vn`, natural literary dark-fantasy prose; English fallback `en_us` keys must exist for all custom registry items/sounds).
-- **Constructed Language (Conlang):** `Vaelith`
-  - **Romanization Constraint:** Lowercase ASCII letters `a-z`, apostrophe `'`, and hyphen `-` ONLY (e.g., `vael-khor`, `seth'nai`).
-  - **Text Component Font:** `"font": "abyssal:vaelith"` in Minecraft JSON text components (written books, tellraw, titles, item lore).
-  - **Custom Resource Pack:** `AbyssalCovenantRP`
-  - **Custom Shader Pack:** `AbyssalVeil`
+**Đọc trước khi code:** mục 3 (khóa trạng thái), mục 4 (cột mốc), mục 15 (thứ tự xét kết cục). Các con số có ghi *(mặc định)* là để cân bằng gameplay, `@scripter` được chỉnh. Những con số khác là luật truyện, muốn đổi phải hỏi.
 
 ---
 
-## 2. Vaelith Alphabet & Glyph Mapping (For `@artist`)
+## 1. Định danh & ngôn ngữ
+
+- **Tên pack:** `Abyssal Covenant — Giao Ước Vực Thẳm` · **Namespace:** `abyssal`
+- **Ngôn ngữ chính:** `vi_vn` (văn xuôi dark fantasy tự nhiên). Mọi ID đăng ký phải có khóa `en_us` dự phòng.
+- **Ngôn ngữ dựng:** Vaelith. Chỉ dùng `a-z`, `'`, `-`. Font `abyssal:vaelith`.
+- **Resource pack:** `AbyssalCovenantRP` · **Shader:** `AbyssalVeil`
+- **Nhân vật chính không bao giờ có thoại** trong NPC, nhiệm vụ hay sách. Ngoại lệ duy nhất là dòng cuối của kết cục `name` (mục 15). Chat giữa người chơi với nhau **luôn mở**.
+
+---
+
+## 2. Bảng chữ Vaelith (giữ nguyên từ v1.1)
 
 Font resource location: `abyssal:font/vaelith.json` (bitmap provider).  
 Every allowed ASCII character (`a-z`, `'`, `-`) maps to an original angular abyssal-carving rune. Do NOT copy vanilla Galactic/Illageralt glyphs.
@@ -62,362 +60,437 @@ Every allowed ASCII character (`a-z`, `'`, `-`) maps to an original angular abys
 
 ---
 
-## 3. Acts, Timeline & Adaptive Pacing
+## 3. Khóa trạng thái
 
-The world tracks **`abyssal_effective_day`** (integer >= 1).  
-Base value advances with Overworld day count (`floor(dayTime / 24000) + 1`), modified by major player actions (boss kills +2/+3 effective days, forbidden rituals +2, sanctuary delays -1 capped once per 3 real days).
+Quy ước: tiền tố `abyssal_`. **Server** = `server.persistentData` (chung cả thế giới). **Player** = `player.persistentData` (từng người). Stage của người chơi dùng `player.stages`. Mọi khóa đặt sẵn để chơi nhiều người, kể cả khi bản v0.2 chỉ chơi một mình.
 
-| Act | Vietnamese Title | Effective Day Range | KubeJS Stage | Atmospheric & Gameplay Shift |
-|---|---|---|---|---|
-| **Act I** | Lời Thì Thầm | `1 – 10` | `abyssal_act_1` | Uneasy calm. Faint whispers at night/deep caves, early shrines, starter Create industry, first fragments. |
-| **Act II** | Vết Nứt | `11 – 25` | `abyssal_act_2` | Reality cracks. Mobs gain aggressive temperaments, villagers report nightmares, mid-tier bosses stir, contradictory fragments surface. |
-| **Act III** | Thủy Triều Câm | `26 – 45` | `abyssal_act_3` | The Deep Dark leaks upward. Dread spikes faster, major Ars Goetia regents awaken, the True Lexicon unravels Act I beliefs. |
-| **Act IV** | Requiem | `46+` | `abyssal_act_4` | Endgame convergence. Reality Engine instability, final demon verdicts, 5 endings unlockable. |
+### 3.1 Server
+| Khóa | Kiểu | Giá trị | Ý nghĩa |
+|---|---|---|---|
+| `abyssal_cycle` | int | `8`, `9`, … | Chu kỳ hiện tại. Thế giới mới bắt đầu ở `8`. |
+| `abyssal_act` | int | `1..4` | Hồi hiện tại (mục 4). |
+| `abyssal_bosses_slain` | int | `0..21` | Số boss khác nhau đã hạ, tính cả server. |
+| `abyssal_lexicon_found` | byte | 0/1 | Đã có Từ Điển Thật. |
+| `abyssal_ledger_read` | byte | 0/1 | Đã có người đọc Sổ Chu Kỳ. **Trăng Non thức dậy**, cái chết của Vật Chứa thành thật, Nhiệt bắt đầu tăng. |
+| `abyssal_heat` | int | `0..100` | Nhiệt Cỗ Máy (mục 7). |
+| `abyssal_bell_warned` | int | `0..3` | Số mốc chuông báo đã điểm. |
+| `abyssal_vessel_<id>` | compound | xem dưới | Trạng thái từng Vật Chứa. `<id>` theo mục 6. |
+| `abyssal_spirits` | list | 9 phần tử | Trạng thái 9 Tinh Linh (mục 8). |
+| `abyssal_choice_hollow_heart` | string | `""`, `purge`, `cure`, `harvest` | Lựa chọn dịch Rỗng Tim. Người làm trước quyết định. |
+| `abyssal_hollow_progress` | compound | `purge`, `cure`, `harvest`: int | Đếm hành động trước khi chốt (đủ 3 thì chốt). |
+| `abyssal_all_strings_cut` | byte | 0/1 | Đủ 7 Vật Chứa chết thật trong chu kỳ này. |
+| `abyssal_core_broken` | byte | 0/1 | Lõi cỗ máy đã vỡ (kết cục `name`). |
+| `abyssal_ending` | string | ID kết cục hoặc `""` | Kết cục vừa xảy ra. |
+| `abyssal_sites` | compound | tọa độ | Vị trí các địa điểm (mục 13): `crypt`, `village`, `core`, `dock`, `ines_hut`, `shrine_<godId>`. |
+
+**`abyssal_vessel_<id>`** gồm:
+`alive` (byte): còn sống trong chu kỳ này hay không ·
+`true_dead` (byte): đã chết thật, tức chết dưới tay người chơi **sau** khi `abyssal_ledger_read = 1` ·
+`killer` (UUID): người ra tay ·
+`respawn_at_dawn` (byte): chết không thật, sẽ đầu thai lúc bình minh ·
+`met` (byte): đã gặp.
+
+### 3.2 Player
+| Khóa | Kiểu | Giá trị | Ý nghĩa |
+|---|---|---|---|
+| `abyssal_demon` | int | `0..90` | Điểm ác quỷ. Bậc = `floor(demon / 10)` (mục 9). |
+| `abyssal_dread` | int | `0..100` | Kinh hoàng. Giữ như v1.1; nối với Sanity và sự kiện kinh dị. |
+| `abyssal_bond_<vesselId>` | int | `0..100` | Thân thiết với từng cô (mục 6.3). |
+| `abyssal_kneel` | string | `""`, `kneel`, `stand`, `draw` | Lựa chọn trước Lucia ở cổng làng (mục 11.1). |
+| `abyssal_core_<demonKey>` | string | `""`, `taken`, `returned` | Lõi boss mình đã nhặt hay để về đền. |
+| `abyssal_fragments_read` | int | `0+` | Số mảnh ghi chép đã đọc (giữ từ v1.1). |
+| `abyssal_offer_day_<godId>` | long | ngày Minecraft | Chống dâng lễ quá 1 lần/ngày/đền. |
+| `abyssal_shard_slot` | int | `0..7` | Hốc ngủ mà người chơi này tỉnh dậy (chơi nhiều người). |
+| `abyssal_last_whisper_tick` | long | tick | Giữ như v1.1. |
+
+### 3.3 Stage của người chơi
+- `abyssal_act_1` … `abyssal_act_4`: đồng bộ theo `abyssal_act` của server.
+- `abyssal_lexicon_unlocked`: đã đọc Từ Điển Thật. Mở khóa nghĩa gốc Vaelith và các trang Patchouli bí mật.
+- `abyssal_ledger_seen`: chính người này đã đọc Sổ Chu Kỳ.
+- `abyssal_spirit_<spiritId>`: người này đang giữ Tinh Linh đó (mục 8).
+- `abyssal_boss_<demonKey>_slain`: giữ như v1.1.
+- `abyssal_ending_<endingId>`: kết cục đã đạt (mục 15).
+
+### 3.4 Xóa khỏi v1.1
+Bỏ hẳn: `abyssal_karma`, `abyssal_corruption`, `abyssal_favor_<godId>`, `abyssal_effective_day`, `abyssal_day_offset`, `abyssal_current_act` (thay bằng `abyssal_act`), mọi stage `abyssal_choice_<choiceId>_<option>` của 6 lựa chọn cũ, và lệnh `/abyssal choose`. Lệnh debug `/abyssal status|set_*` thì giữ nhưng viết lại theo khóa mới.
 
 ---
 
-## 4. State Keys: Stages & `persistentData`
+## 4. Cột mốc & chuyển Hồi
 
-### 4.1 KubeJS Stages (Player-scoped via `AStages` / `GameStages` / KubeJS `stages`)
-- **Act stages:** `abyssal_act_1`, `abyssal_act_2`, `abyssal_act_3`, `abyssal_act_4` (cumulative or current-act flag; scripts MUST ensure current act stage is active and quests can check `abyssal_act_N`).
-- **Choice stages:** `abyssal_choice_<choiceId>_<option>` (mutually exclusive per `<choiceId>`).
-- **Ending stages:** `abyssal_ending_<endingId>`.
-- **Progression / Boss kill stages:** `abyssal_boss_<demonKey>_slain` (e.g., `abyssal_boss_bael_slain`), `abyssal_boss_<demonKey>_spared` (where applicable, e.g. Orobas/Stolas ritual).
-- **Lore discovery stages:** `abyssal_lexicon_unlocked` (player discovers True Vaelith meanings).
+Hồi chuyển theo **cột mốc truyện**, không theo ngày. Mỗi lần chuyển, gán `abyssal_act` và đồng bộ stage cho mọi người chơi.
 
-### 4.2 Player `persistentData` Keys
-| Key | Type | Range / Values | Purpose |
-|---|---|---|---|
-| `abyssal_karma` | `int` | `-100` to `100` | Moral/empathy compass (-100 ruthless/sacrificial, +100 merciful/protective). |
-| `abyssal_corruption` | `int` | `0` to `100` | Abyssal taint accumulated from forbidden rituals, demon pacts, sculk exposure. |
-| `abyssal_dread` | `int` | `0` to `100` | Dynamic psychological terror (rises in darkness/Deep Dark/whispers; falls near hearths, shrines, married/trusted MCA villagers). |
-| `abyssal_favor_<godId>` | `int` | `-100` to `100` | Standing with each of the 7 gods (`veyra`, `malyth`, `sereth`, `thalor`, `aureth`, `nyxar`, `kaelen`). |
-| `abyssal_last_whisper_tick` | `long` | tick timestamp | Throttle key for whisper cadence. |
-| `abyssal_fragments_read` | `int` | `0+` | Count of distinct lore fragments read. |
-
-### 4.3 Server `persistentData` Keys
-| Key | Type | Purpose |
+| Chuyển | Điều kiện | Chuyện xảy ra |
 |---|---|---|
-| `abyssal_effective_day` | `int` | Effective world timeline day (`>= 1`). |
-| `abyssal_day_offset` | `int` | Accumulated pacing delta from player actions. |
-| `abyssal_current_act` | `int` | `1..4` cached server act. |
-| `abyssal_flags` | `compound` | World-level boolean/int flags (e.g. `engine_overloaded`, `lexicon_published`, `village_purged`, `beloved_bound`, `demons_slain_count`). |
+| Bắt đầu → Hồi I | Người chơi đầu tiên vào thế giới | Mở đầu ở Hầm Mộ (mục 11.1). |
+| Hồi I → II | `abyssal_bosses_slain >= 3` | Hollis giao "thánh chiến" thứ ba, gửi người chơi ra ngoài. Oda và Ines xuất hiện. Dịch Rỗng Tim bắt đầu ở làng đầu tiên. |
+| Hồi II → III | `abyssal_lexicon_found = 1` (lấy từ Stolas) | Từ Điển Thật mở nghĩa gốc. Wren đưa bản vẽ La Bàn Đồng. |
+| *(giữa Hồi III)* | Có người đọc Sổ Chu Kỳ, nên `abyssal_ledger_read = 1` | Trăng Non thức. Elin trốn về Hầm Mộ, cửa ấn đóng lại. Nhiệt bắt đầu tăng. Từ đây cái chết của Vật Chứa mới là thật. |
+| Hồi III → IV | `abyssal_heat >= 70` **hoặc** đủ 6 Vật Chứa (trừ Elin) `true_dead` | Sereth đòi nợ (nếu Rosa còn sống). Paimon và Orobas thành đích đến. |
 
 ---
 
-## 5. The Seven Covenant Gods (Thất Thần Giao Ước)
+## 5. Pha trăng & Thất Thần
 
-*(Note to `@scripter` & `@quests`: Gods appear benevolent/stern early on, but their personalities subtly betray their true nature as the **Seven Architects** of the Reality Engine.)*
+Pha trăng lấy từ `level.moonPhase` của Minecraft (0–7). **Đây là xương sống của cả truyện; thứ tự không được đổi.**
 
-| `godId` | Vaelith Name | Vietnamese Title | Domain | Personality | Shrine Idea (World/Quest Altar) |
+| `moonPhase` | Pha | `godId` | Vaelith | Vật Chứa | Đền đặt ở | Lễ vật (giữ từ v1.1) | Khi Vật Chứa chết thật |
+|---|---|---|---|---|---|---|---|
+| 0 | Trăng tròn | `aureth` | `aureth-sol` | `lucia` | Làng đầu tiên | `abyssal:solar_cinder` | Mặt trời giả yếu đi: ban ngày xám, sao hiện giữa trưa |
+| 1 | Khuyết dần | `thalor` | `thalor-zul` | `oda` | Bến tàu của Oda | `abyssal:abyssal_pearl_offering` | Biển hết bão; thư viện chìm nổi lên |
+| 2 | Hạ huyền | `veyra` | `veyra-khor` | `wren` | Làng đầu tiên | `abyssal:ash_cog_offering` | Tiếng bánh răng dưới đất im bặt |
+| 3 | Trăng tàn | `nyxar` | `nyxar-oth` | `ines` | Nhà Ines | `abyssal:frost_marrow_offering` | Tuyết ngừng rơi quanh nhà Ines |
+| 4 | **Trăng non** | — | — | **người chơi** | — | — | — |
+| 5 | Lưỡi liềm đầu | `kaelen` | `kaelen-mir` | `yara` | Rìa làng đầu tiên (ẩn) | `abyssal:dream_incense` | Hết mơ, hết thì thầm |
+| 6 | Thượng huyền | `sereth` | `sereth-nai` | `rosa` | Làng đầu tiên | `abyssal:blood_seal_wax` | Các cặp vợ chồng MCA trong làng ly hôn |
+| 7 | Gần tròn | `malyth` | `malyth-vael` | `elin` | Tiền sảnh Hầm Mộ | `abyssal:memory_vial` | Khóa giọng vỡ; ký ức ùa về (kết cục `name`) |
+
+- **Đền:** mỗi thần **một** đền, khối dựng giữ như v1.1 mục 5. Dâng lễ: **−3 điểm ác quỷ**, mỗi đền một lần mỗi ngày Minecraft. Đền **từ chối** khi bậc ≥ 4. Đền **tắt hẳn** khi Vật Chứa của thần đó chết thật.
+- **Thần không ra tay trực tiếp.** Họ chỉ nói qua đền và qua Vật Chứa của mình. Không có thanh thiện cảm với thần.
+- Yêu cầu chung cho thay đổi môi trường: **thấy được, kéo dài suốt chu kỳ, chung cho mọi người chơi.** Cách làm do `@scripter`/`@shader` chọn; phương án dự phòng xem `HOI_LORE.md` Q-5.
+
+---
+
+## 6. Bảy Vật Chứa
+
+### 6.1 Bảng chính
+| `vesselId` | Tên | Pha | Xuất hiện | Chỗ ở / đi lại | Biết sự thật | Skin |
+|---|---|---|---|---|---|---|
+| `elin` | Elin | 7 | Phút đầu, trong Hầm Mộ | Đi theo người chơi suốt Hồi I–II. Sau khi Sổ được đọc thì ở trong Hầm Mộ, sau cửa ấn. | Biết hết | `abyssal:textures/entity/vessels/elin.png` |
+| `lucia` | Lucia | 0 | Cổng làng, cảnh quỳ | Nhà thờ làng. Từ bậc 5 thì thành thợ săn (mục 6.2). | Biết một phần, chọn tin | `.../lucia.png` |
+| `rosa` | Rosa | 6 | Làng, sau cảnh quỳ | Nhà Rosa (có bếp) | Không biết gì | `.../rosa.png` |
+| `wren` | Wren | 2 | Làng | Xưởng Wren | Biết về tim mình | `.../wren.png` |
+| `yara` | Yara | 5 | Rìa làng, **chỉ ban đêm**, từ Hồi I | Sáng ra biến mất | Biết nhiều, nói bằng câu đố | `.../yara.png` |
+| `oda` | Oda | 1 | Hồi II | Bến tàu và con tàu của cô | Biết về biển | `.../oda.png` |
+| `ines` | Ines | 3 | Hồi II | Nhà gỗ vùng tuyết | Tự đoán ra vòng luân hồi | `.../ines.png` |
+
+**Dựng NPC:** Easy NPC + KubeJS (`@packdev` thêm mod). Skin Slim 3px, cùng tóc bạc ánh xám và mắt xám nhạt; chỉ khác dấu của thần (`HOI_LORE.md` Q-10). Bảy cô **không bao giờ chết theo kiểu vanilla**: nhận sát thương bình thường, nhưng khi máu về 0 thì chặn cái chết lại và áp luật ở 6.2.
+
+### 6.2 Luật chết
+- **Chết không thật** (do quái, môi trường, hoặc người chơi giết trước khi `abyssal_ledger_read = 1`): gán `respawn_at_dawn = 1`. Cô biến mất, đầu thai **lúc bình minh hôm sau** tại chỗ ở, và **không nhớ mình đã chết**. Thoại của cô không bao giờ nhắc chuyện đó.
+- **Chết thật** (người chơi nào cũng được ra tay, sau khi `abyssal_ledger_read = 1`): gán `true_dead = 1` và `killer`. Áp dụng thay đổi môi trường (mục 5), tắt đền, vỡ ấn tương ứng (mục 13), phát `abyssal:string_snap`, **+5 điểm ác quỷ** cho người ra tay, **+5 Nhiệt**.
+- **Elin chỉ chết thật vào đêm trăng non** (`moonPhase == 4`, khoảng `13000–23000`) **và** khi 6 cô kia đã `true_dead`. Chết vào lúc khác thì cô đầu thai lúc bình minh, và cô **vẫn nhớ** (vì cô luôn nhớ).
+- Khi cả 7 cô `true_dead`: gán `abyssal_all_strings_cut = 1`.
+
+**Cách chết thật của từng cô** (theo `HOI_LORE.md` Q-1 ý 3):
+| `vesselId` | Cơ chế | Số liệu *(mặc định)* |
+|---|---|---|
+| `wren` | Sau thoại, khối `abyssal:heart_lever` hiện cạnh cô. Người chơi chuột phải để kéo. Không đánh nhau. | — |
+| `oda` | Thành NPC thù địch có thanh máu boss. Bắt đầu khi người chơi đánh trước. Người chơi chết thì cô về boong, máu đầy lại. | Máu 300 |
+| `lucia` | Từ bậc 5, cô thành **thợ săn**: mỗi đêm có xác suất xuất hiện gần người chơi, có thanh máu boss. | 25% mỗi đêm, trong 24 khối, máu 250 |
+| `ines` | Sau thoại, cô đưa `abyssal:ines_frost_needle`. Người chơi dùng kim lên cô thì cô chết. Đánh bằng vũ khí thì cô chỉ lùi lại. | — |
+| `rosa` | Không có cơ chế riêng, không lời nhắc. Đánh bằng tay hoặc vũ khí. Cô không chống trả, không chạy. | Máu 20 |
+| `yara` | 3 câu đố trả lời bằng hành động (mục 11.4). Câu 3 là người chơi đánh cô. Bỏ qua câu đố và đánh luôn vẫn được. | Máu 20 |
+| `elin` | Hồi IV, trong Hầm Mộ, đêm trăng non. Cô không chống cự. | Máu 20 |
+
+### 6.3 Thân thiết (`abyssal_bond_<vesselId>`, theo từng người chơi)
+Thân thiết chỉ dùng để xác định **người thương** (cô có thân thiết cao nhất), cho kết cục `forty_one_days` và lời mời của Oda. Các con số dưới đây đều là *(mặc định)*.
+- **+1** mỗi ngày Minecraft ở trong vòng 16 khối quanh cô ít nhất 5 phút.
+- **+5** tặng quà cô thích (mỗi cô 1 lần/ngày): Elin `minecraft:writable_book` · Lucia hoa bất kỳ (cô không thấy, nhưng ngửi được) · Rosa `minecraft:sugar` · Wren `create:brass_ingot` · Oda `minecraft:cooked_cod` · Ines `minecraft:glow_berries` · Yara `minecraft:amethyst_shard`.
+- **+10** hoàn thành nhiệm vụ giúp cô (`@quests`).
+- Dịch Rỗng Tim: `cure` → Rosa +15, Wren +15. `purge` → Rosa −20, Wren −20, Lucia +10. `harvest` → mọi cô −10, riêng Ines không đổi.
+- Đánh một cô mà không làm cô chết thật: −10 với cô đó.
+
+---
+
+## 7. Nhiệt Cỗ Máy & chuông
+
+- `abyssal_heat` bằng 0 cho tới khi `abyssal_ledger_read = 1`. **Trước đó không có hạn chót nào.**
+- Sau đó: **+3 mỗi ngày Minecraft** · **+5** khi có người nhặt lõi boss · **−5** khi lõi boss bay về đền · **+5** khi một Vật Chứa chết thật. Kẹp trong `0..100`.
+- **Báo trước bằng chuông làng lúc bình minh:** ≥ 50 thì 1 tiếng, ≥ 75 thì 2 tiếng, ≥ 90 thì 3 tiếng (`abyssal:bell_heat_toll`). Mỗi mốc chỉ báo một lần mỗi sáng.
+- **= 100:** chuông điểm **8 tiếng** (`abyssal:bell_reset`), rồi xét kết cục (mục 15).
+- **Sau khi đã cắt hết dây** (`abyssal_all_strings_cut = 1`): nếu một người chơi chết trong lúc số Tinh Linh đang thức < 9 thì chuông điểm ngay.
+- Shader có thể dùng tín hiệu này để làm trăng đỏ khi Nhiệt ≥ 50, nếu truyền được. **Không bao giờ đỏ vào đêm trăng non.**
+
+---
+
+## 8. Chín Tinh Linh Trăng Non
+
+Cả server chỉ có đúng 9 vị. **Số vị thức = min(9, tổng bậc của mọi người chơi, kể cả người offline).** Mỗi khi số này tăng, vị kế tiếp trong bảng thức dậy **trong người chơi vừa làm tổng tăng**: gán `abyssal_spirit_<id>` cho người đó, phát câu thức. Số này giảm thì vị thức sau cùng ngủ lại trước. Mỗi phần tử trong `abyssal_spirits` gồm `{id, awake, holder}`.
+
+| Thứ tự | `spiritId` | Tên | Đêm | Câu khi thức | Năng lực (của người đang giữ) |
 |---|---|---|---|---|---|
-| `veyra` | `veyra-khor` | Nữ Thần Tro Tàn & Lò Rèn | Industry, Gears, Soul-Furnaces | Cold perfectionist; treats souls like precision fuel; respects Create automation. | Brass block + Cogwheel + Soul Campfire; accepts `abyssal:ash_cog_offering`. |
-| `malyth` | `malyth-vael` | Thần Ký Ức & Bóng Tối Lặng | Memory, Sculk, Hidden History | Melancholic, evasive; speaks in half-truths to hide Vessel #0's past. | Chiseled Deepslate + Echo Shard + Soul Lantern; accepts `abyssal:memory_vial`. |
-| `sereth` | `sereth-nai` | Thần Giao Ước & Huyết Thệ | Oaths, Bloodlines, Village Bonds | Legalistic, possessive; obsessed with binding contracts and MCA marriages. | Gilded Blackstone + Bell + Lectern; accepts `abyssal:blood_seal_wax`. |
-| `thalor` | `thalor-zul` | Thần Biển Sâu & Thủy Triều Câm | Deep Oceans, Drowned Secrets | Patient, crushing, silent; prefers secrets buried beneath water. | Dark Prismarine + Sea Lantern basin; accepts `abyssal:abyssal_pearl_offering`. |
-| `aureth` | `aureth-sol` | Thần Ánh Sáng Mù | Blinding Dawn, Purging Flame | Fanatical, unforgiving; demands extermination of demons without questions. | Gold Block + Glowstone obelisk; accepts `abyssal:solar_cinder`. |
-| `nyxar` | `nyxar-oth` | Thần Cơn Đói & Băng Giá | Frost, Entropy, Stillness | Nihilistic, whispered comfort; argues oblivion is mercy. | Packed Ice + Bone Block pillar; accepts `abyssal:frost_marrow_offering`. |
-| `kaelen` | `kaelen-mir` | Thần Giấc Mơ & Mạng Che | Dreams, Illusions, Thresholds | Theatrical trickster; leaks genuine truths disguised as riddles. | Crying Obsidian + Amethyst frame; accepts `abyssal:dream_incense`. |
+| 1 | `uun` | Uun, Người Mở Mắt | 1 *(trụ)* | "Lâu rồi mới có người nhìn lại phía này." | Night Vision khi đứng chỗ ánh sáng ≤ 4. Tiếng thì thầm hiện nghĩa từng chữ. |
+| 2 | `sael` | Sael, Kẻ Nghe | 2 | "Chúng ta vẫn gọi ngươi đấy. Giờ thì ngươi nghe rồi." | Tiếng thì thầm hiện nửa câu nghĩa thật. |
+| 3 | `tiir` | Tiir, Bước Câm | 3 | "Đi nhẹ thôi. Sculk là người nhà ta." | Miễn hiệu ứng Darkness. |
+| 4 | `wyth` | Wyth, Kẻ Đếm | 4 | "Chúng nó đếm nhịp tim ngươi. Giờ ngươi đếm lại chúng nó." | Ban đêm: quái thù địch trong 16 khối được Glowing. |
+| 5 | `oru` | Oru, Đỉnh Đêm | 5 *(trụ)* | "Giờ họ sẽ gọi ngươi là quỷ. Họ nói đúng." | Ban đêm: Strength I. |
+| 6 | `lhen` | Lhen, Kẻ Nói Thay | 6 | "Để ta dịch cho. Chúng nó không gào đâu, chúng nó đang van." | Tiếng thì thầm hiện đủ nghĩa. Boss nói chuyện trước khi đánh. |
+| 7 | `vosk` | Vosk, Người Nhà | 7 | "Bảy mươi hai cái tên. Giờ có thêm tên ngươi." | Quái có khí chất `cowardly` không tấn công. |
+| 8 | `imre` | Imre, Sợi Chỉ | 8 | "Ngươi muốn thấy chúng không? Bảy sợi. Lúc nào cũng có." | Luôn thấy bảy sợi chỉ (mục 14). |
+| 9 | `zhaal` | Zhaal, Kẻ Đóng Tháng | 9 *(trụ)* | "Chín đêm đủ rồi. Đi tắt cái mặt trăng giả ấy đi." | Phá được lõi (mục 15). Sau khi cắt hết dây, giữ người chơi khỏi chết thật. |
+
+Tên Tinh Linh viết đúng chính tả Vaelith (`uun`, `sael`, …), dùng font `abyssal:vaelith` khi hiện chữ Vaelith.
 
 ---
 
-## 6. Ars Goetia Demons Mapped to Boss Entities
+## 9. Điểm Ác Quỷ (`abyssal_demon`, theo từng người chơi)
 
-Each major boss in the modpack is a **Living Prison-Vessel** for an Ars Goetia Demon Regent.  
-Every boss has: `demonKey`, `entityId`, `demonName`, `goetiaRank`, `actTier`, `personality`, `motive`, and 2–3 canonical lines (Vietnamese + Vaelith; full JSON in `R\design\lore-data\boss_lines.json`).
+**Thang `0..90`. Bậc = `floor(demon / 10)`.** Điểm giảm thì bậc giảm.
 
-1. **`bael`** — `cataclysm:ignis`
-   - **Rank:** Vua #1 (King) | **Act:** III–IV
-   - **Personality:** Kiêu hãnh, cuồng nộ nhưng trọng danh dự chiến binh.
-   - **Motive:** Đốt cháy Lò Rèn của Veyra để không ai còn bị nung làm nhiên liệu.
-   - **Lines:**
-     - Intro: *"Ngươi mang mùi tro của Veyra. Lại đây, xem ngọn lửa thật sự có chịu quỳ trước bánh răng không!"* — `vael-khor seth'ael, bael-or!`
-     - Taunt: *"Mỗi nhát kiếm của ngươi chỉ vá lại xiềng xích cho kẻ đã xóa tên ngươi!"* — `khor-nai vael-oth.`
-     - Death: *"Ngọn lửa tắt... nhưng cỗ máy vẫn đói. Đừng tin ánh sáng..."* — `sol-mir... khor-vael.`
+| Hành động | Điểm |
+|---|---|
+| Nhặt lõi boss | **+8** |
+| Giết thật một Vật Chứa | **+5** |
+| Mở Từ Điển Thật (lần đầu, mỗi người) | **+5** |
+| Đứng yên trước Lucia / rút vũ khí | **+3** / **+6** |
+| Rỗng Tim: mỗi lần rút lõi một người nhiễm (`harvest`) | **+10** *(chỉ tính lần đầu tiên)* |
+| Quỳ trước Lucia | **−3** |
+| Dâng lễ ở đền (1 lần/ngày/đền) | **−3** |
+| Để lõi boss bay về đền | **−2** |
+| Rỗng Tim: giết người nhiễm (`purge`) | **−5** *(chỉ tính lần đầu tiên)* |
 
-2. **`belial`** — `cataclysm:netherite_monstrosity`
-   - **Rank:** Vua #68 (King) | **Act:** III
-   - **Personality:** Cay đắng, chậm rãi, mang giọng của hàng trăm thợ rèn bị nấu chảy.
-   - **Motive:** Nghiền nát mọi công trình nhân tạo vì thân xác hắn được đúc từ xương tù nhân.
-   - **Lines:**
-     - Intro: *"Chúng tôi từng là thợ rèn. Giờ chúng tôi là sắt và hận thù."* — `belial-khor, ash-nai!`
-     - Taunt: *"Búa ngươi gõ nhịp giống hệt tiếng tim Cỗ Máy!"* — `khor-thal vael.`
-
-3. **`malphas`** — `cataclysm:the_harbinger`
-   - **Rank:** Chủ Tịch #39 (President) | **Act:** III
-   - **Personality:** Lạnh lùng, tính toán như máy, từng là kỹ sư trưởng bị phản bội.
-   - **Motive:** Chứng minh rằng cấu trúc Giao Ước có lỗi toán học chết người.
-   - **Lines:**
-     - Intro: *"Đọc thấy dấu ấn Vật Chứa Số 0. Đề nghị thanh lọc ký ức thất bại."* — `malphas-khor: vael-zero.`
-     - Taunt: *"Ngươi chạy theo chỉ dẫn của chúng? Thuật toán nô lệ thật hoàn hảo."* — `khor-seth nai-oth.`
-
-4. **`forneus`** — `cataclysm:the_leviathan`
-   - **Rank:** Hầu Tước #30 (Marquis) | **Act:** III–IV
-   - **Personality:** Học giả cổ đại trầm lặng, nói bằng âm vang dưới đáy biển.
-   - **Motive:** Bảo vệ các bia đá Vaelith nguyên thủy chìm dưới đại dương khỏi bàn tay Thalor.
-   - **Lines:**
-     - Intro: *"Dưới áp lực này, lời nói dối của Thất Thần đều nứt vỡ."* — `forneus-zul, vael-mir.`
-     - Taunt: *"Bơi sâu hơn nữa đi, kẻ mất tên. Sự thật nặng hơn nước."* — `zul-oth, vael-khor.`
-
-5. **`asmoday`** — `cataclysm:ancient_remnant`
-   - **Rank:** Vua #32 (King) | **Act:** III–IV
-   - **Personality:** Nghiêm khắc, phán xét, căm thù sự giả tạo của Sereth.
-   - **Motive:** Đòi lại bản khế ước gốc viết trên xương trước khi bị chôn vùi dưới cát.
-   - **Lines:**
-     - Intro: *"Cát không chôn được món nợ máu của Kiến Tạo Sư!"* — `asmoday-seth, nai-khor!`
-     - Taunt: *"Ngươi tưởng mình là thợ săn? Ngươi chỉ là người thu nợ mù!"* — `seth-mir vael.`
-
-6. **`paimon`** — `cataclysm:ender_guardian`
-   - **Rank:** Vua #9 (King) | **Act:** IV
-   - **Personality:** Trang nghiêm, trung thành với khoảng không vô định, cô độc.
-   - **Motive:** Giữ cánh cổng Hư Không đóng kín để Kiến Tạo Sư không thể rút cạn The End.
-   - **Lines:**
-     - Intro: *"Vương miện của ta nặng bằng cả một kỷ nguyên bị đánh cắp."* — `paimon-oth, vael-zul.`
-     - Taunt: *"Bước qua ta là bước vào bản án của chính ngươi."* — `khor-thal seth-ael.`
-
-7. **`amon`** — `cataclysm:maledictus`
-   - **Rank:** Hầu Tước #7 (Marquis) | **Act:** III–IV
-   - **Personality:** Bi phẫn, kiêu kỳ của một kỵ sĩ bị nguyền rủa bởi lời thề phản bội.
-   - **Motive:** Phơi bày rằng Sereth đã tự phá lời thề đầu tiên.
-   - **Lines:**
-     - Intro: *"Lời thề băng giá vẫn cắt vào xương ta từng đêm!"* — `amon-nai, seth-oth!`
-     - Taunt: *"Hãy hỏi nữ thần của ngươi vì sao tên ta bị cạo khỏi bia đá!"* — `vael-sereth, khor-mir.`
-
-8. **`buer`** — `mowziesmobs:ferrous_wroughtnaut`
-   - **Rank:** Chủ Tịch #10 (President) | **Act:** II
-   - **Personality:** Chính trực, cứng nhắc, tâm trí mắc kẹt trong mệnh lệnh bảo vệ kho báu đã rỗng.
-   - **Motive:** Không cho ai lấy đi mảnh ghép cuối của Cỗ Máy nếu họ chưa hiểu giá của nó.
-   - **Lines:**
-     - Intro: *"Kẻ mang ấn lạ... không được phép chạm vào thép cổ!"* — `buer-khor, thal-ael!`
-     - Taunt: *"Rìu này từng chặt đứt xiềng xích của chính ta, giờ nó chỉ còn biết vung."* — `khor-seth vael.`
-
-9. **`vassago`** — `mowziesmobs:frostmaw`
-   - **Rank:** Thân Vương #3 (Prince) | **Act:** II
-   - **Personality:** Hoang dã nhưng bi thương; gào khóc bằng băng vì nhìn thấy tương lai sụp đổ.
-   - **Motive:** Giữ viên pha lê ký ức không rơi vào tay Nyxar.
-   - **Lines:**
-     - Intro: *"Ta thấy kết cục của ngươi trong băng. Lạnh lắm, đừng lại gần!"* — `vassago-oth, mir-vael!`
-     - Taunt: *"Đừng đánh thức thứ ngủ trong ngực ta!"* — `oth-khor nai!`
-
-10. **`phenex`** — `mowziesmobs:umvuthi`
-    - **Rank:** Hầu Tước #37 (Marquis) | **Act:** II
-    - **Personality:** Thơ mộng, châm biếm ánh sáng giả tạo của Aureth.
-    - **Motive:** Hát bài ca mặt trời thật sự cho những kẻ bị ánh sáng Giao Ước thiêu mù.
-    - **Lines:**
-      - Intro: *"Mặt trời của Aureth chỉ là ngọn đèn lồng nhốt thiêu thân!"* — `phenex-sol, mir-seth!`
-      - Taunt: *"Nghe tiếng cánh ta chưa? Tro tàn cũng biết hát!"* — `ash-vael, sol-nai.`
-
-11. **`vepar`** — `aquamirae:captain_cornelia`
-    - **Rank:** Công Tước #42 (Duke) | **Act:** II–III
-    - **Personality:** U sầu, ám ảnh bởi thủy thủ đoàn đã chết chìm trong mê cung băng.
-    - **Motive:** Tìm kẻ đã ký lệnh nhấn chìm hạm đội để bịt đầu mối về Đảo Vaelith.
-    - **Lines:**
-      - Intro: *"Biển băng giữ nguyên xác tàu... nhưng ai đã giữ linh hồn họ?"* — `vepar-zul, oth-nai.`
-      - Taunt: *"Tiếng chuông tàu vang lên là lúc lời nói dối chìm xuống."* — `zul-mir vael.`
-
-12. **`stolas`** — `irons_spellbooks:dead_king`
-    - **Rank:** Thân Vương #36 (Prince) | **Act:** III
-    - **Personality:** Uyên bác, điềm tĩnh, khinh miệt sự ngu dốt do Giao Ước áp đặt.
-    - **Motive:** Truyền lại từ điển Vaelith thật trước khi tro cốt tan rã.
-    - **Lines:**
-      - Intro: *"Đọc đi, kẻ mù chữ! Từng chữ rune ngươi tôn thờ đều là xiềng!"* — `stolas-vael, khor-seth!`
-      - Taunt: *"Phép thuật chỉ là ngôn ngữ khi nó chưa bị bóp méo."* — `vael-mir ael.`
-
-13. **`andras`** — `deeperdarker:stalker`
-    - **Rank:** Hầu Tước #63 (Marquis) | **Act:** III–IV
-    - **Personality:** Thì thầm, xảo quyệt, khuếch đại nỗi sợ của người chơi thành vũ khí.
-    - **Motive:** Đẩy `abyssal_dread` lên cực điểm để con người tự tay phá vỡ mặt nạ của Thất Thần.
-    - **Lines:**
-      - Intro: *"Nghe nhịp tim mình chưa? Ta đếm từng nhịp cho ngươi đấy..."* — `andras-oth, vael-thal.`
-      - Taunt: *"Quay lại đi. Có thứ đứng ngay sau vai ngươi từ ngày đầu tiên."* — `mir-seth, nai-oth.`
-
-14. **`bifrons`** — `alexscaves:forsaken`
-    - **Rank:** Bá Tước #46 (Earl) | **Act:** III
-    - **Personality:** Mù lòa, rên rỉ, nói về những ngôi mộ tập thể bên dưới các ngôi làng yên bình.
-    - **Motive:** Đào bới quá khứ để người sống không thể giả vờ vô tội.
-    - **Lines:**
-      - Intro: *"Dưới nền nhà dân làng ngươi yêu thương toàn là xương của chu kỳ trước!"* — `bifrons-ash, vael-nai.`
-      - Taunt: *"Bóng tối không tạo ra quái vật. Bóng tối chỉ giấu chúng khỏi mắt ngươi."* — `oth-mir khor.`
-
-15. **`focalor`** — `alexscaves:hullbreaker`
-    - **Rank:** Công Tước #41 (Duke) | **Act:** III
-    - **Personality:** Trầm mặc, tàn nhẫn với kẻ xâm phạm đại dương sâu.
-    - **Motive:** Nhấn chìm mọi tàu thuyền chở di vật Giao Ước.
-    - **Lines:**
-      - Intro: *"Thân tàu bằng sắt của ngươi kêu rên hay lắm."* — `focalor-zul, khor-thal.`
-      - Taunt: *"Không có ngọn hải đăng nào soi tới đáy này đâu."* — `zul-oth sol-mir.`
-
-16. **`gremory`** — `born_in_chaos_v1:lord_pumpkinhead`
-    - **Rank:** Công Tước #56 (Duke) | **Act:** II
-    - **Personality:** Cười cợt, ma quái như chủ rạp xiếc đêm thu hoạch.
-    - **Motive:** Vạch trần sự đạo đức giả của các ngôi làng MCA khi họ trao đổi mạng người lấy mùa màng yên ổn.
-    - **Lines:**
-      - Intro: *"Mặt nạ cười thật đẹp! Ngươi và dân làng giống nhau y hệt!"* — `gremory-mir, vael-seth!`
-      - Taunt: *"Ngọn nến trong bí ngô cháy bằng mỡ của lời hứa bị quên."* — `ash-mir nai.`
-
-17. **`furcas`** — `minecraft:warden`
-    - **Rank:** Hiệp Sĩ #50 (Knight) | **Act:** II–III
-    - **Personality:** Vô cảm, tuân lệnh tuyệt đối như lưỡi dao trong bóng tối.
-    - **Motive:** Dập tắt mọi nhịp tim tiếp cận Thành Cổ để Cỗ Máy không bị đánh thức sớm.
-    - **Lines:**
-      - Intro: *"Nhịp tim quá ồn. Im lặng là luật của Vực Thẳm."* — `furcas-thal, oth-ael.`
-      - Taunt: *"Đừng thở. Cỗ máy đang nghe."* — `khor-oth thal.`
-
-18. **`astaroth`** — `minecraft:wither`
-    - **Rank:** Công Tước #29 (Duke) | **Act:** II–III
-    - **Personality:** Ba cái đầu cãi nhau bằng giọng của ba nạn nhân bị ghép xác.
-    - **Motive:** Kéo mọi thứ về tro bụi để không ai còn bị dùng làm pin linh hồn.
-    - **Lines:**
-      - Intro: *"Ba cái tên, một nỗi đau. Chúng tôi không còn nhớ mặt mình!"* — `astaroth-ash, vael-oth!`
-      - Taunt: *"Tro tàn công bằng hơn Giao Ước!"* — `ash-nai khor-seth!`
-
-19. **`orobas`** — `minecraft:ender_dragon`
-    - **Rank:** Thân Vương #55 (Prince) | **Act:** IV
-    - **Personality:** Cao quý, buồn bã, nhân chứng cuối cùng của bầu trời trước khi The End bị khóa.
-    - **Motive:** Trao cho người chơi câu trả lời thật nếu họ mang theo `abyssal:true_lexicon` hoặc chứng minh được lòng thương.
-    - **Lines:**
-      - Intro: *"Vật Chứa Số 0... cuối cùng ngươi cũng ngước nhìn bầu trời đã mất."* — `orobas-vael, ael-mir!`
-      - Taunt: *"Giết ta, ngươi chỉ hoàn tất bánh răng cuối cùng. Hiểu ta, ngươi sẽ tự do."* — `khor-oth, vael-nai.`
-
-20. **`dantalion`** — `minecraft:elder_guardian`
-    - **Rank:** Công Tước #71 (Duke) | **Act:** II
-    - **Personality:** Đọc thấu suy nghĩ, thì thầm chính những lựa chọn bí mật của người chơi.
-    - **Motive:** Thử thách ý chí của người chơi bằng ký ức giả và thật lẫn lộn.
-    - **Lines:**
-      - Intro: *"Ta thấy từng kẻ ngươi bỏ lại trong bóng tối."* — `dantalion-mir, vael-seth.`
-      - Taunt: *"Con mắt này nhìn xuyên qua lớp da nhân tính của ngươi."* — `mir-oth khor.`
-
-*(Optional if installed in Cataclysm build: **`sitri`** — `cataclysm:scylla`, Rank: Thân Vương #12, Act III–IV, Ocean-storm duelist who guards the drowned storm-vault.)*
+**Phản ứng của thế giới, tính theo bậc của từng người:**
+| Bậc | Phản ứng |
+|---|---|
+| 2 | Dân làng MCA khóa cửa và tránh người chơi vào ban đêm. |
+| 4 | Đền từ chối lễ (`abyssal:shrine_reject`). Không giảm điểm bằng dâng lễ được nữa. |
+| 5 | Lucia thành thợ săn (mục 6.2). |
+| 6 | Boss nói một câu trước khi đánh (cần Tinh Linh `lhen` thức ở bất kỳ ai; câu lấy từ `boss_lines.json`). |
+| 7 | Làng trục xuất người chơi: Hollis cầm đầu, dân làng không giao dịch, đóng cửa. **Nhà Rosa vẫn để đèn sáng.** Paimon nhường đường (mục 10.3). |
+| 9 | Người chơi góp đủ phần để 9 vị thức; phá lõi được nếu cả server đủ 9 (mục 8, 15). |
 
 ---
 
-## 7. Major Choices & Consequences
+## 10. 21 boss & lõi boss
 
-Every choice sets stage `abyssal_choice_<choiceId>_<option>` (one option per `choiceId`).
+### 10.1 Bảng boss
+Mỗi thần giữ 3 boss: đầu pha, đỉnh pha, cuối pha. Hồi là **gợi ý**, trừ những boss ghi **khóa**.
+| `demonKey` | `entityId` | Thần | Vai | Hồi | Ghi chú |
+|---|---|---|---|---|---|
+| `phenex` | `mowziesmobs:umvuthi` | aureth | đầu | I | |
+| `asmoday` | `cataclysm:ancient_remnant` | aureth | đỉnh | II | |
+| `orobas` | `minecraft:ender_dragon` | aureth | cuối | IV **khóa** | Mục 10.3 |
+| `forneus` | `cataclysm:the_leviathan` | thalor | đầu | II | |
+| `vepar` | `aquamirae:captain_cornelia` | thalor | đỉnh | II | |
+| `sitri` | `cataclysm:scylla` | thalor | cuối | II | Không còn là tùy chọn |
+| `bael` | `cataclysm:ignis` | veyra | đầu | III | |
+| `belial` | `cataclysm:netherite_monstrosity` | veyra | đỉnh | III | |
+| `malphas` | `cataclysm:the_harbinger` | veyra | cuối | III | |
+| `vassago` | `mowziesmobs:frostmaw` | nyxar | đầu | II | |
+| `astaroth` | `minecraft:wither` | nyxar | đỉnh | III | |
+| `focalor` | `alexscaves:hullbreaker` | nyxar | cuối | II | |
+| `stolas` | `irons_spellbooks:dead_king` | kaelen | đầu | II **khóa** | Rơi `abyssal:true_lexicon`, mở Hồi III |
+| `dantalion` | `minecraft:elder_guardian` | kaelen | đỉnh | I | |
+| `paimon` | `cataclysm:ender_guardian` | kaelen | cuối | IV **khóa** | Mục 10.3 |
+| `amon` | `cataclysm:maledictus` | sereth | đầu | II | |
+| `gremory` | `born_in_chaos_v1:lord_pumpkinhead` | sereth | đỉnh | I | |
+| `buer` | `mowziesmobs:ferrous_wroughtnaut` | sereth | cuối | I | |
+| `furcas` | `minecraft:warden` | malyth | đầu | III | Canh lõi cỗ máy |
+| `andras` | `deeperdarker:stalker` | malyth | đỉnh | III | |
+| `bifrons` | `alexscaves:forsaken` | malyth | cuối | II | |
 
-| `choiceId` | Act | Options | Summary & Stat/Story Impact |
-|---|---|---|---|
-| `covenant_oath` | I | `sworn` / `skeptic` / `profane` | **sworn:** +15 favor all gods, +10 karma, early buff, hides truth longer.<br>**skeptic:** neutral favor, faster fragment curiosity.<br>**profane:** -25 favor Aureth/Sereth, +20 corruption, +15 dread, early whispers intensify. |
-| `hollow_village` | II | `purge` / `shelter` / `harvest` | **purge:** -30 karma, +20 favor Aureth, village raids stop abruptly (eerie silence).<br>**shelter:** +30 karma, -10 dread near villages, requires Create cure crafting.<br>**harvest:** -40 karma, +25 corruption, +20 favor Veyra, grants extra soul-core fuel. |
-| `true_lexicon` | II–III | `burn` / `publish` / `hoard` | **burn:** +25 favor Aureth/Malyth, blocks Liberation ending, keeps Vaelith UI cryptic.<br>**publish:** grants `abyssal_lexicon_unlocked`, +20 karma, -40 favor Malyth/Sereth, shifts NPCs/bosses to truth dialogue.<br>**hoard:** +15 favor Kaelen, grants `abyssal_lexicon_unlocked` privately, -10 karma. |
-| `architect_engine` | III | `fuel` / `sabotage` / `hijack` | **fuel:** +30 favor Veyra, +2 effective day speed, prepares Warden ending.<br>**sabotage:** -50 favor Veyra/Aureth, triggers Act IV storm events, unlocks Unbinding.<br>**hijack:** +25 corruption, sets `server.flags.engine_hijacked`, unlocks Architect ending. |
-| `beloved_fate` | III–IV | `protect` / `sacrifice` / `bind` | *(Tied to MCA Reborn spouse / high-heart villager)*<br>**protect:** +25 karma, player takes curse (-max HP debuff until cured).<br>**sacrifice:** -60 karma, +35 corruption, +30 favor Sereth/Nyxar.<br>**bind:** +20 karma, requires `abyssal_lexicon_unlocked`, unlocks Silent Hearth bonus. |
-| `orobas_verdict` | IV | `seal` / `unmake` / `ascend` | **seal:** slay Orobas & lock the 72 back in.<br>**unmake:** shatter the Covenant Matrix using `abyssal:unbinding_key`.<br>**ascend:** claim the 8th throne on the Reality Engine. |
+- `@packdev` **gỡ** `bosses-of-mass-destruction-forge`: trong truyện không có boss thứ 22.
+- Elder Guardian và Warden có nhiều con trong thế giới. Chỉ **con đầu tiên bị hạ** mới tính là boss; các con sau là quái thường, không rơi lõi.
 
----
+### 10.2 Lõi boss
+- Khi boss chết: sinh một **lõi** ngay tại chỗ (đề xuất dùng `item_display` với model `abyssal:boss_core`, phát sáng). Lõi lơ lửng **20 giây**.
+- **Nhặt:** người chơi chạm vào lõi. Gán `abyssal_core_<demonKey> = taken`, +8 điểm ác quỷ, +5 Nhiệt (chỉ khi `abyssal_ledger_read = 1`). Chơi nhiều người thì ai chạm trước người đó nhận.
+- **Trả:** không ai chạm sau 20 giây, **hoặc** một người chơi giữ Shift 2 giây trong vòng 3 khối. Lõi bay chậm về hướng đền của thần sở hữu, để lại vệt sáng; khoảng 15 giây sau thì biến mất (đã về đền). Gán `returned`. Người chơi gần nhất (hoặc người giữ Shift) −2 điểm. −5 Nhiệt.
+- Trong lúc bay về, người chơi vẫn đuổi theo và chạm lấy được (tính là nhặt).
 
-## 8. Endings (`abyssal_ending_<id>`)
-
-1. **`abyssal_ending_covenant_warden`** — *Người Canh Gác Giao Ước*
-   - **Required Stages:** `abyssal_act_4`, `abyssal_choice_orobas_verdict_seal`, (`abyssal_choice_architect_engine_fuel` OR `abyssal_choice_covenant_oath_sworn`)
-   - **Data Thresholds:** `abyssal_karma >= 10`, `abyssal_corruption < 50`.
-2. **`abyssal_ending_unbinding_dawn`** — *Bình Minh Gỡ Ấn*
-   - **Required Stages:** `abyssal_act_4`, `abyssal_lexicon_unlocked`, `abyssal_choice_true_lexicon_publish`, `abyssal_choice_architect_engine_sabotage`, `abyssal_choice_orobas_verdict_unmake`
-   - **Data Thresholds:** `abyssal_karma >= 0`.
-3. **`abyssal_ending_eighth_architect`** — *Kiến Tạo Sư Thứ Tám*
-   - **Required Stages:** `abyssal_act_4`, `abyssal_choice_architect_engine_hijack`, `abyssal_choice_orobas_verdict_ascend`
-   - **Data Thresholds:** None (usurpation path).
-4. **`abyssal_ending_hollow_symphony`** — *Giao Hưởng Rỗng*
-   - **Required Stages:** `abyssal_act_4`, (`abyssal_choice_covenant_oath_profane` OR `abyssal_choice_beloved_fate_sacrifice`)
-   - **Data Thresholds:** `abyssal_corruption >= 80`, `abyssal_dread >= 65`.
-5. **`abyssal_ending_silent_hearth`** — *Ngọn Lửa Tĩnh Lặng*
-   - **Required Stages:** `abyssal_act_4`, `abyssal_choice_hollow_village_shelter`, (`abyssal_choice_beloved_fate_protect` OR `abyssal_choice_beloved_fate_bind`)
-   - **Data Thresholds:** `abyssal_karma >= 40`, `abyssal_corruption < 40`.
-
----
-
-## 9. Custom Item Registry (`abyssal:<id>`)
-
-All custom items live in namespace `abyssal` (registered via KubeJS `startup_scripts`, textured by `@artist`, localized in `vi_vn` & `en_us` by `@scripter`).
-
-### 9.1 Lore & Story Items
-| ID | Purpose |
-|---|---|
-| `abyssal:lore_tablet_fragment` | Generic/unidentified stone-sculk tablet; right-click or quest-turn-in grants a contextual lore `written_book` (`frag_001..`). |
-| `abyssal:covenant_codex` | Starter quest-reward relic (opens/links lore progress or Patchouli guide). |
-| `abyssal:true_lexicon` | Decoded Vaelith cipher tablet; reading/using triggers `true_lexicon` choice & `abyssal_lexicon_unlocked`. |
-| `abyssal:vessel_zero_tag` | Rusted brass identification plate belonging to "Vessel #0" (revealed in Act III). |
-| `abyssal:ash_memory_scroll` | Burnt scroll detailing an Architect's confession. |
-
-### 9.2 Keys & Progression Relics
-| ID | Purpose |
-|---|---|
-| `abyssal:sculk_ward_key` | Opens Deep Dark sanctum vaults / advances Act II->III gate quests. |
-| `abyssal:brass_resonance_key` | Create-crafted harmonic key (brass + echo shard) for Malphas/Engine quests. |
-| `abyssal:abyssal_seal_shard` | Fragment dropped by slain Ars Goetia bosses (used in Act IV matrix). |
-| `abyssal:unbinding_key` | Endgame relic forged from 4+ seal shards + `true_lexicon` to break the Covenant. |
-| `abyssal:architect_signet` | Endgame relic forged to hijack the Reality Engine (`eighth_architect` ending). |
-
-### 9.3 God Shrine Offerings
-| ID | Purpose |
-|---|---|
-| `abyssal:ash_cog_offering` | Create-machined brass-ash cog offered at Veyra's shrine (`+favor_veyra`). |
-| `abyssal:memory_vial` | Bottle of distilled echo-tears offered at Malyth's shrine (`+favor_malyth`). |
-| `abyssal:blood_seal_wax` | Crimson wax seal offered at Sereth's shrine (`+favor_sereth`). |
-| `abyssal:abyssal_pearl_offering` | Dark-tide pearl offered at Thalor's shrine (`+favor_thalor`). |
-| `abyssal:solar_cinder` | Concentrated blaze-gold cinder offered at Aureth's shrine (`+favor_aureth`). |
-| `abyssal:frost_marrow_offering` | Frozen bone-core offered at Nyxar's shrine (`+favor_nyxar`). |
-| `abyssal:dream_incense` | Lavender-amethyst incense offered at Kaelen's shrine (`+favor_kaelen`). |
-
-### 9.4 Boss Summon & Ritual Items
-| ID | Purpose |
-|---|---|
-| `abyssal:goetia_sigil_blank` | Base parchment/brass sigil plate crafted via Create press/deployer. |
-| `abyssal:sigil_of_bael` | Ritual item to summon/challenge Bael (`cataclysm:ignis`) or track his covenant hunt. |
-| `abyssal:sigil_of_malphas` | Ritual item to awaken/track Malphas (`cataclysm:the_harbinger`). |
-| `abyssal:sigil_of_stolas` | Ritual item to summon/commune with Stolas (`irons_spellbooks:dead_king`). |
-| `abyssal:sigil_of_andras` | Ritual item to lure Andras (`deeperdarker:stalker`). |
-| `abyssal:sigil_of_orobas` | Final Act IV sigil used at the End Altar to trigger `orobas_verdict`. |
-
-### 9.5 Horror / Survival / MCA Utility Items
-| ID | Purpose |
-|---|---|
-| `abyssal:hearth_charm` | Consumed/worn charm reducing `abyssal_dread` by 25 and calming nearby villagers. |
-| `abyssal:sculk_antidote` | Create-brewed elixir curing hollow-sickness for the `hollow_village` `shelter` path. |
-| `abyssal:oath_ring` | Special MCA-themed covenant ring binding player & spouse against the Reality Engine's reset. |
-| `abyssal:lantern_oil_mute` | Fuel for quiet exploration; halves whisper/dread accumulation temporarily. |
+### 10.3 Paimon & Orobas
+- **Paimon** đứng yên, không đánh, và mở đường tới The End khi **cả ba** điều kiện đúng với người chơi tới gần: có stage `abyssal_ledger_seen`; bậc ≥ 7; chưa đánh Paimon. Không đủ thì đánh như boss thường.
+- **Orobas** không đánh nếu có người chơi tới khi 6 cô (trừ Elin) đã `true_dead`. Rồng đứng yên, nói câu thoại, và đưa `abyssal:sky_memory`.
+  - Nếu Orobas đã bị hạ trước đó: người nào đã **nhặt** lõi `orobas` thì nhận `abyssal:sky_memory` ngay lúc nhặt.
+  - Nếu lõi đã **trả** về: Aureth nhốt Orobas vào thân mới, triệu hồi lại bằng tinh thể End theo cách vanilla.
 
 ---
 
-## 10. Sound Event Registry (`abyssal:<id>`)
+## 11. Cảnh & lựa chọn bằng hành động
 
-Defined in `assets/abyssal/sounds.json` by `@artist` (all original/procedural audio; zero copyrighted/Mojang audio).
+### 11.1 Mở đầu & quỳ
+1. Người chơi đầu tiên vào thế giới: màn đen, chuông `abyssal:bell_opening` (8 tiếng), tỉnh dậy trong quan tài `abyssal:coffin_new` của Hầm Mộ. Elin đứng cạnh. Chế độ nhiều người xem mục 16.
+2. Elin dẫn đường tới làng đầu tiên, có hạn là trước khi chuông tối điểm (chỉ là thoại; đến muộn không bị phạt).
+3. Người chơi vào làng: chuông làng tự điểm một tiếng (`abyssal:bell_self_toll`). Dân làng đứng yên. Lucia bước ra và **đếm to từ 1 tới 10** (khoảng 10 giây).
+   - Giữ Shift liên tục 3 giây trong 6 khối quanh Lucia → `abyssal_kneel = kneel`.
+   - Đánh Lucia hoặc bất kỳ dân làng nào trong lúc cô đếm → `draw`.
+   - Đếm xong mà không làm gì → `stand`.
+   - Chơi nhiều người: mỗi người tự chọn, và chỉ tính khi người đó vào làng lần đầu.
 
-| Sound ID | Description |
-|---|---|
-| `abyssal:whisper_act1` | Soft, barely audible breathy whisper from behind the player (Act I). |
-| `abyssal:whisper_act2` | Fractured dual-voice whisper with metallic chime undertone (Act II). |
-| `abyssal:whisper_act3` | Deep resonant sub-bass whisper with distorted Vaelith syllable (Act III). |
-| `abyssal:whisper_act4` | Choir-like hollow hum mixed with rhythmic ticking gear (Act IV). |
-| `abyssal:dread_heartbeat` | Slow, heavy irregular heartbeat when `abyssal_dread >= 60`. |
-| `abyssal:dread_sting` | Sharp sudden low-frequency string/metal scrape on dread spike. |
-| `abyssal:vaelith_chant_short` | Short 2-second reversed/resonant ceremonial syllable for reading tablets. |
-| `abyssal:shrine_accept` | Warm harmonic bell + soft stone click when a god accepts an offering. |
-| `abyssal:shrine_reject` | Dissonant cracked bell + hiss when a god rejects/penalizes. |
-| `abyssal:covenant_seal` | Heavy wax-and-iron stamp slam for making major choices. |
-| `abyssal:engine_tick` | Distant colossal brass clockwork tick (Reality Engine motif). |
-| `abyssal:engine_overload` | Grinding gear screech + steam release when sabotaging/hijacking engine. |
-| `abyssal:boss_awaken_fire` | Deep furnace roar + brass horn for Bael/Belial/Astaroth. |
-| `abyssal:boss_awaken_void` | Hollow spatial tear + sub-bass drone for Paimon/Andras/Orobas. |
-| `abyssal:boss_awaken_tide` | Underwater pressure groan + distant ship bell for Forneus/Vepar/Focalor. |
-| `abyssal:boss_awaken_frost` | Cracking glacier + mourning wind for Amon/Vassago. |
-| `abyssal:lexicon_unlock` | Shimmering chime followed by reverse echo when Vaelith truth unlocks. |
-| `abyssal:ending_requiem` | Somber 8-second abyssal organ/bell chord played upon reaching any ending. |
-| `abyssal:ambient_footstep` | Subtle phantom footstep behind the player during high-dread exploration. |
-| `abyssal:ambient_breathing` | Faint hollow exhale near darkness or sculk clusters. |
-| `abyssal:distant_bell` | Muted distant brass/ship bell tolling across acts. |
+### 11.2 Dịch Rỗng Tim (Hồi II, làng đầu tiên)
+- 5 dân làng MCA nhiễm bệnh: có hạt sculk bay quanh, mang Weakness.
+- **Hướng nào đạt 3 lần trước thì chốt** `abyssal_choice_hollow_heart`:
+  - `purge`: giết người nhiễm.
+  - `cure`: chuột phải bằng `abyssal:sculk_antidote` lên người nhiễm.
+  - `harvest`: chuột phải bằng `abyssal:core_extractor` (nhận ở đền Veyra) lên người nhiễm. Người bị rút lõi thì chết.
+- Hệ quả: điểm ác quỷ (mục 9), thân thiết (mục 6.3). Với `harvest`: cả làng mất thiện cảm với người chơi, và Ines nói câu riêng (`vessel_dialogue.json`).
+
+### 11.3 Sổ Chu Kỳ & ổ trục thứ tám
+- `abyssal:ledger_table`: bàn đá trước khung tám ổ trục. Chuột phải để mở sách, nội dung từ `lore-data/ledger.json`. Lần đầu có người đọc: gán `abyssal_ledger_read = 1` và `abyssal_ledger_seen` cho người đó; Elin trốn đi; cửa ấn đóng lại.
+- `abyssal:eighth_axle`: ổ trục trống. **Lần chuột phải đầu tiên** của mỗi người: nhận `abyssal:cycle5_note`. Từ lần thứ hai trở đi, và chỉ khi `abyssal_ledger_read = 1`: người chơi **ngồi vào**. Ngồi yên **10 giây** trong lúc bánh răng quay nhanh dần thì đạt kết cục `eighth_seat`; rời ra sớm thì hủy.
+
+### 11.4 Câu đố của Yara (sau khi Sổ được đọc)
+1. "Ta có tám khuôn mặt, đêm nào cũng đổi một cái. Đêm nào ta không có mặt?" → gặp Yara vào đêm `moonPhase == 4`.
+2. "Thứ gì ngươi mang theo từ lúc mở mắt mà chưa bao giờ là của ngươi?" → chuột phải lên Yara bằng `abyssal:vessel_zero_tag`. Cô trả lại.
+3. "Cái gì phải tối hết thì mới được sáng?" → cô nói "Trả lời bằng tay ngươi." Người chơi đánh cô.
+
+Mỗi câu đúng, cô kể một sự thật về Elin (`vessel_dialogue.json`, khóa `yara.truth_1..3`).
+
+### 11.5 Lời mời kết thúc sớm
+- **Ines** (từ Hồi II, mỗi lần người chơi ghé): đưa `abyssal:ines_mercy_cup`. Uống → kết cục `mercy`.
+- **Oda** (Hồi II–III, khi `bond_oda >= 60`): "Đi với tôi. Biển không có đền." Sau lời mời đó, ngủ trên giường trong khoang tàu Oda → kết cục `sea`.
 
 ---
 
-## 11. Lore Fragment ID Scheme (`frag_001` .. `frag_045+`)
+## 12. Vật phẩm, khối, thực thể, âm thanh
 
-- **ID Format:** `frag_001` through `frag_045` (zero-padded 3 digits).
-- **Source Data:** `R\design\lore-data\fragments.json`
-- **Delivery:** Converted to Minecraft `written_book` items (or Patchouli unlockable entries) with:
-  - `id`: `"frag_001"`
-  - `title`: Vietnamese display title
-  - `author`: String (intentionally unreliable/misattributed on specific fragments—do NOT expose truth in author field!)
-  - `act`: `1 | 2 | 3 | 4`
-  - `location_hint`: Biome/structure/loot table hint for `@quests` / `@scripter`
-  - `pages`: Array of page objects (`text_vi`, optional `vaelith_line`, optional `true_translation_after_lexicon`).
-- **Rule for `@quests` & `@scripter`:** Early fragments (`frag_001`–`frag_015`) MUST NOT spoil the Architect/Engine/Vessel #0 twist. The twist emerges organically in late Act II / Act III (`frag_025+`) and recontextualizes earlier pages.
+### 12.1 Vật phẩm: giữ
+`lore_tablet_fragment`, `covenant_codex` (Kinh Thư của Giáo Hội, Hollis trao), `true_lexicon`, `vessel_zero_tag` (đổi tên hiển thị thành **"Thẻ Đồng Khắc Vòng Rỗng"**, texture lấy từ `hollow_circle_tag.png`; ở Hồi I–II thoại Giáo Hội gọi là "thẻ số 0"), 7 lễ vật (`ash_cog_offering`, `memory_vial`, `blood_seal_wax`, `abyssal_pearl_offering`, `solar_cinder`, `frost_marrow_offering`, `dream_incense`), `hearth_charm`, `sculk_antidote`, `lantern_oil_mute`.
+
+### 12.2 Vật phẩm: bỏ
+`ash_memory_scroll`, `sculk_ward_key`, `brass_resonance_key`, `abyssal_seal_shard`, `unbinding_key`, `architect_signet`, `goetia_sigil_blank`, `sigil_of_bael`, `sigil_of_malphas`, `sigil_of_stolas`, `sigil_of_andras`, `sigil_of_orobas`, `oath_ring`. Gỡ khỏi registry, công thức, loot, quest. Texture có thể giữ lại trong kho để tái dùng.
+
+### 12.3 Vật phẩm: thêm
+| ID | Tên hiển thị | Dùng để |
+|---|---|---|
+| `abyssal:cycle5_note` | Ghi Chú Chu Kỳ 5 | Viết bằng Vaelith gốc, chỉ đọc được khi có `abyssal_lexicon_unlocked` (trước đó toàn chữ rune) |
+| `abyssal:old_almanac` | Lịch Nông Cũ | Mảnh ghi chép: mỗi pha trăng dài 9 đêm |
+| `abyssal:brass_compass_blueprint` | Bản Vẽ La Bàn Đồng | Wren đưa ở đầu Hồi III |
+| `abyssal:brass_compass` | La Bàn Đồng | Chế bằng Create mechanical crafting; kim chỉ về `abyssal_sites.core` |
+| `abyssal:ines_mercy_cup` | Chén Thuốc Của Ines | Uống → kết cục `mercy` |
+| `abyssal:ines_frost_needle` | Kim Băng | Dùng lên Ines → cô chết thật |
+| `abyssal:core_extractor` | Dụng Cụ Rút Lõi | Hướng `harvest` của dịch Rỗng Tim |
+| `abyssal:sky_memory` | Ký Ức Bầu Trời | Từ Orobas; cần có để phá lõi |
+| `abyssal:boss_core` | Lõi Tinh Linh | Chỉ là model hiển thị cho lõi boss; không ai cầm được |
+
+### 12.4 Khối
+| ID | Ghi chú |
+|---|---|
+| `abyssal:coffin_<n>` với `n` = `full`, `waning_gibbous`, `third_quarter`, `waning_crescent`, `waxing_crescent`, `first_quarter`, `waxing_gibbous` | 7 quan tài pha trăng, dùng texture `block/coffin/coffin_lid_<i>_<n>.png` |
+| `abyssal:coffin_new` | Quan tài giữa, khắc vòng tròn rỗng |
+| `abyssal:tally_wall` | Tường khắc vạch. Thuộc tính `count` = `7..15`. Thế giới mới đặt `7`; mỗi chu kỳ +1. |
+| `abyssal:seal_door` | Cửa Hầm Mộ, không phá được. Sụp khi đủ 6 ấn vỡ. |
+| `abyssal:seal_<godId>` | 6 ấn: `aureth`, `thalor`, `veyra`, `nyxar`, `kaelen`, `sereth`. Thuộc tính `broken`. |
+| `abyssal:heart_lever` | Cần Gạt Tim của Wren |
+| `abyssal:ledger_table` | Bàn đá đặt Sổ Chu Kỳ |
+| `abyssal:eighth_axle` | Ổ trục thứ tám (chứa ghi chú, ngồi được) |
+| `abyssal:machine_core` | Lõi cỗ máy, ở tâm khung tám ổ trục (mục 15) |
+| `abyssal:memory_vial_chest` | Rương lọ ký ức của Elin. Vỡ khi Elin chết thật. |
+| `abyssal:relic_chest` | Rương di vật, nơi giữ đồ của chu kỳ trước (mục 17) |
+
+Định dạng (khối dài 2 ô hay không, model...) do `@artist`/`@scripter` chọn.
+
+### 12.5 NPC & thực thể
+- 7 Vật Chứa (mục 6). **Cha Sở Hollis** ở nhà thờ làng: giao 3 "thánh chiến" ở Hồi I; thú nhận khi người chơi có `abyssal_lexicon_unlocked` quay lại gặp; cầm đầu việc trục xuất ở bậc 7.
+- **7 thân ngủ** trong 7 hốc dưới quan tài giữa. NPC nằm ngủ, mang **skin của người chơi** (Easy NPC hỗ trợ skin theo tên). Chơi một mình: cả 7 hốc đều có thân. Chơi nhiều người: xem mục 16.
+
+### 12.6 Âm thanh
+**Giữ** cả 21 âm thanh của v1.1. **Thêm:**
+`abyssal:bell_opening` (8 tiếng chuông mở đầu) · `abyssal:bell_self_toll` (chuông làng tự điểm) · `abyssal:bell_heat_toll` (một tiếng chuông báo nhiệt lúc bình minh) · `abyssal:bell_reset` (8 tiếng chuông kết thúc chu kỳ) · `abyssal:string_snap` (sợi chỉ đứt) · `abyssal:seal_crack` (ấn nứt) · `abyssal:spirit_wake` (Tinh Linh thức) · `abyssal:memory_flood` (rương lọ ký ức vỡ) · `abyssal:true_moon_rise` (trăng thật mọc).
+
+---
+
+## 13. Địa điểm
+
+Đặt khi tạo thế giới bằng cấu trúc NBT và KubeJS. Lưu tọa độ vào `abyssal_sites`.
+
+| Địa điểm | Quy tắc đặt | Nội dung bắt buộc |
+|---|---|---|
+| `core` | Thành Cổ gần điểm spawn nhất | Khung tám ổ trục, `ledger_table`, `eighth_axle`, `machine_core`. Các Thành Cổ khác là trạm phụ nguội: có khung, không có ổ trục. |
+| `crypt` | Trên mặt đất, ngay phía trên `core` *(dự phòng: gần `core` nhất)* | Tiền sảnh có đền Malyth. `seal_door` với 6 ấn. Phòng trong: `coffin_new` ở giữa, 7 quan tài pha trăng xếp vòng đúng thứ tự (0,1,2,3,5,6,7), 7 hốc ngủ, `tally_wall` (count 7), `memory_vial_chest`, `relic_chest`. |
+| `village` | Cách `crypt` khoảng 150–300 khối. Dùng làng có sẵn nếu hợp, không thì đặt làng NBT. | Chuông; nhà thờ của Hollis; đền Aureth, Veyra, Sereth; nhà Rosa có bếp; xưởng Wren; giếng **7 lớp** (cách nhau khoảng 7 khối, đáy là xương mặc áo giống nhau); đền Kaelen ẩn ở rìa làng. |
+| `dock` | Bờ biển gần `village` nhất | Bến tàu, con tàu của Oda (có giường trong khoang), đền Thalor. |
+| `ines_hut` | Biome tuyết gần `village` nhất | Nhà gỗ, đền Nyxar. |
+
+Bán kính tìm, và cách xử lý khi không có biển hoặc tuyết trong tầm, do kỹ thuật quyết.
+
+---
+
+## 14. Bầu trời, trăng & bảy sợi chỉ
+
+- **Trăng bánh răng:** thay `minecraft:textures/environment/moon_phases.png` bằng bản **tinh tế**, nhìn kỹ mới thấy răng cưa. Bản `moon_phases_gear.png` hiện tại lộ quá, cần làm nhỏ và mờ lại.
+- **Trăng thật** (sau kết cục `name`): tròn, không răng cưa, luôn tròn. Cách làm do `@artist`/`@shader` chọn.
+- **Shader:** bỏ sắc đỏ ở `moonPhase == 0`. Pha 4 tối và lạnh hơn, sao rõ hơn. Bỏ phân bậc ánh sáng theo `worldDay`.
+- **Bảy sợi chỉ:** các đường hạt mảnh nối từ lưng người chơi tới từng Vật Chứa còn sống. Hiện khi `abyssal_ledger_read = 1` **và** (`dread >= 60` **hoặc** người đó giữ Tinh Linh `imre`). Chết thật một cô thì sợi của cô đứt (`string_snap`).
+- **Enhanced Celestials:** chỉ cho trăng đỏ khi Nhiệt ≥ 50, không bao giờ vào đêm trăng non, tắt mọi sự kiện khác. Không điều khiển được thì gỡ.
+
+---
+
+## 15. Kết cục
+
+| `endingId` | Tên | Kích hoạt | Trùng kiếp cũ | Sau đó |
+|---|---|---|---|---|
+| `mercy` | Lòng Thương Xót | Uống `ines_mercy_cup` | Chu kỳ 4 | Sang chu kỳ mới (mục 17) |
+| `sea` | Biển Nuốt | Ngủ trong khoang tàu Oda sau lời mời | Chu kỳ 2 | Sang chu kỳ mới |
+| `eighth_seat` | Ghế Thứ Tám | Ngồi `eighth_axle` 10 giây | Không trùng: đây là thứ Thất Thần muốn | Chơi tiếp, không còn chu kỳ |
+| `name` | Tên *(kết cục thật)* | Xem dưới | Không có trong sổ | Chơi tiếp, không còn chu kỳ |
+| `six_strings` | Sáu Sợi Dây | Chuông điểm, xét thứ tự 1 | Chu kỳ 5 | Sang chu kỳ mới |
+| `hollow_symphony` | Giao Hưởng Rỗng | Chuông điểm, xét thứ tự 2 | Chu kỳ 6 | Sang chu kỳ mới |
+| `warden` | Người Canh Gác | Chuông điểm, xét thứ tự 3 | Chu kỳ 1 | Sang chu kỳ mới |
+| `forty_one_days` | Bốn Mươi Mốt Ngày | Chuông điểm, xét thứ tự 4 | Chu kỳ 7 | Sang chu kỳ mới |
+
+**Khi chuông điểm (Nhiệt = 100), xét theo thứ tự, gặp điều kiện đầu tiên đúng thì dừng:**
+1. Có ít nhất 1 Vật Chứa `true_dead` → `six_strings`.
+2. Đủ 9 Tinh Linh thức → `hollow_symphony`.
+3. Mọi người chơi đều có bậc ≤ 2 → `warden`.
+4. Còn lại → `forty_one_days`, kèm tên **người thương** (cô có tổng thân thiết cao nhất trên các người chơi).
+
+Thứ tự này phủ mọi trường hợp, nên không có kẹt kết cục.
+
+**Kết cục `name`:** khi `abyssal_all_strings_cut = 1`, một người chơi chuột phải `machine_core` trong lúc **cả server đủ 9 Tinh Linh thức** và người đó mang `abyssal:sky_memory`. Phải xong trước khi chuông điểm.
+Trình tự:
+1. Lõi vỡ.
+2. Mặt trời giả tắt.
+3. Trăng thật mọc (`true_moon_rise`).
+4. **Dòng chat dưới tên người chơi:** `<TênNgườiChơi> TênNgườiChơi`. Chơi nhiều người thì từng người lần lượt, mỗi người 2 giây.
+5. Một dòng chữ kết.
+6. Gán `abyssal_core_broken = 1`.
+
+Sau đó: đền, chuông, Nhiệt, Lucia săn, thì thầm đều tắt hẳn. Boss vanilla vẫn triệu hồi được nhưng không rơi lõi.
+
+**Mọi kết cục, trừ `name`:** mở trang Sổ Chu Kỳ tương ứng (văn bản lấy từ `ledger.json`), rồi phát `ending_requiem`.
+
+---
+
+## 16. Chơi nhiều người
+
+- Tối đa **8 người** (`max-players=8`). Linh hồn bị chặt thành 8 mảnh: 1 quan tài giữa và 7 hốc ngủ.
+- **Người chơi thứ nhất** tỉnh dậy ở quan tài giữa (`abyssal_shard_slot = 0`). **Mỗi người vào sau** lấy một hốc ngủ còn trống (1..7): thân ngủ ở hốc đó biến mất, người chơi tỉnh dậy tại đó, và Elin nói: "...thêm một người nữa à?" (nếu Elin còn ở Hầm Mộ; không thì chỉ phát chuông).
+- **PvP tắt tuyệt đối** (`pvp=false`, và KubeJS chặn mọi sát thương giữa người chơi).
+- **Của chung:** Vật Chứa, lựa chọn thế giới (người làm trước quyết), Nhiệt, Hồi, 9 Tinh Linh.
+- **Của riêng:** quỳ, điểm ác quỷ, nhặt hay trả lõi, thân thiết, kinh hoàng, và phản ứng của thế giới với người đó.
+- Câu ghi trong Sổ Chu Kỳ cho chu kỳ hiện tại: chơi một mình là `"1 mảnh tỉnh. Kẻ cô độc không có ai để cãi nhau. Theo dõi."`; chơi nhiều người là `"<N> mảnh tỉnh. Dự kiến: bất đồng."`
+
+---
+
+## 17. Sang chu kỳ mới
+
+Áp dụng cho mọi kết cục trừ `eighth_seat` và `name`:
+1. Giữ nguyên bản đồ và mọi công trình.
+2. Đồ trong túi mọi người chơi chuyển vào `relic_chest` ở Hầm Mộ (đầy thì thêm rương).
+3. Xóa mọi vật phẩm cốt truyện: `true_lexicon`, `cycle5_note`, `brass_compass*`, `ines_*`, `core_extractor`, `sky_memory`, `vessel_zero_tag` (sẽ được phát lại).
+4. Đưa người chơi về quan tài hoặc hốc của mình. Màn đen, rồi chuông 8 tiếng.
+5. `abyssal_cycle += 1`; `tally_wall` +1.
+6. Reset về giá trị đầu: Hồi, Nhiệt, điểm ác quỷ, Tinh Linh, lựa chọn Rỗng Tim, sổ đã đọc, ấn, đền, lõi boss.
+7. 7 Vật Chứa đầu thai, không nhớ gì, trừ **Elin** (thoại riêng cho chu kỳ 9+).
+8. Boss được hồi sinh nếu mod cho phép.
+9. Thần dựng chu kỳ mới quay vòng theo pha. Chu kỳ 9 là `aureth`; thoại mở đầu đổi theo (dữ liệu trong `ledger.json`).
+
+---
+
+## 18. Dữ liệu chữ (`design/lore-data/`)
+
+Người giữ lore sẽ viết lại các file dưới đây. **Trong lúc chờ, cứ code theo cấu trúc đã định và dùng chữ giữ chỗ.**
+| File | Trạng thái | Cấu trúc chính |
+|---|---|---|
+| `fragments.json` | Viết lại | Giữ cấu trúc v1.1 (`frag_###`, `title`, `author`, `true_author`, `act`, `location_hint`, `pages[]` gồm `text_vi`, `vaelith`, `vaelith_surface_gloss`, `vaelith_true_meaning`). Thêm `old_almanac`. |
+| `whispers.json` | Viết lại | Thêm trường `min_tier` (bậc ác quỷ mới hiện nghĩa) và biến `{name_cut}` (tên người chơi bỏ chữ cái cuối). |
+| `boss_lines.json` | Viết lại | Khóa theo `demonKey` (mục 10): `intro`, `taunt`, `death`, `plea` (câu xin tha ở bậc 6), `core_taken`, `core_returned`. |
+| `vessel_dialogue.json` | **Mới** | Khóa theo `vesselId` → cảnh (`intro`, `daily`, `gift`, `act2`, `ledger`, `death`, `dawn_return`…). Có `yara.truth_1..3` và `elin.cycle9`. |
+| `ledger.json` | **Mới** | Trang Sổ Chu Kỳ: 7 kiếp cũ, cột chu kỳ hiện tại, câu theo số mảnh, trang cho từng kết cục. |
+| `npc_dialogue.json` | Viết lại | Hollis, 7 đền (`accept`, `reject`, `dark`). |
+| `monster_lines.json` | Giữ | Sáu khí chất của v1.1 vẫn đúng. |
+
+---
+
+## 19. Việc cho từng agent (theo thứ tự)
+
+1. **`@packdev`:** thêm Easy NPC (cùng thư viện phụ). Gỡ Bosses of Mass Destruction. `pack/config/mca.json`: `allowPlayerMarriage: false`, `launchIntoDestiny: false`. `server.properties`: `pvp=false`, `max-players=8`. Enhanced Celestials làm theo mục 14.
+2. **`@artist`:** sửa skin 7 cô (mục 6.1); trăng bánh răng tinh tế (mục 14); texture cho các khối và vật phẩm mới (mục 12); 9 âm thanh mới.
+3. **`@scripter`:** khóa trạng thái (mục 3), cột mốc (4), Nhiệt (7), Tinh Linh (8), điểm ác quỷ (9), lõi boss (10), cảnh (11), địa điểm (13), kết cục (15), chơi nhiều người (16), sang chu kỳ (17). Gỡ mọi thứ ở mục 3.4 và 12.2.
+4. **`@quests`:** làm lại chương FTB Quests theo 4 Hồi và cột mốc mới. Hồi I–II viết bằng giọng Giáo Hội. Trang Patchouli bí mật mở bằng `abyssal_lexicon_unlocked` và `abyssal_ledger_seen`.
+5. **`@shader`:** mục 14.
+6. **`@editor`:** cập nhật `lint.mjs` để kiểm ID theo v2.
+
+Gặp chỗ CONTRACT không nói rõ: hỏi qua `docs/lore/HOI_LORE.md`.
