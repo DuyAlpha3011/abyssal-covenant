@@ -1,0 +1,386 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "01_prologue"
+	group: "1406631451EE86F6"
+	icon: "abyssal:covenant_codex"
+	id: "B71E2D52D37E79F8"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"Thế giới này gọi là &eGiao Ước Vực Thẳm&r. Theo kinh điển của Thất Thần, Bảy Mươi Hai Ma Vương đang bị khóa sâu dưới lòng đất nhờ ánh sáng hộ mệnh."
+				""
+				"Hãy nhận &6Kinh Thư Giao Ước&r và mảnh ghi chép đầu tiên để bắt đầu hành trình sinh tồn."
+			]
+			icon: "abyssal:covenant_codex"
+			id: "9A65098C80A254DC"
+			rewards: [
+				{
+					id: "F54F60C8FCE258AE"
+					item: "abyssal:covenant_codex"
+					type: "item"
+				}
+				{
+					command: "/abyssal grant_fragment @p frag_001"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "C3D2719374068B00"
+					silent: true
+					title: "Nhận: Kinh Khai Nguyên Giao Ước"
+					type: "command"
+				}
+				{
+					id: "C049E763EF02592C"
+					type: "xp"
+					xp: 25
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "Ngươi mở mắt mà không nhớ tên mình"
+			tasks: [
+				{
+					id: "15F3B429269698BB"
+					title: "Đánh dấu thức tỉnh"
+					type: "checkmark"
+				}
+			]
+			title: "&6Thức Tỉnh Giữa Chu Kỳ"
+			x: -4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["9A65098C80A254DC"]
+			description: [
+				"Cầm &eKinh Thư Giao Ước&r để xem chỉ số Nghiệp Lực, Tha Hóa và Kinh Hoàng của bản thân."
+				""
+				"Cuốn &bKinh Điển Giao Ước&r dưới đây sẽ tự mở thêm trang mới mỗi khi ngươi bước sang Hồi tiếp theo hoặc hạ gục Ma Vương."
+			]
+			icon: "minecraft:book"
+			id: "FC71A24749766A07"
+			rewards: [
+				{
+					id: "CE343A63BA4A25D6"
+					item: {
+					Count: 1
+					id: "patchouli:guide_book"
+					tag: {
+						"patchouli:book": "abyssal:covenant_codex"
+					}
+				}
+					type: "item"
+				}
+				{
+					command: "/abyssal grant_fragment @p frag_006"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "3A454DFC51671FA6"
+					silent: true
+					title: "Nhận: Lời Khuyên Cho Kẻ Khảo Cổ"
+					type: "command"
+				}
+				{
+					id: "BC767824D7DB5BA2"
+					type: "xp"
+					xp: 30
+				}
+			]
+			shape: "rsquare"
+			subtitle: "Mở rộng tri thức về Thất Thần và Vaelith"
+			tasks: [
+				{
+					id: "D8437AF9384F866D"
+					item: "abyssal:covenant_codex"
+					type: "item"
+				}
+			]
+			title: "Biên Niên Sử & Cổ Ngữ"
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["9A65098C80A254DC"]
+			description: [
+				"Đêm đầu tiên ở sâu dưới mặt đất hay nơi hoang vắng dễ khiến chỉ số &cKinh Hoàng&r tăng cao."
+				""
+				"Hãy dựng một ngọn lửa trại ấm áp và giữ bên mình một &eBùa Lò Sưởi Ấm&r để xua tan những tiếng thì thầm sau gáy."
+			]
+			icon: "abyssal:hearth_charm"
+			id: "B4A1CEF66A4CE664"
+			rewards: [
+				{
+					command: "/abyssal grant_fragment @p frag_010"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "2E12983B14483CDE"
+					silent: true
+					title: "Nhận: Bài Hát Ru Của Các Bà Mẹ Làng"
+					type: "command"
+				}
+				{
+					count: 6
+					id: "183EF4D68D058D34"
+					item: "minecraft:cooked_beef"
+					type: "item"
+				}
+			]
+			subtitle: "Bóng tối ban đêm không chỉ mang theo quái vật"
+			tasks: [
+				{
+					id: "ECB508C46BFD685F"
+					item: "minecraft:campfire"
+					type: "item"
+				}
+				{
+					id: "DDC78B8E58F0A933"
+					item: "abyssal:hearth_charm"
+					type: "item"
+				}
+			]
+			title: "Đốm Lửa Giữ Tâm Trí"
+			x: -2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["9A65098C80A254DC"]
+			description: [
+				"Chế tạo một chiếc ba lô da để mang theo cổ vật, lễ vật đền thờ và các trang sách Vaelith tìm được dọc đường."
+			]
+			icon: "sophisticatedbackpacks:backpack"
+			id: "4C2354A822F6ADA9"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "98B8950111A78EB2"
+					item: "minecraft:bread"
+					type: "item"
+				}
+				{
+					id: "F903B81FD24D7A5C"
+					type: "xp"
+					xp: 40
+				}
+			]
+			subtitle: "Những mảnh vỡ lịch sử sẽ chất đầy túi áo ngươi"
+			tasks: [
+				{
+					id: "CA27B43B730D8A5D"
+					item: "sophisticatedbackpacks:backpack"
+					type: "item"
+				}
+			]
+			title: "Hành Trang Lữ Khách"
+			x: -4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["FC71A24749766A07"]
+			description: [
+				"Chế tạo hoặc kích hoạt một &bĐá Dịch Chuyển&r để nhanh chóng quay về nơi có bếp lửa ấm khi màn đêm buông xuống."
+			]
+			icon: "waystones:waystone"
+			id: "82C4C3C2EE8CF9A5"
+			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "24B15A3EF536F32F"
+					item: "waystones:warp_scroll"
+					type: "item"
+				}
+				{
+					id: "09AEAF29AA75DCBE"
+					type: "xp"
+					xp: 50
+				}
+			]
+			subtitle: "Kết nối các ngôi làng và đền thờ xa xôi"
+			tasks: [
+				{
+					id: "71839C8DF2874E7B"
+					item: "waystones:waystone"
+					type: "item"
+				}
+			]
+			title: "Đá Dịch Chuyển Cổ"
+			x: -2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["FC71A24749766A07"]
+			description: [
+				"Chuẩn bị một lễ vật đầu tiên (&eThan Hồng Chói Lòa&r cho Aureth hoặc &eBánh Răng Tro Tàn&r cho Veyra) và dâng lên cặp khối Đền Thờ tương ứng."
+				""
+				"Xem mục &bThất Thần Giao Ước&r trong Kinh Điển để biết cách dựng từng Đền Thờ."
+			]
+			icon: "abyssal:solar_cinder"
+			id: "0C6D36708C8D9B14"
+			rewards: [
+				{
+					command: "/abyssal grant_fragment @p frag_004"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "2A07B73407027BA6"
+					silent: true
+					title: "Nhận: Biên Niên Nhật Thực Thứ Nhất"
+					type: "command"
+				}
+				{
+					id: "44223D406A916A1E"
+					type: "xp"
+					xp: 50
+				}
+			]
+			shape: "rsquare"
+			subtitle: "Gặp gỡ Thất Thần qua lễ vật"
+			tasks: [
+				{
+					id: "88811E4E929643DA"
+					item: "abyssal:solar_cinder"
+					type: "item"
+				}
+			]
+			title: "Điện Thờ Đầu Tiên"
+			x: 0.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0C6D36708C8D9B14"]
+			description: [
+				"Mở &eKinh Thư Giao Ước&r để chọn thái độ của ngươi với Giao Ước."
+				""
+				"Nếu ngươi tuyên thệ trung thành trước Thất Thần, họ sẽ ban thiện cảm và che chở bước đầu — nhưng ánh sáng chói lòa cũng có thể che mắt ngươi lâu hơn."
+			]
+			icon: "abyssal:solar_cinder"
+			id: "B1F604E6F86C8796"
+			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "ED04804847614D1B"
+					item: "abyssal:solar_cinder"
+					type: "item"
+				}
+				{
+					command: "/abyssal grant_fragment @p frag_011"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "A4187165D7A49B70"
+					silent: true
+					title: "Nhận: Tán Tụng Huyết Thệ Của Sereth"
+					type: "command"
+				}
+				{
+					id: "2F00AAC6F7411AAA"
+					type: "xp"
+					xp: 75
+				}
+			]
+			shape: "diamond"
+			subtitle: "Nhánh 1/3 của Lời Thề Giao Ước"
+			tasks: [
+				{
+					id: "E9EF684F689BA1EC"
+					stage: "abyssal_choice_covenant_oath_sworn"
+					title: "Chọn: Tuyên Thệ Trung Thành"
+					type: "gamestage"
+				}
+			]
+			title: "&6[Lời Thề] Tuyên Thệ Trung Thành"
+			x: 3.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["0C6D36708C8D9B14"]
+			description: [
+				"Không vội quỳ gối trước bất kỳ vị thần nào. Ngươi im lặng lắng nghe cả kinh thánh lẫn những mẩu giấy xé bên lề."
+			]
+			icon: "abyssal:lantern_oil_mute"
+			id: "C5EF01D70CAF8024"
+			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "9B3A6AD280B40140"
+					item: "abyssal:lantern_oil_mute"
+					type: "item"
+				}
+				{
+					command: "/abyssal grant_fragment @p frag_009"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "B0127005D1DCCB35"
+					silent: true
+					title: "Nhận: Chỉ Dẫn Ngọn Đèn Tắt"
+					type: "command"
+				}
+				{
+					id: "6D7936C4F9284760"
+					type: "xp"
+					xp: 75
+				}
+			]
+			shape: "diamond"
+			subtitle: "Nhánh 2/3 của Lời Thề Giao Ước"
+			tasks: [
+				{
+					id: "4640618FF630FE56"
+					stage: "abyssal_choice_covenant_oath_skeptic"
+					title: "Chọn: Giữ Thái Độ Hoài Nghi"
+					type: "gamestage"
+				}
+			]
+			title: "&7[Lời Thề] Giữ Thái Độ Hoài Nghi"
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0C6D36708C8D9B14"]
+			description: [
+				"Ngươi khước từ lời dạy của Giáo Hội và nhổ vào ấn ký cổ. Thất Thần sẽ ghi thù, còn bóng tối bắt đầu thì thầm với ngươi sớm hơn."
+			]
+			icon: "abyssal:memory_vial"
+			id: "269F453C270012F9"
+			optional: true
+			rewards: [
+				{
+					id: "DF4B5D8A95672B3C"
+					item: "abyssal:memory_vial"
+					type: "item"
+				}
+				{
+					command: "/abyssal grant_fragment @p frag_003"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "BCC6EF2D96BCAF9E"
+					silent: true
+					title: "Nhận: Bài Ca Ca Ngợi Lò Rèn"
+					type: "command"
+				}
+				{
+					id: "6472124A2777DCE2"
+					type: "xp"
+					xp: 75
+				}
+			]
+			shape: "diamond"
+			subtitle: "Nhánh 3/3 của Lời Thề Giao Ước"
+			tasks: [
+				{
+					id: "E51E3399D7451C65"
+					stage: "abyssal_choice_covenant_oath_profane"
+					title: "Chọn: Phỉ Báng Giao Ước"
+					type: "gamestage"
+				}
+			]
+			title: "&4[Lời Thề] Phỉ Báng Giao Ước"
+			x: 3.0d
+			y: 1.5d
+		}
+	]
+	subtitle: ["Những bước chân đầu tiên dưới ánh sáng Giao Ước"]
+	title: "&6Mở Đầu: Tiếng Gõ Cửa Vực Thẳm"
+}

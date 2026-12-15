@@ -1,0 +1,410 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "02_act1_whisper"
+	group: "1406631451EE86F6"
+	icon: "abyssal:lore_tablet_fragment"
+	id: "EAAF345F8856516D"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"Thế giới vận hành theo Ngày Hiệu Lực. Trong mười ngày đầu, hãy tìm hiểu các công cụ cơ khí, thăm dò hang sâu và thu thập những mảnh sử đầu tiên."
+			]
+			icon: "abyssal:lore_tablet_fragment"
+			id: "40B556A2395C8F08"
+			rewards: [
+				{
+					command: "/abyssal grant_fragment @p frag_005"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "1E6DC671CB467DD2"
+					silent: true
+					title: "Nhận: Sổ Tay Thợ Đồng Thau Thực Tập"
+					type: "command"
+				}
+				{
+					id: "5346F9C92A090EDE"
+					type: "xp"
+					xp: 40
+				}
+			]
+			shape: "hexagon"
+			size: 1.3d
+			subtitle: "Ngày Hiệu Lực 1 – 10"
+			tasks: [
+				{
+					id: "177137E265F5957D"
+					stage: "abyssal_act_1"
+					title: "Giai đoạn Hồi I"
+					type: "gamestage"
+				}
+			]
+			title: "Bước Vào Hồi I: Lời Thì Thầm"
+			x: -4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["40B556A2395C8F08"]
+			description: [
+				"Xuống tầng đá phiến sâu để khai thác tài nguyên và lắng nghe âm thanh vọng lại từ các hầm mỏ bỏ hoang."
+			]
+			icon: "minecraft:deepslate"
+			id: "3C594B5E1B45FD4D"
+			rewards: [
+				{
+					count: 16
+					id: "4828AF7B9A4B0A95"
+					item: "minecraft:torch"
+					type: "item"
+				}
+				{
+					command: "/abyssal grant_fragment @p frag_002"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "5D958148F59FA750"
+					silent: true
+					title: "Nhận: Nhật Ký Mỏ Số 4"
+					type: "command"
+				}
+			]
+			subtitle: "Đừng đào quá sâu khi không có ánh đèn"
+			tasks: [
+				{
+					id: "B10FE07A0344DCDF"
+					count: 16L
+					item: "minecraft:deepslate"
+					type: "item"
+				}
+			]
+			title: "Tiếng Vọng Tầng Đá Sâu"
+			x: -2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["40B556A2395C8F08"]
+			description: [
+				"Khám phá hầm ngục, tàn tích hoặc thư viện làng để tìm &bMảnh Bia Cổ Vaelith&r, sau đó dùng tay phải để giải mã trang sách bên trong."
+			]
+			icon: "abyssal:lore_tablet_fragment"
+			id: "A3D427541DF378CC"
+			rewards: [
+				{
+					command: "/abyssal grant_fragment @p frag_007"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "4498B95D391DD01D"
+					silent: true
+					title: "Nhận: Truyền Thuyết Bảy Mươi Hai Con Quỷ"
+					type: "command"
+				}
+				{
+					id: "698BB289C73E829E"
+					type: "xp"
+					xp: 60
+				}
+			]
+			shape: "rsquare"
+			subtitle: "Những viên đá khắc cổ ngữ nằm rải rác trong rương cổ"
+			tasks: [
+				{
+					id: "CC180CC28B10FB59"
+					item: "abyssal:lore_tablet_fragment"
+					type: "item"
+				}
+			]
+			title: "Mảnh Bia Cổ Vaelith"
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["40B556A2395C8F08"]
+			description: [
+				"Thu thập hắc diện thạch quanh các cổng cổ đổ nát để chuẩn bị cho hành trình xuống cõi lửa."
+			]
+			icon: "minecraft:obsidian"
+			id: "665C145FA25E4542"
+			optional: true
+			rewards: [
+				{
+					command: "/abyssal grant_fragment @p frag_008"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "DE8A738522F467B2"
+					silent: true
+					title: "Nhận: Bức Thư Chưa Gửi Của Người Lính Gác"
+					type: "command"
+				}
+				{
+					id: "E037D06EF5591B4A"
+					type: "xp"
+					xp: 50
+				}
+			]
+			subtitle: "Dấu tích của những ngọn lửa bị dập tắt"
+			tasks: [
+				{
+					id: "F2ADB31930EC99E7"
+					count: 4L
+					item: "minecraft:obsidian"
+					type: "item"
+				}
+			]
+			title: "Cổng Tro Hư Hỏng"
+			x: -2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["3C594B5E1B45FD4D"]
+			description: [
+				"Pha chế &3Dầu Đèn Tĩnh Mịch&r để làm dịu tiếng thì thầm khi phải thám hiểm ban đêm hoặc hang sâu lâu dài."
+			]
+			icon: "abyssal:lantern_oil_mute"
+			id: "6B654F477C268BED"
+			rewards: [
+				{
+					command: "/abyssal grant_fragment @p frag_014"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "EEDD74BFA16E8FB1"
+					silent: true
+					title: "Nhận: Bức Thư Cảnh Báo Bị Xé Nửa"
+					type: "command"
+				}
+				{
+					id: "867BFDD592647718"
+					type: "xp"
+					xp: 60
+				}
+			]
+			subtitle: "Phương pháp ẩn mình của Hội Đèn Câm"
+			tasks: [
+				{
+					id: "09F8DB9EC00284AD"
+					item: "abyssal:lantern_oil_mute"
+					type: "item"
+				}
+			]
+			title: "Ngọn Đèn Tắt Lửa"
+			x: 0.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["665C145FA25E4542"]
+			description: [
+				"Tìm kiếm mảnh lăng kính biển hoặc rương tàu đắm ở vùng đại dương lạnh."
+			]
+			icon: "minecraft:prismarine_shard"
+			id: "2562A30DE24B53FA"
+			optional: true
+			rewards: [
+				{
+					command: "/abyssal grant_fragment @p frag_012"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "4050998D9630EC18"
+					silent: true
+					title: "Nhận: Mảnh Da Dê Thấm Nước Biển"
+					type: "command"
+				}
+				{
+					id: "E823606A862D21E8"
+					type: "xp"
+					xp: 55
+				}
+			]
+			subtitle: "Những xác tàu cổ không chịu mục nát"
+			tasks: [
+				{
+					id: "1B23DFA507B8E8B0"
+					count: 4L
+					item: "minecraft:prismarine_shard"
+					type: "item"
+				}
+			]
+			title: "Bờ Biển Câm"
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["A3D427541DF378CC"]
+			description: [
+				"Đối đầu với sinh vật bóng đêm để rèn luyện kỹ năng chiến đấu. Hãy chú ý: một số con rên rỉ xin tha, số khác lại nhìn chằm chằm từ xa."
+			]
+			icon: "minecraft:iron_sword"
+			id: "F33025C8689BAAA8"
+			rewards: [
+				{
+					command: "/abyssal grant_fragment @p frag_013"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "F946AF0A9B8623A5"
+					silent: true
+					title: "Nhận: Ghi Chú Về Quái Vật Rừng Đêm"
+					type: "command"
+				}
+				{
+					id: "24558F6CCB2BE02A"
+					type: "xp"
+					xp: 70
+				}
+			]
+			shape: "rsquare"
+			subtitle: "Lũ quái vật không còn giống như ký ức cũ"
+			tasks: [
+				{
+					id: "2292989A31D4C8F1"
+					entity: "minecraft:skeleton"
+					title: "Đánh bại Bộ Xương"
+					type: "kill"
+					value: 10L
+				}
+			]
+			title: "Bóng Đêm Có Tính Cách"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["F33025C8689BAAA8"]
+			description: [
+				"Tích trữ vàng ròng để trao đổi với dân làng và chế tạo khí cụ nghi lễ."
+			]
+			icon: "minecraft:gold_ingot"
+			id: "8858E6A884A5D3EB"
+			optional: true
+			rewards: [
+				{
+					command: "/abyssal grant_fragment @p frag_015"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "F942E5448E4E57E7"
+					silent: true
+					title: "Nhận: Bản Kiểm Kê Vật Tư Đền Thờ"
+					type: "command"
+				}
+				{
+					id: "7FBCB5ADBCF1E324"
+					type: "xp"
+					xp: 60
+				}
+			]
+			subtitle: "Thuế linh hồn hay lễ vật tạ ơn?"
+			tasks: [
+				{
+					id: "D78D3323FD04F3D4"
+					count: 8L
+					item: "minecraft:gold_ingot"
+					type: "item"
+				}
+			]
+			title: "Kiểm Kê Kho Đền"
+			x: 2.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["F33025C8689BAAA8"]
+			description: [
+				"Đừng xem thường những đêm trăng máu. Hãy trang bị khiên chắn vững chắc và dự trữ bùa trấn an."
+			]
+			icon: "minecraft:shield"
+			id: "6C9D3F71055E319A"
+			rewards: [
+				{
+					count: 2
+					id: "4F9D7C0108893656"
+					item: "abyssal:hearth_charm"
+					type: "item"
+				}
+				{
+					id: "564F935C756AAC7B"
+					type: "xp"
+					xp: 60
+				}
+			]
+			subtitle: "Khi mặt trăng chuyển sắc đỏ thẫm"
+			tasks: [
+				{
+					id: "8201885510760AD2"
+					item: "minecraft:shield"
+					type: "item"
+				}
+			]
+			title: "Chuẩn Bị Cho Huyết Nguyệt"
+			x: 2.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["F33025C8689BAAA8"]
+			description: [
+				"Bước chân vào cõi Nether — nơi những linh hồn bị đúc thành chiến binh tro tàn vẫn còn rên siết."
+			]
+			icon: "minecraft:netherrack"
+			id: "0E4167CAB16431A3"
+			rewards: [
+				{
+					count: 4
+					id: "AE0719B617C3E538"
+					item: "minecraft:blaze_powder"
+					type: "item"
+				}
+				{
+					id: "E64AAE01A4F455AE"
+					type: "xp"
+					xp: 100
+				}
+			]
+			shape: "rsquare"
+			subtitle: "Lò rèn cổ nằm sâu dưới lớp đá nền"
+			tasks: [
+				{
+					id: "8B3B45988FAAB5D6"
+					dimension: "minecraft:the_nether"
+					title: "Đặt chân vào Nether"
+					type: "dimension"
+				}
+			]
+			title: "Cửa Ngõ Hỏa Ngục"
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["A3D427541DF378CC"]
+			description: [
+				"Từ chối tuyên thệ khiến tai ngươi nhạy bén hơn với nhịp gõ ẩn dưới lòng đất. Ai đó trong giấc mơ đang ném cho ngươi một nắm hương trầm."
+			]
+			icon: "abyssal:dream_incense"
+			id: "2B726EA92B571D37"
+			invisible: true
+			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "349DAE2883B51DE7"
+					item: "abyssal:dream_incense"
+					type: "item"
+				}
+				{
+					id: "E8549E9F1833E160"
+					type: "xp"
+					xp: 120
+				}
+			]
+			shape: "octagon"
+			subtitle: "Chỉ kẻ dám phỉ báng Giao Ước mới nghe thấy"
+			tasks: [
+				{
+					id: "E07E0A2C561A1431"
+					stage: "abyssal_choice_covenant_oath_profane"
+					title: "Phỉ báng Giao Ước từ Hồi I"
+					type: "gamestage"
+				}
+			]
+			title: "&5[Bí Mật] Tiếng Gọi Sau Bức Màn"
+			x: 4.0d
+			y: 2.0d
+		}
+	]
+	subtitle: ["Sự yên bình mong manh và những mảnh vỡ đầu tiên"]
+	title: "&eHồi I: Lời Thì Thầm (Ngày 1–10)"
+}

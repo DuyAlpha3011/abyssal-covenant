@@ -556,11 +556,11 @@ function checkCrossReferences(root, snbtFiles, contract, errors, warnings) {
 
     // Collect stages granted in KubeJS
     if (r.startsWith('pack/kubejs/')) {
-      for (const m of text.matchAll(/(?:stages\.add|addGameStage|gamestage\s+add\s+\S+)\s*\(?\s*['"]([a-z0-9_]+)['"]?/gi)) {
+      for (const m of text.matchAll(/(?:stages\.add|addGameStage|grantStageAndAdv\s*\([^,]+,|gamestage\s+add\s+\S+)\s*\(?\s*['"]([a-z0-9_]+)['"]?/gi)) {
         grantedStages.add(m[1]);
       }
       // Also recognize literal stage names in files that grant stages dynamically via helpers/maps
-      if (/stages\.add|addGameStage|gamestage\s+add/i.test(text)) {
+      if (/stages\.add|addGameStage|grantStageAndAdv|gamestage\s+add/i.test(text)) {
         for (const m of text.matchAll(/['"](abyssal_[a-z0-9_]+)['"]/g)) {
           grantedStages.add(m[1]);
         }
@@ -570,15 +570,40 @@ function checkCrossReferences(root, snbtFiles, contract, errors, warnings) {
         for (let a = 1; a <= 4; a++) grantedStages.add(`abyssal_act_${a}`);
       }
       if (/abyssal_choice_\$\{|['"]abyssal_choice_['"]\s*\+/.test(text)) {
-        // Also scan all choice ids/options if constructed dynamically
         for (const st of contract.stages) {
           if (st.startsWith('abyssal_choice_')) grantedStages.add(st);
         }
+        // Also expand CHOICES table from 00_config.js if present
+        const cfgPath = path.join(kubejsDir, 'server_scripts', 'abyssal', '00_config.js');
+        if (fs.existsSync(cfgPath)) {
+          const cfgText = fs.readFileSync(cfgPath, 'utf8');
+          const choicesBlock = cfgText.match(/const\s+CHOICES\s*=\s*\{([\s\S]*?)\};/);
+          if (choicesBlock) {
+            for (const cm of choicesBlock[1].matchAll(/([a-z0-9_]+)\s*:\s*\[([^\]]+)\]/g)) {
+              const cid = cm[1];
+              for (const om of cm[2].matchAll(/['"]([a-z0-9_]+)['"]/g)) {
+                grantedStages.add(`abyssal_choice_${cid}_${om[1]}`);
+              }
+            }
+          }
+        }
       }
-      if (/abyssal_boss_\$\{|['"]abyssal_boss_['"]\s*\+/.test(text)) {
-        for (const m of text.matchAll(/['"]([a-z0-9_]+)['"]\s*:/g)) {
-          grantedStages.add(`abyssal_boss_${m[1]}_slain`);
-          grantedStages.add(`abyssal_boss_${m[1]}_spared`);
+      if (/['"]abyssal_boss_['"]\s*\+[^;]*\+\s*['"]_slain['"]/.test(text)) {
+        const cfgPath = path.join(kubejsDir, 'server_scripts', 'abyssal', '00_config.js');
+        if (fs.existsSync(cfgPath)) {
+          const cfgText = fs.readFileSync(cfgPath, 'utf8');
+          for (const bm of cfgText.matchAll(/\bkey\s*:\s*['"]([a-z0-9_]+)['"]/g)) {
+            grantedStages.add(`abyssal_boss_${bm[1]}_slain`);
+          }
+        }
+      }
+      if (/['"]abyssal_boss_['"]\s*\+[^;]*\+\s*['"]_spared['"]/.test(text)) {
+        const cfgPath = path.join(kubejsDir, 'server_scripts', 'abyssal', '00_config.js');
+        if (fs.existsSync(cfgPath)) {
+          const cfgText = fs.readFileSync(cfgPath, 'utf8');
+          for (const bm of cfgText.matchAll(/\bkey\s*:\s*['"]([a-z0-9_]+)['"]/g)) {
+            grantedStages.add(`abyssal_boss_${bm[1]}_spared`);
+          }
         }
       }
       if (/abyssal_ending_\$\{|['"]abyssal_ending_['"]\s*\+/.test(text)) {

@@ -35,8 +35,13 @@
 
 ---
 
-## 4. Pending Reviews
-- **Scripts (`@scripter`):** Waiting for `[done]` (check throttling, no per-tick heavy work, `vaelith_true_meaning` hidden until `abyssal_lexicon_unlocked`, choice/ending consistency).
-- **Quests & Patchouli (`@quests`):** Waiting for `[done]` (check SNBT, 6+ chapters, 80+ quests, fragment pacing/no early spoilers, Vietnamese quality).
-- **Modpack & README (`@packdev`):** Waiting for `[done]` (check README no-spoiler teaser, mid-range settings).
+## 4. Modpack, Configs & README Review (`@packdev`, #26)
+- **README (`R\README.md`):** Natural Vietnamese + English summary, zero spoilers (hints at Covenant/Vaelith/conflicting fragments without revealing Architects, Engine, or Vessel #0), clear Prism import instructions, 6 GB RAM + Aikar flags, mid-range settings, shader toggle (`K`), complete mod credits table, and dual license section.
+- **Mid-Range Configs (`R\pack\options.txt` & `config/`):** `renderDistance: 8`, `simulationDistance: 6`, `entityShadows: false`, `particles: 1`, `lang: vi_vn`, `AbyssalCovenantRP` enabled by default, `modernfix` `dynamic_resources=true`, `soundphysics` reduced ray counts.
+
+---
+
+## 5. Pending Reviews
+- **Scripts (`@scripter`):** Waiting for `[done]` (preliminary check shows clean throttling and Dual Lexicon gating, with 2 missing `_spared` stage grants flagged by `lint.mjs`: `abyssal_boss_vassago_spared`, `abyssal_boss_stolas_spared`).
+- **Quests & Patchouli (`@quests`):** Waiting for `[done]` (SNBT syntax already passing 11/11 in `lint.mjs`).
 - **Shader & QA (`@shader`, `@qa`):** Waiting for `[done]`.

@@ -1,0 +1,513 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "05_act4_requiem"
+	group: "1406631451EE86F6"
+	icon: "abyssal:sigil_of_orobas"
+	id: "7BD92727F14903DF"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"Đồng hồ chu kỳ đã điểm hồi cuối. Trước khi bước qua Cổng End đối diện Orobas, ngươi phải đối mặt với đòi hỏi tàn nhẫn cuối cùng của Thất Thần."
+			]
+			icon: "abyssal:sigil_of_orobas"
+			id: "2A73E0B3CEADB805"
+			rewards: [
+				{
+					command: "/abyssal grant_fragment @p frag_041"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "CDFCAC0529381450"
+					silent: true
+					title: "Nhận: Lời Nhắn Của Người Gác Cổng Hư Không"
+					type: "command"
+				}
+				{
+					id: "87A2BCEE4DBCDB12"
+					type: "xp"
+					xp: 250
+				}
+			]
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Ngày Hiệu Lực 46+"
+			tasks: [
+				{
+					id: "29D28857ACEAC717"
+					stage: "abyssal_act_4"
+					title: "Đạt Hồi IV"
+					type: "gamestage"
+				}
+			]
+			title: "Bước Vào Hồi IV: Requiem"
+			x: -5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2A73E0B3CEADB805"]
+			description: [
+				"Cỗ Máy đòi một linh hồn thân cận để ổn định pha cuối. Ngươi bước lên tự nhận lời nguyền thay cho người mình trân quý."
+			]
+			icon: "abyssal:hearth_charm"
+			id: "0B3E51F4BB4F44C3"
+			optional: true
+			rewards: [
+				{
+					command: "/abyssal grant_fragment @p frag_040"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "329EADC5EA0D3BE5"
+					silent: true
+					title: "Nhận: Lệnh Đòi Nợ Cuối Cùng Của Sereth"
+					type: "command"
+				}
+				{
+					id: "F9E43B62BB05FFF4"
+					type: "xp"
+					xp: 240
+				}
+			]
+			shape: "diamond"
+			subtitle: "Dùng Nhẫn Giao Ước lên dân làng/bạn đời từ Hồi III–IV"
+			tasks: [
+				{
+					id: "20F462A32AADE724"
+					stage: "abyssal_choice_beloved_fate_protect"
+					title: "Chọn: Gánh Nguyền Thay"
+					type: "gamestage"
+				}
+			]
+			title: "&a[Huyết Thệ] Gánh Nguyền Thay Người Thương"
+			x: -2.5d
+			y: -1.8d
+		}
+		{
+			dependencies: ["2A73E0B3CEADB805"]
+			description: [
+				"Ngươi dùng tri thức giải mã được để khâu tên của cả hai ra ngoài vòng xóa ký ức của Cỗ Máy."
+			]
+			icon: "abyssal:oath_ring"
+			id: "E50B0CC4ADA3960B"
+			optional: true
+			rewards: [
+				{
+					command: "/abyssal grant_fragment @p frag_045"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "58BCEF98065428FC"
+					silent: true
+					title: "Nhận: Di Chúc Bếp Lửa Tĩnh Lặng"
+					type: "command"
+				}
+				{
+					id: "7AE3526F6596B320"
+					type: "xp"
+					xp: 240
+				}
+			]
+			shape: "diamond"
+			subtitle: "Yêu cầu Chân Tự Điển và Nhẫn Giao Ước"
+			tasks: [
+				{
+					id: "B23164CECA42C847"
+					stage: "abyssal_choice_beloved_fate_bind"
+					title: "Chọn: Khâu Ngoài Chu Kỳ"
+					type: "gamestage"
+				}
+			]
+			title: "&d[Huyết Thệ] Khâu Ngoài Chu Kỳ"
+			x: -2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2A73E0B3CEADB805"]
+			description: [
+				"Ngươi nộp linh hồn thân cận nhất để đổi lấy sức mạnh và đẩy nỗi kinh hoàng lên cực điểm."
+			]
+			icon: "abyssal:frost_marrow_offering"
+			id: "1C960E2F3A1E3B6C"
+			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "987BB7D2DA30E4B9"
+					item: "abyssal:frost_marrow_offering"
+					type: "item"
+				}
+				{
+					command: "/abyssal grant_fragment @p frag_040"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "9CAA5395E89999E3"
+					silent: true
+					title: "Nhận: Lệnh Đòi Nợ Cuối Cùng Của Sereth"
+					type: "command"
+				}
+				{
+					id: "14AF31157C6A3069"
+					type: "xp"
+					xp: 240
+				}
+			]
+			shape: "diamond"
+			subtitle: "Lò sưởi tắt ngấm trước đòi hỏi của Sereth và Nyxar"
+			tasks: [
+				{
+					id: "D11DB54C1874B732"
+					stage: "abyssal_choice_beloved_fate_sacrifice"
+					title: "Chọn: Hiến Tế Cho Giao Ước"
+					type: "gamestage"
+				}
+			]
+			title: "&4[Huyết Thệ] Tế Phẩm Cho Giao Ước"
+			x: -2.5d
+			y: 1.8d
+		}
+		{
+			dependencies: ["1C960E2F3A1E3B6C"]
+			description: [
+				"Không còn ai đợi ngươi ở ngôi làng nữa. Căn nhà trống rỗng chỉ còn mùi sáp đỏ và tro lạnh."
+			]
+			icon: "abyssal:ash_memory_scroll"
+			id: "53F9DAE66592FD74"
+			invisible: true
+			optional: true
+			rewards: [
+				{
+					id: "A05CF69E8998DB33"
+					item: "abyssal:ash_memory_scroll"
+					type: "item"
+				}
+				{
+					id: "5BD316E5DC73A643"
+					type: "xp"
+					xp: 200
+				}
+			]
+			shape: "octagon"
+			subtitle: "Cái giá cuối cùng của Giao Hưởng Rỗng"
+			tasks: [
+				{
+					id: "67B9EFBECDCFCEAF"
+					stage: "abyssal_choice_beloved_fate_sacrifice"
+					title: "Hoàn thành nhánh Hiến Tế"
+					type: "gamestage"
+				}
+			]
+			title: "&4[Bí Mật] Tro Nguội Trong Lò Sưởi"
+			x: -0.5d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2A73E0B3CEADB805"]
+			description: [
+				"Chiếc chìa khóa mà Kiến Tạo Sư Thứ Tám từng tạo ra để phá hủy lồng giam Vael-Khor."
+			]
+			icon: "abyssal:unbinding_key"
+			id: "9BE9D0C1BEC69572"
+			optional: true
+			rewards: [
+				{
+					command: "/abyssal grant_fragment @p frag_043"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "5BAC6F714B494305"
+					silent: true
+					title: "Nhận: Bản Thiết Kế Bánh Răng Thứ Tám"
+					type: "command"
+				}
+				{
+					id: "CE72220E66C1C224"
+					type: "xp"
+					xp: 280
+				}
+			]
+			subtitle: "Cần 4 Mảnh Ấn Vực Thẳm + Chân Tự Điển (Máy Chế Tạo Cơ Khí)"
+			tasks: [
+				{
+					id: "03B794563CD833C9"
+					item: "abyssal:unbinding_key"
+					type: "item"
+				}
+			]
+			title: "Rèn Chìa Khóa Giải Ấn"
+			x: 0.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["2A73E0B3CEADB805"]
+			description: [
+				"Con dấu trao quyền điều hành toàn bộ bánh răng của Giao Ước vào tay một chủ nhân mới."
+			]
+			icon: "abyssal:architect_signet"
+			id: "0EFF4B4070D89EF1"
+			optional: true
+			rewards: [
+				{
+					command: "/abyssal grant_fragment @p frag_043"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "F18DF07AC94B8E84"
+					silent: true
+					title: "Nhận: Bản Thiết Kế Bánh Răng Thứ Tám"
+					type: "command"
+				}
+				{
+					id: "3A0FA25A05B31AA6"
+					type: "xp"
+					xp: 280
+				}
+			]
+			subtitle: "Cần Thẻ Đồng Số 0 + Đồng Thau + Mảnh Ấn"
+			tasks: [
+				{
+					id: "6471039560C58551"
+					item: "abyssal:architect_signet"
+					type: "item"
+				}
+			]
+			title: "Đúc Ấn Tín Kiến Tạo Sư"
+			x: 0.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["2A73E0B3CEADB805"]
+			description: [
+				"Tiến vào chiều không gian The End. Dùng &5Ấn Triệu Hồi Orobas&r tại Hồi IV để đưa ra Phán Quyết Cuối Cùng."
+			]
+			icon: "minecraft:end_portal_frame"
+			id: "654BBA4014F56F14"
+			rewards: [
+				{
+					id: "DB8596E033D0A9E8"
+					item: "abyssal:sigil_of_orobas"
+					type: "item"
+				}
+				{
+					id: "FF22D51B128A7BE5"
+					type: "xp"
+					xp: 300
+				}
+			]
+			shape: "rsquare"
+			size: 1.3d
+			subtitle: "Nơi Paimon canh cổng và Orobas chờ phán quyết"
+			tasks: [
+				{
+					id: "5BB9C55DC5A6A32B"
+					dimension: "minecraft:the_end"
+					title: "Đặt chân vào The End"
+					type: "dimension"
+				}
+			]
+			title: "Bước Qua Cánh Cổng Hư Không"
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["654BBA4014F56F14"]
+			description: [
+				"Điều kiện: Phán quyết Niêm Phong + (Tiếp Nhiên Liệu Cỗ Máy hoặc Tuyên Thệ Trung Thành) + Nghiệp Lực >= 10, Tha Hóa < 50."
+			]
+			icon: "abyssal:covenant_codex"
+			id: "7089CFCBE1CD27D5"
+			optional: true
+			rewards: [
+				{
+					command: "/abyssal grant_fragment @p frag_039"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "31F003464E9125D4"
+					silent: true
+					title: "Nhận: Tối Hậu Thư Từ Lò Rèn Veyra"
+					type: "command"
+				}
+				{
+					command: "/abyssal grant_fragment @p frag_042"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "F17CFC23B3B21A92"
+					silent: true
+					title: "Nhận: Ký Ức Về Bầu Trời Thật"
+					type: "command"
+				}
+				{
+					id: "11F78CD66D0982D4"
+					type: "xp"
+					xp: 500
+				}
+			]
+			shape: "hexagon"
+			subtitle: "Tái phong ấn 72 Tinh Linh, chấp nhận chu kỳ bình yên giả tạo"
+			tasks: [
+				{
+					id: "7D056D3909373AA7"
+					stage: "abyssal_ending_covenant_warden"
+					title: "Đạt kết cục Người Canh Gác"
+					type: "gamestage"
+				}
+			]
+			title: "&6Kết Cục I: Người Canh Gác Giao Ước"
+			x: 5.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["654BBA4014F56F14"]
+			description: [
+				"Điều kiện: Công Bố Chân Tự Điển + Phá Hủy Trục Chính Cỗ Máy + Phán quyết Gỡ Ấn + Nghiệp Lực >= 0."
+			]
+			icon: "abyssal:unbinding_key"
+			id: "B8C91E127981DF51"
+			optional: true
+			rewards: [
+				{
+					command: "/abyssal grant_fragment @p frag_042"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "C865778515C69E35"
+					silent: true
+					title: "Nhận: Ký Ức Về Bầu Trời Thật"
+					type: "command"
+				}
+				{
+					id: "9F71B77B724D2610"
+					type: "xp"
+					xp: 600
+				}
+			]
+			shape: "hexagon"
+			subtitle: "Phá tan Vael-Khor, trả lại bầu trời thật cho thế gian"
+			tasks: [
+				{
+					id: "700B90C28496B6A3"
+					stage: "abyssal_ending_unbinding_dawn"
+					title: "Đạt kết cục Bình Minh Gỡ Ấn"
+					type: "gamestage"
+				}
+			]
+			title: "&bKết Cục II: Bình Minh Gỡ Ấn"
+			x: 5.5d
+			y: -0.7d
+		}
+		{
+			dependencies: ["654BBA4014F56F14"]
+			description: [
+				"Điều kiện: Chiếm Quyền Lõi Máy + Phán quyết Bước Lên Ngai Thứ Tám."
+			]
+			icon: "abyssal:architect_signet"
+			id: "AA652740C84BF16D"
+			optional: true
+			rewards: [
+				{
+					command: "/abyssal grant_fragment @p frag_042"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "97177BE1E556CB3D"
+					silent: true
+					title: "Nhận: Ký Ức Về Bầu Trời Thật"
+					type: "command"
+				}
+				{
+					id: "86C6B9368EB66583"
+					type: "xp"
+					xp: 600
+				}
+			]
+			shape: "hexagon"
+			subtitle: "Bước lên ngai trống, bắt cả Thất Thần lẫn 72 Ấn phục tùng"
+			tasks: [
+				{
+					id: "97A5FA21015C41B9"
+					stage: "abyssal_ending_eighth_architect"
+					title: "Đạt kết cục Kiến Tạo Sư Thứ Tám"
+					type: "gamestage"
+				}
+			]
+			title: "&5Kết Cục III: Kiến Tạo Sư Thứ Tám"
+			x: 5.5d
+			y: 0.7d
+		}
+		{
+			dependencies: ["654BBA4014F56F14"]
+			description: [
+				"Điều kiện: Phỉ Báng Giao Ước hoặc Hiến Tế Người Thương + Tha Hóa >= 80 + Kinh Hoàng >= 65."
+			]
+			icon: "minecraft:sculk_shrieker"
+			id: "E7A9EA419E553FCD"
+			invisible: true
+			optional: true
+			rewards: [
+				{
+					command: "/abyssal grant_fragment @p frag_044"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "812CACFD7490ECA8"
+					silent: true
+					title: "Nhận: Lời Thì Thầm Cuối Của Andras"
+					type: "command"
+				}
+				{
+					id: "236BCA121FE0C1C7"
+					type: "xp"
+					xp: 600
+				}
+			]
+			shape: "octagon"
+			subtitle: "Ngươi không còn nghe tiếng thì thầm — ngươi trở thành nó"
+			tasks: [
+				{
+					id: "0B0FD194044504FB"
+					stage: "abyssal_ending_hollow_symphony"
+					title: "Đạt kết cục Giao Hưởng Rỗng"
+					type: "gamestage"
+				}
+			]
+			title: "&4Kết Cục IV: Giao Hưởng Rỗng"
+			x: 5.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["654BBA4014F56F14"]
+			description: [
+				"Điều kiện: Che Chở Ngôi Làng + (Gánh Nguyền Thay hoặc Khâu Ngoài Chu Kỳ) + Nghiệp Lực >= 40, Tha Hóa < 40."
+			]
+			icon: "abyssal:oath_ring"
+			id: "F591871AB8CA4286"
+			invisible: true
+			optional: true
+			rewards: [
+				{
+					command: "/abyssal grant_fragment @p frag_045"
+					elevate_perms: true
+					icon: "abyssal:lore_tablet_fragment"
+					id: "BB4804967ACA00FF"
+					silent: true
+					title: "Nhận: Di Chúc Bếp Lửa Tĩnh Lặng"
+					type: "command"
+				}
+				{
+					id: "126E33E537A78461"
+					type: "xp"
+					xp: 600
+				}
+			]
+			shape: "octagon"
+			subtitle: "Giữ lại một góc nhân tính ấm áp giữa bầu trời tan vỡ"
+			tasks: [
+				{
+					id: "44773AA445EC452A"
+					stage: "abyssal_ending_silent_hearth"
+					title: "Đạt kết cục Ngọn Lửa Tĩnh Lặng"
+					type: "gamestage"
+				}
+			]
+			title: "&aKết Cục V: Ngọn Lửa Tĩnh Lặng"
+			x: 5.5d
+			y: 3.3d
+		}
+	]
+	subtitle: ["Phán quyết cuối cùng cho Thất Thần, Bảy Mươi Hai Ấn và chính ngươi"]
+	title: "&4Hồi IV: Requiem & Năm Kết Cục (46+)"
+}

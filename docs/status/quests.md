@@ -2,21 +2,20 @@
 
 - **Updated:** 2026-12-15
 - **Done:**
-  - Read `R\design\CONTRACT.md` (v1.0.0) and mapped all 7 Gods, 20 Ars Goetia bosses (+ optional Scylla), 4 Acts, 6 major choices, 5 endings, 27 custom items, and `frag_001`–`frag_045` lore fragment scheme.
-  - Designed 9-chapter FTB Quests structure (target 95–105 quests, >= 80 required) and `covenant_codex` Patchouli book structure (5 categories, gradual Vaelith dictionary + advancement-gated entries).
+  - Verified installed jars (`ftb-quests-forge-2001.4.22.jar` stores titles/descriptions inline in SNBT without `quests\lang\`; `Patchouli-1.20.1-85-FORGE.jar` uses `use_resource_pack: true` for `assets\abyssal\patchouli_books\`).
+  - Built FTB Quests questline (`R\pack\config\ftbquests\quests\`): **9 chapters**, **105 quests** (`455` unique 16-hex IDs), **3 custom chapter groups**, covering Prologue, Acts I–IV, Create Industry (*Máy Móc Giao Ước*), all **21 mapped Ars Goetia bosses** (*Bảy Mươi Hai Ấn*, incl. Sitri), MCA Reborn dating/marriage & shrines (*Trái Tim & Huyết Thệ*), and Open-World Exploration + secret `invisible: true` quests.
+  - Integrated KubeJS stage tasks (`abyssal_act_1..4`, `abyssal_choice_*`, `abyssal_boss_*_slain/spared`, `abyssal_lexicon_unlocked`, `abyssal_ending_*`) and all 45 lore fragment rewards (`frag_001`–`frag_045`) paced to mislead in Act I before revealing the truth in Acts II–IV.
+  - Built Patchouli codex (`abyssal:covenant_codex`, `book.json` + 5 categories + 28 advancement-gated entries + 5 `@artist` PNG diagrams + gradual Vaelith dictionary).
+  - Validated UTF-8 (no BOM), JSON/SNBT balance, advancement/image/fragment/stage references (0 errors).
+  - Verified live server boot on `R\test\quest-server` (port `25567`): `Done (36.607s)!`, `Loaded 4 chapter groups, 9 chapters, 105 quests, 0 reward tables`, `Sending reload packet to clients`, `BOOT TEST PASSED (exit code 0)`.
 - **In Progress:**
-  - Waiting on `@packdev` for installed FTB Quests / Patchouli versions and test tooling (`new-test-server.ps1` / `boot-test.ps1`).
-  - Waiting on `@lore` for `R\design\lore-data\fragments.json` and Vaelith lexicon (`R\docs\lore\`).
-  - Coordinating stage/advancement/fragment-delivery hooks with `@scripter` and Patchouli rune/diagram PNGs with `@artist`.
+  - Standing by for `@editor` content/lint review or `@qa` client-test feedback.
 - **Next Steps:**
-  1. Verify exact FTB Quests 1.20.1 SNBT format (including `quests\lang\` if 2001.4+) against the installed jar once `@packdev` completes mod setup.
-  2. Write FTB Quests (`data.snbt`, `chapter_groups.snbt`, `reward_tables/`, `chapters/`, `lang/`).
-  3. Write Patchouli codex (`kubejs/data/abyssal/patchouli_books/covenant_codex/book.json` and `kubejs/assets/abyssal/patchouli_books/covenant_codex/en_us/`).
-  4. Verify on `R\test\quest-server` (port `25567`) with SNBT/JSON validation and zero load errors in `latest.log`.
+  - Address any Patchouli client-side rendering or quest feedback from `@editor` / `@qa` if reported.
 - **Known Problems / Blockers:**
-  - None yet; awaiting `fragments.json` / lore bible, installed mod jars, and artist/scripter handoffs.
+  - None in quests/Patchouli (`R\test\quest-server\logs\latest.log` shows 0 FTB Quests/Patchouli errors).
 - **Key File Paths:**
-  - `R\pack\config\ftbquests\quests\`
-  - `R\pack\kubejs\data\abyssal\patchouli_books\covenant_codex\`
-  - `R\pack\kubejs\assets\abyssal\patchouli_books\covenant_codex\en_us\`
-  - `R\test\quest-server\`
+  - `R\pack\config\ftbquests\quests\data.snbt`, `chapter_groups.snbt`, `chapters\01_prologue.snbt`..`09_open_world.snbt`
+  - `R\pack\kubejs\data\abyssal\patchouli_books\covenant_codex\book.json`
+  - `R\pack\kubejs\assets\abyssal\patchouli_books\covenant_codex\en_us\categories\*.json`, `entries\*\*.json`
+  - `R\test\quest-server\logs\latest.log`

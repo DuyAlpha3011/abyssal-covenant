@@ -4,8 +4,8 @@
 (function () {
   function loadJson(relPath, fallback) {
     try {
-      const data = JsonIO.read(relPath);
-      if (data) return data;
+      var loadedObj = JsonIO.read(relPath);
+      if (loadedObj) return loadedObj;
     } catch (e) {
       console.warn('[Abyssal] Failed to load ' + relPath + ': ' + e);
     }

@@ -5,6 +5,50 @@ file = "config/ambientsounds.json"
 hash = "fb48fe7913c6e9d5f332832a105aa35b6644a55f23c94f2fc6be21ea675835e0"
 
 [[files]]
+file = "config/ftbquests/quests/chapter_groups.snbt"
+hash = "9d3e9ae9c684c0dd7feb91f971eb39b44cdb145ddd25ab5952765dbe224e5b13"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/01_prologue.snbt"
+hash = "f36a41ad97385c84de616514ee4bf7dfc080d1c70c57d5ba37a9b13e48e3121c"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/02_act1_whisper.snbt"
+hash = "8ada0f5e74bc01a657d3ce8e1f00c54394d85a30da6d7588c778c416383a67e9"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/03_act2_fracture.snbt"
+hash = "fd85d124266b2cacf8d1e2cd1203f4d1cf6ae90ba1f86a81a25723c667ebffcd"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/04_act3_tide.snbt"
+hash = "4fa790636cd71c121071d2dfd8f7b391806c953074da3a72d9848624e2355264"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/05_act4_requiem.snbt"
+hash = "d94d7554b4820e2dced77c50902b129f2755e7807319733b60b136ac5c713b97"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/06_create_industry.snbt"
+hash = "21dc7955031120cae5dce01c79454a881ca26e229c3631abd9e68e46f9047ef5"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/07_goetia_bosses.snbt"
+hash = "7432b8116011d43f620d706fc7c1ffad4d9dfe68d11b9fcddfd5419f522416ee"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/08_hearts_mca.snbt"
+hash = "e2c358a015fce537f3e8bf046336d716ddd541ddc6a54d067ed3341382b23513"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/09_open_world.snbt"
+hash = "667d699c9431e5c7e8db0c959fdfc2d9c6e8f149cb542a235ebd9113c2015338"
+
+[[files]]
+file = "config/ftbquests/quests/data.snbt"
+hash = "02c82d2bdb150da19626908794e13a1c01656ee976be9cbec00a770f82387197"
+
+[[files]]
 file = "config/man_config.toml"
 hash = "629d0996fd5cb4723041d5bdff4bffa129337aa32d00abf015c60fb228794c7a"
 
@@ -762,7 +806,7 @@ hash = "42c392fac7b842903ce3079cdd4d09ebb1fc08607aa23580c6e07ce3726539b2"
 
 [[files]]
 file = "kubejs/server_scripts/abyssal/00_config.js"
-hash = "43b4ff6a4f36dce143b545df0238f73ba3d8f08c5e901b13fc08f47658fff41b"
+hash = "839de024badb5c4c20934913251d4910505c1a0bfa70ac1447a20e1c16acdf29"
 
 [[files]]
 file = "kubejs/server_scripts/abyssal/01_state_helpers.js"
