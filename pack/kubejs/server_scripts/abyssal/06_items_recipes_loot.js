@@ -60,6 +60,19 @@
       return;
     }
 
+    if (id === 'abyssal:ash_memory_scroll') {
+      item.count -= 1;
+      const actFrags = ['frag_018', 'frag_026', 'frag_034', 'frag_040'];
+      const pick = actFrags[Math.min(act - 1, actFrags.length - 1)];
+      if (!A.giveFragmentToPlayer(player, pick)) {
+        const f = pickUnreadFragmentForAct(player, act);
+        if (f) A.giveFragmentToPlayer(player, f.id);
+      }
+      player.tell(Text.of('§7[Cuộn Tro Ký Ức] §fLớp tro rơi xuống, để lộ dòng thú tội cháy dở.'));
+      event.cancel();
+      return;
+    }
+
     if (id === 'abyssal:covenant_codex') {
       const day = A.getEffectiveDay(server);
       const karma = A.getKarma(player);
@@ -261,6 +274,15 @@
         },
         result: { item: 'abyssal:architect_signet' }
       }).id('abyssal:create_mech_architect_signet');
+
+      event.custom({
+        type: 'create:deploying',
+        ingredients: [
+          { item: 'create:brass_ingot' },
+          { item: 'abyssal:abyssal_seal_shard' }
+        ],
+        results: [{ item: 'abyssal:vessel_zero_tag' }]
+      }).id('abyssal:create_deploying_vessel_zero_tag');
     } else {
       // Fallbacks if Create is not present
       event.shapeless('abyssal:goetia_sigil_blank', ['minecraft:paper', 'minecraft:copper_ingot']).id('abyssal:fallback_sigil_blank');
@@ -270,9 +292,13 @@
       event.shapeless('abyssal:sculk_antidote', ['minecraft:sculk', 'minecraft:golden_apple', 'minecraft:glass_bottle']).id('abyssal:fallback_sculk_antidote');
       event.shaped('abyssal:unbinding_key', [' S ', 'SLS', ' S '], { S: 'abyssal:abyssal_seal_shard', L: 'abyssal:true_lexicon' }).id('abyssal:fallback_unbinding_key');
       event.shaped('abyssal:architect_signet', [' G ', 'GVG', ' S '], { G: 'minecraft:gold_ingot', V: 'abyssal:vessel_zero_tag', S: 'abyssal:abyssal_seal_shard' }).id('abyssal:fallback_architect_signet');
+      event.shapeless('abyssal:vessel_zero_tag', ['minecraft:gold_ingot', 'abyssal:abyssal_seal_shard', 'minecraft:name_tag']).id('abyssal:fallback_vessel_zero_tag');
     }
 
-    // Standard crafting recipes for offerings, charms, keys, and Goetia sigils
+    // Standard crafting recipes for story backups, offerings, charms, keys, and Goetia sigils
+    event.shapeless('abyssal:covenant_codex', ['minecraft:book', 'minecraft:copper_ingot', 'minecraft:torch']).id('abyssal:covenant_codex');
+    event.shapeless('abyssal:ash_memory_scroll', ['minecraft:paper', 'minecraft:charcoal', 'abyssal:lore_tablet_fragment']).id('abyssal:ash_memory_scroll');
+    event.shaped('abyssal:true_lexicon', [' S ', 'KBF', ' S '], { S: 'abyssal:abyssal_seal_shard', K: 'abyssal:sculk_ward_key', B: 'minecraft:book', F: 'abyssal:lore_tablet_fragment' }).id('abyssal:true_lexicon');
     event.shaped('abyssal:sculk_ward_key', [' E ', 'EDE', ' C '], { E: 'minecraft:echo_shard', D: 'minecraft:deepslate', C: 'minecraft:copper_ingot' }).id('abyssal:sculk_ward_key');
     event.shapeless('abyssal:blood_seal_wax', ['minecraft:honeycomb', 'minecraft:redstone', 'minecraft:nether_wart']).id('abyssal:blood_seal_wax');
     event.shapeless('abyssal:abyssal_pearl_offering', ['minecraft:ender_pearl', 'minecraft:prismarine_crystals']).id('abyssal:abyssal_pearl_offering');
@@ -303,6 +329,16 @@
         .addLootTypeModifier(LootType.CHEST)
         .randomChance(0.10)
         .addLoot('abyssal:goetia_sigil_blank');
+
+      event
+        .addLootTypeModifier(LootType.CHEST)
+        .randomChance(0.12)
+        .addLoot('abyssal:ash_memory_scroll');
+
+      event
+        .addLootTableModifier('minecraft:chests/ancient_city')
+        .randomChance(0.35)
+        .addLoot('abyssal:vessel_zero_tag');
     });
   }
 })();

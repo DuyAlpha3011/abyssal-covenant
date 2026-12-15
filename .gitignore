@@ -2,6 +2,8 @@
 tools/bin/
 tools/shader/bin/
 tools/**/bin/
+tools/qa/.cache/
+.cache/
 *.exe
 
 # Local test servers and QA screenshots/instances

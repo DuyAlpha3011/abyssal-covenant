@@ -221,9 +221,16 @@
 
     broadcastBossLine(entity, bossDef, 'death');
 
-    // Drop seal shards at boss position
+    // Drop seal shards & story relics at boss position
     try {
       entity.block.popItem(Item.of('abyssal:abyssal_seal_shard', bossDef.shards || 1));
+      if (bossDef.key === 'malphas') {
+        entity.block.popItem(Item.of('abyssal:vessel_zero_tag', 1));
+      } else if (bossDef.key === 'stolas') {
+        entity.block.popItem(Item.of('abyssal:true_lexicon', 1));
+      } else if (bossDef.key === 'bael' || bossDef.key === 'belial') {
+        entity.block.popItem(Item.of('abyssal:ash_memory_scroll', 1));
+      }
     } catch (e) {}
 
     // Advance effective day offset & demon slain count

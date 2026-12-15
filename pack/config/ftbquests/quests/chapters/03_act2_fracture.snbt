@@ -10,7 +10,7 @@
 	quests: [
 		{
 			description: [
-				"Đêm tối bắt đầu kéo dài và nặng nề hơn. Những thủ lĩnh tầm trung thức giấc, còn các bản ghi chép lịch sử bắt đầu tự vả vào mặt nhau."
+				"Đêm tối bắt đầu kéo dài và nặng nề hơn. Những thủ lĩnh tầm trung thức giấc, còn các bản ghi chép lịch sử bắt đầu mâu thuẫn lẫn nhau."
 			]
 			icon: "abyssal:sculk_ward_key"
 			id: "51D97E37F1F2B0DD"

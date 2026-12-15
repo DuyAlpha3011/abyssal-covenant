@@ -6,7 +6,7 @@
 ---
 
 ## 1. Automated Linter (`R\tools\lint\lint.mjs`)
-- Latest run: **118** JSON/mcmeta files checked, **0 errors**, **0 warnings** (`CONTRACT.md` v1.1.0 includes all 21 sound events).
+- Latest run (after `#34` and `#36`): **120** JSON/mcmeta files checked, **11** SNBT files checked, **0** errors, **0** warnings.
 - `CONTRACT.md` v1.1.0 parsed: **27** items, **0** blocks, **21** sounds, **49** total IDs.
 
 ---
@@ -41,7 +41,26 @@
 
 ---
 
-## 5. Pending Reviews
-- **Scripts (`@scripter`):** Waiting for `[done]` (preliminary check shows clean throttling and Dual Lexicon gating, with 2 missing `_spared` stage grants flagged by `lint.mjs`: `abyssal_boss_vassago_spared`, `abyssal_boss_stolas_spared`).
-- **Quests & Patchouli (`@quests`):** Waiting for `[done]` (SNBT syntax already passing 11/11 in `lint.mjs`).
-- **Shader & QA (`@shader`, `@qa`):** Waiting for `[done]`.
+## 5. Scripts Review (`@scripter`, #36–#37)
+- **Performance / Throttling:** Clean. `02_director.js` throttles at 100/200 ticks; `03_horror_events.js` throttles at 80 ticks with per-player cooldowns and safely restores flickered torches (`AbyssalPendingRestores` + `ServerEvents.unloaded`); `04_personalities.js` throttles at 60 ticks capped at 8 mobs/player; `05_choices_shrines_dialogue.js` fast-paths shrine checks before 3x3x3 scanning.
+- **Dual Lexicon Gating:** `01_state_helpers.js` (`buildFragmentBook`) properly hides `vaelith_true_meaning` until `abyssal_lexicon_unlocked`.
+- **Resolved Issues (#36):**
+  1. Fixed Rhino `const data` redeclaration in `00_config.js` (`abyssal_data/*.json` loads with 0 errors/warnings).
+  2. Added peaceful sparing rituals in `05_choices_shrines_dialogue.js` for Stolas (`abyssal_boss_stolas_spared`) and Vassago (`abyssal_boss_vassago_spared`).
+  3. Made `abyssal:vessel_zero_tag`, `abyssal:ash_memory_scroll`, and `abyssal:true_lexicon` obtainable via recipes, boss drops, and LootJS chest injection.
+- **Boot Verification (`#37`):** `R\test\script-server` (`boot-test.ps1` exit 0 in 28s; 1/1 startup, 8/8 server scripts, 25/25 recipes, 0 errors/warnings).
+
+---
+
+## 6. Quests & Patchouli Review (`@quests`, #31 -> #34)
+- **Structure & Counts:** 9 FTB Quests chapters, **105 quests**, 28 Patchouli entries (`covenant_codex`), SNBT brace/quote balance 11/11 clean.
+- **Spoiler Gating:** Patchouli entries revealing the Twist (`truth_architects.json`, `architects_dossiers.json`, `vaelith_true_lexicon.json`) are properly gated behind `abyssal:lexicon_unlocked` + `secret: true`.
+- **Resolved Issues (#34):**
+  - `03_act2_fracture.snbt` L13 updated from colloquial slang to `"bắt đầu mâu thuẫn lẫn nhau"`.
+  - `04_act3_tide.snbt` (`05961038E0AD2A9C`) updated to reward `abyssal:vessel_zero_tag` + `frag_034`.
+- **Boot Verification (`#34`):** `R\test\quest-server` (`boot-test.ps1` exit 0 in 36s; Loaded 4 chapter groups, 9 chapters, 105 quests, Patchouli reloaded, 0 errors).
+
+---
+
+## 7. Pending Reviews
+- **Shader & QA (`@shader`, `@qa`):** Waiting for Part B client test & `.mrpack` rebuild check (`#35`).

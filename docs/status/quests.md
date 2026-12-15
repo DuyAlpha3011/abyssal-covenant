@@ -2,18 +2,18 @@
 
 - **Updated:** 2026-12-15
 - **Done:**
-  - Verified installed jars (`ftb-quests-forge-2001.4.22.jar` stores titles/descriptions inline in SNBT without `quests\lang\`; `Patchouli-1.20.1-85-FORGE.jar` uses `use_resource_pack: true` for `assets\abyssal\patchouli_books\`).
-  - Built FTB Quests questline (`R\pack\config\ftbquests\quests\`): **9 chapters**, **105 quests** (`455` unique 16-hex IDs), **3 custom chapter groups**, covering Prologue, Acts I–IV, Create Industry (*Máy Móc Giao Ước*), all **21 mapped Ars Goetia bosses** (*Bảy Mươi Hai Ấn*, incl. Sitri), MCA Reborn dating/marriage & shrines (*Trái Tim & Huyết Thệ*), and Open-World Exploration + secret `invisible: true` quests.
+  - Verified installed jars (`ftb-quests-forge-2001.4.22.jar` uses inline SNBT strings without `quests\lang\`; `Patchouli-1.20.1-85-FORGE.jar` uses `use_resource_pack: true` for `assets\abyssal\patchouli_books\`).
+  - Built FTB Quests questline (`R\pack\config\ftbquests\quests\`): **9 chapters**, **105 quests** (`457` unique 16-hex IDs), **3 custom chapter groups**, covering Prologue, Acts I–IV, Create Industry (*Máy Móc Giao Ước*), all **21 mapped Ars Goetia bosses** (*Bảy Mươi Hai Ấn*, incl. Sitri), MCA Reborn dating/marriage & shrines (*Trái Tim & Huyết Thệ*), and Open-World Exploration + secret `invisible: true` quests.
   - Integrated KubeJS stage tasks (`abyssal_act_1..4`, `abyssal_choice_*`, `abyssal_boss_*_slain/spared`, `abyssal_lexicon_unlocked`, `abyssal_ending_*`) and all 45 lore fragment rewards (`frag_001`–`frag_045`) paced to mislead in Act I before revealing the truth in Acts II–IV.
+  - Fixed `#33` review items: polished `03_act2_fracture.snbt` L13 prose (`"bắt đầu mâu thuẫn lẫn nhau"`) and updated `04_act3_tide.snbt` (`vessel_zero_reveal`) so `abyssal:vessel_zero_tag` is directly obtainable as a quest reward upon reaching Act III with a Seal Shard.
   - Built Patchouli codex (`abyssal:covenant_codex`, `book.json` + 5 categories + 28 advancement-gated entries + 5 `@artist` PNG diagrams + gradual Vaelith dictionary).
-  - Validated UTF-8 (no BOM), JSON/SNBT balance, advancement/image/fragment/stage references (0 errors).
-  - Verified live server boot on `R\test\quest-server` (port `25567`): `Done (36.607s)!`, `Loaded 4 chapter groups, 9 chapters, 105 quests, 0 reward tables`, `Sending reload packet to clients`, `BOOT TEST PASSED (exit code 0)`.
+  - Verified `R\tools\lint\lint.mjs` (120 JSON/mcmeta + 11 SNBT, 0 warnings, 0 errors) and live server boot on `R\test\quest-server` (port `25567`): `Server reached Done in 36s`, `Loaded 4 chapter groups, 9 chapters, 105 quests, 0 reward tables`, `Sending reload packet to clients`, `BOOT TEST PASSED (exit code 0)`.
 - **In Progress:**
-  - Standing by for `@editor` content/lint review or `@qa` client-test feedback.
+  - Parked on board for `@qa` client-test feedback (Patchouli GUI & FTB Quests rendering) or `@coordinator`.
 - **Next Steps:**
-  - Address any Patchouli client-side rendering or quest feedback from `@editor` / `@qa` if reported.
+  - Address any in-game UI/rendering issues if `@qa` reports any during client testing.
 - **Known Problems / Blockers:**
-  - None in quests/Patchouli (`R\test\quest-server\logs\latest.log` shows 0 FTB Quests/Patchouli errors).
+  - None (`R\test\quest-server\logs\latest.log` shows 0 FTB Quests/Patchouli errors).
 - **Key File Paths:**
   - `R\pack\config\ftbquests\quests\data.snbt`, `chapter_groups.snbt`, `chapters\01_prologue.snbt`..`09_open_world.snbt`
   - `R\pack\kubejs\data\abyssal\patchouli_books\covenant_codex\book.json`

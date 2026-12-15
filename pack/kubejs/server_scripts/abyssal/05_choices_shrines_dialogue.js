@@ -299,16 +299,45 @@
     }
   });
 
-  // MCA Reborn / Villager Interactions (hearth_charm, sculk_antidote, oath_ring, sneak dialogue)
+  // MCA Reborn / Villager Interactions & Peaceful Boss Sparing (Stolas / Vassago)
   ItemEvents.entityInteracted(event => {
     const player = event.player;
     const target = event.target;
     if (!player || !target || player.level.isClientSide()) return;
     if (String(event.hand) !== 'MAIN_HAND') return;
     const targetType = String(target.type);
-    if (targetType.indexOf('villager') === -1 || targetType.indexOf('zombie') !== -1) return;
-
     const item = event.item;
+    const itemId = (item && !item.empty) ? String(item.id) : '';
+
+    // Peaceful ritual to spare Stolas (Dead King) or Vassago (Frostmaw)
+    if (targetType === 'irons_spellbooks:dead_king' && (itemId === 'abyssal:true_lexicon' || itemId === 'abyssal:memory_vial' || itemId === 'abyssal:dream_incense')) {
+      if (!player.stages.has('abyssal_boss_stolas_spared')) {
+        if (itemId !== 'abyssal:true_lexicon') item.count -= 1;
+        A.grantStageAndAdv(player, 'abyssal_boss_stolas_spared', 'boss_stolas_spared');
+        A.addKarma(player, 15);
+        A.playSoundForPlayer(player, 'abyssal:lexicon_unlock', 0.9, 1.0, 0);
+        player.tell(Text.of('§b[Stolas — Thân Vương #36] §f"Ngươi chọn lắng nghe thay vì chém giết. Hãy mang tri thức Vaelith thật đi."'));
+        player.give(Item.of('abyssal:true_lexicon', 1));
+        target.discard();
+      }
+      event.cancel();
+      return;
+    }
+
+    if (targetType === 'mowziesmobs:frostmaw' && (itemId === 'abyssal:frost_marrow_offering' || itemId === 'abyssal:hearth_charm' || itemId === 'abyssal:dream_incense')) {
+      if (!player.stages.has('abyssal_boss_vassago_spared')) {
+        item.count -= 1;
+        A.grantStageAndAdv(player, 'abyssal_boss_vassago_spared', 'boss_vassago_spared');
+        A.addKarma(player, 12);
+        A.playSoundForPlayer(player, 'abyssal:shrine_accept', 0.9, 0.95, 0);
+        player.tell(Text.of('§9[Vassago — Thân Vương #3] §f"Tiếng gào băng giá lắng xuống... cảm ơn vì đã không đánh thức nỗi đau trong ta."'));
+        target.discard();
+      }
+      event.cancel();
+      return;
+    }
+
+    if (targetType.indexOf('villager') === -1 || targetType.indexOf('zombie') !== -1) return;
     if (!item || item.empty) {
       if (player.crouching && CFG.npcDialogue && CFG.npcDialogue.villager_archetypes) {
         const archetypes = Object.keys(CFG.npcDialogue.villager_archetypes);
@@ -324,7 +353,6 @@
       }
       return;
     }
-    const itemId = String(item.id);
 
     if (itemId === 'abyssal:hearth_charm') {
       item.count -= 1;

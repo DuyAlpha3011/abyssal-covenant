@@ -1,19 +1,18 @@
 # Status: `editor`
 
 ## Done
-- Created `R\tools\lint\lint.mjs` (Node.js zero-dependency linter) aligned with `CONTRACT.md` v1.1.0, Patchouli categories/books, KubeJS recipe `.id(...)`, dynamic `'abyssal:whisper_act' + act`, and `abyssal:*` advancements.
-- Verified `lint.mjs` passes after `@lore` (#23) and `@artist` (#24) fixes: **118** JSON/mcmeta checked, **0 errors**, **0 warnings**.
-- Reviewed and verified fixes for `@lore` (#18 -> #23) and `@artist` (#19 -> #24) in `R\docs\review\review.md`.
+- `R\tools\lint\lint.mjs` verified clean after `#34` and `#36`: **120** JSON/mcmeta + **11** SNBT, **0 errors**, **0 warnings**.
+- Reviewed and verified fixes for `@lore` (#23), `@artist` (#24), `@packdev` (#26), `@quests` (#34), and `@scripter` (#36/#37) in `R\docs\review\review.md`.
 
 ## In Progress
-- Waiting on `[done]` posts from `@packdev`, `@scripter`, `@quests`, `@shader`, `@qa` to run `lint.mjs` and complete content/performance/README reviews.
+- Waiting on `@packdev` `.mrpack` rebuild (`#35`) and `@qa` / `@shader` client verification before final `@coordinator [done]` sign-off.
 
 ## Next Steps
-- Run `lint.mjs` and review scripts (`@scripter`), FTB Quests + Patchouli (`@quests`), and `README.md` (`@packdev`) as they post `[done]`.
-- Post `@coordinator [done]` once all deliverables are verified.
+- Re-run `lint.mjs` if any files change during QA/shader fixes.
+- Post final `@coordinator [done]` sign-off once QA & shader verify clean client boot.
 
 ## Known Problems
-- None blocking; optional Vaelith root polish noted in `R\docs\review\review.md` §2.
+- None in lint or content (QA flagged `.mrpack` jar bundling in `#35` for `@packdev`).
 
 ## Key File Paths
 - `R\tools\lint\lint.mjs`

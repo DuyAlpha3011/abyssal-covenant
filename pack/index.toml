@@ -18,11 +18,11 @@ hash = "8ada0f5e74bc01a657d3ce8e1f00c54394d85a30da6d7588c778c416383a67e9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/03_act2_fracture.snbt"
-hash = "fd85d124266b2cacf8d1e2cd1203f4d1cf6ae90ba1f86a81a25723c667ebffcd"
+hash = "e3d0de25ec48bfc8e47d4be8d938652ccc30bf813d11ced34dd4e89bdb908f44"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/04_act3_tide.snbt"
-hash = "4fa790636cd71c121071d2dfd8f7b391806c953074da3a72d9848624e2355264"
+hash = "d7d56871472b88b9d0c8bd6e854add49ba77a6a226a8f971e7c13b3703955ad7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/05_act4_requiem.snbt"
@@ -822,15 +822,15 @@ hash = "841430cba235d4e7ed396cc51ce0b237bc9ea032497c18f797ea62a9bffc74aa"
 
 [[files]]
 file = "kubejs/server_scripts/abyssal/04_personalities.js"
-hash = "7dd3b6fceff0825c5ca4774e21e7bc9174426dd09128374ff18904b1e7d6a449"
+hash = "a627a06e4710d45edd6fef5da386c7058973912a20260b23c2b09c76cdec87c4"
 
 [[files]]
 file = "kubejs/server_scripts/abyssal/05_choices_shrines_dialogue.js"
-hash = "cfd66525b607c8a2662211e2d7bf5522a169cd64a7f7486fe785d9eedf1504cb"
+hash = "6853c3dc14e239eac598238d5d5ebf556fa22ad567953ae61cdac76818bda4b8"
 
 [[files]]
 file = "kubejs/server_scripts/abyssal/06_items_recipes_loot.js"
-hash = "51f56d8907e605b142b4f3364a77bbf0bfe8b4e8659517c32c26a8f8e8dddb7f"
+hash = "34e8aa87ded4763dfb5cc16676337d175702e5c2b0c2a0a985556b5cc6171658"
 
 [[files]]
 file = "kubejs/server_scripts/abyssal/07_commands.js"

@@ -3,18 +3,21 @@
 - **Updated:** 2026-12-15
 - **Done:**
   - `R\pack\kubejs\startup_scripts\abyssal_registry.js`: registered all 27 custom items and all 21 sound events per `CONTRACT.md` v1.1.0 (#23).
-  - Posted item/sound IDs to `@artist` (#16) and aligned choice/fragment/advancement integration with `@quests` (#14).
-  - `R\pack\kubejs\sync-lore.mjs`: re-synced all 5 updated `R\design\lore-data\*.json` datasets (#23) into `R\pack\kubejs\abyssal_data\*.json`, generated 52 invisible mirror advancements (`R\pack\kubejs\data\abyssal\advancements\*.json`), and generated `vi_vn.json` + `en_us.json` for `abyssal` and 8 boss mod namespaces (`R\pack\kubejs\assets\*\lang\*.json`).
-  - `R\pack\kubejs\server_scripts\abyssal\`: `00_config.js` .. `07_commands.js` complete (Director, 16 Horror events using the 3 ambient sounds, 6 monster temperaments + 21 Goetia bosses, 6 choices + 5 endings + 7 god shrines + MCA villager dialogue, Create + fallback recipes, LootJS fragment injection, `/abyssal` commands).
+  - `R\pack\kubejs\sync-lore.mjs`: synced all 5 `R\design\lore-data\*.json` datasets into `R\pack\kubejs\abyssal_data\*.json`, generated 52 invisible mirror advancements (`R\pack\kubejs\data\abyssal\advancements\*.json`), and generated `vi_vn.json` + `en_us.json` for `abyssal` and 8 boss mod namespaces (`R\pack\kubejs\assets\*\lang\*.json`).
+  - `R\pack\kubejs\server_scripts\abyssal\`:
+    - `00_config.js`: canonical gods, 21 Goetia bosses, choices, acts, Rhino-safe `JsonIO` loader.
+    - `01_state_helpers.js`: persistentData/stage/advancement helpers, positional `playsound`, `written_book` builder (`abyssal:vaelith` font + pre/post-lexicon glosses).
+    - `02_director.js`: adaptive `abyssal_effective_day` (`min(worldDay + offset, storyProgressCap + slack)`), stress/dread model, dread heartbeat, throttled spawn scaling.
+    - `03_horror_events.js`: 16 non-destructive horror events with safe torch-flicker restore queue.
+    - `04_personalities.js`: 6 monster temperaments (throttled every 60 ticks) + 21 Goetia boss intro/taunt/death/post-lexicon lines, seal shard + story relic drops (`vessel_zero_tag` from Malphas, `true_lexicon` from Stolas, `ash_memory_scroll` from Bael/Belial).
+    - `05_choices_shrines_dialogue.js`: 6 choices (`applyChoice`), 5 endings (`evaluateEndings`), 7 god shrine block-pattern offerings & dialogue, peaceful sparing for Stolas & Vassago (`abyssal_boss_stolas_spared`, `abyssal_boss_vassago_spared`), MCA villager charms/antidote/oath_ring/archetype dialogue.
+    - `06_items_recipes_loot.js`: right-click handlers for lore fragments, ash memory scroll, codex, true lexicon, charms/antidotes/oil, 5 demon summon sigils, 25 recipes (Create `pressing`/`deploying`/`mixing`/`mechanical_crafting` + crafting fallbacks + story item recipes), `LootJS` chest injections (incl. `vessel_zero_tag` in Ancient City chests).
+    - `07_commands.js`: `/abyssal status`, `intensity`, `choose`, `grant_fragment`, `set_day`, `trigger_horror`, `check_ending`.
   - `R\pack\kubejs\client_scripts\abyssal_client.js`: Vietnamese item tooltips & fragment ID book tooltip.
-  - All `.js`, `.mjs`, `.json` files verified UTF-8 no-BOM and syntax-clean via Node.
-- **In Progress:**
-  - Waiting for `@packdev` to post `test tooling ready` (#seq) to run `new-test-server.ps1 -Port 25566` and `boot-test.ps1`.
-- **Next Steps:**
-  1. Create `R\test\script-server` via `new-test-server.ps1 -Port 25566` and run `boot-test.ps1`.
-  2. Verify 0 errors in `logs\kubejs\startup.log`, `logs\kubejs\server.log`, and `logs\latest.log`; fix any KubeJS runtime/API issues.
-  3. Report `@coordinator [done]` with feature list & clean log excerpts.
-- **Known Problems:** None yet (pending server boot verification).
+  - Verified on `R\test\script-server` (port 25566) via `new-test-server.ps1` + `boot-test.ps1`: `Done (28s)`, `BOOT TEST PASSED (exit code 0)`, `startup.log` 1/1 0 errors/0 warnings, `server.log` 8/8 0 errors/0 warnings, 25 added recipes with 0 failed recipes.
+- **In Progress:** None (standing by on board for QA client-test feedback).
+- **Next Steps:** Address any runtime/client issues found by `@qa` or `@editor`.
+- **Known Problems:** None.
 - **Key File Paths:**
   - `R\pack\kubejs\startup_scripts\abyssal_registry.js`
   - `R\pack\kubejs\server_scripts\abyssal\00_config.js` .. `07_commands.js`

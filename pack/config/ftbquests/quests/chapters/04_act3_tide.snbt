@@ -242,7 +242,7 @@
 		{
 			dependencies: ["ED8D1A2120D32EC9"]
 			description: [
-				"Chế tạo hoặc tìm ra chiếc thẻ đồng rỉ sét mang mã hiệu của kẻ phản đối Giao Ước đầu tiên."
+				"Khi đối chiếu Chân Tự Điển với Mảnh Ấn Vực Thẳm đầu tiên ngươi mang về từ Hồi III, Nữ Tu Seraphina run rẩy trao lại chiếc thẻ đồng rỉ sét mang mã hiệu của kẻ phản đối Giao Ước."
 				""
 				"Ngươi không phải người ngoài cuộc được Thất Thần triệu hồi. Ngươi chính là &cKiến Tạo Sư Thứ Tám&r bị xóa ký ức."
 			]
@@ -250,16 +250,21 @@
 			id: "05961038E0AD2A9C"
 			rewards: [
 				{
+					id: "11FB759E185C3E07"
+					item: "abyssal:vessel_zero_tag"
+					type: "item"
+				}
+				{
 					command: "/abyssal grant_fragment @p frag_034"
 					elevate_perms: true
 					icon: "abyssal:lore_tablet_fragment"
-					id: "11FB759E185C3E07"
+					id: "F01696658131B1CE"
 					silent: true
 					title: "Nhận: Thẻ Đồng Số 0 — Hồ Sơ Tẩy Não"
 					type: "command"
 				}
 				{
-					id: "F01696658131B1CE"
+					id: "D4A6534A842A7B11"
 					type: "xp"
 					xp: 200
 				}
@@ -269,7 +274,13 @@
 			tasks: [
 				{
 					id: "4397F3D32869ED62"
-					item: "abyssal:vessel_zero_tag"
+					stage: "abyssal_act_3"
+					title: "Đạt Hồi III"
+					type: "gamestage"
+				}
+				{
+					id: "EFA4B326CA56578E"
+					item: "abyssal:abyssal_seal_shard"
 					type: "item"
 				}
 			]
