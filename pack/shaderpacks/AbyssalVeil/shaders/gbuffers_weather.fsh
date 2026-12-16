@@ -1,5 +1,7 @@
 #version 120
 
+#include "/lib/atmosphere.glsl"
+
 uniform sampler2D texture;
 uniform sampler2D lightmap;
 uniform float alphaTestRef;
@@ -14,6 +16,7 @@ void main() {
     if (color.a < alphaTestRef) {
         discard;
     }
-    color.rgb *= texture2D(lightmap, lmcoord).rgb * vec3(0.85, 0.92, 1.0);
-    gl_FragData[0] = color;
+    vec3 albedo = srgbToLinear(color.rgb);
+    vec3 lmCol = srgbToLinear(texture2D(lightmap, lmcoord).rgb);
+    gl_FragData[0] = vec4(albedo * lmCol * vec3(0.75, 0.88, 1.08), color.a * 0.72);
 }

@@ -1,0 +1,47 @@
+{
+  "structure_id": "abyssal:village_chapel",
+  "data_version": 3465,
+  "size": [
+    17,
+    26,
+    23
+  ],
+  "stats": {
+    "total_blocks": 3198,
+    "solid_blocks": 2238,
+    "air_blocks": 960,
+    "unique_states": 69,
+    "clipped_writes": 0
+  },
+  "anchors": {
+    "hollis": {
+      "x": 8,
+      "y": 4,
+      "z": 14,
+      "facing": "south"
+    },
+    "lucia": {
+      "x": 6,
+      "y": 5,
+      "z": 6,
+      "facing": "south"
+    },
+    "shrine_aureth": {
+      "x": 8,
+      "y": 5,
+      "z": 5
+    },
+    "bell": {
+      "x": 8,
+      "y": 17,
+      "z": 17
+    },
+    "entrance": {
+      "x": 8,
+      "y": 4,
+      "z": 21,
+      "facing": "north"
+    }
+  },
+  "ground_y": 3
+}

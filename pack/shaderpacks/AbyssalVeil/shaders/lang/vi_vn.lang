@@ -1,26 +1,59 @@
 # Tuy chon Shader AbyssalVeil (Tieng Viet)
 
-profile.LOW=Thấp (Mặc định - GTX 1650)
-profile.MEDIUM=Trung bình (Đổ bóng)
-profile.HIGH=Cao (Bóng mềm)
-profile.comment=Mức Thấp tắt đổ bóng để giữ FPS cao. Trung bình/Cao bật đổ bóng mặt trời & mặt trăng.
+profile.POTATO=Siêu Nhẹ (Intel UHD / Vega - Nước trời + Đèn màu + Đèn tay + CAS)
+profile.LOW=Thấp (GTX 1650 - SSR 8 bước + Bloom + Đèn màu + CAS)
+profile.MEDIUM=Trung bình (RTX 2060S - Đổ bóng + SSR 16 bước + Bloom + Đèn màu)
+profile.HIGH=Cao (Bóng mềm 4 mẫu PCF + SSR 24 bước + Sương thể tích)
+profile.ULTRA=Cực Cao (Bóng 3072px 9 mẫu PCF + SSR 32 bước + Bloom & CAS tối đa)
+profile.comment=Cả 5 mức đều bật ánh sáng động cầm tay, ánh sáng đặt block đúng màu (đèn linh hồn xanh lam, đuốc vàng ấm, đá đỏ thẫm, thạch anh tím) và làm nét FidelityFX CAS.
 
+screen.LIGHTING=Ánh Sáng & Đèn Màu
+screen.LIGHTING.comment=Ánh sáng động cầm tay thời gian thực và lan tỏa ánh sáng đặt block đúng màu theo không gian màn hình.
+screen.WATER=Mặt Nước & Phản Chiếu
+screen.WATER.comment=Sóng nước chuyển động, phản chiếu không gian màn hình (SSR), phản chiếu bầu trời/trăng, vệt sáng đáy nước và độ sâu bờ.
 screen.ATMOSPHERE=Sương Mù & Khí Quyển
-screen.ATMOSPHERE.comment=Sương mù chiều sâu, sắc sculk dưới hang, nước tối vực thẳm và sắc lạnh ban đêm.
+screen.ATMOSPHERE.comment=Sương mù chiều sâu, sắc sculk dưới hang và sắc lạnh ban đêm.
 screen.HORROR=Kinh Dị & Tám Pha Trăng
 screen.HORROR.comment=Sắc thái Tám Pha Trăng, ánh trăng quá nhiệt, nhịp tim bóng tối và hiệu ứng thấp máu.
-screen.POST=Hậu Kỳ
-screen.POST.comment=Độ tối viền màn hình và nhiễu hạt phim.
+screen.POST=Hậu Kỳ, Bloom & Làm Nét CAS
+screen.POST.comment=Quầng sáng HDR (Bloom), làm nét AMD FidelityFX CAS sắc như DLSS, tối viền màn hình và nhiễu hạt phim.
 screen.SHADOWS=Đổ Bóng (Tùy chọn)
-screen.SHADOWS.comment=Đổ bóng động (tắt ở mức Thấp để tối ưu hiệu năng).
+screen.SHADOWS.comment=Đổ bóng động từ mặt trời và mặt trăng (tắt ở mức Siêu Nhẹ / Thấp để tối đa FPS).
+
+option.DYNAMIC_HANDLIGHT=Ánh Sáng Cầm Tay
+option.DYNAMIC_HANDLIGHT.comment=Cầm đuốc, đèn lồng, đèn linh hồn, lửa trại, đá phát sáng, thạch anh tím hay xô dung nham sẽ chiếu sáng trực tiếp vách hang, quái vật và mặt nước.
+option.HANDLIGHT_STRENGTH=Độ Sáng Đèn Tay
+option.HANDLIGHT_STRENGTH.comment=Điều chỉnh cường độ ánh sáng phát ra từ vật phẩm cầm trên tay.
+option.COLORED_BLOCK_LIGHT=Ánh Sáng Đặt Block Đúng Màu
+option.COLORED_BLOCK_LIGHT.comment=Đèn Linh Hồn/Phong Ấn đặt xuống phát ánh sáng xanh lam thật, Đuốc phát vàng ấm, Đá Đỏ phát đỏ thẫm và Thạch Anh Tím phát ánh tím lên các khối xung quanh.
+option.COLORED_LIGHT_QUALITY=Độ Lan Ánh Sáng Màu
+option.COLORED_LIGHT_QUALITY.comment=0 = Nhanh (Siêu Nhẹ), 1 = Cân bằng (Thấp/Trung bình), 2 = Rộng 3 vòng (Cao/Cực Cao).
+value.COLORED_LIGHT_QUALITY.0=Nhanh (Siêu Nhẹ)
+value.COLORED_LIGHT_QUALITY.1=Cân bằng
+value.COLORED_LIGHT_QUALITY.2=Rộng (Cực Cao)
+
+option.WATER_REFLECTIONS=Phản Chiếu Mặt Nước (SSR)
+option.WATER_REFLECTIONS.comment=Bật phản chiếu công trình, đèn lồng, cây cối, bầu trời, mặt trăng, sao và mây trên mặt nước.
+option.SSR_QUALITY=Chất Lượng Phản Chiếu
+option.SSR_QUALITY.comment=0 = Chỉ bầu trời (Siêu Nhẹ), 1 = Nhanh 8 bước (Thấp), 2 = 16 bước + tinh chỉnh (Trung bình), 3 = 24 bước + tinh chỉnh (Cao), 4 = 32 bước + tinh chỉnh (Cực Cao).
+value.SSR_QUALITY.0=Chỉ bầu trời (Siêu Nhẹ)
+value.SSR_QUALITY.1=Nhanh (8 bước)
+value.SSR_QUALITY.2=Trung bình (16 bước)
+value.SSR_QUALITY.3=Cao (24 bước)
+value.SSR_QUALITY.4=Cực Cao (32 bước)
+option.WATER_CAUSTICS=Vệt Sáng Đáy Nước
+option.WATER_CAUSTICS.comment=Các vệt ánh sáng gợn sóng lung linh trên nền cát và đá vùng nước nông.
+option.WATER_DARKENING=Độ Sâu & Tối Mặt Nước
+option.WATER_DARKENING.comment=Điều chỉnh độ hấp thụ ánh sáng theo độ sâu từ bờ trong vắt sang nước xanh đen vực thẳm.
 
 option.ENABLE_SHADOWS=Đổ Bóng Động
 option.ENABLE_SHADOWS.comment=Bật/tắt đổ bóng từ mặt trời và mặt trăng. Tắt để đạt FPS cao nhất.
 option.SHADOW_QUALITY=Lọc Đổ Bóng
-option.SHADOW_QUALITY.comment=0 = Tắt, 1 = Nhanh (1 mẫu), 2 = Mềm (4 mẫu PCF).
+option.SHADOW_QUALITY.comment=0 = Tắt, 1 = Nhanh (1 mẫu), 2 = Mềm (4 mẫu PCF), 3 = Cực Mềm (9 mẫu PCF).
 value.SHADOW_QUALITY.0=Tắt
 value.SHADOW_QUALITY.1=Nhanh
-value.SHADOW_QUALITY.2=Mềm (PCF)
+value.SHADOW_QUALITY.2=Mềm (4 mẫu PCF)
+value.SHADOW_QUALITY.3=Cực Mềm (9 mẫu PCF)
 option.shadowMapResolution=Độ Phân Giải Bóng
 option.shadowMapResolution.comment=Độ phân giải bản đồ bóng.
 option.shadowDistance=Khoảng Cách Bóng
@@ -30,8 +63,6 @@ option.FOG_DENSITY=Mật Độ Sương Mù
 option.FOG_DENSITY.comment=Điều chỉnh độ dày sương mù ngoài trời và trong hang động.
 option.SCULK_FOG_TINT=Sắc Sculk Hang Động
 option.SCULK_FOG_TINT.comment=Độ đậm sắc xanh sculk trong sương mù khi xuống lòng đất.
-option.WATER_DARKENING=Làm Tối Mặt Nước
-option.WATER_DARKENING.comment=Biến mặt nước và tầm nhìn dưới nước thành màu xanh đen vực thẳm.
 option.NIGHT_COLD_GRADE=Sắc Lạnh Ban Đêm
 option.NIGHT_COLD_GRADE.comment=Giảm bão hòa màu và phủ sắc lạnh vào ban đêm.
 
@@ -46,6 +77,14 @@ option.LOW_HEALTH_EFFECTS.comment=Viền màn hình đỏ thẫm đập theo nh�
 option.ENABLE_CHROMATIC_ABERRATION=Tán Sắc Khi Nguy Kịch
 option.ENABLE_CHROMATIC_ABERRATION.comment=Tán sắc nhẹ ở rìa màn hình khi gần chết hoặc bị mù.
 
+option.ENABLE_BLOOM=Quầng Sáng HDR (Bloom)
+option.ENABLE_BLOOM.comment=Tạo quầng sáng dịu quanh đuốc, đèn lồng, lửa linh hồn, thạch anh tím, kính màu và mặt trăng.
+option.BLOOM_STRENGTH=Cường Độ Bloom
+option.BLOOM_STRENGTH.comment=Điều chỉnh độ rực của quầng sáng Bloom.
+option.CAS_SHARPEN=Làm Nét FidelityFX CAS
+option.CAS_SHARPEN.comment=Làm nét thích ứng tương phản AMD 5 mẫu nhẹ mượt, sắc nét chi tiết khối không viền giả.
+option.CAS_STRENGTH=Độ Nét CAS
+option.CAS_STRENGTH.comment=Điều chỉnh độ sắc nét FidelityFX CAS (khuyên dùng 0.45).
 option.VIGNETTE_STRENGTH=Độ Tối Viền (Vignette)
 option.VIGNETTE_STRENGTH.comment=Làm tối nhẹ bốn góc màn hình để tăng chiều sâu u ám.
 option.GRAIN_STRENGTH=Nhiễu Hạt Phim

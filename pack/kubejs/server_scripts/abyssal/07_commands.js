@@ -268,15 +268,78 @@ ServerEvents.commandRegistry(function (event) {
           )
       )
       .then(
+        Commands.literal('test_false_vault_at')
+          .requires(function (s) { return s.hasPermission(2); })
+          .then(
+            Commands.argument('x', Arguments.INTEGER.create(event))
+              .then(
+                Commands.argument('y', Arguments.INTEGER.create(event))
+                  .then(
+                    Commands.argument('z', Arguments.INTEGER.create(event))
+                      .executes(function (ctx) {
+                        var server = ctx.source.server;
+                        var x = Arguments.INTEGER.getResult(ctx, 'x');
+                        var y = Arguments.INTEGER.getResult(ctx, 'y');
+                        var z = Arguments.INTEGER.getResult(ctx, 'z');
+                        var res = global.AbyssalFalseVault.spawnAt(server, server.overworld(), x, y, z, 0);
+                        var line = '[Abyssal] test_false_vault_at OK: ' + res.totalChests + ' chests (' +
+                          res.realChests + ' real with ' + res.totalRealStacks + ' total stacks, ' + res.fakeChests + ' fake)';
+                        console.info(line);
+                        ctx.source.sendSuccess(Text.of('§a' + line), true);
+                        return 1;
+                      })
+                  )
+              )
+          )
+      )
+      .then(
         Commands.literal('cleanup_npcs')
           .requires(function (s) { return s.hasPermission(2); })
           .executes(function (ctx) {
             var server = ctx.source.server;
             var res = global.AbyssalWorld.runNpcDeduplicationSweep(server);
+            var healedVessels = 0;
             if (global.AbyssalVessels) {
+              if (typeof global.AbyssalVessels.refreshLoadedVessels === 'function') {
+                healedVessels = global.AbyssalVessels.refreshLoadedVessels(server);
+              }
               global.AbyssalVessels.ensureNearbyCanonicalNpcs(server);
             }
-            ctx.source.sendSuccess(Text.of('§3[Abyssal] §fĐã dọn §e' + res.singletons + ' §fNPC trùng + §e' + res.crowds + ' §fNPC dồn đống trong ngục, và đồng bộ lại 1 bản duy nhất cho mỗi nhân vật.'), true);
+            ctx.source.sendSuccess(Text.of('§3[Abyssal] §fĐã dọn §e' + res.singletons + ' §fNPC trùng + §e' + res.crowds + ' §fNPC dồn đống trong ngục, làm mới ngoại hình §e' + healedVessels + ' §fBình Chứa và đồng bộ lại 1 bản duy nhất cho mỗi nhân vật.'), true);
+            return 1;
+          })
+      )
+      .then(
+        Commands.literal('rebuild_road')
+          .requires(function (s) { return s.hasPermission(2); })
+          .executes(function (ctx) {
+            var ok = global.AbyssalWorld && global.AbyssalWorld.rebuildCryptVillageRoad(ctx.source.server);
+            if (ok) {
+              ctx.source.sendSuccess(Text.of('§6[Abyssal] §fĐã dựng lại toàn bộ tuyến đường đèn lồng nối Lăng Mộ → Làng Xám.'), true);
+              return 1;
+            }
+            ctx.source.sendFailure(Text.of('§cChưa có tọa độ Lăng Mộ hoặc Làng Xám để dựng đường.'));
+            return 0;
+          })
+      )
+      .then(
+        Commands.literal('guide')
+          .executes(function (ctx) {
+            var p = ctx.source.playerOrException;
+            if (global.AbyssalOnboarding) {
+              global.AbyssalOnboarding.showOnDemandGuide(ctx.source.server, p, true);
+            }
+            return 1;
+          })
+      )
+      .then(
+        Commands.literal('give_wayfinder')
+          .executes(function (ctx) {
+            var p = ctx.source.playerOrException;
+            if (global.AbyssalOnboarding) {
+              p.give(global.AbyssalOnboarding.createWayfinderCompass());
+              p.tell(Text.of('§6[La Bàn Dẫn Đường] §fĐã nhận lại La Bàn Dẫn Đường — bấm chuột phải để xem mục tiêu tiếp theo!'));
+            }
             return 1;
           })
       )

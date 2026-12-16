@@ -1,0 +1,178 @@
+{
+  "structure_id": "abyssal:starting_crypt",
+  "data_version": 3465,
+  "size": [
+    29,
+    36,
+    36
+  ],
+  "stats": {
+    "total_blocks": 11368,
+    "solid_blocks": 6376,
+    "air_blocks": 4992,
+    "unique_states": 94,
+    "clipped_writes": 0
+  },
+  "anchors": {
+    "clone_1": {
+      "x": 5,
+      "y": 2,
+      "z": 2,
+      "facing": "east"
+    },
+    "clone_2": {
+      "x": 5,
+      "y": 2,
+      "z": 4,
+      "facing": "east"
+    },
+    "clone_3": {
+      "x": 5,
+      "y": 2,
+      "z": 6,
+      "facing": "east"
+    },
+    "clone_4": {
+      "x": 5,
+      "y": 2,
+      "z": 8,
+      "facing": "east"
+    },
+    "clone_5": {
+      "x": 5,
+      "y": 2,
+      "z": 10,
+      "facing": "east"
+    },
+    "clone_6": {
+      "x": 5,
+      "y": 2,
+      "z": 12,
+      "facing": "east"
+    },
+    "clone_7": {
+      "x": 5,
+      "y": 2,
+      "z": 14,
+      "facing": "east"
+    },
+    "coffin_new": {
+      "x": 14,
+      "y": 4,
+      "z": 8
+    },
+    "spawn": {
+      "x": 14,
+      "y": 2,
+      "z": 11,
+      "facing": "north"
+    },
+    "elin": {
+      "x": 16,
+      "y": 2,
+      "z": 11,
+      "facing": "west"
+    },
+    "coffin_full": {
+      "x": 14,
+      "y": 2,
+      "z": 3
+    },
+    "coffin_waning_gibbous": {
+      "x": 10,
+      "y": 2,
+      "z": 4
+    },
+    "coffin_third_quarter": {
+      "x": 8,
+      "y": 2,
+      "z": 7
+    },
+    "coffin_waning_crescent": {
+      "x": 9,
+      "y": 2,
+      "z": 11
+    },
+    "coffin_waxing_crescent": {
+      "x": 18,
+      "y": 2,
+      "z": 11
+    },
+    "coffin_first_quarter": {
+      "x": 20,
+      "y": 2,
+      "z": 7
+    },
+    "coffin_waxing_gibbous": {
+      "x": 18,
+      "y": 2,
+      "z": 4
+    },
+    "tally_wall": {
+      "x": 24,
+      "y": 4,
+      "z": 12,
+      "facing": "west"
+    },
+    "memory_vial_chest": {
+      "x": 23,
+      "y": 3,
+      "z": 10,
+      "facing": "west"
+    },
+    "relic_chest": {
+      "x": 23,
+      "y": 3,
+      "z": 13,
+      "facing": "west"
+    },
+    "seal_door": {
+      "x": 14,
+      "y": 2,
+      "z": 15
+    },
+    "seal_aureth": {
+      "x": 11,
+      "y": 5,
+      "z": 15
+    },
+    "seal_thalor": {
+      "x": 11,
+      "y": 4,
+      "z": 15
+    },
+    "seal_veyra": {
+      "x": 11,
+      "y": 3,
+      "z": 15
+    },
+    "seal_nyxar": {
+      "x": 17,
+      "y": 5,
+      "z": 15
+    },
+    "seal_kaelen": {
+      "x": 17,
+      "y": 4,
+      "z": 15
+    },
+    "seal_sereth": {
+      "x": 17,
+      "y": 3,
+      "z": 15
+    },
+    "shrine_malyth": {
+      "x": 21,
+      "y": 3,
+      "z": 18,
+      "facing": "west"
+    },
+    "road_start": {
+      "x": 14,
+      "y": 10,
+      "z": 35,
+      "facing": "south"
+    }
+  },
+  "ground_y": 10
+}

@@ -1,0 +1,101 @@
+{
+  "structure_id": "abyssal:false_vault",
+  "data_version": 3465,
+  "size": [
+    21,
+    12,
+    29
+  ],
+  "stats": {
+    "total_blocks": 5259,
+    "solid_blocks": 2876,
+    "air_blocks": 2383,
+    "unique_states": 44,
+    "clipped_writes": 0
+  },
+  "anchors": {
+    "chest_0": {
+      "x": 5,
+      "y": 3,
+      "z": 5,
+      "facing": "east",
+      "side": "west"
+    },
+    "chest_1": {
+      "x": 5,
+      "y": 3,
+      "z": 9,
+      "facing": "east",
+      "side": "west"
+    },
+    "chest_2": {
+      "x": 5,
+      "y": 3,
+      "z": 13,
+      "facing": "east",
+      "side": "west"
+    },
+    "chest_3": {
+      "x": 5,
+      "y": 3,
+      "z": 17,
+      "facing": "east",
+      "side": "west"
+    },
+    "chest_4": {
+      "x": 5,
+      "y": 3,
+      "z": 21,
+      "facing": "east",
+      "side": "west"
+    },
+    "chest_5": {
+      "x": 15,
+      "y": 3,
+      "z": 5,
+      "facing": "west",
+      "side": "east"
+    },
+    "chest_6": {
+      "x": 15,
+      "y": 3,
+      "z": 9,
+      "facing": "west",
+      "side": "east"
+    },
+    "chest_7": {
+      "x": 15,
+      "y": 3,
+      "z": 13,
+      "facing": "west",
+      "side": "east"
+    },
+    "chest_8": {
+      "x": 15,
+      "y": 3,
+      "z": 17,
+      "facing": "west",
+      "side": "east"
+    },
+    "chest_9": {
+      "x": 15,
+      "y": 3,
+      "z": 21,
+      "facing": "west",
+      "side": "east"
+    },
+    "entrance": {
+      "x": 10,
+      "y": 2,
+      "z": 27,
+      "facing": "north"
+    },
+    "center": {
+      "x": 10,
+      "y": 2,
+      "z": 13,
+      "facing": "north"
+    }
+  },
+  "ground_y": 1
+}

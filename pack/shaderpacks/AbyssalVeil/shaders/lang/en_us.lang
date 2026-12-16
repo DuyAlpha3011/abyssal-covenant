@@ -1,26 +1,59 @@
 # AbyssalVeil Shader Options (English)
 
-profile.LOW=Low (Default - GTX 1650)
-profile.MEDIUM=Medium (Shadows)
-profile.HIGH=High (Soft Shadows)
-profile.comment=Low disables shadows for maximum FPS (<15% cost). Medium/High enable dynamic sun/moon shadows.
+profile.POTATO=Potato (Intel UHD / Vega - Sky Water + Colored Light + Handlight + CAS)
+profile.LOW=Low (GTX 1650 - 8-step SSR + Bloom + Colored Light + CAS)
+profile.MEDIUM=Medium (RTX 2060S - Shadows + 16-step SSR + Bloom + Colored Light)
+profile.HIGH=High (Soft 4-tap PCF Shadows + 24-step SSR + Volumetric Haze)
+profile.ULTRA=Ultra (3072px 9-tap PCF Shadows + 32-step SSR + Max Bloom & CAS)
+profile.comment=All 5 profiles include handheld dynamic light, true colored placed-block lighting (cyan soul lanterns, warm torches, crimson redstone, violet amethyst), and FidelityFX CAS sharpening.
 
+screen.LIGHTING=Lighting & Colored Glow
+screen.LIGHTING.comment=Real-time handheld dynamic light and screen-space colored placed-block light propagation.
+screen.WATER=Water & Reflections
+screen.WATER.comment=Animated water waves, Screen-Space Reflections, analytic sky/moon reflections, underwater caustics, and depth darkening.
 screen.ATMOSPHERE=Atmosphere & Fog
-screen.ATMOSPHERE.comment=Depth fog, sculk underground tint, abyssal water darkening, and night grading.
+screen.ATMOSPHERE.comment=Depth fog, sculk underground tint, and nocturnal cold grading.
 screen.HORROR=Horror & Moon Phases
 screen.HORROR.comment=Eight Moon Phase grading, overheat red moon glow, darkness heartbeat, and low-health effects.
-screen.POST=Post-Processing
-screen.POST.comment=Vignette and film grain intensity.
+screen.POST=Post-Processing, Bloom & CAS
+screen.POST.comment=Separable HDR bloom, AMD FidelityFX CAS razor-sharp clarity, vignette, and film grain intensity.
 screen.SHADOWS=Shadows (Optional)
-screen.SHADOWS.comment=Dynamic shadows (OFF on Low profile for performance).
+screen.SHADOWS.comment=Dynamic sun/moon shadows (OFF on Potato/Low for maximum FPS).
+
+option.DYNAMIC_HANDLIGHT=Handheld Dynamic Light
+option.DYNAMIC_HANDLIGHT.comment=Held torches, lanterns, soul lanterns, campfires, glowstone, amethyst, and lava buckets illuminate nearby surfaces, mobs, and water in real time.
+option.HANDLIGHT_STRENGTH=Handlight Brightness
+option.HANDLIGHT_STRENGTH.comment=Controls the brightness of handheld dynamic light sources.
+option.COLORED_BLOCK_LIGHT=Colored Placed-Block Light
+option.COLORED_BLOCK_LIGHT.comment=Placed Soul Lanterns/Seals cast true cyan light, Torches cast warm candlelight, Redstone casts crimson, and Amethyst/Void blocks cast violet-silver across nearby surfaces.
+option.COLORED_LIGHT_QUALITY=Colored Light Diffusion
+option.COLORED_LIGHT_QUALITY.comment=0 = Fast (Potato), 1 = Balanced (Low/Medium), 2 = Wide 3-Ring (High/Ultra).
+value.COLORED_LIGHT_QUALITY.0=Fast (Potato)
+value.COLORED_LIGHT_QUALITY.1=Balanced
+value.COLORED_LIGHT_QUALITY.2=Wide (Ultra)
+
+option.WATER_REFLECTIONS=Water Reflections (SSR)
+option.WATER_REFLECTIONS.comment=Enables Screen-Space Reflections plus crisp sky, moon, stars, and clouds reflections on water surfaces.
+option.SSR_QUALITY=Reflection Quality
+option.SSR_QUALITY.comment=0 = Sky Only (Potato), 1 = Fast 8-step (Low), 2 = 16-step + refine (Medium), 3 = 24-step + refine (High), 4 = 32-step + refine (Ultra).
+value.SSR_QUALITY.0=Sky Only (Potato)
+value.SSR_QUALITY.1=Fast (8-step)
+value.SSR_QUALITY.2=Medium (16-step)
+value.SSR_QUALITY.3=High (24-step)
+value.SSR_QUALITY.4=Ultra (32-step)
+option.WATER_CAUSTICS=Underwater Caustics
+option.WATER_CAUSTICS.comment=Animated light ripples shimmering across shallow riverbeds and shorelines.
+option.WATER_DARKENING=Water Darkening
+option.WATER_DARKENING.comment=Controls depth-based shoreline absorption into deep abyssal teal-black water.
 
 option.ENABLE_SHADOWS=Dynamic Shadows
 option.ENABLE_SHADOWS.comment=Renders sun and moon shadows. Disable for best performance.
 option.SHADOW_QUALITY=Shadow Filtering
-option.SHADOW_QUALITY.comment=0 = Off, 1 = Fast 1-tap, 2 = Soft 4-tap PCF.
+option.SHADOW_QUALITY.comment=0 = Off, 1 = Fast 1-tap, 2 = Soft 4-tap PCF, 3 = Ultra 9-tap PCF.
 value.SHADOW_QUALITY.0=Off
 value.SHADOW_QUALITY.1=Fast
-value.SHADOW_QUALITY.2=Soft (PCF)
+value.SHADOW_QUALITY.2=Soft (4-tap PCF)
+value.SHADOW_QUALITY.3=Ultra (9-tap PCF)
 option.shadowMapResolution=Shadow Resolution
 option.shadowMapResolution.comment=Resolution of the shadow map texture.
 option.shadowDistance=Shadow Distance
@@ -30,8 +63,6 @@ option.FOG_DENSITY=Depth Fog Density
 option.FOG_DENSITY.comment=Controls distance fog density outdoors and underground.
 option.SCULK_FOG_TINT=Sculk Underground Tint
 option.SCULK_FOG_TINT.comment=Strength of the deep sculk-teal fog tint in caves and Deep Dark.
-option.WATER_DARKENING=Water Darkening
-option.WATER_DARKENING.comment=Darkens water surfaces and underwater visibility into abyssal teal-black.
 option.NIGHT_COLD_GRADE=Night Cold Grading
 option.NIGHT_COLD_GRADE.comment=Desaturation and cold slate tint at night.
 
@@ -46,6 +77,14 @@ option.LOW_HEALTH_EFFECTS.comment=Crimson heartbeat vignette when player health 
 option.ENABLE_CHROMATIC_ABERRATION=Low-Health Aberration
 option.ENABLE_CHROMATIC_ABERRATION.comment=Subtle edge chromatic aberration when critically injured or blinded.
 
+option.ENABLE_BLOOM=HDR Bloom Glow
+option.ENABLE_BLOOM.comment=Soft separable glow around torches, lanterns, soul flames, amethyst, stained glass, and the moon.
+option.BLOOM_STRENGTH=Bloom Intensity
+option.BLOOM_STRENGTH.comment=Controls the intensity of glowing light halos.
+option.CAS_SHARPEN=FidelityFX CAS Sharpening
+option.CAS_SHARPEN.comment=Lightweight 5-tap AMD Contrast Adaptive Sharpening for DLSS-grade razor-sharp edges with zero halo ringing.
+option.CAS_STRENGTH=CAS Sharpness
+option.CAS_STRENGTH.comment=Controls FidelityFX CAS sharpening crispness (0.45 recommended).
 option.VIGNETTE_STRENGTH=Vignette Strength
 option.VIGNETTE_STRENGTH.comment=Dark edge framing around the screen.
 option.GRAIN_STRENGTH=Film Grain

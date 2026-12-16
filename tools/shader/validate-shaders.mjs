@@ -61,13 +61,31 @@ for (const file of allFiles) {
     }
 }
 
-// 2. Parse shaders.properties profiles
+// 2. Parse shaders.properties profiles & assert all 5 tiers (POTATO..ULTRA) exist
+const REQUIRED_PROFILES = ['POTATO', 'LOW', 'MEDIUM', 'HIGH', 'ULTRA'];
 const propsText = fs.readFileSync(path.join(SHADERS_DIR, 'shaders.properties'), 'utf8');
 const profiles = {};
 for (const line of propsText.split(/\r?\n/)) {
     const m = line.match(/^\s*profile\.([A-Z0-9_]+)\s*=\s*(.+)$/);
     if (m) {
         profiles[m[1]] = m[2].trim().split(/\s+/);
+    }
+}
+for (const req of REQUIRED_PROFILES) {
+    if (!profiles[req]) {
+        console.error('Missing required profile in shaders.properties:', req);
+        errors++;
+    }
+}
+
+// 2b. Verify Q-11 rule: zero worldDay references in any shader/lib file
+for (const file of walk(SHADERS_DIR)) {
+    if (file.endsWith('.glsl') || file.endsWith('.vsh') || file.endsWith('.fsh')) {
+        const txt = fs.readFileSync(file, 'utf8');
+        if (/\bworldDay\b/.test(txt)) {
+            console.error('Forbidden worldDay reference (Q-11 violation):', file);
+            errors++;
+        }
     }
 }
 

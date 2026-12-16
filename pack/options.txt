@@ -7,5 +7,5 @@ biomeBlendRadius:2
 ao:true
 enableVsync:true
 maxFps:120
-resourcePacks:["vanilla","mod_resources","file/AbyssalCovenantRP"]
+resourcePacks:["vanilla","mod_resources","file/Ashen_16x.zip","file/AbyssalCovenantRP"]
 incompatibleResourcePacks:[]

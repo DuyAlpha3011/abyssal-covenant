@@ -32,27 +32,125 @@
     restoreAllPendingBlocks(event.server);
   });
 
-  function pickMurmur(act, dread) {
+  // Minimum 10-minute (12000 ticks) global whisper cooldown per player — ZERO chat spam!
+  var WHISPER_COOLDOWN_TICKS = 12000;
+
+  function getHeardWhisperMap(player) {
+    var pdata = player.persistentData;
+    if (!pdata.contains('abyssal_heard_whispers_json')) return {};
+    try {
+      var parsed = JSON.parse(String(pdata.getString('abyssal_heard_whispers_json')));
+      if (parsed && typeof parsed === 'object') return parsed;
+    } catch (e) {}
+    return {};
+  }
+
+  function markWhisperHeard(player, id) {
+    if (!id) return;
+    var map = getHeardWhisperMap(player);
+    map[id] = 1;
+    player.persistentData.putString('abyssal_heard_whispers_json', JSON.stringify(map));
+  }
+
+  function isNearSite(server, player, siteKey, dist) {
+    var site = A.getSite(server, siteKey);
+    if (!site || String(player.level.dimension) !== site.dim) return false;
+    var dx = player.x - site.x;
+    var dz = player.z - site.z;
+    return (dx * dx + dz * dz) <= dist * dist;
+  }
+
+  // Classify player's current dark-fantasy context so whispers NEVER clash with biome/location
+  function detectPlayerWhisperContexts(server, player, dread) {
+    var ctx = {};
+    var biome = '';
+    try { biome = String(player.block.biomeId).toLowerCase(); } catch (e) {}
+    var light = 15;
+    try { light = player.block.light; } catch (e) {}
+    var isNewMoonNight = player.level.isNight() && server.overworld().moonPhase === 4;
+
+    if (isNearSite(server, player, 'crypt', 36) || isNewMoonNight) ctx.crypt = true;
+    if ((player.y <= 0 && light <= 3) || isNearSite(server, player, 'core', 44)) ctx.deep = true;
+    if (biome.indexOf('ocean') !== -1 || biome.indexOf('beach') !== -1 || biome.indexOf('shore') !== -1 ||
+        isNearSite(server, player, 'dock', 52)) {
+      ctx.sea = true;
+    }
+    if (biome.indexOf('snow') !== -1 || biome.indexOf('frozen') !== -1 || biome.indexOf('ice') !== -1 ||
+        biome.indexOf('grove') !== -1 || isNearSite(server, player, 'ines_hut', 52)) {
+      ctx.snow = true;
+    }
+    if (biome.indexOf('desert') !== -1 || biome.indexOf('badlands') !== -1 ||
+        isNearSite(server, player, 'village', 52)) {
+      ctx.village_chapel = true;
+    }
+    if (player.health <= 6.0 || (dread >= 65 && light <= 4)) {
+      ctx.crisis = true;
+    }
+    return ctx;
+  }
+
+  // Match whisper text strictly to its biome/location theme (never snow whisper in desert, never sand whisper in snow!)
+  function murmurMatchesContext(w, ctx) {
+    var txt = String(w.text_vi || w.vi || '').toLowerCase();
+    if (txt.indexOf('tuyết') !== -1 || txt.indexOf('băng') !== -1 || txt.indexOf('lạnh') !== -1) {
+      return !!ctx.snow;
+    }
+    if (txt.indexOf('sóng') !== -1 || txt.indexOf('biển') !== -1 || txt.indexOf('muối') !== -1) {
+      return !!ctx.sea;
+    }
+    if (txt.indexOf('cát') !== -1 || txt.indexOf('chuông') !== -1 || txt.indexOf('bánh mì') !== -1 || txt.indexOf('giếng') !== -1) {
+      return !!ctx.village_chapel;
+    }
+    if (txt.indexOf('cuốc') !== -1 || txt.indexOf('vách đá') !== -1 || txt.indexOf('hầm sâu') !== -1 ||
+        txt.indexOf('trong hang') !== -1 || txt.indexOf('bánh răng') !== -1 || txt.indexOf('lòng núi') !== -1) {
+      return !!ctx.deep;
+    }
+    if (txt.indexOf('trăng') !== -1 || txt.indexOf('vòng tròn') !== -1 || txt.indexOf('sợi chỉ') !== -1 ||
+        txt.indexOf('ngòi bút') !== -1 || txt.indexOf('tên ngươi') !== -1) {
+      return !!(ctx.crypt || ctx.deep || ctx.crisis);
+    }
+    return !!(ctx.crypt || ctx.deep || ctx.crisis || ctx.milestone);
+  }
+
+  function pickContextualMurmur(player, act, dread, ctx) {
     var list = (CFG.whispers && (CFG.whispers.murmurs || CFG.whispers.whispers)) || [];
+    var heard = getHeardWhisperMap(player);
     var candidates = [];
     for (var i = 0; i < list.length; i++) {
       var w = list[i];
-      if ((w.act || 1) <= act && (w.min_dread || 0) <= dread) {
-        candidates.push(w);
+      var wid = String(w.id || ('m_' + i));
+      if (heard[wid]) continue; // Never repeat an already-heard whisper!
+      if ((w.act || 1) <= act && (w.min_dread || 0) <= dread && murmurMatchesContext(w, ctx)) {
+        candidates.push({ id: wid, entry: w });
       }
     }
     if (candidates.length === 0) return null;
     return candidates[Math.floor(Math.random() * candidates.length)];
   }
 
-  function pickVoice(act) {
+  function pickContextualVoice(player, act) {
     var list = (CFG.whispers && CFG.whispers.voices) || [];
+    var heard = getHeardWhisperMap(player);
     var candidates = [];
     for (var i = 0; i < list.length; i++) {
-      if ((list[i].act || 1) <= act) candidates.push(list[i]);
+      var v = list[i];
+      var vid = String(v.id || ('v_' + i));
+      if (heard[vid]) continue; // Never repeat an already-heard voice!
+      if ((v.act || 1) <= act) candidates.push({ id: vid, entry: v });
     }
     if (candidates.length === 0) return null;
     return candidates[Math.floor(Math.random() * candidates.length)];
+  }
+
+  function canPlayerHearWhisper(server, player, bypassCooldown) {
+    if (!player || !player.isAlive() || player.isCreative() || player.isSpectator()) return false;
+    if (A.isCoreBroken(server)) return false;
+    if (A.getVesselState(server, 'yara').true_dead === 1) return false;
+    if (!bypassCooldown) {
+      var last = A.getLong(player.persistentData, 'abyssal_last_whisper_tick', -999999);
+      if (server.tickCount - last < WHISPER_COOLDOWN_TICKS) return false;
+    }
+    return true;
   }
 
   function getPlayerTranslationLevel(player) {
@@ -85,24 +183,32 @@
   }
 
   var HORROR_EVENTS = {
-    whisper_vaelith: function (server, player, act, dread) {
-      if (A.getVesselState(server, 'yara').true_dead === 1) return false;
-      var v = pickVoice(act);
+    whisper_vaelith: function (server, player, act, dread, bypassCd) {
+      if (!canPlayerHearWhisper(server, player, bypassCd)) return false;
+      var picked = pickContextualVoice(player, act);
+      if (!picked) return false;
+      var v = picked.entry;
       var vael = v ? v.vaelith : 'rel zero, rel';
       var transLvl = getPlayerTranslationLevel(player);
       var translated = (v && v.true_vi && transLvl > 0) ? A.partialTranslate(v.true_vi, transLvl) : null;
+      markWhisperHeard(player, picked.id);
       A.sendVaelithWhisper(player, translated, vael, 'dark_aqua');
-      A.playSoundForPlayer(player, 'abyssal:whisper_act' + act, 0.75, 0.95, 2.5);
+      A.playSoundForPlayer(player, 'abyssal:whisper_act' + act, 0.72, 0.95, 2.5);
       player.persistentData.putLong('abyssal_last_whisper_tick', server.tickCount);
       return true;
     },
 
-    whisper_vi: function (server, player, act, dread) {
-      if (A.getVesselState(server, 'yara').true_dead === 1) return false;
-      var m = pickMurmur(act, dread);
-      var vi = m ? (m.text_vi || m.vi) : 'Có ai đó vừa gọi: "{name_cut}..." rồi im bặt.';
+    whisper_vi: function (server, player, act, dread, bypassCd, extraCtx) {
+      if (!canPlayerHearWhisper(server, player, bypassCd)) return false;
+      var ctx = detectPlayerWhisperContexts(server, player, dread);
+      if (extraCtx) ctx[extraCtx] = true;
+      if (Object.keys(ctx).length === 0) return false;
+      var picked = pickContextualMurmur(player, act, dread, ctx);
+      if (!picked) return false;
+      var vi = picked.entry.text_vi || picked.entry.vi;
+      markWhisperHeard(player, picked.id);
       A.sendVaelithWhisper(player, vi, null, 'gray');
-      A.playSoundForPlayer(player, 'abyssal:whisper_act' + act, 0.85, 0.9, 2.5);
+      A.playSoundForPlayer(player, 'abyssal:whisper_act' + act, 0.8, 0.9, 2.5);
       player.persistentData.putLong('abyssal_last_whisper_tick', server.tickCount);
       return true;
     },
@@ -334,28 +440,36 @@
 
   var EVENT_KEYS = Object.keys(HORROR_EVENTS);
 
+  function triggerContextualWhisper(server, player, contextTag) {
+    if (!canPlayerHearWhisper(server, player, false)) return false;
+    var act = A.getAct(server);
+    var dread = A.getDread(player);
+    if (contextTag === 'deep' || contextTag === 'crypt') {
+      if (Math.random() < 0.45 && HORROR_EVENTS.whisper_vaelith(server, player, act, dread, false)) return true;
+    }
+    return HORROR_EVENTS.whisper_vi(server, player, act, dread, false, contextTag || 'milestone');
+  }
+
   function triggerRandomHorror(server, player, forcedName) {
     if (A.isCoreBroken(server)) return 'silenced';
     var act = A.getAct(server);
     var dread = A.getDread(player);
     if (forcedName && HORROR_EVENTS[forcedName]) {
-      return HORROR_EVENTS[forcedName](server, player, act, dread) ? forcedName : 'skipped';
+      return HORROR_EVENTS[forcedName](server, player, act, dread, true) ? forcedName : 'skipped';
     }
 
-    var pool = ['whisper_vaelith', 'footsteps_behind', 'torch_flicker', 'door_toggle', 'item_omen', 'cave_echo_mine', 'villager_chill', 'object_shift'];
-    if (act >= 2 || dread >= 25) {
-      pool.push('whisper_vi', 'breathing_behind', 'name_spoken', 'darkness_pulse', 'engine_echo');
+    // Physical/ambient non-chat horror cues ONLY — whispers are strictly context-triggered with >=10m cooldown!
+    var pool = ['footsteps_behind', 'torch_flicker', 'door_toggle', 'cave_echo_mine', 'object_shift'];
+    if (act >= 2 || dread >= 35) {
+      pool.push('breathing_behind', 'darkness_pulse', 'engine_echo');
     }
-    if (act >= 2 && dread >= 40) {
-      pool.push('echo_silhouette', 'sleep_interruption');
-    }
-    if (act >= 2 && dread >= 55) {
-      pool.push('fake_player_join');
+    if (act >= 2 && dread >= 50) {
+      pool.push('echo_silhouette');
     }
 
     for (var t = 0; t < 3; t++) {
       var pick = pool[Math.floor(Math.random() * pool.length)];
-      if (HORROR_EVENTS[pick](server, player, act, dread)) {
+      if (HORROR_EVENTS[pick](server, player, act, dread, false)) {
         return pick;
       }
     }
@@ -364,35 +478,51 @@
 
   global.AbyssalHorror = {
     keys: EVENT_KEYS,
-    trigger: triggerRandomHorror
+    trigger: triggerRandomHorror,
+    triggerContextualWhisper: triggerContextualWhisper
   };
 
   ServerEvents.tick(function (event) {
     var server = event.server;
     var tick = server.tickCount;
-    if (tick % 80 !== 0) return;
+    if (tick % 100 !== 0) return;
     if (A.isCoreBroken(server)) return;
 
     var intensity = A.getIntensity(server);
-    var baseCooldown = intensity === 'low' ? 2400 : (intensity === 'nightmare' ? 700 : 1400);
+    var baseCooldown = intensity === 'low' ? 3600 : (intensity === 'nightmare' ? 1200 : 2200);
+    var act = A.getAct(server);
     var players = server.players;
 
     for (var i = 0; i < players.length; i++) {
       var p = players[i];
       if (p.isCreative() || p.isSpectator()) continue;
       var pdata = p.persistentData;
-      var last = A.getInt(pdata, 'abyssal_last_horror_tick', 0);
       var dread = A.getDread(p);
-      var muteActive = tick < A.getInt(pdata, 'abyssal_mute_oil_until', 0);
-      var effectiveCd = Math.max(400, (baseCooldown - dread * 6) * (muteActive ? 2 : 1));
 
+      // 1. Strictly context-triggered, biome-matched, non-repeating whisper (minimum 10-minute cooldown!)
+      if (canPlayerHearWhisper(server, p, false)) {
+        var ctx = detectPlayerWhisperContexts(server, p, dread);
+        var hasStrongContext = !!(ctx.crypt || ctx.deep || ctx.crisis ||
+          ((ctx.sea || ctx.snow || ctx.village_chapel) && (p.level.isNight() || dread >= 30)));
+        if (hasStrongContext && Math.random() < 0.12) {
+          if ((ctx.deep || ctx.crypt) && Math.random() < 0.4) {
+            HORROR_EVENTS.whisper_vaelith(server, p, act, dread, false);
+          } else {
+            HORROR_EVENTS.whisper_vi(server, p, act, dread, false, null);
+          }
+        }
+      }
+
+      // 2. Subtle ambient/audio horror events (no chat spam!)
+      var last = A.getInt(pdata, 'abyssal_last_horror_tick', 0);
+      var muteActive = tick < A.getInt(pdata, 'abyssal_mute_oil_until', 0);
+      var effectiveCd = Math.max(800, (baseCooldown - dread * 6) * (muteActive ? 2 : 1));
       if (tick - last < effectiveCd) continue;
 
       var light = 15;
       try { light = p.block.light; } catch (e) {}
-      var eerie = light <= 7 || p.level.isNight() || p.y < 48 || dread >= 35;
-      var chance = eerie ? 0.35 + dread * 0.004 : 0.08;
-      if (Math.random() < chance) {
+      var eerie = light <= 5 || p.level.isNight() || p.y < 32 || dread >= 45;
+      if (eerie && Math.random() < 0.22) {
         pdata.putInt('abyssal_last_horror_tick', tick);
         triggerRandomHorror(server, p, null);
       }

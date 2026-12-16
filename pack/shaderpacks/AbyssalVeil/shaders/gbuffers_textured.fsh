@@ -1,5 +1,7 @@
 #version 120
 
+#include "/lib/atmosphere.glsl"
+
 uniform sampler2D texture;
 uniform float alphaTestRef;
 
@@ -12,5 +14,5 @@ void main() {
     if (color.a < alphaTestRef) {
         discard;
     }
-    gl_FragData[0] = color;
+    gl_FragData[0] = vec4(srgbToLinear(color.rgb), color.a);
 }

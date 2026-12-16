@@ -35,6 +35,7 @@ RP_MC_ENV = RP / "assets" / "minecraft" / "textures" / "environment"
 RP_ABYSSAL_ENV = RP / "assets" / "abyssal" / "textures" / "environment"
 
 VESSEL_DIR = KUBE_TEX / "entity" / "vessels"
+NPC_DIR = KUBE_TEX / "entity" / "npcs"
 BLOCK_DIR = KUBE_TEX / "block"
 COFFIN_DIR = BLOCK_DIR / "coffin"
 ITEM_DIR = KUBE_TEX / "item"
@@ -94,27 +95,33 @@ def render_16_grid(rows: list[str], pal: dict[str, tuple[int, int, int, int]]) -
 # ---------------------------------------------------------------------------
 # 1. SEVEN VESSEL SKINS (64x64 RGBA, SLIM 3px ARMS — CONTRACT §6.1 & Q-10)
 # ---------------------------------------------------------------------------
-# Intentional pixel-art directional shading (NO random noise static!):
-# - All 7 share Ael's exact face, moon-silver grey hair, and pale grey eyes.
-# - Vertical drapery folds, collar shadows, waist belts, hem trim, boot laces.
+# Youthful anime/dark-fantasy beauty (Frieren / Emilia / 2B moonlight platinum-silver):
+# - Bright luminous platinum-silver hair (#f4f7ff -> #d8e2f4 -> #a6b6d4), ZERO dull grandma gray!
+# - Clean porcelain peach face with expressive 2x2 crystal silver-blue eyes, rosy blush, ZERO brown nose blob!
+# - Unmistakable feminine figure: collarbone neckline, 3D bust contour + curved under-bust shadow
+#   on BOTH base torso and 3D extruded jacket overlay, cinched hourglass waist, flared skirt + stockings/boots!
 
-AEL_SKIN = rgba("#e6dad0")
-AEL_SKIN_SH = rgba("#cab8aa")
-AEL_SKIN_HI = rgba("#f2eae2")
-AEL_BLUSH = rgba("#dcaeb0")
-AEL_LIP = rgba("#b88684")
+AEL_SKIN = rgba("#fae5d8")
+AEL_SKIN_SH = rgba("#e0bcac")
+AEL_SKIN_HI = rgba("#fff3ea")
+AEL_BLUSH = rgba("#f4a4ae")
+AEL_LIP = rgba("#e8afa8")
 
-ODA_SKIN = rgba("#cba486")
-ODA_SKIN_SH = rgba("#ac8364")
-ODA_SKIN_HI = rgba("#dcbba0")
-ODA_BLUSH = rgba("#be8c78")
-ODA_LIP = rgba("#9c6c62")
+# Sun-kissed golden tan for Oda (Q-10: "da rám nắng", youthful & glowing)
+ODA_SKIN = rgba("#e2b494")
+ODA_SKIN_SH = rgba("#c28e6e")
+ODA_SKIN_HI = rgba("#f0c9ad")
+ODA_BLUSH = rgba("#dc8c82")
+ODA_LIP = rgba("#cf9280")
 
-AEL_HAIR_DEEP = rgba("#636d7c")
-AEL_HAIR_DARK = rgba("#7e8998")
-AEL_HAIR_MID = rgba("#abb5c4")
-AEL_HAIR_HI = rgba("#dde4ee")
-AEL_EYE = rgba("#8d9aa8")
+# Luminous youthful moonlight platinum-silver hair & crystal silver-blue eyes
+AEL_HAIR_DEEP = rgba("#7e90b2")
+AEL_HAIR_DARK = rgba("#a4b4d2")
+AEL_HAIR_MID = rgba("#d6e0f2")
+AEL_HAIR_HI = rgba("#f4f8ff")
+AEL_EYE_DARK = rgba("#5874a4")
+AEL_EYE_LIGHT = rgba("#b4d2fa")
+AEL_LASH = rgba("#3e4866")
 
 
 def fill_rect(px, x: int, y: int, w: int, h: int, col: tuple[int, int, int, int]):
@@ -127,10 +134,9 @@ def paint_shaded_box(px, ox: int, oy: int, w: int, h: int, d: int, base_col: tup
     """Fill a Minecraft UV box with clean directional top-down shading & vertical fabric folds (zero random noise)."""
     top = shade(base_col, 1.10)
     bot = shade(base_col, 0.72)
-    fill_rect(px, ox + d, oy, w, d, top)           # Top
-    fill_rect(px, ox + d + w, oy, w, d, bot)       # Bottom
+    fill_rect(px, ox + d, oy, w, d, top)
+    fill_rect(px, ox + d + w, oy, w, d, bot)
 
-    # Paint 4 vertical faces: Right, Front, Left, Back
     faces = [
         (ox, oy + d, d, h, 0.88),
         (ox + d, oy + d, w, h, 1.00),
@@ -139,7 +145,6 @@ def paint_shaded_box(px, ox: int, oy: int, w: int, h: int, d: int, base_col: tup
     ]
     for fx, fy, fw, fh, face_mul in faces:
         for dy in range(fh):
-            # Subtle top-to-bottom ambient occlusion gradient
             v_mul = face_mul * (1.06 - 0.16 * (dy / max(1, fh - 1)))
             for dx in range(fw):
                 e_mul = 0.90 if (dx == 0 or dx == fw - 1) else 1.0
@@ -154,33 +159,37 @@ def paint_ael_base_head(
     hair_dark: tuple[int, int, int, int] = AEL_HAIR_DARK,
     hair_mid: tuple[int, int, int, int] = AEL_HAIR_MID,
     hair_hi: tuple[int, int, int, int] = AEL_HAIR_HI,
-    eye_col: tuple[int, int, int, int] = AEL_EYE,
-    eye_white: tuple[int, int, int, int] = (242, 244, 247, 255),
+    eye_dark: tuple[int, int, int, int] = AEL_EYE_DARK,
+    eye_light: tuple[int, int, int, int] = AEL_EYE_LIGHT,
+    eye_white: tuple[int, int, int, int] = (255, 255, 255, 255),
     skin: tuple[int, int, int, int] = AEL_SKIN,
     skin_sh: tuple[int, int, int, int] = AEL_SKIN_SH,
     skin_hi: tuple[int, int, int, int] = AEL_SKIN_HI,
     blush: tuple[int, int, int, int] = AEL_BLUSH,
     lip: tuple[int, int, int, int] = AEL_LIP,
     undereye: tuple[int, int, int, int] | None = None,
+    add_3d_bangs: bool = True,
 ):
-    """Paint Ael's hand-shaded unified face, silky moon-silver hair strands, and pale lunar-grey eyes."""
+    """Paint Ael's youthful anime face, luminous platinum-silver hair, 2x2 sparkling eyes, rosy cheeks (ZERO nose blob!)."""
     paint_shaded_box(px, 0, 0, 8, 8, 8, hair_mid, folds=False)
-    fill_rect(px, 16, 0, 8, 8, skin_sh)  # Chin underside
+    fill_rect(px, 16, 0, 8, 8, skin_sh)
 
-    # Clean directional hair strands on crown (top: 8..15, 0..7)
+    # Silky luminous crown sheen (top: 8..15, 0..7)
     for y in range(0, 8):
         for x in range(8, 16):
-            if x in (11, 12):
-                px[x, y] = hair_dark  # center part
+            if x in (11, 12) and y in (1, 2, 3, 4):
+                px[x, y] = hair_dark
             elif y in (2, 3) and x in (9, 10, 13, 14):
-                px[x, y] = hair_hi    # crown lunar sheen
+                px[x, y] = hair_hi
             elif y in (0, 7):
                 px[x, y] = hair_dark
+            else:
+                px[x, y] = hair_mid
 
-    # Silky vertical hair flow on back (24..31, 8..15) and sides (0..7 & 16..23, 8..15)
+    # Flowing silky platinum back hair (24..31, 8..15) & side locks (0..7, 16..23)
     for y in range(8, 16):
         for x in range(24, 32):
-            if x in (25, 28, 30) and y in (10, 11):
+            if y in (10, 11) and x in (25, 26, 29, 30):
                 px[x, y] = hair_hi
             elif x in (24, 27, 31) or y == 15:
                 px[x, y] = hair_dark
@@ -195,94 +204,253 @@ def paint_ael_base_head(
                     px[x, y] = hair_dark
                 else:
                     px[x, y] = hair_mid
-        # Soft cheek edge framing
-        px[7, 12] = skin_sh
+        # Soft youthful cheek peek near front
+        px[7, 12] = skin
         px[7, 13] = skin_sh
-        px[16, 12] = skin_sh
+        px[16, 12] = skin
         px[16, 13] = skin_sh
 
-    # Front Face (8..15, 8..15) — clean smooth porcelain shading
+    # Front Face (8..15, 8..15) — clean smooth porcelain complexion, ZERO blocky brown nose!
     fill_rect(px, 8, 8, 8, 8, skin)
-    for y in range(10, 16):
-        px[8, y] = skin_sh
-        px[15, y] = skin_sh
-    px[8, 15] = shade(skin_sh, 0.90)
-    px[15, 15] = shade(skin_sh, 0.90)
+    px[8, 14] = skin_sh
+    px[8, 15] = skin_sh
+    px[15, 14] = skin_sh
+    px[15, 15] = skin_sh
     px[11, 10] = skin_hi
     px[12, 10] = skin_hi
-    px[11, 11] = skin_hi
-    px[12, 11] = skin_hi
 
-    # Clean arched bangs (y=8..9)
+    # Youthful arched anime bangs on base layer (y=8..9)
     for x in range(8, 16):
-        px[x, 8] = hair_dark if x in (8, 11, 15) else hair_mid
-        px[x, 9] = hair_hi if x in (10, 13) else hair_mid
-    px[11, 9] = skin  # soft forehead parting
-    px[8, 10] = hair_dark
-    px[15, 10] = hair_dark
+        px[x, 8] = hair_dark if x in (8, 15) else (hair_hi if x in (10, 13) else hair_mid)
+        px[x, 9] = hair_mid if x not in (11, 12) else hair_hi
+    px[11, 9] = skin  # soft center parting
+    px[8, 10] = hair_mid
+    px[15, 10] = hair_mid
+    px[8, 11] = hair_dark
+    px[15, 11] = hair_dark
 
-    # Delicate brows
-    px[9, 10] = hair_deep
-    px[10, 10] = hair_dark
-    px[13, 10] = hair_dark
-    px[14, 10] = hair_deep
-
-    # Expressive luminous pale-grey Ael eyes (y=11..12)
-    eye_hi = blend(eye_col, (255, 255, 255, 255), 0.45)
-    eye_deep = shade(eye_col, 0.72)
-    px[8, 11] = hair_deep
-    px[15, 11] = hair_deep
+    # Delicate lashes & expressive 2x2 luminous crystal anime eyes (y=11..12)
+    px[9, 10] = AEL_LASH
+    px[10, 10] = AEL_LASH
+    px[13, 10] = AEL_LASH
+    px[14, 10] = AEL_LASH
+    # Right eye (9..10)
     px[9, 11] = eye_white
-    px[10, 11] = eye_deep
-    px[9, 12] = blend(eye_white, skin, 0.20)
-    px[10, 12] = eye_hi
-    px[13, 11] = eye_deep
+    px[10, 11] = eye_dark
+    px[9, 12] = blend(eye_white, eye_light, 0.28)
+    px[10, 12] = eye_light
+    # Left eye (13..14)
+    px[13, 11] = eye_dark
     px[14, 11] = eye_white
-    px[13, 12] = eye_hi
-    px[14, 12] = blend(eye_white, skin, 0.20)
+    px[13, 12] = eye_light
+    px[14, 12] = blend(eye_white, eye_light, 0.28)
 
+    # Soft rosy anime cheek blush (y=13) — clean center skin (no nose blob!)
     if undereye is not None:
         px[9, 13] = undereye
-        px[10, 13] = blend(undereye, skin, 0.35)
-        px[13, 13] = blend(undereye, skin, 0.35)
+        px[10, 13] = blush
+        px[13, 13] = blush
         px[14, 13] = undereye
     else:
         px[9, 13] = blush
         px[14, 13] = blush
 
-    # Shared Ael nose & lips
-    px[11, 13] = skin_sh
+    # Subtle youthful pastel mouth hint (y=14)
     px[11, 14] = lip
     px[12, 14] = lip
-    px[10, 15] = skin_sh
-    px[13, 15] = skin_sh
+
+    # Sculpted 3D layered platinum bangs & framing side locks on Hat Overlay (32..63, 0..15)
+    if add_3d_bangs:
+        # Swept upper bangs (40..47, 8..9) + delicate side locks framing cheeks (40 & 47, 10..15)
+        for x in range(40, 48):
+            px[x, 8] = hair_hi if x in (41, 42, 45, 46) else hair_mid
+        px[40, 9] = hair_mid
+        px[41, 9] = hair_hi
+        px[42, 9] = hair_mid
+        px[45, 9] = hair_mid
+        px[46, 9] = hair_hi
+        px[47, 9] = hair_mid
+        for y in range(10, 15):
+            px[40, y] = hair_hi if y == 11 else (hair_dark if y == 14 else hair_mid)
+            px[47, y] = hair_hi if y == 11 else (hair_dark if y == 14 else hair_mid)
+        # Crown sheen accent & back hair volume on overlay
+        for x in range(41, 47):
+            px[x, 0] = hair_hi if x in (42, 45) else hair_mid
+        for y in range(10, 16):
+            for x in range(56, 64):
+                if y in (11, 12) and x in (57, 58, 61, 62):
+                    px[x, y] = hair_hi
+                elif x in (56, 63) or y == 15:
+                    px[x, y] = hair_dark
+                else:
+                    px[x, y] = hair_mid
 
 
-def paint_limbs_slim(
+def paint_feminine_bodice(
+    px,
+    bodice_col: tuple[int, int, int, int],
+    trim_col: tuple[int, int, int, int],
+    belt_col: tuple[int, int, int, int],
+    buckle_col: tuple[int, int, int, int],
+    skin: tuple[int, int, int, int] = AEL_SKIN,
+    skin_sh: tuple[int, int, int, int] = AEL_SKIN_SH,
+    blouse_col: tuple[int, int, int, int] | None = None,
+    corset_side: tuple[int, int, int, int] | None = None,
+    open_chest_emblem: str | None = None,
+    add_3d_bust_overlay: bool = True,
+):
+    """
+    Paint an unmistakable, sculpted feminine torso (base 16..39,16..31 + 3D extruded jacket 16..39,32..47):
+    - Graceful collarbone/décolletage neckline (y=20..21)
+    - Twin specular bust highlights (y=22..23) + crisp curved under-bust shadow (y=24)
+    - Narrow cinched hourglass waist (y=25..27) + stylish waist belt/ribbon (y=27..28)
+    - Flared skirt peplum/dress hem (y=29..31)
+    """
+    paint_shaded_box(px, 16, 16, 8, 12, 4, bodice_col, folds=False)
+    b_hi = shade(bodice_col, 1.32)
+    b_bright = shade(bodice_col, 1.18)
+    b_mid = bodice_col
+    b_sh = shade(bodice_col, 0.72)
+    b_deep = shade(bodice_col, 0.56)
+    side_dark = corset_side if corset_side else shade(bodice_col, 0.50)
+
+    # 1. Feminine collarbone & sweetheart/scoop neckline (y=20..21)
+    for x in (22, 23, 24, 25):
+        px[x, 20] = skin
+    px[21, 20] = trim_col
+    px[26, 20] = trim_col
+    px[23, 21] = skin_sh
+    px[24, 21] = skin_sh
+    if blouse_col:
+        px[22, 21] = blouse_col
+        px[25, 21] = blouse_col
+    else:
+        px[22, 21] = trim_col
+        px[25, 21] = trim_col
+
+    # 2. Sculpted Bust Contour (y=22..24) on Front Torso (20..27)
+    bust_fill = blouse_col if blouse_col else bodice_col
+    bu_hi = shade(bust_fill, 1.30)
+    bu_mid = shade(bust_fill, 1.12)
+    bu_sh = shade(bust_fill, 0.66)
+    bu_deep = shade(bust_fill, 0.52)
+
+    # Row y=22: upper rounded slope of bust
+    px[20, 22] = b_sh
+    px[21, 22] = bu_mid
+    px[22, 22] = bu_hi
+    px[23, 22] = shade(bust_fill, 0.90)  # soft center contour
+    px[24, 22] = shade(bust_fill, 0.90)
+    px[25, 22] = bu_hi
+    px[26, 22] = bu_mid
+    px[27, 22] = b_sh
+    # Row y=23: brightest bust peak highlights
+    px[20, 23] = b_mid
+    px[21, 23] = bu_hi
+    px[22, 23] = bu_hi
+    px[23, 23] = shade(bust_fill, 0.82)  # center bust valley
+    px[24, 23] = shade(bust_fill, 0.82)
+    px[25, 23] = bu_hi
+    px[26, 23] = bu_hi
+    px[27, 23] = b_mid
+    # Row y=24: crisp curved under-bust shadow!
+    px[20, 24] = side_dark
+    px[21, 24] = bu_deep
+    px[22, 24] = bu_deep
+    px[23, 24] = bu_sh
+    px[24, 24] = bu_sh
+    px[25, 24] = bu_deep
+    px[26, 24] = bu_deep
+    px[27, 24] = side_dark
+
+    # 3. Cinched Hourglass Waist (y=25..27) — outer edges deeply shadowed to create slim waist illusion!
+    for y in (25, 26):
+        px[20, y] = side_dark
+        px[27, y] = side_dark
+        px[21, y] = b_sh
+        px[26, y] = b_sh
+        px[22, y] = b_bright if y == 25 else b_mid
+        px[23, y] = b_hi if y == 25 else b_bright
+        px[24, y] = b_hi if y == 25 else b_bright
+        px[25, y] = b_bright if y == 25 else b_mid
+        # Side faces cinched shadow too
+        px[19, y] = side_dark
+        px[28, y] = side_dark
+
+    # 4. Waist Belt / Sash (y=27..28) wrapping around whole torso
+    for x in range(16, 40):
+        px[x, 27] = belt_col
+        px[x, 28] = shade(belt_col, 0.80) if x not in (23, 24) else buckle_col
+    px[23, 27] = buckle_col
+    px[24, 27] = buckle_col
+
+    # 5. Flared Skirt Peplum / Dress Hip (y=29..31) — expands back outward with pleated highlights!
+    for y in (29, 30, 31):
+        px[20, y] = b_mid
+        px[21, y] = b_bright
+        px[22, y] = b_sh
+        px[23, y] = b_hi
+        px[24, y] = b_hi
+        px[25, y] = b_sh
+        px[26, y] = b_bright
+        px[27, y] = b_mid
+    for x in range(20, 28):
+        px[x, 31] = trim_col if x % 2 == 0 else b_sh
+
+    # 6. Extruded 3D Bust & Flared Skirt Hem on Jacket Overlay (20..27, 36..47)!
+    # Because Minecraft extrudes the jacket layer +0.5px outward in 3D, putting the sculpted bust
+    # & skirt peplum here gives genuine physical 3D depth in-game!
+    if add_3d_bust_overlay:
+        # 3D bust panel (y=38..39 corresponds to torso y=22..23)
+        px[21, 38] = bu_mid
+        px[22, 38] = bu_hi
+        px[25, 38] = bu_hi
+        px[26, 38] = bu_mid
+        px[21, 39] = bu_hi
+        px[22, 39] = bu_hi
+        px[23, 39] = shade(bust_fill, 0.88)
+        px[24, 39] = shade(bust_fill, 0.88)
+        px[25, 39] = bu_hi
+        px[26, 39] = bu_hi
+        # Subtle under-bust rim on 3D overlay (y=40)
+        px[21, 40] = bu_sh
+        px[22, 40] = bu_sh
+        px[25, 40] = bu_sh
+        px[26, 40] = bu_sh
+        # 3D flared skirt peplum rim at waist/hip (y=44..47)
+        for x in range(20, 28):
+            px[x, 45] = b_mid if x in (20, 27) else b_bright
+            px[x, 46] = b_sh if x in (22, 25) else b_mid
+            px[x, 47] = trim_col
+
+
+def paint_feminine_limbs_slim(
     px,
     sleeve_col: tuple[int, int, int, int],
     cuff_col: tuple[int, int, int, int],
-    skin_hand: tuple[int, int, int, int],
+    skin: tuple[int, int, int, int],
     skirt_col: tuple[int, int, int, int],
+    stocking_col: tuple[int, int, int, int],
     boot_col: tuple[int, int, int, int],
+    skirt_trim: tuple[int, int, int, int] | None = None,
     barefoot: bool = False,
+    short_skirt: bool = False,
     left_arm_metal: tuple[int, int, int, int] | None = None,
 ):
-    """Paint SLIM 3px arms (cols 54..55 & 46..47 transparent) & cleanly pleated/laced legs."""
-    # Right Arm (Slim 3x12x4)
+    """Paint SLIM 3px arms (cols 54..55 & 46..47 transparent) + graceful flared skirt, stockings/skin peek & boots."""
+    # Right Arm (Slim 3x12x4 -> x=40..53)
     paint_shaded_box(px, 40, 16, 3, 12, 4, sleeve_col, folds=False)
     for x in range(40, 54):
-        px[x, 27] = shade(sleeve_col, 0.72)  # sleeve fold shadow above cuff
-        px[x, 28] = cuff_col
-        for y in range(29, 32):
-            px[x, y] = shade(skin_hand, 1.0 - 0.06 * (y - 29))
-    fill_rect(px, 47, 16, 3, 4, shade(skin_hand, 0.88))
+        px[x, 26] = shade(sleeve_col, 0.76)
+        px[x, 27] = cuff_col
+        for y in range(28, 32):
+            px[x, y] = shade(skin, 1.0 - 0.05 * (y - 28))
+    fill_rect(px, 47, 16, 3, 4, shade(skin, 0.88))
 
-    # Left Arm (Slim 3x12x4)
+    # Left Arm (Slim 3x12x4 -> x=32..45)
     arm_l_col = left_arm_metal if left_arm_metal else sleeve_col
     paint_shaded_box(px, 32, 48, 3, 12, 4, arm_l_col, folds=False)
     if left_arm_metal:
-        # Articulated clockwork brass forearm with elbow hinge & wrist piston ring (Wren)
         for x in range(32, 46):
             px[x, 55] = shade(left_arm_metal, 0.55)
             px[x, 56] = shade(left_arm_metal, 1.28)
@@ -290,139 +458,126 @@ def paint_limbs_slim(
             px[x, 60] = shade(left_arm_metal, 0.52)
             px[x, 61] = shade(left_arm_metal, 1.22)
             px[x, 63] = shade(left_arm_metal, 0.70)
-        # Vertical brass piston seam on front (x=37)
         for y in range(52, 63):
             if y not in (55, 56, 60):
                 px[37, y] = shade(left_arm_metal, 1.18)
     else:
         for x in range(32, 46):
-            px[x, 59] = shade(sleeve_col, 0.72)
-            px[x, 60] = cuff_col
-            for y in range(61, 64):
-                px[x, y] = shade(skin_hand, 1.0 - 0.06 * (y - 61))
-        fill_rect(px, 39, 48, 3, 4, shade(skin_hand, 0.88))
+            px[x, 58] = shade(sleeve_col, 0.76)
+            px[x, 59] = cuff_col
+            for y in range(60, 64):
+                px[x, y] = shade(skin, 1.0 - 0.05 * (y - 60))
+        fill_rect(px, 39, 48, 3, 4, shade(skin, 0.88))
 
-    # Legs with subtle skirt pleat & boot lace detailing
-    for (ox, oy) in [(0, 16), (16, 48)]:
-        paint_shaded_box(px, ox, oy, 4, 12, 4, skirt_col, folds=True)
-        # Subtle skirt hem band before boots
-        for x in range(ox, ox + 16):
-            px[x, oy + 10] = shade(skirt_col, 0.78)
+    # Legs: Flared upper skirt (plus 3D skirt overlay!) -> thigh-high stockings / delicate skin peek -> laced boots
+    skirt_h = 5 if short_skirt else 7
+    s_trim = skirt_trim if skirt_trim else shade(skirt_col, 1.22)
+
+    for (ox, oy, ov_x, ov_y) in [(0, 16, 0, 32), (16, 48, 0, 48)]:
+        paint_shaded_box(px, ox, oy, 4, 12, 4, stocking_col, folds=False)
+        # Upper skirt rows on base leg + 3D extruded skirt panel on leg overlay!
+        for dy in range(skirt_h):
+            y = oy + 4 + dy
+            y_ov = ov_y + 4 + dy
+            for dx in range(16):
+                pleat = 1.08 if dx % 2 == 0 else 0.88
+                c = s_trim if dy == skirt_h - 1 else shade(skirt_col, pleat * (1.02 - 0.04 * dy))
+                px[ox + dx, y] = c
+                if dy >= 1:
+                    px[ov_x + dx, y_ov] = c
+        # Subtle warm skin thigh peek above stockings if short_skirt
+        if short_skirt and not barefoot:
+            for dx in range(16):
+                px[ox + dx, oy + 4 + skirt_h] = shade(skin, 0.94)
+                px[ox + dx, oy + 4 + skirt_h + 1] = skin
+
         if barefoot:
-            for x in range(ox, ox + 16):
-                px[x, oy + 11] = shade(skirt_col, 1.08)
-                for y in range(oy + 12, oy + 16):
-                    px[x, y] = shade(skin_hand, 0.90 if y == oy + 12 else 1.0)
-            fill_rect(px, ox + 8, oy, 4, 4, shade(skin_hand, 0.85))
+            for dx in range(16):
+                for dy in range(skirt_h, 12):
+                    px[ox + dx, oy + 4 + dy] = shade(skin, 0.92 if dy == skirt_h else 1.0)
+            fill_rect(px, ox + 8, oy, 4, 4, shade(skin, 0.88))
         else:
-            for x in range(ox, ox + 16):
-                px[x, oy + 11] = shade(boot_col, 1.22)
+            for dx in range(16):
+                px[ox + dx, oy + 11] = shade(boot_col, 1.25)
                 for y in range(oy + 12, oy + 16):
-                    px[x, y] = shade(boot_col, 0.85 if y == oy + 15 else 1.0)
-            # Crisp boot lace highlights on front center of boots
-            px[ox + 5, oy + 12] = shade(boot_col, 1.38)
-            px[ox + 6, oy + 13] = shade(boot_col, 1.38)
-            px[ox + 5, oy + 14] = shade(boot_col, 1.32)
+                    px[ox + dx, y] = shade(boot_col, 0.85 if y == oy + 15 else 1.0)
+            # Cute laced boots on front
+            px[ox + 5, oy + 12] = shade(boot_col, 1.45)
+            px[ox + 6, oy + 13] = shade(boot_col, 1.45)
+            px[ox + 5, oy + 14] = shade(boot_col, 1.38)
             fill_rect(px, ox + 8, oy, 4, 4, shade(boot_col, 0.65))
 
 
 def make_vessel_elin() -> Image.Image:
-    """Elin — Smooth draped tomb-keeper mourning hood (NO blocky cheek dots!), layered slate robe, waxing-gibbous crest."""
+    """Elin — Youthful hooded Gothic mourning gown (Malyth). Luminous platinum hair under dark hood, sculpted bodice, silver-teal lace."""
     img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
     px = img.load()
-    robe_d, robe_m, robe_l, trim = rgba("#151a22"), rgba("#222a36"), rgba("#2f3a4a"), rgba("#268882")
-    brass, brass_hi, boot = rgba("#c49c4c"), rgba("#e8c878"), rgba("#12151c")
+    gown_d, gown_m, trim = rgba("#161b26"), rgba("#242c3e"), rgba("#46c4ba")
+    brass, brass_hi, stocking, boot = rgba("#d2a854"), rgba("#f4d88c"), rgba("#2a3040"), rgba("#12151e")
 
-    paint_ael_base_head(px)
-
-    # Torso: Deep layered mourning robe with V-collar & waxing-gibbous embroidery
-    paint_shaded_box(px, 16, 16, 8, 12, 4, robe_m, folds=True)
-    px[23, 20] = AEL_SKIN
-    px[24, 20] = AEL_SKIN
-    px[22, 20] = robe_l
-    px[25, 20] = robe_l
-    # Waxing-gibbous gold-bone crest on chest
-    for (x, y) in [(23, 22), (24, 22), (23, 23), (24, 23), (25, 23), (23, 24), (24, 24), (25, 24), (23, 25), (24, 25)]:
-        px[x, y] = rgba("#ded0a2")
-    px[22, 23] = rgba("#3d4c5c")
-    px[22, 24] = rgba("#3d4c5c")
-    # Leather belt + brass clasp + glowing memory vial + tomb key
-    for x in range(16, 40):
-        px[x, 28] = robe_d
-    px[23, 28] = brass_hi
-    px[24, 28] = brass
-    px[21, 29] = rgba("#58e2d2")
-    px[21, 30] = rgba("#2ca49c")
+    paint_ael_base_head(px, add_3d_bangs=True)
+    paint_feminine_bodice(px, gown_m, trim, gown_d, brass_hi, corset_side=rgba("#10141c"))
+    # Glowing teal memory vial + brass key on waist
+    px[21, 29] = rgba("#62ece0")
     px[26, 29] = brass_hi
-    px[26, 30] = brass
+    # Delicate waxing-gibbous silver brooch at bust center
+    px[23, 21] = rgba("#eef4ff")
+    px[24, 21] = rgba("#eef4ff")
 
-    paint_limbs_slim(px, robe_m, trim, AEL_SKIN, robe_d, boot)
+    paint_feminine_limbs_slim(px, gown_m, trim, AEL_SKIN, gown_d, stocking, boot, skirt_trim=trim, short_skirt=False)
 
-    # Hat overlay: Smooth draped Gothic mourning hood (continuous dark hood, refined teal inner hem along top arch)
-    paint_shaded_box(px, 32, 0, 8, 8, 8, robe_d, folds=False)
+    # Smooth Gothic mourning hood on Hat Overlay (leaving platinum bangs & side locks peeking gracefully!)
+    paint_shaded_box(px, 32, 0, 8, 8, 8, gown_d, folds=False)
     fill_rect(px, 41, 10, 6, 6, (0, 0, 0, 0))
     fill_rect(px, 48, 0, 8, 8, (0, 0, 0, 0))
-    # Smooth arched hood framing without polka-dot edges
     for x in range(40, 48):
-        px[x, 8] = robe_l if 42 <= x <= 45 else robe_d
-        px[x, 9] = trim if 41 <= x <= 46 else robe_d
+        px[x, 8] = trim if 41 <= x <= 46 else gown_d
+        px[x, 9] = gown_d if x in (40, 47) else (0, 0, 0, 0)
+    # Platinum hair bangs peeking gracefully right under hood rim (row y=9, leaving eyes/lashes at y=10..12 crystal clear!)
+    px[41, 9] = AEL_HAIR_HI
+    px[42, 9] = AEL_HAIR_MID
+    px[45, 9] = AEL_HAIR_MID
+    px[46, 9] = AEL_HAIR_HI
     for y in range(10, 16):
-        px[40, y] = robe_d
-        px[47, y] = robe_d
+        px[40, y] = gown_d
+        px[47, y] = gown_d
     px[40, 15] = trim
     px[47, 15] = trim
 
-    # Jacket overlay: Draped tomb shawl & twin brass cloak clasps
+    # Cloak shoulder mantle + twin brass clasps on Jacket Overlay
     for x in range(16, 40):
-        px[x, 36] = robe_d
-    for y in range(37, 48):
-        px[20, y] = robe_d
-        px[21, y] = robe_l if y < 44 else trim
-        px[26, y] = robe_l if y < 44 else trim
-        px[27, y] = robe_d
+        px[x, 36] = gown_d
     px[22, 37] = brass_hi
     px[25, 37] = brass_hi
     return img
 
 
 def make_vessel_lucia() -> Image.Image:
-    """Lucia — Blindfolded paladin sword-maiden (Aureth). Crisp gold filigree blindfold, ivory-steel plate, crimson sash."""
+    """Lucia — Graceful white-and-gold blindfolded priestess paladin (Aureth). Flowing platinum hair, ivory silk blindfold, sculpted gold-trimmed bodice."""
     img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
     px = img.load()
-    ivory, gold, gold_hi, crimson, steel = rgba("#e0dac8"), rgba("#cca046"), rgba("#fae6a4"), rgba("#8e202c"), rgba("#96a0ae")
+    ivory, gold, gold_hi, crimson, steel = rgba("#ede8dc"), rgba("#d6aa4e"), rgba("#fff0b4"), rgba("#a62634"), rgba("#b4beca")
 
-    paint_ael_base_head(px, eye_col=rgba("#d8dce0"), eye_white=rgba("#eef0f2"))
+    paint_ael_base_head(px, eye_dark=rgba("#d4dae4"), eye_light=rgba("#eef2f8"), add_3d_bangs=True)
+    paint_feminine_bodice(px, ivory, gold, crimson, gold_hi, corset_side=rgba("#c6beb0"))
+    # Golden full-moon brooch at neckline + crimson ribbon tail
+    px[23, 22] = gold_hi
+    px[24, 22] = gold_hi
+    px[22, 29] = crimson
+    px[22, 30] = crimson
 
-    paint_shaded_box(px, 16, 16, 8, 12, 4, ivory, folds=True)
-    for x in range(20, 28):
-        px[x, 20] = gold
-    # Full-moon golden sun crest on breastplate with specular center
-    for (x, y) in [(23, 22), (24, 22), (22, 23), (23, 23), (24, 23), (25, 23), (22, 24), (23, 24), (24, 24), (25, 24), (23, 25), (24, 25)]:
-        px[x, y] = gold
-    px[23, 23] = gold_hi
-    px[24, 23] = gold_hi
-    px[23, 24] = gold_hi
-    # Crimson church sash & sword belt
-    for x in range(16, 40):
-        px[x, 28] = crimson
-    px[23, 28] = gold_hi
-    px[24, 28] = gold
-    for (sx, sy) in [(21, 27), (22, 29), (22, 30), (21, 31)]:
-        px[sx, sy] = crimson
-
-    paint_limbs_slim(px, ivory, gold, AEL_SKIN, ivory, steel)
-    # Sculpted steel & gold pauldrons on Slim 3px arm overlays
+    paint_feminine_limbs_slim(px, ivory, gold, AEL_SKIN, ivory, rgba("#f4f0e8"), steel, skirt_trim=gold, short_skirt=True)
+    # Sculpted silver-gold priestess pauldrons on Slim 3px arm overlays
     for (ox, oy) in [(40, 32), (48, 48)]:
         for x in range(ox, ox + 14):
-            px[x, oy + 4] = shade(steel, 1.15)
+            px[x, oy + 4] = rgba("#eef2f8")
             px[x, oy + 5] = steel
-            px[x, oy + 6] = shade(steel, 0.85)
-            px[x, oy + 7] = gold
+            px[x, oy + 6] = gold
 
-    # Hat overlay: Ivory silk blindfold with crisp gold filigree + golden halo circlet + silver hair cascade
+    # Graceful ivory silk blindfold with golden filigree + halo circlet over platinum hair
     for x in range(32, 64):
         px[x, 11] = ivory
-        px[x, 12] = shade(ivory, 0.90)
+        px[x, 12] = shade(ivory, 0.92)
     for x in (41, 43, 44, 46):
         px[x, 11] = gold
     px[43, 12] = gold_hi
@@ -431,260 +586,182 @@ def make_vessel_lucia() -> Image.Image:
         px[x, 9] = gold
     px[43, 8] = gold_hi
     px[44, 8] = gold_hi
-    for y in range(10, 16):
-        for x in range(56, 64):
-            px[x, y] = AEL_HAIR_HI if (x in (58, 61) and y in (11, 12)) else (AEL_HAIR_DARK if x in (56, 63) else AEL_HAIR_MID)
     return img
 
 
 def make_vessel_oda() -> Image.Image:
-    """Oda — Sea captain (Thalor). Sun-tanned Ael face, wet darkened salt-matted silver hair, navy greatcoat, sea scarf."""
+    """Oda — Stylish naval captain heroine (Thalor). Sun-kissed golden tan, luminous platinum-silver wet locks, fitted navy corset coat over cream blouse."""
     img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
     px = img.load()
-    wet_deep, wet_d, wet_m, wet_h = rgba("#424d5a"), rgba("#5b6776"), rgba("#7f8c9c"), rgba("#c4d2de")
-    navy, navy_d, shirt, brass, brass_hi = rgba("#1e3b4e"), rgba("#132533"), rgba("#d4cec0"), rgba("#c69c48"), rgba("#ebd082")
-    sea_teal = rgba("#3e92a6")
+    # Wet sea-swept bright silver (still clearly youthful platinum, slightly cooler aqua tint!)
+    wet_d, wet_m, wet_h = rgba("#88a0bc"), rgba("#bacce2"), rgba("#e8f2fc")
+    navy, navy_d, blouse, gold, gold_hi = rgba("#1e3d56"), rgba("#132638"), rgba("#f4efe4"), rgba("#d4a84e"), rgba("#fae096")
+    sea_teal = rgba("#46aac0")
 
     paint_ael_base_head(
         px,
-        hair_deep=wet_deep, hair_dark=wet_d, hair_mid=wet_m, hair_hi=wet_h,
-        eye_col=AEL_EYE,
+        hair_deep=rgba("#647a96"), hair_dark=wet_d, hair_mid=wet_m, hair_hi=wet_h,
         skin=ODA_SKIN, skin_sh=ODA_SKIN_SH, skin_hi=ODA_SKIN_HI,
         blush=ODA_BLUSH, lip=ODA_LIP,
+        add_3d_bangs=True,
     )
-    px[9, 8] = rgba("#e0eaf0")
-    px[14, 9] = rgba("#e0eaf0")
-
-    paint_shaded_box(px, 16, 16, 8, 12, 4, navy, folds=True)
-    for y in range(20, 28):
-        px[23, y] = shirt
-        px[24, y] = shade(shirt, 0.94)
-    for y in (22, 24, 26):
-        px[21, y] = brass_hi
-        px[26, y] = brass
-    for x in range(16, 40):
-        px[x, 28] = rgba("#3c281c")
-    px[23, 28] = brass_hi
-    px[24, 28] = sea_teal
-
-    paint_limbs_slim(px, navy, brass, ODA_SKIN, navy_d, rgba("#241912"))
-
-    # Hat overlay: Captain's tricorn brim with brass anchor pin + wet salt-matted hair locks
-    paint_shaded_box(px, 32, 0, 8, 3, 8, navy_d, folds=False)
-    for x in range(32, 64):
-        px[x, 10] = brass_hi if x in (43, 44) else navy_d
-    for y in range(11, 16):
-        px[40, y] = wet_d
-        px[47, y] = wet_d
-    px[41, 10] = wet_deep
-    # Jacket overlay: Sea-foam scarf & double-breasted coat lapels
-    for x in range(20, 28):
-        px[x, 36] = sea_teal
-    px[22, 37] = shade(sea_teal, 1.15)
-    px[25, 37] = sea_teal
-    for y in range(38, 48):
+    # Open navy captain's corset coat over cream ruffled blouse (high-contrast bust contour!)
+    paint_feminine_bodice(px, navy, gold, rgba("#442a1c"), gold_hi, skin=ODA_SKIN, skin_sh=ODA_SKIN_SH, blouse_col=blouse, corset_side=navy_d)
+    # Double-breasted navy lapels framing the cream blouse on Jacket Overlay
+    for y in range(36, 45):
         px[20, y] = navy_d
-        px[21, y] = brass_hi if y in (39, 43) else navy
-        px[26, y] = brass if y in (39, 43) else navy
         px[27, y] = navy_d
+        if y in (38, 41):
+            px[20, y] = gold_hi
+            px[27, y] = gold_hi
+    px[21, 36] = sea_teal
+    px[26, 36] = sea_teal
+
+    paint_feminine_limbs_slim(px, navy, gold, ODA_SKIN, navy_d, rgba("#202e3c"), rgba("#2a1b14"), skirt_trim=gold, short_skirt=True)
+
+    # Stylish naval captain's cap perched on top of platinum hair (leaves bangs & face bright and youthful!)
+    paint_shaded_box(px, 32, 0, 8, 2, 8, navy_d, folds=False)
+    for x in range(32, 64):
+        px[x, 8] = gold_hi if x in (43, 44) else navy_d
     return img
 
 
 def make_vessel_wren() -> Image.Image:
-    """Wren — Clockwork mechanic (Veyra). Cropped singed silver hair, soot, brass goggles, glowing half-moon heart, Slim brass arm."""
+    """Wren — Steampunk mechanic heroine (Veyra). Short platinum bob w/ singed tips, goggles, fitted leather bodice + glowing brass half-moon heart + Slim brass arm."""
     img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
     px = img.load()
-    leather, vest, brass, brass_hi = rgba("#3a2920"), rgba("#553e30"), rgba("#c89842"), rgba("#f4d27a")
-    soot, iron = rgba("#242020"), rgba("#3c4048")
-    singed_tip = rgba("#3e3a3c")
+    leather, bodice, blouse = rgba("#3e2a20"), rgba("#624432"), rgba("#f0e6d6")
+    brass, brass_hi, singed = rgba("#d2a046"), rgba("#fae08c"), rgba("#6c6e78")
 
-    paint_ael_base_head(px)
-    # Cropped short singed back hair + charcoal tips + furnace soot smudge on cheek
+    paint_ael_base_head(px, add_3d_bangs=True)
+    # Short cute bob (expose slender neck at back y=14..15) + subtle singed tips & cute soot dab
     for x in range(24, 32):
-        px[x, 13] = singed_tip
+        px[x, 13] = singed
         px[x, 14] = AEL_SKIN_SH
         px[x, 15] = AEL_SKIN_SH
-    for sx in (8, 10, 14, 15):
-        px[sx, 9] = singed_tip
-    px[9, 13] = rgba("#786f6a")
-    px[10, 14] = rgba("#8e857e")
+    px[40, 14] = singed
+    px[47, 14] = singed
+    px[8, 13] = rgba("#9c908a")
 
-    paint_shaded_box(px, 16, 16, 8, 12, 4, vest, folds=True)
-    px[23, 20] = AEL_SKIN
-    px[24, 20] = AEL_SKIN
-    # Dark iron collar rivets framing exposed glowing brass clockwork heart w/ carved half-moon
-    for y in range(21, 26):
-        px[21, y] = iron
-        px[26, y] = iron
-        for x in range(22, 26):
-            px[x, y] = brass
-    px[22, 21] = brass_hi
-    px[23, 22] = brass_hi
-    px[23, 23] = rgba("#fff0a8")
-    px[23, 24] = brass_hi
-    px[24, 22] = soot
-    px[24, 23] = rgba("#181616")
-    px[24, 24] = soot
-    for x in range(16, 40):
-        px[x, 28] = leather
-    for x in (20, 23, 24, 27):
-        px[x, 28] = brass_hi
+    paint_feminine_bodice(px, bodice, brass, leather, brass_hi, blouse_col=blouse, corset_side=leather)
+    # Glowing brass half-moon clockwork heart nestled at center chest/collarbone!
+    px[23, 22] = rgba("#fff2ae")
+    px[24, 22] = rgba("#262224")
+    px[23, 23] = brass_hi
+    px[24, 23] = rgba("#262224")
+    px[22, 22] = brass
+    px[25, 22] = brass
+    px[23, 38] = rgba("#fff2ae")
+    px[24, 38] = rgba("#262224")
 
-    paint_limbs_slim(px, leather, brass, AEL_SKIN, soot, rgba("#261c16"), left_arm_metal=brass)
+    paint_feminine_limbs_slim(px, leather, brass, AEL_SKIN, rgba("#32241c"), rgba("#2a2422"), rgba("#261a14"), skirt_trim=brass, short_skirt=True, left_arm_metal=brass)
 
-    # Hat overlay: Brass mechanic goggles with cyan glass glints
+    # Brass steampunk goggles resting neatly on forehead over platinum bangs
     for x in range(32, 64):
-        px[x, 9] = leather
+        px[x, 8] = leather
     for (x, y) in [(41, 8), (42, 8), (41, 9), (42, 9), (45, 8), (46, 8), (45, 9), (46, 9)]:
         px[x, y] = brass
-    px[41, 9] = rgba("#62e2d4")
-    px[46, 9] = rgba("#62e2d4")
+    px[41, 9] = rgba("#6eece0")
+    px[46, 9] = rgba("#6eece0")
     px[43, 9] = brass_hi
     px[44, 9] = brass_hi
-
-    # Jacket overlay: Leather harness straps framing exposed brass heart
-    for y in range(36, 48):
-        px[20, y] = leather
-        px[27, y] = leather
-    for x in range(21, 27):
-        px[x, 42] = leather
-        px[x, 43] = shade(leather, 0.85)
-        px[x, 46] = brass_hi if x in (22, 25) else leather
     return img
 
 
 def make_vessel_ines() -> Image.Image:
-    """Ines — Snow apothecary (Nyxar). Frozen ice-tipped silver braid, wolf-fur mantle, waning-crescent brooch, phials."""
+    """Ines — Elegant winter healer heroine (Nyxar). Ice-crystal-tipped platinum side braid, white wolf-fur bodice, glowing mercy phials."""
     img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
     px = img.load()
-    cloak, cloak_d, fur, vial_g = rgba("#465a6a"), rgba("#2a3744"), rgba("#dce5ec"), rgba("#5ad4ba")
-    ice_hi, ice_mid = rgba("#d2f2ff"), rgba("#8acbe6")
+    cloak, cloak_d, fur, ice_hi = rgba("#4e6a82"), rgba("#2e4052"), rgba("#eef5fa"), rgba("#ccf2ff")
+    vial_g, vial_r = rgba("#62e8cc"), rgba("#e05468")
 
-    paint_ael_base_head(px, blush=rgba("#d2b4be"))
-    for y in range(8, 16):
-        px[27, y] = ice_hi if y % 2 == 0 else AEL_HAIR_DARK
-        px[28, y] = AEL_HAIR_HI if y % 2 == 0 else ice_mid
-    px[8, 10] = ice_hi
-    px[15, 10] = ice_hi
-
-    paint_shaded_box(px, 16, 16, 8, 12, 4, cloak, folds=True)
-    for x in range(21, 27):
-        px[x, 20] = fur
-    for (bx, by) in [(23, 22), (22, 23), (22, 24), (23, 25)]:
-        px[bx, by] = ice_hi
-    for x in range(16, 40):
-        px[x, 28] = cloak_d
-    px[21, 28] = vial_g
-    px[21, 29] = shade(vial_g, 0.82)
-    px[26, 28] = rgba("#d4505e")
-    px[26, 29] = rgba("#9c2e3a")
-
-    paint_limbs_slim(px, cloak, fur, AEL_SKIN, cloak_d, rgba("#262f38"))
-
-    # Hat overlay: Fur-trimmed winter hood arch + frost-tipped silver side braids
-    for x in range(40, 48):
-        px[x, 8] = cloak_d
-        px[x, 9] = fur
+    paint_ael_base_head(px, add_3d_bangs=True)
+    # Sparkling ice crystal tips in her platinum hair!
+    px[40, 14] = ice_hi
+    px[47, 14] = ice_hi
     for y in range(10, 16):
-        px[40, y] = ice_hi if y in (12, 15) else AEL_HAIR_MID
-        px[47, y] = ice_hi if y in (13, 15) else AEL_HAIR_MID
-    fill_rect(px, 56, 8, 8, 8, cloak_d)
+        px[27, y] = ice_hi if y % 2 == 0 else AEL_HAIR_MID
+        px[28, y] = AEL_HAIR_HI if y % 2 == 0 else rgba("#9ad6f2")
 
-    # Jacket overlay: Fluffy white wolf-fur shoulder mantle + frozen braid hanging down left chest
+    paint_feminine_bodice(px, cloak, fur, cloak_d, ice_hi, corset_side=cloak_d)
+    # Apothecary phials on waist belt
+    px[21, 28] = vial_g
+    px[21, 29] = vial_g
+    px[26, 28] = vial_r
+    px[26, 29] = vial_r
+
+    paint_feminine_limbs_slim(px, cloak, fur, AEL_SKIN, cloak_d, rgba("#3a4a5a"), rgba("#28323e"), skirt_trim=fur, short_skirt=False)
+
+    # White fur collar mantle + frozen platinum side braid draped gracefully over left shoulder on Jacket Overlay
     for x in range(16, 40):
         px[x, 36] = fur
-        px[x, 37] = shade(fur, 0.90)
-    for y in range(38, 43):
-        px[21, y] = ice_mid if y % 2 == 0 else AEL_HAIR_MID
-    px[21, 43] = ice_hi
+    px[21, 37] = AEL_HAIR_HI
+    px[21, 38] = ice_hi
+    px[21, 39] = AEL_HAIR_MID
+    px[21, 40] = ice_hi
     return img
 
 
 def make_vessel_yara() -> Image.Image:
-    """Yara — Sleepwalker (Kaelen). Cleanly readable pale grey eyes + sleepless circles framed by wild tangled silver hair, barefoot."""
+    """Yara — Dreamy sleepwalker heroine (Kaelen). Flowing windswept platinum hair, off-shoulder lavender-slate midnight dress w/ corset lacing, barefoot."""
     img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
     px = img.load()
-    gown, gown_sh, shawl, silver = rgba("#c8c0d4"), rgba("#968aa8"), rgba("#4b3468"), rgba("#e4ecfa")
+    dress, dress_d, corset, silver = rgba("#b4a8d4"), rgba("#7c6ea0"), rgba("#4c366e"), rgba("#eef4ff")
 
-    paint_ael_base_head(px, undereye=rgba("#8c7e9e"))
+    paint_ael_base_head(
+        px,
+        eye_dark=rgba("#7858a8"), eye_light=rgba("#d4b4ff"),
+        undereye=rgba("#bfa8cc"),
+        add_3d_bangs=True,
+    )
+    paint_feminine_bodice(px, dress, silver, corset, silver, blouse_col=rgba("#dcd4f0"), corset_side=corset)
+    # Dark violet corset waist-lacing detail (y=25..27)
+    px[22, 25] = corset
+    px[25, 25] = corset
+    px[23, 26] = silver
+    px[24, 26] = silver
+    px[22, 26] = corset
+    px[25, 26] = corset
+    # Flowing gossamer skirt & bare ankles
+    paint_feminine_limbs_slim(px, dress, silver, AEL_SKIN, dress, AEL_SKIN, dress_d, skirt_trim=silver, barefoot=True, short_skirt=False)
 
-    paint_shaded_box(px, 16, 16, 8, 12, 4, gown, folds=True)
-    px[23, 20] = AEL_SKIN
-    px[24, 20] = AEL_SKIN
-    for (bx, by) in [(24, 22), (25, 23), (25, 24), (24, 25)]:
-        px[bx, by] = silver
-    for x in range(16, 40):
-        px[x, 27] = shawl
-
-    paint_limbs_slim(px, gown, gown_sh, AEL_SKIN, gown, gown_sh, barefoot=True)
-
-    # Hat overlay: Wild disheveled silver locks framing cheeks WITHOUT obscuring eyes!
-    for y in range(8, 16):
-        for x in range(56, 64):
-            px[x, y] = AEL_HAIR_DARK if (x + y) % 3 == 0 else (AEL_HAIR_HI if (x * 2 + y) % 5 == 0 else AEL_HAIR_MID)
-    for y in range(8, 16):
-        px[40, y] = AEL_HAIR_DARK if y % 2 == 0 else AEL_HAIR_MID
-        px[47, y] = AEL_HAIR_MID if y % 2 == 0 else AEL_HAIR_DARK
-    # Uneven wispy bangs ONLY across upper forehead (y=8..9) + one stray wisp along right edge (x=47,46 at y=13..15)
-    for (hx, hy, hc) in [
-        (41, 8, AEL_HAIR_HI), (42, 8, AEL_HAIR_MID), (44, 8, AEL_HAIR_DARK), (46, 8, AEL_HAIR_MID),
-        (41, 9, AEL_HAIR_MID), (45, 9, AEL_HAIR_HI), (46, 9, AEL_HAIR_DARK),
-        (46, 13, AEL_HAIR_MID), (46, 14, AEL_HAIR_DARK), (41, 14, AEL_HAIR_MID),
-    ]:
-        px[hx, hy] = hc
-
-    # Jacket overlay: Drifting violet dream-shawl & trailing tangled silver wisps
-    for y in range(36, 45):
-        px[20, y] = shawl
-        px[27, y] = shawl
-    for x in range(21, 27):
-        px[x, 36] = shawl
-    px[21, 37] = AEL_HAIR_MID
-    px[26, 37] = AEL_HAIR_DARK
-    px[26, 38] = AEL_HAIR_MID
+    # Extra windswept dreamy silver hair wisps on Jacket Overlay
+    px[20, 36] = AEL_HAIR_HI
+    px[27, 36] = AEL_HAIR_MID
+    px[27, 37] = AEL_HAIR_HI
     return img
 
 
 def make_vessel_rosa() -> Image.Image:
-    """Rosa — Village baker (Sereth). Arched cream kerchief over silver hair, flour-dusted apron, gold wedding ring."""
+    """Rosa — Charming village baker heroine (Sereth). Twin platinum braids under cream cottagecore kerchief, rosy apron dress over cream blouse, gold wedding ring."""
     img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
     px = img.load()
-    dress, apron, apron_sh, kerchief = rgba("#8e3a3e"), rgba("#e6dcc8"), rgba("#c4b69e"), rgba("#f0e8d8")
-    gold_ring = rgba("#f6ce56")
+    dress, dress_d, blouse, apron, kerchief = rgba("#a8424c"), rgba("#782a34"), rgba("#faf4e8"), rgba("#f4ece0"), rgba("#fffaf0")
+    gold_ring = rgba("#fad458")
 
-    paint_ael_base_head(px, blush=rgba("#e2a4a0"))
-
-    paint_shaded_box(px, 16, 16, 8, 12, 4, dress, folds=True)
-    px[23, 20] = AEL_SKIN
-    px[24, 20] = AEL_SKIN
-    # Cleanly shaded baker's apron with folded hem & flour flecks
-    for y in range(22, 32):
+    paint_ael_base_head(px, blush=rgba("#f89ea6"), add_3d_bangs=True)
+    # Fitted rosy cottagecore bodice over ruffled cream peasant blouse + crisp white baker apron!
+    paint_feminine_bodice(px, dress, apron, apron, gold_ring, blouse_col=blouse, corset_side=dress_d)
+    # Cute white apron bib & waist bow on Jacket Overlay
+    for y in range(42, 48):
         for x in range(21, 27):
-            c = shade(apron, 0.92 if x in (21, 26) else 1.0)
-            if y == 31:
-                c = apron_sh
-            px[x, y] = c
-    px[22, 26] = rgba("#faf6ee")
-    px[25, 28] = rgba("#faf6ee")
-    px[23, 29] = rgba("#faf6ee")
-    for x in range(16, 40):
-        px[x, 26] = apron_sh
+            px[x, y] = apron if x not in (21, 26) else rgba("#dfd4c2")
+    px[23, 44] = rgba("#ffffff")
+    px[24, 44] = rgba("#ffffff")
 
-    paint_limbs_slim(px, dress, apron, AEL_SKIN, dress, rgba("#3e281c"))
+    paint_feminine_limbs_slim(px, dress, apron, AEL_SKIN, dress, rgba("#f4ece0"), rgba("#4a2e20"), skirt_trim=apron, short_skirt=True)
+    # Gleaming gold wedding ring on Rosa's Slim 3px left hand
     px[37, 62] = gold_ring
     px[38, 62] = gold_ring
 
-    # Hat overlay: Arched cream linen baker's kerchief
-    paint_shaded_box(px, 32, 0, 8, 4, 8, kerchief, folds=False)
-    fill_rect(px, 41, 9, 6, 3, (0, 0, 0, 0))
-    fill_rect(px, 48, 0, 8, 8, (0, 0, 0, 0))
+    # Cute arched cream cottagecore baker's kerchief perched on top of platinum hair (leaves bright bangs visible!)
+    paint_shaded_box(px, 32, 0, 8, 2, 8, kerchief, folds=False)
     for x in range(40, 48):
-        px[x, 8] = kerchief if x in (40, 41, 46, 47) else apron_sh
-    px[40, 9] = kerchief
-    px[47, 9] = kerchief
+        px[x, 8] = kerchief if x in (40, 41, 46, 47) else rgba("#e6dac8")
+    # Twin platinum braids resting on shoulders (Jacket Overlay)
     for y in range(36, 41):
-        px[21, y] = AEL_HAIR_MID
-        px[26, y] = AEL_HAIR_MID
+        px[20, y] = AEL_HAIR_HI if y % 2 == 0 else AEL_HAIR_MID
+        px[27, y] = AEL_HAIR_HI if y % 2 == 0 else AEL_HAIR_MID
     return img
 
 
@@ -705,6 +782,266 @@ def generate_vessels():
         img = fn()
         assert img.size == (64, 64) and img.mode == "RGBA"
         img.save(VESSEL_DIR / f"{name}.png", "PNG")
+
+
+# ---------------------------------------------------------------------------
+# 1B. CLASSIC 4px NPC SKINS (Cha Sở Hollis & 7 Crypt Sleepers — 64x64 RGBA)
+# ---------------------------------------------------------------------------
+def paint_limbs_classic(
+    px,
+    sleeve_col: tuple[int, int, int, int],
+    cuff_col: tuple[int, int, int, int],
+    skin_hand: tuple[int, int, int, int],
+    skirt_col: tuple[int, int, int, int],
+    boot_col: tuple[int, int, int, int],
+    barefoot: bool = False,
+    hem_tatter: tuple[int, int, int, int] | None = None,
+):
+    """Paint CLASSIC 4px arms (Right 40,16 w=4 h=12 d=4; Left 32,48 w=4 h=12 d=4) & pleated legs."""
+    # Right Arm (Classic 4x12x4 -> x=40..55)
+    paint_shaded_box(px, 40, 16, 4, 12, 4, sleeve_col, folds=False)
+    for x in range(40, 56):
+        px[x, 27] = shade(sleeve_col, 0.72)
+        px[x, 28] = cuff_col
+        for y in range(29, 32):
+            px[x, y] = shade(skin_hand, 1.0 - 0.06 * (y - 29))
+    fill_rect(px, 48, 16, 4, 4, shade(skin_hand, 0.88))
+
+    # Left Arm (Classic 4x12x4 -> x=32..47)
+    paint_shaded_box(px, 32, 48, 4, 12, 4, sleeve_col, folds=False)
+    for x in range(32, 48):
+        px[x, 59] = shade(sleeve_col, 0.72)
+        px[x, 60] = cuff_col
+        for y in range(61, 64):
+            px[x, y] = shade(skin_hand, 1.0 - 0.06 * (y - 61))
+    fill_rect(px, 40, 48, 4, 4, shade(skin_hand, 0.88))
+
+    # Right & Left Legs (4x12x4)
+    for (ox, oy) in [(0, 16), (16, 48)]:
+        paint_shaded_box(px, ox, oy, 4, 12, 4, skirt_col, folds=True)
+        for x in range(ox, ox + 16):
+            px[x, oy + 10] = hem_tatter if (hem_tatter and x % 2 == 0) else shade(skirt_col, 0.76)
+        if barefoot:
+            for x in range(ox, ox + 16):
+                px[x, oy + 11] = shade(skirt_col, 1.08)
+                for y in range(oy + 12, oy + 16):
+                    px[x, y] = shade(skin_hand, 0.90 if y == oy + 12 else 1.0)
+            fill_rect(px, ox + 8, oy, 4, 4, shade(skin_hand, 0.85))
+        else:
+            for x in range(ox, ox + 16):
+                px[x, oy + 11] = shade(boot_col, 1.22)
+                for y in range(oy + 12, oy + 16):
+                    px[x, y] = shade(boot_col, 0.84 if y == oy + 15 else 1.0)
+            px[ox + 5, oy + 12] = shade(boot_col, 1.35)
+            px[ox + 6, oy + 13] = shade(boot_col, 1.35)
+            fill_rect(px, ox + 8, oy, 4, 4, shade(boot_col, 0.65))
+
+
+def make_npc_hollis() -> Image.Image:
+    """Cha Sở Hollis (Classic 4px) — Aging stern Gothic parish priest in weathered black cassock, silver beard, brass collar & church medallion."""
+    img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    px = img.load()
+    skin, skin_sh, skin_hi = rgba("#d6c2ae"), rgba("#b49c86"), rgba("#e4d4c2")
+    hair_d, hair_m, hair_h = rgba("#68707c"), rgba("#9aa2ae"), rgba("#cdd4de")
+    cassock_d, cassock_m, cassock_l = rgba("#14171e"), rgba("#20242e"), rgba("#2d3240")
+    collar_w, brass, brass_hi, crimson = rgba("#e4dfd4"), rgba("#c49a48"), rgba("#ebd082"), rgba("#7c1e2a")
+    leather, boot = rgba("#2d2019"), rgba("#121318")
+
+    # Head base (0,0)-(32,16)
+    paint_shaded_box(px, 0, 0, 8, 8, 8, hair_m, folds=False)
+    fill_rect(px, 16, 0, 8, 8, skin_sh)
+    # Swept-back silver-gray hair on top, sides, back
+    for y in range(0, 8):
+        for x in range(8, 16):
+            px[x, y] = hair_h if (y in (2, 3) and x in (9, 11, 13)) else (hair_d if x in (8, 15) else hair_m)
+    for y in range(8, 16):
+        for x in range(24, 32):
+            px[x, y] = hair_d if (y >= 13 or x in (24, 28, 31)) else (hair_h if (y == 10 and x in (26, 29)) else hair_m)
+    for sx in (0, 16):
+        for y in range(8, 16):
+            for x in range(sx, sx + 8):
+                px[x, y] = hair_d if y >= 13 else hair_m
+        # Exposed weathered ears & sideburn into beard
+        for y in range(11, 14):
+            px[sx + 3, y] = skin_sh
+            px[sx + 4, y] = skin
+        px[7, 11] = skin_sh
+        px[7, 12] = skin_sh
+        px[7, 13] = hair_d
+        px[7, 14] = hair_m
+        px[16, 11] = skin_sh
+        px[16, 12] = skin_sh
+        px[16, 13] = hair_d
+        px[16, 14] = hair_m
+
+    # Front Face (8..15, 8..15) — stern, tired aging priest
+    fill_rect(px, 8, 8, 8, 8, skin)
+    # Receding silver-gray hairline
+    for x in range(8, 16):
+        px[x, 8] = hair_d if x in (8, 15) else (hair_m if x in (9, 14) else hair_h)
+    px[8, 9] = hair_d
+    px[15, 9] = hair_d
+    # Furrowed brow crease & highlight
+    px[11, 9] = skin_sh
+    px[12, 9] = skin_sh
+    # Stern heavy silver-gray brows (y=10)
+    for x in (9, 10, 13, 14):
+        px[x, 10] = hair_d
+    # Pale tired gray-blue eyes (y=11) with tired shadows below (y=12)
+    px[8, 11] = skin_sh
+    px[15, 11] = skin_sh
+    px[9, 11] = rgba("#d8dce0")
+    px[10, 11] = rgba("#586878")
+    px[13, 11] = rgba("#586878")
+    px[14, 11] = rgba("#d8dce0")
+    px[9, 12] = skin_sh
+    px[10, 12] = skin_sh
+    px[13, 12] = skin_sh
+    px[14, 12] = skin_sh
+    px[11, 11] = skin_hi
+    px[12, 11] = skin_hi
+    px[11, 12] = skin_sh
+    # Trimmed silver-gray beard & mustache (y=13..15) framing stern thin mouth
+    for x in range(8, 16):
+        px[x, 13] = hair_d if x in (8, 15) else (hair_m if x in (10, 11, 12, 13) else skin)
+        px[x, 14] = hair_m if x not in (11, 12) else rgba("#8c6a60")  # stern mouth
+        px[x, 15] = hair_d if x in (8, 9, 14, 15) else hair_h
+
+    # Torso: Weathered charcoal-black Gothic cassock + white clerical collar + brass church medallion
+    paint_shaded_box(px, 16, 16, 8, 12, 4, cassock_m, folds=True)
+    # Clerical collar band & white tab
+    for x in range(20, 28):
+        px[x, 20] = brass if x in (22, 25) else cassock_d
+    px[23, 20] = collar_w
+    px[24, 20] = collar_w
+    # Brass chain & small church solar/hollow medallion on chest
+    px[22, 21] = brass
+    px[25, 21] = brass
+    px[23, 22] = brass_hi
+    px[24, 22] = brass_hi
+    px[22, 23] = brass
+    px[23, 23] = cassock_d
+    px[24, 23] = cassock_d
+    px[25, 23] = brass
+    px[23, 24] = brass
+    px[24, 24] = brass_hi
+    # Subtle cassock center buttons down front
+    for y in (26, 29, 31):
+        px[23, y] = cassock_l
+    # Heavy dark leather priest sash & brass buckle + hanging key
+    for x in range(16, 40):
+        px[x, 27] = leather
+        px[x, 28] = shade(leather, 0.80)
+    px[23, 27] = brass_hi
+    px[24, 27] = brass
+    px[21, 29] = brass
+
+    paint_limbs_classic(px, cassock_m, brass, skin, cassock_d, boot, hem_tatter=cassock_l)
+
+    # Hat overlay: Slight silver hair depth & beard fullness
+    px[40, 8] = hair_d
+    px[47, 8] = hair_d
+    for x in (41, 42, 45, 46):
+        px[x, 15] = hair_m
+    # Jacket overlay: Gothic liturgical stole (crimson-trimmed dark mantle lapels)
+    for x in range(20, 28):
+        px[x, 36] = cassock_d
+    for y in range(37, 48):
+        px[20, y] = cassock_d
+        px[21, y] = crimson if y % 2 == 0 else brass
+        px[26, y] = crimson if y % 2 == 0 else brass
+        px[27, y] = cassock_d
+    return img
+
+
+def make_npc_sleeper() -> Image.Image:
+    """7 Crypt Sleepers (Classic 4px) — Pale shrouded lunar acolyte, moon-silver hair, serene closed eyes, ash-gray burial shroud & bronze hollow-circle clasp."""
+    img = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    px = img.load()
+    skin, skin_sh, skin_hi = rgba("#d6d8df"), rgba("#b2b6c2"), rgba("#e8eaf0")
+    shroud_d, shroud_m, shroud_l = rgba("#373c46"), rgba("#505764"), rgba("#727b8a")
+    linen, brass, brass_hi = rgba("#9ba2ae"), rgba("#b28b44"), rgba("#d8b66c")
+
+    # Head base: Moon-silver hair + pale serene sleeping face with CLOSED eyes!
+    paint_shaded_box(px, 0, 0, 8, 8, 8, AEL_HAIR_MID, folds=False)
+    fill_rect(px, 16, 0, 8, 8, skin_sh)
+    for y in range(0, 8):
+        for x in range(8, 16):
+            px[x, y] = AEL_HAIR_HI if (y in (2, 3) and x in (9, 10, 13, 14)) else (AEL_HAIR_DARK if x in (8, 11, 15) else AEL_HAIR_MID)
+    for y in range(8, 16):
+        for x in range(24, 32):
+            px[x, y] = AEL_HAIR_DARK if x in (24, 27, 31) else AEL_HAIR_MID
+
+    # Front Face (8..15, 8..15)
+    fill_rect(px, 8, 8, 8, 8, skin)
+    for y in range(10, 16):
+        px[8, y] = skin_sh
+        px[15, y] = skin_sh
+    for x in range(8, 16):
+        px[x, 8] = AEL_HAIR_DARK if x in (8, 15) else AEL_HAIR_MID
+        px[x, 9] = AEL_HAIR_HI if x in (10, 13) else AEL_HAIR_MID
+    px[11, 9] = skin
+    px[8, 10] = AEL_HAIR_DARK
+    px[15, 10] = AEL_HAIR_DARK
+    # Soft brows (y=10) & SERENE CLOSED EYELIDS (y=12 horizontal lash lines, soft eyelid above)
+    px[9, 10] = AEL_HAIR_DARK
+    px[10, 10] = AEL_HAIR_DARK
+    px[13, 10] = AEL_HAIR_DARK
+    px[14, 10] = AEL_HAIR_DARK
+    px[9, 11] = skin_hi
+    px[10, 11] = skin_hi
+    px[13, 11] = skin_hi
+    px[14, 11] = skin_hi
+    # Closed eyelids
+    lid_col = rgba("#586070")
+    px[9, 12] = lid_col
+    px[10, 12] = lid_col
+    px[13, 12] = lid_col
+    px[14, 12] = lid_col
+    # Calm pale mouth
+    px[11, 14] = rgba("#9c9ca8")
+    px[12, 14] = rgba("#9c9ca8")
+
+    # Torso: Ash-gray burial shroud robes with crossed linen wraps & weathered bronze hollow-circle clasp
+    paint_shaded_box(px, 16, 16, 8, 12, 4, shroud_m, folds=True)
+    # Crossed linen burial bands
+    for k in range(8):
+        y1 = 20 + k
+        x1 = 20 + k
+        x2 = 27 - k
+        if y1 < 32:
+            px[x1, y1] = linen
+            px[x2, y1] = shroud_l
+    # Weathered bronze hollow-circle clasp at chest center (x:22..25, y:21..24)
+    for (cx, cy) in [(23, 21), (24, 21), (22, 22), (25, 22), (22, 23), (25, 23), (23, 24), (24, 24)]:
+        px[cx, cy] = brass_hi if cy == 21 else brass
+    px[23, 22] = shroud_d
+    px[24, 22] = shroud_d
+    px[23, 23] = shroud_d
+    px[24, 23] = shroud_d
+    # Shroud waist rope
+    for x in range(16, 40):
+        px[x, 28] = shroud_d
+
+    paint_limbs_classic(px, shroud_m, linen, skin, shroud_d, shroud_d, barefoot=True, hem_tatter=shroud_l)
+
+    # Jacket overlay: Draped pale ash-gray burial mantle
+    for x in range(16, 40):
+        px[x, 36] = shroud_l
+    for y in range(37, 46):
+        px[20, y] = shroud_d
+        px[21, y] = linen if y % 3 == 0 else shroud_l
+        px[26, y] = linen if y % 3 == 0 else shroud_l
+        px[27, y] = shroud_d
+    return img
+
+
+def generate_npcs():
+    NPC_DIR.mkdir(parents=True, exist_ok=True)
+    for name, fn in [("hollis", make_npc_hollis), ("sleeper", make_npc_sleeper)]:
+        img = fn()
+        assert img.size == (64, 64) and img.mode == "RGBA"
+        img.save(NPC_DIR / f"{name}.png", "PNG")
 
 
 # ---------------------------------------------------------------------------
@@ -2002,6 +2339,7 @@ def generate_canon_v3_plates():
 
 def main():
     generate_vessels()
+    generate_npcs()
     generate_moons()
     generate_v2_items()
     generate_coffins()

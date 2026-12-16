@@ -1,0 +1,36 @@
+{
+  "structure_id": "abyssal:kaelen_shrine",
+  "data_version": 3465,
+  "size": [
+    15,
+    15,
+    15
+  ],
+  "stats": {
+    "total_blocks": 821,
+    "solid_blocks": 801,
+    "air_blocks": 20,
+    "unique_states": 40,
+    "clipped_writes": 0
+  },
+  "anchors": {
+    "yara": {
+      "x": 7,
+      "y": 4,
+      "z": 9,
+      "facing": "south"
+    },
+    "shrine_kaelen": {
+      "x": 7,
+      "y": 4,
+      "z": 5
+    },
+    "entrance": {
+      "x": 7,
+      "y": 4,
+      "z": 13,
+      "facing": "north"
+    }
+  },
+  "ground_y": 3
+}

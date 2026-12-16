@@ -1,7 +1,7 @@
 # Artist Status (`@artist`)
 
-**Last updated:** 2026-12-15
-**Status:** DONE (Phase B Anti-Slop Visual & 3D Model Overhaul) — Audited and upgraded all 21 non-wall story blocks from flat cubes to multi-element sculpted 3D JSON models, replaced generic diamond god seals with 6 distinct hand-drawn heraldic emblems, removed procedural noise static from all 7 Slim-3px Ael Vessel skins, gave all bottle/seal/almanac/chalice/blueprint items distinct silhouettes, fixed `tomb_eight_coffins.png` title typography, and verified everything via `verify_assets.py` (with new automated 3D model geometry/UV validation) + `lint.mjs` + visual contact-sheet inspection.
+**Last updated:** 2026-12-16
+**Status:** DONE (Phase B Anti-Slop Visual Overhaul + Classic 4px `hollis.png` & `sleeper.png` Easy NPC Skins) — Eliminated default Steve skins by adding Classic 4px `hollis.png` (Cha Sở Hollis) and `sleeper.png` (7 Crypt Sleepers) under `pack/kubejs/assets/abyssal/textures/entity/npcs/` verified against Easy NPC 7.22.2's `SkinType.RESOURCE_LOCATION` renderer, alongside all 21 sculpted 3D story block models, 6 heraldic god seals, 7 Slim-3px Ael Vessel skins, 23 polished items, subtle gear-tooth moon, and 32 mono OGG sounds (`verify_assets.py` exit 0, `lint.mjs` 0 errors / 0 warnings).
 
 ## Local Art Tooling
 - **Venv:** `tools/art/.venv` (Python 3.14 `--system-site-packages` + `soundfile 0.14.0`, gitignored).
@@ -31,7 +31,10 @@
 
 ## Complete Asset Manifest Summary
 - **Vaelith Font (`abyssal:vaelith`):** `vaelith.json` + `vaelith.png` (256x64, 28 glyphs + `A-Z`).
-- **7 Vessel Skins (64x64 RGBA Slim 3px):** `textures/entity/vessels/{elin,lucia,oda,wren,ines,yara,rosa}.png`.
+- **7 Vessel Skins (64x64 RGBA Slim 3px — Youthful Feminine Anime/Dark-Fantasy Overhaul `#141`):** `textures/entity/vessels/{elin,lucia,oda,wren,ines,yara,rosa}.png` — luminous moonlight platinum-silver hair (`#f4f8ff -> #d6e0f2 -> #a4b4d2`) w/ 3D layered bangs & side locks, porcelain/sun-tanned youthful faces w/ sparkling 2×2 crystal anime eyes & rosy cheeks (zero brown nose blob, zero dull grandma gray), sculpted 3D bust contour + curved under-bust shadow + cinched hourglass waist + flared pleated skirts & stockings/boots across both base torso and 3D extruded jacket/leg overlays.
+- **2 Classic 4px Easy NPC Skins (64x64 RGBA, zero default Steve!):**
+  - `pack/kubejs/assets/abyssal/textures/entity/npcs/hollis.png` — Cha Sở Hollis (stern aging Gothic parish priest: silver-gray hair & trimmed beard, pale tired eyes, weathered charcoal-black cassock, white clerical tab collar, crimson-and-brass liturgical stole, brass church medallion, leather sash).
+  - `pack/kubejs/assets/abyssal/textures/entity/npcs/sleeper.png` — 7 Crypt Sleepers (pale shrouded lunar acolyte: moon-silver hair, serene closed eyelids, faded ash-gray burial shroud with crossed linen wraps, weathered bronze hollow-circle chest clasp, barefoot shroud hem).
 - **23 CONTRACT v2 Items (16x16 RGBA):** 14 kept (incl. `vessel_zero_tag.png` synced to hollow-circle tag) + 9 new (`cycle5_note`, `old_almanac`, `brass_compass_blueprint`, `brass_compass`, `ines_mercy_cup`, `ines_frost_needle`, `core_extractor`, `sky_memory`, `boss_core`).
 - **22 CONTRACT v2 Blocks:** 22 blockstates, 35 sculpted/variant block models, 22 item models, 45 unique 16x16 RGBA block textures.
 - **32 Mono 44.1 kHz OGG Vorbis Sound Events (`sounds.json`):** 21 v1.1 + 9 CANON v3 + 2 False Treasure Room (`mimic_creak.ogg`, `mimic_ambush.ogg`).

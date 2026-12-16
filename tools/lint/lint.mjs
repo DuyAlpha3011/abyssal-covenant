@@ -1251,6 +1251,42 @@ function checkCrossReferences(root, snbtFiles, contract, errors, warnings) {
   checkV1LeaksAndRemovedKeys(root, kubejsDir, snbtFiles, patchouliDataDir, patchouliAssetsDir, contract, errors);
 }
 
+function checkStructureTemplates(root, errors) {
+  const structDir = path.join(root, 'pack', 'kubejs', 'data', 'abyssal', 'structures');
+  const manifestsDir = path.join(root, 'tools', 'structures', 'manifests');
+  const nbtFiles = walkFiles(structDir, (_f, n) => n.endsWith('.nbt'));
+  const hasManifestsDir = fs.existsSync(manifestsDir);
+
+  for (const file of nbtFiles) {
+    const r = rel(root, file);
+    const buf = fs.readFileSync(file);
+    if (buf.length < 16 || buf[0] !== 0x1f || buf[1] !== 0x8b) {
+      errors.push({ category: 'structure-nbt', file: r, message: 'Structure .nbt is empty or not valid gzipped NBT (missing 1F 8B header)' });
+    }
+    if (hasManifestsDir) {
+      const base = path.basename(file, '.nbt');
+      const mPath = path.join(manifestsDir, `${base}.json`);
+      if (!fs.existsSync(mPath)) {
+        errors.push({ category: 'structure-manifest', file: r, message: `Missing manifest JSON tools/structures/manifests/${base}.json` });
+      } else {
+        const { bom, text } = readUtf8NoBom(mPath);
+        if (bom) {
+          errors.push({ category: 'encoding', file: rel(root, mPath), message: `Manifest has ${bom}; must be UTF-8 without BOM` });
+        }
+        try {
+          const obj = JSON.parse(bom === 'UTF-8 BOM' ? text.slice(1) : text);
+          if (!Array.isArray(obj.size) || obj.size.length !== 3 || !obj.anchors || typeof obj.anchors !== 'object') {
+            errors.push({ category: 'structure-manifest', file: rel(root, mPath), message: 'Manifest missing valid 3-int size[] or anchors{}' });
+          }
+        } catch (err) {
+          errors.push({ category: 'structure-manifest', file: rel(root, mPath), message: `Invalid manifest JSON: ${err.message}` });
+        }
+      }
+    }
+  }
+  return nbtFiles.length;
+}
+
 function main() {
   const { root, warnOnly } = parseArgs(process.argv);
   const errors = [];
@@ -1259,6 +1295,7 @@ function main() {
   const jsonCount = checkJsonFiles(root, errors);
   const jsCount = checkJsBom(root, errors);
   const snbtFiles = checkSnbtFiles(root, errors);
+  const nbtCount = checkStructureTemplates(root, errors);
   const contract = parseContract(path.join(root, 'design', 'CONTRACT.md'));
 
   if (!contract.exists) {
@@ -1269,7 +1306,7 @@ function main() {
 
   console.log(`=== Abyssal Covenant Lint ===`);
   console.log(`Root: ${root}`);
-  console.log(`JSON/mcmeta checked: ${jsonCount} | JS checked: ${jsCount} | SNBT checked: ${snbtFiles.length}`);
+  console.log(`JSON/mcmeta checked: ${jsonCount} | JS checked: ${jsCount} | SNBT checked: ${snbtFiles.length} | NBT checked: ${nbtCount}`);
   console.log(
     `CONTRACT v${contract.version} loaded: ${contract.exists} ` +
     `(items=${contract.items.size}, removedItems=${contract.removedItems.size}, blocks=${contract.blocks.size}, ` +

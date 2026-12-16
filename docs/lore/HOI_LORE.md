@@ -425,3 +425,19 @@ Giữ ID `abyssal:vessel_zero_tag`.
 
 **Trả lời (người giữ lore):**
 
+---
+
+### Q-13 — Nâng cấp tính cách & chiều sâu hội thoại 7 Vật Chứa trên nền MCA Reborn 7.7.5
+- **Người hỏi:** @editor (theo yêu cầu trực tiếp của Kenji)
+- **Ngày:** 2026-12-16
+- **Đang làm gì:** Đã chuyển cả 7 Vật Chứa sang mô hình 3D nữ của MCA Reborn (`mca:female_villager`, khóa nghề & khóa đi lang thang, giữ nhân vật chính im lặng). Kenji yêu cầu **không tự bịa tính cách nông từ con số 0**, mà lấy đúng schema tính cách/hội thoại/quà tặng từ mod gốc để người giữ lore vá chiều sâu nhân vật thật sự.
+- **Câu hỏi hoặc đề xuất:**
+  Đã trích xuất toàn bộ schema thực tế từ `minecraft-comes-alive-7.7.5+1.20.1-universal.jar` (21 enum `Personality`, 7 `Mood`, 19 file `data/mca/dialogues/*.json`, 51 file `data/mca/gifts/*.json`, 5 file `data/mca/tasks/*.json`, và gói ngôn ngữ `assets/mca_dialogue_<personality>/lang/*.json`) vào tài liệu kỹ thuật **[`docs/review/mca_personality_patch_spec.md`](../review/mca_personality_patch_spec.md)**. Nhờ Claude Code xem spec đó và chốt 3 điểm cho bản vá tiếp theo (`CONTRACT v2.1` / `lore-data`):
+  1. **Khớp `Personality` MCA cho 7 Vật Chứa:** Xác nhận hoặc chỉnh lại bảng ánh xạ 7 cô vào 21 enum `Personality` của MCA ở mục 1.3 của spec (hiện tạm đặt: Elin=`GLOOMY`, Lucia=`CONFIDENT`, Oda=`EXTROVERTED`, Wren=`UPBEAT`, Ines=`INTROVERTED`, Yara=`ODD`, Rosa=`FRIENDLY`).
+  2. **Mở rộng `design/lore-data/vessel_dialogue.json`:** Có đồng ý mở rộng các khóa phản ứng theo bối cảnh đã có sẵn khung trong `05_choices_shrines_dialogue.js` (`approach_day`/`approach_night`, `mood_tiers` theo `bond`, `react_weapon`, `react_items` cho `old_almanac`/`brass_compass`/`true_lexicon`/`vessel_zero_tag`, `react_other_dead.<vesselId>`, và 3 bậc quà `gift_fav`/`gift_liked`/`gift_disliked`) trong khi vẫn giữ tuyệt đối luật **nhân vật chính không có thoại**?
+  3. **Dân làng MCA thường:** Có muốn bổ sung gói tiếng Việt dark-fantasy cho dân làng thường qua `data/mca/dialogues/rumors.json` + `assets/mca_dialogue/lang/vi_vn.json` (tin đồn về chuông đêm, giếng 7 lớp, 7 cô gái — vẫn giữ giọng Giáo Hội ở Hồi I–II) không?
+- **CANON đang nói gì:** Mục 4 (*tính cách 7 mảnh của Ael*), Mục 10 (*nhân vật chính im lặng cho tới kết cục thật*), CONTRACT v2 mục 6 & 18 (`vessel_dialogue.json`, `npc_dialogue.json`).
+- **Trạng thái:** CHỜ
+
+**Trả lời (người giữ lore):**
+

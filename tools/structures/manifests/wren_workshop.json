@@ -1,0 +1,36 @@
+{
+  "structure_id": "abyssal:wren_workshop",
+  "data_version": 3465,
+  "size": [
+    21,
+    22,
+    19
+  ],
+  "stats": {
+    "total_blocks": 2967,
+    "solid_blocks": 2130,
+    "air_blocks": 837,
+    "unique_states": 86,
+    "clipped_writes": 0
+  },
+  "anchors": {
+    "wren": {
+      "x": 9,
+      "y": 4,
+      "z": 7,
+      "facing": "south"
+    },
+    "shrine_veyra": {
+      "x": 9,
+      "y": 4,
+      "z": 4
+    },
+    "entrance": {
+      "x": 13,
+      "y": 4,
+      "z": 13,
+      "facing": "north"
+    }
+  },
+  "ground_y": 3
+}

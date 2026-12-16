@@ -130,6 +130,12 @@
 
     // 5. Cycle 5 Note (§12.3): Vaelith runes before lexicon; readable Vietnamese after `abyssal_lexicon_unlocked`
     if (id === 'abyssal:cycle5_note') {
+      var lastNoteTick = A.getInt(player.persistentData, 'abyssal_last_note_tick', -100);
+      if (server.tickCount - lastNoteTick < 15) {
+        event.cancel();
+        return;
+      }
+      player.persistentData.putInt('abyssal_last_note_tick', server.tickCount);
       if (player.stages.has('abyssal_lexicon_unlocked')) {
         var noteBook = Item.of('minecraft:written_book', {
           title: 'Ghi Chú Chu Kỳ 5',
@@ -144,10 +150,10 @@
           ]
         });
         player.give(noteBook);
-        player.tell(Text.of('§b[Ghi Chú Chu Kỳ 5] §fNgươi đọc được nét chữ Vaelith gốc của chính mình từ chu kỳ 5.'));
+        player.tell(Text.of('§b§oNhững nét chữ cổ bỗng hiện rõ nghĩa — giống hệt nét tay của chính ngươi từ chu kỳ thứ năm.'));
       } else {
         player.tell(Text.of('par ael na-par ael sep wyr cael-oth').font('abyssal:vaelith').color('dark_aqua'));
-        player.tell(Text.of('§7(Toàn là chữ Vaelith gốc. Cần mở Từ Điển Thật mới đọc được.)'));
+        player.tell(Text.of('§7§oNhững nét khắc cổ trượt qua mắt mà chẳng chịu lộ nghĩa. Phải có một bản giải nghĩa cổ ngữ đâu đó ngoài kia...'));
       }
       event.cancel();
       return;
@@ -190,9 +196,14 @@
       return;
     }
 
-    // 8. Ines Mercy Cup (§11.5 & §15): drink -> `mercy` ending
+    // 8. Ines Mercy Cup (§11.5 & §15): Shift + Right-Click confirmation -> `mercy` ending
     if (id === 'abyssal:ines_mercy_cup') {
       if (A.isWorldLockedAfterEnding(server)) {
+        event.cancel();
+        return;
+      }
+      if (!player.isCrouching()) {
+        player.tell(Text.of('§e§oMặt nước trong chén phẳng lặng như giấc ngủ không tỉnh dậy. Nếu ngươi thực sự muốn uống cạn, hãy cúi mình §6[Shift]§e§o rồi nhấp môi.'));
         event.cancel();
         return;
       }
@@ -200,6 +211,7 @@
       var drinkLine = (CFG.vesselDialogue && CFG.vesselDialogue.ines && CFG.vesselDialogue.ines.cup_drink) ||
         'Ngủ ngon. Ta sẽ rửa chén.';
       player.tell(Text.of('§9[Ines] §f"' + drinkLine + '"'));
+      player.tell(Text.of('§8§oMi mắt nặng dần. Chuông làng ngoài kia chìm vào im lặng...'));
       player.potionEffects.add('minecraft:blindness', 120, 0, false, false);
       if (global.AbyssalEndings) {
         global.AbyssalEndings.triggerEnding(server, 'mercy', player);

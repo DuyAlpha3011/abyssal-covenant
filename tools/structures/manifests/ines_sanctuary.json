@@ -1,0 +1,38 @@
+{
+  "structure_id": "abyssal:ines_sanctuary",
+  "data_version": 3465,
+  "size": [
+    31,
+    23,
+    25
+  ],
+  "stats": {
+    "total_blocks": 4373,
+    "solid_blocks": 3790,
+    "air_blocks": 583,
+    "unique_states": 90,
+    "clipped_writes": 0
+  },
+  "anchors": {
+    "ines": {
+      "x": 10,
+      "y": 6,
+      "z": 10,
+      "facing": "south"
+    },
+    "entrance": {
+      "x": 10,
+      "y": 5,
+      "z": 17,
+      "facing": "north"
+    },
+    "shrine_nyxar": {
+      "x": 24,
+      "y": 6,
+      "z": 11,
+      "facing": "south",
+      "god": "nyxar"
+    }
+  },
+  "ground_y": 4
+}

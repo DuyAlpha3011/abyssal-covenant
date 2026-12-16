@@ -314,6 +314,7 @@
       this.ledger = loadJson('kubejs/abyssal_data/ledger.json', {});
       this.npcDialogue = loadJson('kubejs/abyssal_data/npc_dialogue.json', { gods: {}, hollis: {} });
       this.monsterLines = loadJson('kubejs/abyssal_data/monster_lines.json', { temperaments: {} });
+      this.structureManifests = loadJson('kubejs/abyssal_data/structure_manifests.json', { templates: {} });
     }
   };
 

@@ -62,6 +62,7 @@ CONTRACT_V2_SOUNDS = [
 ]
 
 CANON_V3_VESSELS = ["elin", "lucia", "oda", "wren", "ines", "yara", "rosa"]
+CANON_V3_NPCS = ["hollis", "sleeper"]
 CANON_V3_CODEX_PLATES = [
     "hollow_circle_emblem.png",
     "gear_vs_true_moon.png",
@@ -86,6 +87,7 @@ def verify_all() -> tuple[list[str], dict]:
         "patchouli": [],
         "rp": [],
         "vessels": [],
+        "npcs": [],
         "canon_v3_extra": [],
     }
 
@@ -255,6 +257,27 @@ def verify_all() -> tuple[list[str], dict]:
             errors.append(f"Vessel skin {name}.png must use Slim 3px arms (cols 54..55 / 46..47 transparent)")
         report["vessels"].append(name)
 
+    # 6B. Classic 4px NPC Skins (Cha Sở Hollis & 7 Crypt Sleepers)
+    npc_dir = KUBE_ASSETS / "textures" / "entity" / "npcs"
+    for name in CANON_V3_NPCS:
+        np_path = npc_dir / f"{name}.png"
+        if not np_path.exists():
+            errors.append(f"Missing CANON v3 NPC skin: {np_path}")
+            continue
+        im = Image.open(np_path)
+        if im.size != (64, 64) or im.mode != "RGBA":
+            errors.append(f"Bad NPC skin {np_path}: size={im.size} mode={im.mode}")
+            continue
+        px = im.load()
+        if px[11, 12][3] != 255 or px[23, 24][3] != 255:
+            errors.append(f"NPC skin {name}.png has transparent core face/torso pixels")
+        if px[0, 0][3] != 0:
+            errors.append(f"NPC skin {name}.png unused corner (0,0) should be transparent")
+        # Classic 4px arm check: col 55 right arm & col 47 left arm should be opaque
+        if px[55, 24][3] != 255 or px[47, 56][3] != 255:
+            errors.append(f"NPC skin {name}.png must use Classic 4px arms (cols 55 / 47 opaque)")
+        report["npcs"].append(name)
+
     # 7. Resource Pack
     mcmeta = check_no_bom_and_json(RP / "pack.mcmeta")
     if mcmeta["pack"]["pack_format"] != 15:
@@ -393,6 +416,24 @@ def render_slim_paperdoll(skin: Image.Image) -> Image.Image:
     return doll
 
 
+def render_classic_paperdoll(skin: Image.Image) -> Image.Image:
+    """Assemble front-view 16x32 CLASSIC (4px arm) Minecraft character preview from a 64x64 RGBA skin."""
+    doll = Image.new("RGBA", (16, 32), (0, 0, 0, 0))
+    doll.alpha_composite(skin.crop((8, 8, 16, 16)), (4, 0))
+    doll.alpha_composite(skin.crop((40, 8, 48, 16)), (4, 0))
+    doll.alpha_composite(skin.crop((20, 20, 28, 32)), (4, 8))
+    doll.alpha_composite(skin.crop((20, 36, 28, 48)), (4, 8))
+    doll.alpha_composite(skin.crop((44, 20, 48, 32)), (0, 8))
+    doll.alpha_composite(skin.crop((44, 36, 48, 48)), (0, 8))
+    doll.alpha_composite(skin.crop((36, 52, 40, 64)), (12, 8))
+    doll.alpha_composite(skin.crop((52, 52, 56, 64)), (12, 8))
+    doll.alpha_composite(skin.crop((4, 20, 8, 32)), (4, 20))
+    doll.alpha_composite(skin.crop((4, 36, 8, 48)), (4, 20))
+    doll.alpha_composite(skin.crop((20, 52, 24, 64)), (8, 20))
+    doll.alpha_composite(skin.crop((4, 52, 8, 64)), (8, 20))
+    return doll
+
+
 def build_canon_v3_contact_sheet():
     OUT_CONTACT_V3.parent.mkdir(parents=True, exist_ok=True)
     W, H = 1440, 1340
@@ -511,7 +552,31 @@ def build_canon_v3_contact_sheet():
         sheet.alpha_composite(pi, (px0, py0))
         d.text((px0, py0 + 180), pname.replace(".png", "")[:22], fill=(210, 205, 195, 255), font=font)
 
-    d.text((24, H - 36), "Verified CONTRACT v2.0.0: 7 Slim Ael Skins | 23 Items | 22 Blocks + Blockstates/Models | 32 Mono OGG Sounds | Subtle Gear Moon & True Moon", fill=(160, 165, 175, 255), font=font)
+    # Section 5: Classic 4px NPC Skins (Cha Sở Hollis & 7 Crypt Sleepers)
+    d.text((24, 988), "5. Classic 4px Easy NPC Skins (Cha So Hollis & 7 Crypt Sleepers — Zero Default Steve!)", fill=(140, 220, 210, 255), font=font)
+    npc_meta = {
+        "hollis": "Cha So Hollis (Parish Priest)",
+        "sleeper": "Crypt Sleeper (Shroud Acolyte)",
+    }
+    npc_dir = KUBE_ASSETS / "textures" / "entity" / "npcs"
+    for idx, name in enumerate(CANON_V3_NPCS):
+        x0 = 24 + idx * 280
+        y0 = 1012
+        d.rectangle([x0, y0, x0 + 260, y0 + 266], fill=(22, 25, 34, 255), outline=(182, 142, 62, 255))
+        skin = Image.open(npc_dir / f"{name}.png").convert("RGBA")
+        doll = render_classic_paperdoll(skin).resize((80, 160), Image.Resampling.NEAREST)
+        sheet.alpha_composite(doll, (x0 + 12, y0 + 12))
+        uv_thumb = skin.resize((96, 96), Image.Resampling.NEAREST)
+        d.rectangle([x0 + 108, y0 + 18, x0 + 206, y0 + 116], fill=(12, 14, 20, 255), outline=(42, 92, 92, 255))
+        sheet.alpha_composite(uv_thumb, (x0 + 109, y0 + 19))
+        face = Image.new("RGBA", (8, 8), (0, 0, 0, 0))
+        face.alpha_composite(skin.crop((8, 8, 16, 16)), (0, 0))
+        face.alpha_composite(skin.crop((40, 8, 48, 16)), (0, 0))
+        sheet.alpha_composite(face.resize((56, 56), Image.Resampling.NEAREST), (x0 + 126, y0 + 126))
+        d.text((x0 + 10, y0 + 204), npc_meta[name], fill=(224, 214, 192, 255), font=font)
+        d.text((x0 + 10, y0 + 224), f"npcs/{name}.png (64x64 Classic 4px)", fill=(138, 178, 174, 255), font=font)
+
+    d.text((24, H - 36), "Verified CONTRACT v2.0.0: 7 Slim Ael Skins + 2 Classic NPC Skins | 23 Items | 22 Blocks + 3D Models | 32 Mono OGG Sounds | Subtle Gear Moon & True Moon", fill=(160, 165, 175, 255), font=font)
     sheet.save(OUT_CONTACT_V3, "PNG")
 
 
@@ -529,6 +594,7 @@ def main():
     print(f"  CONTRACT v2 blocks verified: {len(report['blocks'])}/22 ({len(report['block_textures'])} unique 16x16 block PNGs)")
     print(f"  Sound events verified (mono Vorbis OGG): {len(report['sounds'])}/{len(CONTRACT_V2_SOUNDS)}")
     print(f"  Vessel skins verified (64x64 Slim 3px): {len(report['vessels'])}/7")
+    print(f"  NPC skins verified (64x64 Classic 4px): {len(report['npcs'])}/2")
     print(f"  Patchouli + CANON v3 codex plates verified: {len(report['patchouli']) + len(report['canon_v3_extra'])}/8")
     print(f"  RP assets verified: {len(report['rp'])}")
     print(f"  Contact sheets written to: {OUT_CONTACT} & {OUT_CONTACT_V3}")

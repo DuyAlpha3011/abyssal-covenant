@@ -105,6 +105,678 @@
     A.syncPlayerSpiritStages(server, player);
   }
 
+  function getManifest(templateName) {
+    var sm = CFG.structureManifests && CFG.structureManifests.templates;
+    if (!sm || !sm[templateName]) return null;
+    var m = sm[templateName];
+    if (m.has_nbt === false) return null;
+    return m;
+  }
+
+  function findSurfaceGroundY(level, x, z, fallbackY) {
+    try {
+      for (var y = 148; y >= 50; y--) {
+        var bid = String(level.getBlock(x, y, z).id);
+        if (bid !== 'minecraft:air' && bid !== 'minecraft:cave_air' &&
+            bid.indexOf('leaves') === -1 && bid.indexOf('_log') === -1 &&
+            bid.indexOf('_wood') === -1 && bid.indexOf('grass') === -1 &&
+            bid.indexOf('flower') === -1 && bid.indexOf('fern') === -1 &&
+            bid.indexOf('vine') === -1 && bid.indexOf('sapling') === -1 &&
+            bid.indexOf('bush') === -1 && bid !== 'minecraft:snow' &&
+            bid !== 'minecraft:moss_carpet' && bid !== 'minecraft:azalea') {
+          return y + 1;
+        }
+      }
+    } catch (e) {}
+    return fallbackY || 70;
+  }
+
+  function isColumnWaterSurface(level, x, z) {
+    try {
+      for (var y = 80; y >= 55; y--) {
+        var bid = String(level.getBlock(x, y, z).id);
+        if (bid === 'minecraft:air' || bid === 'minecraft:cave_air' || bid === 'minecraft:snow') continue;
+        return bid === 'minecraft:water' || bid === 'minecraft:ice' || bid === 'minecraft:frosted_ice';
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function isSnowyBiomeId(bid) {
+    if (!bid) return false;
+    var s = String(bid).toLowerCase();
+    return s.indexOf('snow') !== -1 || s.indexOf('frozen') !== -1 || s.indexOf('ice') !== -1 ||
+           s.indexOf('grove') !== -1 || s.indexOf('frost') !== -1 || s.indexOf('tundra') !== -1 ||
+           s.indexOf('glacier') !== -1 || s === 'minecraft:jagged_peaks';
+  }
+
+  function isOceanOrCoastBiomeId(bid) {
+    if (!bid) return false;
+    var s = String(bid).toLowerCase();
+    return s.indexOf('ocean') !== -1 || s.indexOf('beach') !== -1 || s.indexOf('shore') !== -1 || s.indexOf('coast') !== -1;
+  }
+
+  // Fast zero-chunk-gen biome search using Minecraft's native ServerLevel.findClosestBiome3d + noise-biome spiral fallback
+  function findBiomeNear(level, ox, oz, matcherFn, maxRadius) {
+    var rad = maxRadius || 1600;
+    try {
+      var $BlockPos = Java.loadClass('net.minecraft.core.BlockPos');
+      if (typeof level.findClosestBiome3d === 'function') {
+        var pair = level.findClosestBiome3d(function (holder) {
+          try {
+            var opt = holder.unwrapKey();
+            if (opt && opt.isPresent()) {
+              return !!matcherFn(String(opt.get().location()));
+            }
+          } catch (e1) {}
+          return false;
+        }, new $BlockPos(Math.floor(ox), 64, Math.floor(oz)), rad, 32, 64);
+        if (pair && typeof pair.getFirst === 'function') {
+          var pos = pair.getFirst();
+          return { x: pos.getX(), y: pos.getY(), z: pos.getZ() };
+        }
+      }
+    } catch (e) {}
+
+    // Fallback: uncached noise biome spiral (zero chunk generation!)
+    try {
+      if (typeof level.getUncachedNoiseBiome === 'function') {
+        for (var r = 128; r <= rad; r += 64) {
+          for (var a = 0; a < 16; a++) {
+            var ang = (a * Math.PI * 2) / 16;
+            var tx = Math.floor(ox + Math.cos(ang) * r);
+            var tz = Math.floor(oz + Math.sin(ang) * r);
+            var holder = level.getUncachedNoiseBiome(Math.floor(tx / 4), 16, Math.floor(tz / 4));
+            if (holder) {
+              var opt2 = holder.unwrapKey();
+              if (opt2 && opt2.isPresent() && matcherFn(String(opt2.get().location()))) {
+                return { x: tx, y: 64, z: tz };
+              }
+            }
+          }
+        }
+      }
+    } catch (e2) {}
+    return null;
+  }
+
+  // Pick the flattest dry natural ground candidate within a search window (lowest surface Y variance!)
+  // When preferHighInland=true (for starting_crypt), strongly prefers dry inland terrain >= y=72 so the subterranean Crypt stays above sea level!
+  function findFlattestDryGround(level, baseX, baseZ, radius, step, preferHighInland) {
+    var bestX = Math.floor(baseX);
+    var bestZ = Math.floor(baseZ);
+    var bestY = Math.max(64, findSurfaceGroundY(level, bestX, bestZ, 72));
+    var bestScore = 999999;
+    var r = radius || 36;
+    var st = step || 12;
+    for (var dx = -r; dx <= r; dx += st) {
+      for (var dz = -r; dz <= r; dz += st) {
+        var cx = Math.floor(baseX + dx);
+        var cz = Math.floor(baseZ + dz);
+        if (isColumnWaterSurface(level, cx, cz)) continue;
+        var y0 = findSurfaceGroundY(level, cx, cz, 70);
+        if (y0 < 63 || y0 > 118) continue;
+        var y1 = findSurfaceGroundY(level, cx + 10, cz, y0);
+        var y2 = findSurfaceGroundY(level, cx - 10, cz, y0);
+        var y3 = findSurfaceGroundY(level, cx, cz + 10, y0);
+        var y4 = findSurfaceGroundY(level, cx, cz - 10, y0);
+        var spread = Math.max(y0, y1, y2, y3, y4) - Math.min(y0, y1, y2, y3, y4);
+        var waterPenalty = (isColumnWaterSurface(level, cx + 10, cz) || isColumnWaterSurface(level, cx - 10, cz) ||
+                            isColumnWaterSurface(level, cx, cz + 10) || isColumnWaterSurface(level, cx, cz - 10)) ? 80 : 0;
+        var highPenalty = 0;
+        if (preferHighInland) {
+          if (y0 < 72) highPenalty += (72 - y0) * 14 + 40;
+          try {
+            var bId = String(level.getBlock(cx, y0, cz).biomeId).toLowerCase();
+            if (bId.indexOf('ocean') !== -1 || bId.indexOf('river') !== -1 || bId.indexOf('beach') !== -1 || bId.indexOf('swamp') !== -1) {
+              highPenalty += 150;
+            }
+          } catch (eB) {}
+        }
+        var score = spread * 10 + waterPenalty + highPenalty + Math.abs(dx) * 0.05 + Math.abs(dz) * 0.05;
+        if (score < bestScore) {
+          bestScore = score;
+          bestX = cx;
+          bestZ = cz;
+          bestY = y0;
+        }
+      }
+    }
+    return { x: bestX, y: Math.max(64, bestY), z: bestZ };
+  }
+
+  function isFluidOrAquaticBlock(bid) {
+    return bid === 'minecraft:water' || bid === 'minecraft:flowing_water' ||
+           bid === 'minecraft:lava' || bid === 'minecraft:flowing_lava' ||
+           bid === 'minecraft:kelp' || bid === 'minecraft:kelp_plant' ||
+           bid === 'minecraft:seagrass' || bid === 'minecraft:tall_seagrass' ||
+           bid === 'minecraft:bubble_column';
+  }
+
+  // PRE-PLACEMENT: Build a 1-block solid deepslate_bricks waterproof cofferdam shell around subterranean volume
+  // and clear ALL water/lava/kelp/seagrass inside so /place template NEVER waterlogs stairs/slabs/coffins!
+  function sealSubterraneanWaterproof(level, ox, oy, oz, sx, subH, sz) {
+    try {
+      for (var x = ox - 1; x <= ox + sx; x++) {
+        for (var z = oz - 1; z <= oz + sz; z++) {
+          var isOuterX = (x === ox - 1 || x === ox + sx);
+          var isOuterZ = (z === oz - 1 || z === oz + sz);
+          for (var y = oy - 1; y <= oy + subH; y++) {
+            var isFloor = (y === oy - 1);
+            var blk = level.getBlock(x, y, z);
+            var bid = String(blk.id);
+            if (bid.indexOf('abyssal:') === 0) continue;
+            if (isOuterX || isOuterZ || isFloor) {
+              // Seal outer cofferdam walls & base against surrounding aquifers/rivers/caves
+              if (isFluidOrAquaticBlock(bid) || bid === 'minecraft:air' || bid === 'minecraft:cave_air' ||
+                  bid === 'minecraft:sand' || bid === 'minecraft:gravel') {
+                blk.set('minecraft:deepslate_bricks');
+              }
+            } else if (isFluidOrAquaticBlock(bid)) {
+              // Clear all fluids inside the subterranean volume before template placement
+              blk.set('minecraft:air');
+            }
+          }
+        }
+      }
+    } catch (e) {}
+  }
+
+  // POST-PLACEMENT: Sweep subterranean interior to remove any lingering water AND clear waterlogged=true -> false!
+  function drainSubterraneanInterior(level, ox, oy, oz, sx, subH, sz) {
+    try {
+      for (var x = ox; x < ox + sx; x++) {
+        for (var z = oz; z < oz + sz; z++) {
+          for (var y = oy; y <= oy + subH; y++) {
+            var blk = level.getBlock(x, y, z);
+            var bid = String(blk.id);
+            if (isFluidOrAquaticBlock(bid)) {
+              blk.set('minecraft:air');
+              continue;
+            }
+            var props = blk.properties;
+            if (props && String(props.waterlogged) === 'true') {
+              blk.set(bid, Object.assign({}, props, { waterlogged: 'false' }));
+            }
+          }
+        }
+      }
+    } catch (e) {}
+  }
+
+  // Terrace a building's exact pad + 3-block courtyard AND grade a smooth natural 1-block/step slope outward
+  // so hillsides NEVER bury buildings (fixes Wren's Workshop & Rosa's Bakery half-buried in snowy hills!)
+  function terraceBuildingPad(level, ox, solidGroundY, oz, sx, sz, margin, isSnowy) {
+    var pad = (margin !== undefined) ? margin : 3;
+    var blend = 6;
+    var topTurf = isSnowy ? 'minecraft:snow_block' : 'minecraft:grass_block';
+    try {
+      for (var x = ox - pad - blend; x < ox + sx + pad + blend; x++) {
+        for (var z = oz - pad - blend; z < oz + sz + pad + blend; z++) {
+          var distX = 0;
+          if (x < ox - pad) distX = (ox - pad) - x;
+          else if (x >= ox + sx + pad) distX = x - (ox + sx + pad - 1);
+          var distZ = 0;
+          if (z < oz - pad) distZ = (oz - pad) - z;
+          else if (z >= oz + sz + pad) distZ = z - (oz + sz + pad - 1);
+          var ring = Math.max(distX, distZ);
+
+          if (ring === 0) {
+            // Inner pad + courtyard: clear everything above solidGroundY up to +26, solidify ground below
+            for (var cy = solidGroundY + 1; cy <= solidGroundY + 26; cy++) {
+              var b = level.getBlock(x, cy, z);
+              var bid = String(b.id);
+              if (bid !== 'minecraft:air' && bid !== 'minecraft:cave_air' && bid.indexOf('abyssal:') !== 0) {
+                b.set('minecraft:air');
+              }
+            }
+            var gBlk = level.getBlock(x, solidGroundY, z);
+            var gId = String(gBlk.id);
+            if (gId === 'minecraft:air' || gId === 'minecraft:cave_air' || gId === 'minecraft:water' ||
+                gId.indexOf('leaves') !== -1 || gId.indexOf('_log') !== -1 || gId.indexOf('grass') !== -1 ||
+                gId === 'minecraft:snow') {
+              gBlk.set(topTurf);
+            }
+            for (var depth = 1; depth <= 6; depth++) {
+              var db = level.getBlock(x, solidGroundY - depth, z);
+              var dbid = String(db.id);
+              if (dbid === 'minecraft:air' || dbid === 'minecraft:cave_air' || dbid === 'minecraft:water' ||
+                  dbid.indexOf('grass') !== -1 || dbid.indexOf('leaves') !== -1) {
+                db.set(depth <= 2 ? 'minecraft:dirt' : 'minecraft:stone');
+              } else {
+                break;
+              }
+            }
+          } else {
+            // Outer natural graded slope ring (max +1 block/step rise or -1 block/step fall)
+            var maxAllowed = solidGroundY + ring;
+            var minAllowed = solidGroundY - ring;
+            var surf = findSurfaceGroundY(level, x, z, solidGroundY + 1) - 1;
+            if (surf > maxAllowed) {
+              for (var sy = maxAllowed + 1; sy <= surf + 12; sy++) {
+                var sb = level.getBlock(x, sy, z);
+                var sbid = String(sb.id);
+                if (sbid !== 'minecraft:air' && sbid !== 'minecraft:cave_air' && sbid.indexOf('abyssal:') !== 0) {
+                  sb.set('minecraft:air');
+                }
+              }
+              level.getBlock(x, maxAllowed, z).set(topTurf);
+              if (isSnowy) level.getBlock(x, maxAllowed + 1, z).set('minecraft:snow');
+            } else if (surf < minAllowed) {
+              level.getBlock(x, minAllowed, z).set(topTurf);
+              for (var fy = minAllowed - 1; fy >= Math.max(50, surf); fy--) {
+                var fb = level.getBlock(x, fy, z);
+                var fbid = String(fb.id);
+                if (fbid === 'minecraft:air' || fbid === 'minecraft:cave_air' || fbid === 'minecraft:water') {
+                  fb.set(fy >= minAllowed - 2 ? 'minecraft:dirt' : 'minecraft:stone');
+                } else {
+                  break;
+                }
+              }
+            }
+          }
+        }
+      }
+    } catch (e) {}
+  }
+
+  // Ensure Oda Harbor's galleon sits flush on real water (y=62) and pier/lighthouse pilings reach solid seafloor!
+  function stabilizeHarborWaterAndPilings(level, ox, oy, oz, sx, sz) {
+    try {
+      // Fill solid pilings beneath any stone/wood foundation blocks at y = oy down to seafloor
+      for (var x = ox; x < ox + sx; x++) {
+        for (var z = oz; z < oz + sz; z++) {
+          var baseId = String(level.getBlock(x, oy, z).id);
+          if (baseId !== 'minecraft:air' && baseId !== 'minecraft:water' && baseId !== 'minecraft:cave_air') {
+            for (var d = 1; d <= 16; d++) {
+              var ub = level.getBlock(x, oy - d, z);
+              var ubid = String(ub.id);
+              if (ubid === 'minecraft:air' || ubid === 'minecraft:cave_air' || ubid === 'minecraft:water') {
+                ub.set(d <= 3 ? 'minecraft:mossy_cobblestone' : 'minecraft:cobblestone');
+              } else {
+                break;
+              }
+            }
+          }
+        }
+      }
+    } catch (e) {}
+  }
+
+  // Clear encroaching forest logs/leaves/vines/foliage around surface architecture forecourts & roofs
+  function clearSurfaceForest(level, ox, oy, oz, sx, sy, sz, margin) {
+    var pad = (margin !== undefined) ? margin : 4;
+    try {
+      for (var x = ox - pad; x <= ox + sx + pad; x++) {
+        for (var z = oz - pad; z <= oz + sz + pad; z++) {
+          for (var y = oy; y <= oy + sy + 12; y++) {
+            var blk = level.getBlock(x, y, z);
+            var bid = String(blk.id);
+            if (bid === 'minecraft:air' || bid === 'minecraft:cave_air' || bid.indexOf('abyssal:') === 0) continue;
+            var isTreeBlock = false;
+            try {
+              isTreeBlock = blk.hasTag('minecraft:logs') || blk.hasTag('minecraft:leaves');
+            } catch (eTag) {}
+            if (isTreeBlock || bid.indexOf('leaves') !== -1 || bid.indexOf('_log') !== -1 ||
+                bid.indexOf('_wood') !== -1 || bid.indexOf('vine') !== -1 ||
+                bid.indexOf('tall_grass') !== -1 || bid.indexOf('fern') !== -1 ||
+                bid.indexOf('sapling') !== -1 || bid.indexOf('bush') !== -1 ||
+                bid.indexOf('azalea') !== -1 || bid.indexOf('bee_nest') !== -1 ||
+                bid.indexOf('mushroom_block') !== -1 || bid === 'minecraft:grass' ||
+                bid === 'minecraft:moss_carpet') {
+              blk.set('minecraft:air');
+            }
+          }
+        }
+      }
+    } catch (e) {}
+  }
+
+  // Extend mossy stone/deepslate foundation down to solid ground so buildings never float on slopes
+  function fillFoundationSkirt(level, ox, oy, oz, sx, sz) {
+    try {
+      for (var x = ox; x < ox + sx; x++) {
+        for (var z = oz; z < oz + sz; z++) {
+          for (var depth = 1; depth <= 10; depth++) {
+            var blk = level.getBlock(x, oy - depth, z);
+            var bid = String(blk.id);
+            if (bid === 'minecraft:air' || bid === 'minecraft:cave_air' ||
+                bid === 'minecraft:water' || bid.indexOf('grass') !== -1 ||
+                bid.indexOf('leaves') !== -1 || bid.indexOf('flower') !== -1) {
+              blk.set(depth <= 2 ? 'minecraft:mossy_stone_bricks' : 'minecraft:deepslate_bricks');
+            } else {
+              break;
+            }
+          }
+        }
+      }
+    } catch (e) {}
+  }
+
+  // Place a real Minecraft 1.20.1 .nbt Structure Template from `pack/kubejs/data/abyssal/structures/<name>.nbt`
+  function placeAbyssalTemplate(server, level, templateName, ox, oy, oz, rotationName, opts) {
+    var dim = String(level.dimension);
+    var rot = rotationName || 'none';
+    var m = getManifest(templateName);
+    var sx = (m && m.size && m.size[0]) || (opts && opts.sx) || 16;
+    var sy = (m && m.size && m.size[1]) || (opts && opts.sy) || 12;
+    var sz = (m && m.size && m.size[2]) || (opts && opts.sz) || 16;
+
+    if (opts && opts.clearForest) {
+      var clearBaseY = (opts.clearFromY !== undefined) ? opts.clearFromY : oy;
+      clearSurfaceForest(level, ox, clearBaseY, oz, sx, Math.max(8, oy + sy - clearBaseY), sz, opts.margin || 4);
+    }
+    if (opts && opts.groundFoundation) {
+      var skirtY = (opts.foundationY !== undefined) ? opts.foundationY : oy;
+      fillFoundationSkirt(level, ox, skirtY, oz, sx, sz);
+    }
+
+    var cmd = 'execute in ' + dim + ' run place template abyssal:' + templateName + ' ' +
+      Math.floor(ox) + ' ' + Math.floor(oy) + ' ' + Math.floor(oz) + ' ' + rot;
+    try {
+      server.runCommandSilent(cmd);
+    } catch (e) {
+      console.warn('[Abyssal] place template failed for ' + templateName + ': ' + e);
+      return null;
+    }
+
+    // Bind every manifest anchor into `abyssal_sites` as `anchor_<key>`!
+    var worldAnchors = {};
+    if (m && m.anchors) {
+      var keys = Object.keys(m.anchors);
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        var rel = m.anchors[k];
+        if (!rel) continue;
+        var ax = Math.floor(ox + (Array.isArray(rel) ? rel[0] : (rel.x || 0)));
+        var ay = Math.floor(oy + (Array.isArray(rel) ? rel[1] : (rel.y || 0)));
+        var az = Math.floor(oz + (Array.isArray(rel) ? rel[2] : (rel.z || 0)));
+        worldAnchors[k] = { x: ax, y: ay, z: az, dim: dim };
+        A.setSite(server, 'anchor_' + templateName + '_' + k, ax, ay, az, dim);
+        A.setSite(server, 'anchor_' + k, ax, ay, az, dim);
+      }
+    }
+    return worldAnchors;
+  }
+
+  // Builder-Grade Crypt-to-Village Road:
+  // - Force-loads every chunk along the corridor in try/finally so 100% of blocks commit to disk!
+  // - Welcoming stone-and-timber lantern signpost archway right outside the Mausoleum door (`p = 2`)
+  // - Surface-first terrain following over gentle hills & desert dunes (up to +-1 Y per block w/ slab steps)
+  // - REAL GOTHIC ARCHED MOUNTAIN TUNNELS ONLY for steep mountains (`surfY - roadY >= 10`), placing solid vault roof BEFORE carving air!
+  // - REAL ARCHED TIMBER & STONE BRIDGES with stone support pillars down to seabed/ground over water or gullies!
+  function buildGuidedLanternRoad(server, level, x0, z0, x1, z1, forceRebuild) {
+    if (!forceRebuild && isSiteBuilt(server, 'crypt_village_road')) return;
+    var minX = Math.floor(Math.min(x0, x1)) - 16;
+    var maxX = Math.floor(Math.max(x0, x1)) + 16;
+    var minZ = Math.floor(Math.min(z0, z1)) - 16;
+    var maxZ = Math.floor(Math.max(z0, z1)) + 16;
+    var dim = String(level.dimension);
+
+    // Force-load the exact corridor chunks so road blocks, tunnels, bridges & lanterns NEVER vanish on unloaded chunks!
+    try {
+      server.runCommandSilent('execute in ' + dim + ' run forceload add ' + minX + ' ' + minZ + ' ' + maxX + ' ' + maxZ);
+      var cMinX = Math.floor(minX / 16);
+      var cMaxX = Math.floor(maxX / 16);
+      var cMinZ = Math.floor(minZ / 16);
+      var cMaxZ = Math.floor(maxZ / 16);
+      for (var cxL = cMinX; cxL <= cMaxX; cxL++) {
+        for (var czL = cMinZ; czL <= cMaxZ; czL++) {
+          try { level.getChunk(cxL, czL); } catch (eC) {}
+        }
+      }
+    } catch (eFL) {}
+
+    try {
+      var dx = x1 - x0;
+      var dz = z1 - z0;
+      var steps = Math.max(1, Math.round(Math.sqrt(dx * dx + dz * dz)));
+      var perpX = -dz / steps;
+      var perpZ = dx / steps;
+
+      // 1. Sample raw surface elevation + water flags along route
+      var rxs = [];
+      var rzs = [];
+      var surfYs = [];
+      var overWaters = [];
+      for (var s = 0; s <= steps; s++) {
+        var t = s / steps;
+        var rx = Math.round(x0 + dx * t);
+        var rz = Math.round(z0 + dz * t);
+        rxs.push(rx);
+        rzs.push(rz);
+        var water = isColumnWaterSurface(level, rx, rz);
+        overWaters.push(water);
+        var sy = water ? 64 : findSurfaceGroundY(level, rx, rz, 70);
+        surfYs.push(sy);
+      }
+
+      // 2. Surface-first smooth elevation profile (hugs 6-8 block hills & desert dunes visibly; tunnels ONLY under true >=10-block mountains!)
+      var roadYs = [];
+      var startY = surfYs[0];
+      var endY = surfYs[steps];
+      var mountainCap = Math.max(startY, endY) + 14;
+      for (var i = 0; i <= steps; i++) {
+        var sum = 0, cnt = 0;
+        for (var k = Math.max(0, i - 2); k <= Math.min(steps, i + 2); k++) {
+          sum += Math.min(surfYs[k], mountainCap);
+          cnt++;
+        }
+        var targetY = Math.round(sum / cnt);
+        if (overWaters[i] && targetY < 65) targetY = 65;
+        roadYs.push(targetY);
+      }
+      roadYs[0] = startY;
+      roadYs[steps] = endY;
+      // Smooth walkable grade: max +-1 Y per block (climbs smoothly over hills/dunes with slabs!)
+      for (var g = 1; g < steps; g++) {
+        var diff = roadYs[g] - roadYs[g - 1];
+        if (diff > 1) roadYs[g] = roadYs[g - 1] + 1;
+        else if (diff < -1) roadYs[g] = roadYs[g - 1] - 1;
+        if (overWaters[g] && roadYs[g] < 65) roadYs[g] = 65;
+      }
+
+      // 3. Classify each step: 'tunnel' ONLY for true steep mountain (>=10 blocks overhead), 'bridge' (water or gully >=3 below), 'surface'
+      var modes = [];
+      for (var m = 0; m <= steps; m++) {
+        if (m < 4 || m > steps - 4) {
+          modes.push('surface');
+        } else if (!overWaters[m] && (surfYs[m] - roadYs[m]) >= 10) {
+          modes.push('tunnel');
+        } else if (overWaters[m] || (roadYs[m] - surfYs[m]) >= 3) {
+          modes.push('bridge');
+        } else {
+          modes.push('surface');
+        }
+      }
+
+      function pickWeatheredRoad() {
+        var r = Math.random();
+        if (r < 0.44) return 'minecraft:cobblestone';
+        if (r < 0.74) return 'minecraft:mossy_cobblestone';
+        if (r < 0.90) return 'minecraft:gravel';
+        return 'minecraft:coarse_dirt';
+      }
+
+      function setSafe(bx, by, bz, blockId, props) {
+        var blk = level.getBlock(bx, by, bz);
+        if (String(blk.id).indexOf('abyssal:') === 0) return;
+        if (props) blk.set(blockId, props);
+        else blk.set(blockId);
+      }
+
+      // 4. Construct each cross-section
+      for (var p = 0; p <= steps; p++) {
+        var cx = rxs[p];
+        var cz = rzs[p];
+        var ry = roadYs[p];
+        var mode = modes[p];
+        var prevMode = p > 0 ? modes[p - 1] : 'surface';
+        var nextMode = p < steps ? modes[p + 1] : 'surface';
+        var isPortal = (mode === 'tunnel') && (prevMode !== 'tunnel' || nextMode !== 'tunnel');
+        var isRib = (mode === 'tunnel') && (isPortal || (p % 4 === 0));
+
+        if (mode === 'tunnel') {
+          // REAL GOTHIC ARCHED MOUNTAIN TUNNEL (5w interior w=-2..+2, walls at w=+-3, vault cap at dy=4 — peak untouched!)
+          for (var tw = -3; tw <= 3; tw++) {
+            var tx = Math.round(cx + perpX * tw);
+            var tz = Math.round(cz + perpZ * tw);
+            var absW = Math.abs(tw);
+
+            if (absW === 3) {
+              // Solid stone-brick masonry tunnel walls
+              for (var wy = -1; wy <= 4; wy++) {
+                setSafe(tx, ry + wy, tz, (wy === 0 || isRib) ? 'minecraft:deepslate_bricks' : 'minecraft:stone_bricks');
+              }
+            } else {
+              // CRITICAL: Place solid arched vault ceiling cap FIRST (dy=4) BEFORE carving air underneath so sand/gravel NEVER collapses!
+              setSafe(tx, ry + 4, tz, isRib ? 'minecraft:deepslate_bricks' : 'minecraft:stone_bricks');
+              // Tunnel floor + solid sub-base
+              setSafe(tx, ry - 2, tz, 'minecraft:deepslate_bricks');
+              setSafe(tx, ry - 1, tz, absW === 2 ? 'minecraft:polished_deepslate' : pickWeatheredRoad());
+
+              // Carve vaulted interior (dy=0..3 center, dy=0..2 edges with arched ceiling)
+              for (var ty = 0; ty <= 3; ty++) {
+                if (absW === 2 && ty === 3) {
+                  setSafe(tx, ry + ty, tz, isRib ? 'minecraft:deepslate_bricks' : 'minecraft:deepslate_brick_slab', isRib ? null : { type: 'top' });
+                } else if (absW === 2 && isRib && ty <= 2) {
+                  setSafe(tx, ry + ty, tz, isPortal ? 'minecraft:polished_deepslate' : 'minecraft:spruce_log');
+                } else if (ty === 3 && isPortal) {
+                  setSafe(tx, ry + ty, tz, absW === 0 ? 'minecraft:deepslate_brick_slab' : 'minecraft:deepslate_bricks', absW === 0 ? { type: 'top' } : null);
+                } else {
+                  setSafe(tx, ry + ty, tz, 'minecraft:air');
+                }
+              }
+            }
+          }
+          // Warm hanging lantern inside every tunnel rib!
+          if (isRib && !isPortal) {
+            setSafe(cx, ry + 3, cz, 'minecraft:lantern', { hanging: 'true' });
+          }
+        } else if (mode === 'bridge') {
+          // REAL ARCHED TIMBER & STONE BRIDGE with railings, lanterns & stone piers down to seabed/ground!
+          var isPier = (p % 6 === 0);
+          for (var bw = -2; bw <= 2; bw++) {
+            var bx = Math.round(cx + perpX * bw);
+            var bz = Math.round(cz + perpZ * bw);
+            var absB = Math.abs(bw);
+
+            // Clear air above deck
+            for (var bAir = 0; bAir <= 4; bAir++) {
+              setSafe(bx, ry + bAir, bz, 'minecraft:air');
+            }
+
+            if (absB === 2) {
+              // Stone edge curb + spruce fence railing + periodic lantern posts & support pillars
+              setSafe(bx, ry - 1, bz, 'minecraft:stone_bricks');
+              if (isPier) {
+                setSafe(bx, ry, bz, 'minecraft:cobblestone_wall');
+                setSafe(bx, ry + 1, bz, 'minecraft:spruce_fence');
+                setSafe(bx, ry + 2, bz, 'minecraft:lantern');
+                // Support pillar straight down to solid ground/seabed
+                for (var pd = 2; pd <= 24; pd++) {
+                  var pb = level.getBlock(bx, ry - pd, bz);
+                  var pbid = String(pb.id);
+                  if (pbid === 'minecraft:air' || pbid === 'minecraft:cave_air' ||
+                      pbid === 'minecraft:water' || pbid === 'minecraft:ice' ||
+                      pbid.indexOf('kelp') !== -1 || pbid.indexOf('seagrass') !== -1) {
+                    pb.set(pd % 3 === 0 ? 'minecraft:mossy_stone_bricks' : 'minecraft:stone_bricks');
+                  } else {
+                    break;
+                  }
+                }
+              } else {
+                setSafe(bx, ry, bz, 'minecraft:spruce_fence');
+              }
+            } else {
+              // Timber deck with stone-brick border
+              setSafe(bx, ry - 1, bz, absB === 0 ? 'minecraft:spruce_planks' : 'minecraft:cobblestone');
+              if (isPier) {
+                setSafe(bx, ry - 2, bz, 'minecraft:stone_bricks');
+              }
+            }
+          }
+        } else {
+          // ORGANIC SURFACE ROAD with smooth slab step transitions & alternating warm lantern posts!
+          var steppedUp = (p > 0 && ry > roadYs[p - 1]);
+          for (var sw = -1; sw <= 1; sw++) {
+            var sx = Math.round(cx + perpX * sw);
+            var sz = Math.round(cz + perpZ * sw);
+            setSafe(sx, ry - 1, sz, pickWeatheredRoad());
+            // Fill small 1-2 block dip under surface road so it never floats on slopes
+            for (var sd = 2; sd <= 4; sd++) {
+              var sdb = level.getBlock(sx, ry - sd, sz);
+              var sdbId = String(sdb.id);
+              if (sdbId === 'minecraft:air' || sdbId === 'minecraft:cave_air' || sdbId === 'minecraft:water') {
+                sdb.set('minecraft:cobblestone');
+              } else {
+                break;
+              }
+            }
+            for (var sh = 0; sh <= 5; sh++) {
+              var ab = level.getBlock(sx, ry + sh, sz);
+              var aid = String(ab.id);
+              if (aid !== 'minecraft:air' && aid.indexOf('abyssal:') !== 0) {
+                ab.set('minecraft:air');
+              }
+            }
+            // Place smooth cobble slab on 1-block climb transitions
+            if (steppedUp && p > 1) {
+              var prevX = Math.round(rxs[p - 1] + perpX * sw);
+              var prevZ = Math.round(rzs[p - 1] + perpZ * sw);
+              if (prevX !== sx || prevZ !== sz) {
+                setSafe(prevX, ry - 1, prevZ, 'minecraft:cobblestone_slab', { type: 'bottom' });
+              }
+            }
+          }
+          // Welcoming Gothic Stone-and-Timber Lantern Signpost Archway right at Mausoleum forecourt start (p === 2)!
+          if (p === 2 && steps >= 10) {
+            for (var aw = -2; aw <= 2; aw++) {
+              var ax = Math.round(cx + perpX * aw);
+              var az = Math.round(cz + perpZ * aw);
+              if (Math.abs(aw) === 2) {
+                setSafe(ax, ry - 1, az, 'minecraft:mossy_stone_bricks');
+                setSafe(ax, ry, az, 'minecraft:stone_bricks');
+                setSafe(ax, ry + 1, az, 'minecraft:spruce_log');
+                setSafe(ax, ry + 2, az, 'minecraft:spruce_log');
+                setSafe(ax, ry + 3, az, 'minecraft:spruce_log');
+                setSafe(ax, ry + 4, az, 'minecraft:stone_brick_slab', { type: 'bottom' });
+              } else {
+                setSafe(ax, ry + 4, az, 'minecraft:spruce_slab', { type: 'top' });
+                if (Math.abs(aw) === 1) {
+                  setSafe(ax, ry + 3, az, 'minecraft:lantern', { hanging: 'true' });
+                }
+              }
+            }
+          }
+
+          // Warm Gothic Lantern Post every 10 blocks (alternating left/right of surface road)
+          if (p > 5 && p < steps - 4 && p % 10 === 0) {
+            var side = ((p / 10) % 2 === 0) ? 2 : -2;
+            var lx = Math.round(cx + perpX * side);
+            var lz = Math.round(cz + perpZ * side);
+            setSafe(lx, ry - 1, lz, 'minecraft:mossy_stone_bricks');
+            setSafe(lx, ry, lz, 'minecraft:cobblestone_wall');
+            setSafe(lx, ry + 1, lz, 'minecraft:spruce_fence');
+            setSafe(lx, ry + 2, lz, 'minecraft:spruce_fence');
+            setSafe(lx, ry + 3, lz, 'minecraft:spruce_fence');
+            var armX = Math.round(lx - perpX * (side > 0 ? 1 : -1));
+            var armZ = Math.round(lz - perpZ * (side > 0 ? 1 : -1));
+            setSafe(armX, ry + 3, armZ, 'minecraft:spruce_fence');
+            setSafe(armX, ry + 2, armZ, 'minecraft:lantern', { hanging: 'true' });
+          }
+        }
+      }
+      markSiteBuilt(server, 'crypt_village_road');
+    } catch (e) {
+      console.warn('[Abyssal] buildGuidedLanternRoad error: ' + e);
+    } finally {
+      try {
+        server.runCommandSilent('execute in ' + dim + ' run forceload remove ' + minX + ' ' + minZ + ' ' + maxX + ' ' + maxZ);
+      } catch (eU) {}
+    }
+  }
+
   // =========================================================================
   // 1. GOTHIC STARTING CRYPT BUILDER (Blueprint: gothic_crypt_eight_moon_phases)
   //    19x8x15 enclosed vaulted crypt: raised stepped central dais (coffin_new),
@@ -676,32 +1348,121 @@
     var level = server.overworld();
     var existingCrypt = A.getSite(server, 'crypt');
     if (!existingCrypt) {
-      var sx = anchorPlayer ? Math.floor(anchorPlayer.x) : 0;
-      var sz = anchorPlayer ? Math.floor(anchorPlayer.z) : 0;
-      var sy = anchorPlayer ? Math.floor(anchorPlayer.y) : 70;
+      var rawX = anchorPlayer ? Math.floor(anchorPlayer.x) : 0;
+      var rawZ = anchorPlayer ? Math.floor(anchorPlayer.z) : 0;
+      // Pick flattest dry inland ground >= y=72 near spawn so subterranean Crypt naturally sits above sea level (y=62)!
+      var cryptFlat = findFlattestDryGround(level, rawX, rawZ, 36, 12, true);
+      var sx = cryptFlat.x;
+      var sy = cryptFlat.y;
+      var sz = cryptFlat.z;
+
+      // Scenic walkable distance (75-110 blocks SE of Mausoleum) so warm lantern posts visibly lead straight to Chapel spire!
+      var villageFlat = findFlattestDryGround(level, sx + 78, sz + 42, 24, 8, false);
+      var vx = villageFlat.x;
+      var vy = villageFlat.y;
+      var vz = villageFlat.z;
+
+      // Biome-accurate Oda Harbor (real ocean/beach/coast!) & Ines Sanctuary (real snowy/frozen biome!)
+      var oceanPos = findBiomeNear(level, vx, vz + 220, isOceanOrCoastBiomeId, 1600);
+      var dxDock = oceanPos ? oceanPos.x : (vx);
+      var dzDock = oceanPos ? oceanPos.z : (vz + 220);
+
+      var snowPos = findBiomeNear(level, vx, vz - 200, isSnowyBiomeId, 1600);
+      var ixSnow = snowPos ? snowPos.x : (vx);
+      var izSnow = snowPos ? snowPos.z : (vz - 200);
 
       A.setSite(server, 'crypt', sx, sy, sz, 'minecraft:overworld');
       A.setSite(server, 'core', sx, -48, sz, 'minecraft:overworld');
-      A.setSite(server, 'village', sx + 180, sy, sz, 'minecraft:overworld');
-      A.setSite(server, 'dock', sx + 180, 64, sz + 220, 'minecraft:overworld');
-      A.setSite(server, 'ines_hut', sx + 180, sy + 6, sz - 220, 'minecraft:overworld');
+      A.setSite(server, 'village', vx, vy, vz, 'minecraft:overworld');
+      A.setSite(server, 'dock', dxDock, 63, dzDock, 'minecraft:overworld');
+      A.setSite(server, 'ines_hut', ixSnow, 74, izSnow, 'minecraft:overworld');
 
       A.setSite(server, 'shrine_malyth', sx - 3, sy, sz - 10, 'minecraft:overworld');
-      A.setSite(server, 'shrine_aureth', sx + 180, sy, sz - 10, 'minecraft:overworld');
-      A.setSite(server, 'shrine_veyra', sx + 168, sy, sz + 9, 'minecraft:overworld');
-      A.setSite(server, 'shrine_sereth', sx + 192, sy, sz + 7, 'minecraft:overworld');
-      A.setSite(server, 'shrine_kaelen', sx + 202, sy, sz + 14, 'minecraft:overworld');
-      A.setSite(server, 'shrine_thalor', sx + 177, 65, sz + 222, 'minecraft:overworld');
-      A.setSite(server, 'shrine_nyxar', sx + 184, sy + 6, sz - 220, 'minecraft:overworld');
+      A.setSite(server, 'shrine_aureth', vx, vy, vz - 25, 'minecraft:overworld');
+      A.setSite(server, 'shrine_veyra', vx - 20, vy, vz, 'minecraft:overworld');
+      A.setSite(server, 'shrine_sereth', vx + 18, vy, vz, 'minecraft:overworld');
+      A.setSite(server, 'shrine_kaelen', vx + 23, vy, vz + 23, 'minecraft:overworld');
+      A.setSite(server, 'shrine_thalor', dxDock, 64, dzDock, 'minecraft:overworld');
+      A.setSite(server, 'shrine_nyxar', ixSnow, 74, izSnow, 'minecraft:overworld');
       existingCrypt = A.getSite(server, 'crypt');
     }
 
     if (!isSiteBuilt(server, 'crypt')) {
-      buildCryptChamber(server, level, existingCrypt.x, existingCrypt.y, existingCrypt.z);
+      var cryptM = getManifest('starting_crypt');
+      if (cryptM) {
+        var groundOff = (cryptM.ground_y !== undefined) ? cryptM.ground_y : 10;
+        var cSx = (cryptM.size && cryptM.size[0]) || 29;
+        var cSz = (cryptM.size && cryptM.size[2]) || 36;
+        var ox = existingCrypt.x - Math.floor(cSx / 2);
+        var oz = existingCrypt.z - Math.floor(cSz / 2);
+        var oy = existingCrypt.y - groundOff;
+        // 100% waterproof guarantee strictly BELOW ground (`groundOff - 2`) so cofferdam NEVER protrudes above Mausoleum yard!
+        sealSubterraneanWaterproof(level, ox, oy, oz, cSx, Math.max(1, groundOff - 2), cSz);
+        var anchors = placeAbyssalTemplate(server, level, 'starting_crypt', ox, oy, oz, 'none', {
+          clearForest: true,
+          clearFromY: existingCrypt.y,
+          margin: 6
+        });
+        // Sweep subterranean interior AFTER placing template to strip any water & waterlogged=true -> false!
+        drainSubterraneanInterior(level, ox, oy, oz, cSx, Math.max(1, groundOff - 1), cSz);
+        // Clear any encroaching desert sand/snow/dirt above the Mausoleum South forecourt around road_start!
+        if (anchors && anchors.road_start) {
+          for (var fx = anchors.road_start.x - 4; fx <= anchors.road_start.x + 4; fx++) {
+            for (var fz = anchors.road_start.z - 2; fz <= anchors.road_start.z + 3; fz++) {
+              for (var fy = anchors.road_start.y; fy <= anchors.road_start.y + 8; fy++) {
+                var fblk = level.getBlock(fx, fy, fz);
+                var fbid = String(fblk.id);
+                if (fbid === 'minecraft:sand' || fbid === 'minecraft:red_sand' || fbid === 'minecraft:snow' ||
+                    fbid === 'minecraft:snow_block' || fbid === 'minecraft:gravel' || fbid === 'minecraft:dirt' ||
+                    fbid === 'minecraft:grass_block') {
+                  fblk.set('minecraft:air');
+                }
+              }
+            }
+          }
+        }
+        if (anchors && anchors.coffin_new) {
+          A.setSite(server, 'crypt', anchors.coffin_new.x, anchors.coffin_new.y, anchors.coffin_new.z, 'minecraft:overworld');
+        }
+        if (anchors && anchors.shrine_malyth) {
+          A.setSite(server, 'shrine_malyth', anchors.shrine_malyth.x, anchors.shrine_malyth.y, anchors.shrine_malyth.z, 'minecraft:overworld');
+        }
+        // Sync seal_door (open in Act I-II so player can exit Crypt; sealed in Act III until 6 seals break) and tally_wall
+        setCryptDoorSealed(server, A.isLedgerRead(server) && A.countNonElinTrueDead(server) < 6);
+        updateTallyWall(server, A.getCycle(server));
+        markSiteBuilt(server, 'crypt');
+      } else {
+        buildCryptChamber(server, level, existingCrypt.x, existingCrypt.y, existingCrypt.z);
+      }
     }
     var core = A.getSite(server, 'core');
     if (core && !isSiteBuilt(server, 'core')) {
-      buildCoreChamber(server, level, core.x, core.y, core.z);
+      var coreM = getManifest('core_sanctum');
+      if (coreM) {
+        var cGround = (coreM.ground_y !== undefined) ? coreM.ground_y : 3;
+        var coreSx = (coreM.size && coreM.size[0]) || 29;
+        var coreSy = (coreM.size && coreM.size[1]) || 19;
+        var coreSz = (coreM.size && coreM.size[2]) || 29;
+        var cox = core.x - Math.floor(coreSx / 2);
+        var coy = core.y - cGround;
+        var coz = core.z - Math.floor(coreSz / 2);
+        sealSubterraneanWaterproof(level, cox, coy, coz, coreSx, coreSy - 1, coreSz);
+        var cAnchors = placeAbyssalTemplate(server, level, 'core_sanctum', cox, coy, coz, 'none', {});
+        drainSubterraneanInterior(level, cox, coy, coz, coreSx, coreSy - 1, coreSz);
+        if (cAnchors && cAnchors.machine_core) {
+          A.setSite(server, 'core', cAnchors.machine_core.x, cAnchors.machine_core.y, cAnchors.machine_core.z, 'minecraft:overworld');
+        }
+        markSiteBuilt(server, 'core');
+      } else {
+        buildCoreChamber(server, level, core.x, core.y, core.z);
+      }
+    }
+
+    // Build guided mossy-cobblestone + lantern road from Mausoleum front courtyard straight to Village Square South Plaza!
+    var roadStart = A.getSite(server, 'anchor_starting_crypt_road_start') || A.getSite(server, 'crypt');
+    var vSite = A.getSite(server, 'village');
+    if (roadStart && vSite && !isSiteBuilt(server, 'crypt_village_road')) {
+      buildGuidedLanternRoad(server, level, roadStart.x, roadStart.z + 1, vSite.x, vSite.z + 10);
     }
   }
 
@@ -718,19 +1479,115 @@
       var village = A.getSite(server, 'village');
       if (village && !isSiteBuilt(server, 'village') &&
           Math.abs(p.x - village.x) <= 96 && Math.abs(p.z - village.z) <= 96) {
-        buildVillageOutpost(server, ow, village.x, village.y, village.z);
+        var chapM = getManifest('village_chapel');
+        if (chapM) {
+          var vy = findSurfaceGroundY(ow, village.x, village.z, village.y);
+          A.setSite(server, 'village', village.x, vy, village.z, 'minecraft:overworld');
+          var villageSnowy = false;
+          try { villageSnowy = isSnowyBiomeId(String(ow.getBlock(village.x, vy, village.z).biomeId)); } catch (eB) {}
+
+          // 1. Terrace the entire Village Square & building footprints + 3-block courtyards + smooth 1-block/step natural slope outward
+          //    (ZERO buried Wren Workshop [21x22x19] or Rosa Bakery [19x22x19] in adjacent snow/dirt hills!)
+          terraceBuildingPad(ow, village.x - 32, vy - 1, village.z - 31, 64, 52, 3, villageSnowy);
+
+          // 2. Sweep ENTIRE Village Square & Chapel/Bakery/Workshop/Kaelen footprint ONCE upfront for overhanging trees/leaves
+          clearSurfaceForest(ow, village.x - 38, vy - 2, village.z - 38, 78, 30, 74, 0);
+
+          // 3. Pave clean weathered village plaza linking Chapel, Well, Rosa Bakery & Wren Workshop
+          for (var sx = -9; sx <= 9; sx++) {
+            for (var sz = -8; sz <= 10; sz++) {
+              ow.getBlock(village.x + sx, vy - 1, village.z + sz).set(Math.random() < 0.35 ? 'minecraft:mossy_cobblestone' : 'minecraft:cobblestone');
+              ow.getBlock(village.x + sx, vy - 2, village.z + sz).set('minecraft:stone_bricks');
+              for (var sy = 0; sy <= 14; sy++) {
+                var sb = ow.getBlock(village.x + sx, vy + sy, village.z + sz);
+                var sid = String(sb.id);
+                if (sid !== 'minecraft:air' && sid.indexOf('abyssal:') !== 0) sb.set('minecraft:air');
+              }
+            }
+          }
+
+          // 1. Gothic Chapel & Bell Tower (North of square, ground_y=3 is solid ground -> flush with plaza vy-1)
+          var cGy = (chapM.ground_y !== undefined) ? chapM.ground_y : 3;
+          var chapAnc = placeAbyssalTemplate(server, ow, 'village_chapel', village.x - 8, (vy - 1) - cGy, village.z - 31, 'none', { clearForest: false, groundFoundation: true, foundationY: (vy - 1) - cGy });
+          if (chapAnc && chapAnc.shrine_aureth) A.setSite(server, 'shrine_aureth', chapAnc.shrine_aureth.x, chapAnc.shrine_aureth.y, chapAnc.shrine_aureth.z, 'minecraft:overworld');
+
+          // 2. Ornate 7-Layer Village Well (Center of square, ground_y=37 is solid ground -> flush with plaza vy-1)
+          var wellM = getManifest('village_well');
+          if (wellM) {
+            var wGy = (wellM.ground_y !== undefined) ? wellM.ground_y : 37;
+            placeAbyssalTemplate(server, ow, 'village_well', village.x - 5, (vy - 1) - wGy, village.z - 5, 'none', { clearForest: false });
+          }
+
+          // 3. Rosa's Bakery Cottage (East of square, ground_y=3 is solid ground -> flush with plaza vy-1)
+          var rosaM = getManifest('rosa_bakery');
+          if (rosaM) {
+            var rGy = (rosaM.ground_y !== undefined) ? rosaM.ground_y : 3;
+            var rAnc = placeAbyssalTemplate(server, ow, 'rosa_bakery', village.x + 10, (vy - 1) - rGy, village.z - 8, 'none', { clearForest: false, groundFoundation: true, foundationY: (vy - 1) - rGy });
+            if (rAnc && rAnc.shrine_sereth) A.setSite(server, 'shrine_sereth', rAnc.shrine_sereth.x, rAnc.shrine_sereth.y, rAnc.shrine_sereth.z, 'minecraft:overworld');
+          }
+
+          // 4. Wren's Copper Clockwork Workshop (21x22x19 West of square, ground_y=3 -> flush with plaza vy-1, clean gap from plaza)
+          var wrenM = getManifest('wren_workshop');
+          if (wrenM) {
+            var wrGy = (wrenM.ground_y !== undefined) ? wrenM.ground_y : 3;
+            var wrAnc = placeAbyssalTemplate(server, ow, 'wren_workshop', village.x - 31, (vy - 1) - wrGy, village.z - 8, 'none', { clearForest: false, groundFoundation: true, foundationY: (vy - 1) - wrGy });
+            if (wrAnc && wrAnc.shrine_veyra) A.setSite(server, 'shrine_veyra', wrAnc.shrine_veyra.x, wrAnc.shrine_veyra.y, wrAnc.shrine_veyra.z, 'minecraft:overworld');
+          }
+
+          // 5. Kaelen Hidden Overgrown Shrine Grove (SE Village outskirts, terraced cleanly to ky-1)
+          var kaeM = getManifest('kaelen_shrine');
+          if (kaeM) {
+            var kGy = (kaeM.ground_y !== undefined) ? kaeM.ground_y : 3;
+            var ky = Math.max(vy - 2, Math.min(vy + 2, findSurfaceGroundY(ow, village.x + 23, village.z + 23, vy)));
+            terraceBuildingPad(ow, village.x + 16, ky - 1, village.z + 16, 15, 15, 2, villageSnowy);
+            var kAnc = placeAbyssalTemplate(server, ow, 'kaelen_shrine', village.x + 16, (ky - 1) - kGy, village.z + 16, 'none', { clearForest: false, groundFoundation: true, foundationY: (ky - 1) - kGy });
+            if (kAnc && kAnc.shrine_kaelen) A.setSite(server, 'shrine_kaelen', kAnc.shrine_kaelen.x, kAnc.shrine_kaelen.y, kAnc.shrine_kaelen.z, 'minecraft:overworld');
+          }
+          markSiteBuilt(server, 'village');
+          // Re-run road AFTER Village & all terraceBuildingPad calls finish so nothing overwrites the Village plaza connection!
+          var rStart2 = A.getSite(server, 'anchor_starting_crypt_road_start') || A.getSite(server, 'crypt');
+          if (rStart2) {
+            buildGuidedLanternRoad(server, ow, rStart2.x, rStart2.z + 1, village.x, village.z + 10, true);
+          }
+        } else {
+          buildVillageOutpost(server, ow, village.x, village.y, village.z);
+        }
       }
 
-      if (act >= 2) {
-        var dock = A.getSite(server, 'dock');
-        if (dock && !isSiteBuilt(server, 'dock') &&
-            Math.abs(p.x - dock.x) <= 96 && Math.abs(p.z - dock.z) <= 96) {
+      // Build Oda Harbor & Ines Sanctuary whenever a player approaches (so exploration & /abyssal tp_site always show them!)
+      var dock = A.getSite(server, 'dock');
+      if (dock && !isSiteBuilt(server, 'dock') &&
+          Math.abs(p.x - dock.x) <= 96 && Math.abs(p.z - dock.z) <= 96) {
+        var odaM = getManifest('oda_harbor');
+        if (odaM) {
+          var oOff = (odaM.water_y !== undefined) ? odaM.water_y : 5;
+          var oOx = dock.x - 19;
+          var oOy = 62 - oOff; // Sea level y=62 aligned flush with water_y=5!
+          var oOz = dock.z - 17;
+          var oAnc = placeAbyssalTemplate(server, ow, 'oda_harbor', oOx, oOy, oOz, 'none', { clearForest: true, clearFromY: 63, margin: 4 });
+          stabilizeHarborWaterAndPilings(ow, oOx, oOy, oOz, (odaM.size && odaM.size[0]) || 39, (odaM.size && odaM.size[2]) || 35);
+          if (oAnc && oAnc.shrine_thalor) A.setSite(server, 'shrine_thalor', oAnc.shrine_thalor.x, oAnc.shrine_thalor.y, oAnc.shrine_thalor.z, 'minecraft:overworld');
+          if (oAnc && oAnc.ship_deck) A.setSite(server, 'dock', oAnc.ship_deck.x, oAnc.ship_deck.y, oAnc.ship_deck.z, 'minecraft:overworld');
+          markSiteBuilt(server, 'dock');
+        } else {
           buildOdaDock(server, ow, dock.x, dock.y, dock.z);
         }
+      }
 
-        var hut = A.getSite(server, 'ines_hut');
-        if (hut && !isSiteBuilt(server, 'ines_hut') &&
-            Math.abs(p.x - hut.x) <= 96 && Math.abs(p.z - hut.z) <= 96) {
+      var hut = A.getSite(server, 'ines_hut');
+      if (hut && !isSiteBuilt(server, 'ines_hut') &&
+          Math.abs(p.x - hut.x) <= 96 && Math.abs(p.z - hut.z) <= 96) {
+        var inesM = getManifest('ines_sanctuary');
+        if (inesM) {
+          var iy = findSurfaceGroundY(ow, hut.x, hut.z, hut.y);
+          var iGy = (inesM.ground_y !== undefined) ? inesM.ground_y : 4;
+          A.setSite(server, 'ines_hut', hut.x, iy, hut.z, 'minecraft:overworld');
+          terraceBuildingPad(ow, hut.x - 15, iy - 1, hut.z - 12, 31, 25, 3, true);
+          clearSurfaceForest(ow, hut.x - 18, iy - 1, hut.z - 15, 37, 26, 31, 0);
+          var iAnc = placeAbyssalTemplate(server, ow, 'ines_sanctuary', hut.x - 15, (iy - 1) - iGy, hut.z - 12, 'none', { clearForest: false, groundFoundation: true, foundationY: (iy - 1) - iGy });
+          if (iAnc && iAnc.shrine_nyxar) A.setSite(server, 'shrine_nyxar', iAnc.shrine_nyxar.x, iAnc.shrine_nyxar.y, iAnc.shrine_nyxar.z, 'minecraft:overworld');
+          markSiteBuilt(server, 'ines_hut');
+        } else {
           buildInesCabin(server, ow, hut.x, hut.y, hut.z);
         }
       }
@@ -765,7 +1622,7 @@
           sKey = 'vessel_' + String(pd.getString('abyssal_vessel_id'));
         } else if (pd && pd.contains('abyssal_npc_id')) {
           sKey = 'npc_' + String(pd.getString('abyssal_npc_id'));
-        } else if (e.customName && String(e.type).indexOf('easy_npc:') === 0) {
+        } else if (e.customName && (String(e.type).indexOf('easy_npc:') === 0 || String(e.type).indexOf('mca:') === 0)) {
           var cname = String(e.customName.string).replace(/§./g, '').trim().toLowerCase();
           if (cname === 'cha sở hollis' || cname === 'hollis') sKey = 'npc_hollis';
           else if (cname.indexOf('mảnh ngủ #') === 0) sKey = 'clone_' + cname.replace('mảnh ngủ #', '');
@@ -821,33 +1678,44 @@
     return { singletons: purgedSingletons, crowds: purgedCrowds };
   }
 
-  // Seal or unseal the Crypt door (3-wide x 4-tall gate at z = cz - 7)
+  // Seal or unseal the Crypt door (uses manifest anchor if .nbt placed, else procedural fallback)
   function setCryptDoorSealed(server, sealed) {
-    var crypt = A.getSite(server, 'crypt');
-    if (!crypt) return;
     var level = server.overworld();
+    var doorAnchor = A.getSite(server, 'anchor_starting_crypt_seal_door') || A.getSite(server, 'anchor_seal_door');
+    var crypt = A.getSite(server, 'crypt');
+    if (!doorAnchor && !crypt) return;
+    var bx = doorAnchor ? doorAnchor.x : crypt.x;
+    var by = doorAnchor ? doorAnchor.y : crypt.y;
+    var bz = doorAnchor ? doorAnchor.z : (crypt.z - 7);
     try {
       var blockId = sealed ? 'abyssal:seal_door' : 'minecraft:air';
       for (var dx = -1; dx <= 1; dx++) {
         for (var dy = 0; dy <= 3; dy++) {
-          level.getBlock(crypt.x + dx, crypt.y + dy, crypt.z - 7).set(blockId);
+          level.getBlock(bx + dx, by + dy, bz).set(blockId);
         }
       }
     } catch (e) {}
   }
 
   function updateCryptSealBlock(server, godId, broken) {
+    var blockId = SEAL_BLOCK_MAP[godId];
+    if (!blockId) return;
+    var level = server.overworld();
+    var sealAnchor = A.getSite(server, 'anchor_starting_crypt_seal_' + godId) || A.getSite(server, 'anchor_seal_' + godId);
+    if (sealAnchor) {
+      try {
+        level.getBlock(sealAnchor.x, sealAnchor.y, sealAnchor.z).set(blockId, { broken: broken ? 'true' : 'false' });
+      } catch (e) {}
+      return;
+    }
     var crypt = A.getSite(server, 'crypt');
     if (!crypt) return;
     var idx = CFG.SEAL_GOD_IDS.indexOf(godId);
-    var blockId = SEAL_BLOCK_MAP[godId];
-    if (idx === -1 || !blockId) return;
-    // Matches the 2 vertical glowing seal columns flanking seal_door!
+    if (idx === -1) return;
     var coords = [
       { dx: -3, dy: 3 }, { dx: -3, dy: 2 }, { dx: -3, dy: 1 },
       { dx: 3,  dy: 3 }, { dx: 3,  dy: 2 }, { dx: 3,  dy: 1 }
     ];
-    var level = server.overworld();
     try {
       level.getBlock(crypt.x + coords[idx].dx, crypt.y + coords[idx].dy, crypt.z - 7)
         .set(blockId, { broken: broken ? 'true' : 'false' });
@@ -855,14 +1723,20 @@
   }
 
   function updateTallyWall(server, cycleNum) {
+    var count = Math.min(15, Math.max(7, cycleNum - 1));
+    var level = server.overworld();
+    var tallyAnchor = A.getSite(server, 'anchor_starting_crypt_tally_wall') || A.getSite(server, 'anchor_tally_wall');
+    if (tallyAnchor) {
+      try {
+        level.getBlock(tallyAnchor.x, tallyAnchor.y, tallyAnchor.z).set('abyssal:tally_wall', { count: String(count) });
+      } catch (e) {}
+      return;
+    }
     var crypt = A.getSite(server, 'crypt');
     if (!crypt) return;
-    var count = Math.min(15, Math.max(7, cycleNum - 1));
     try {
-      server.overworld().getBlock(crypt.x + 8, crypt.y + 2, crypt.z)
-        .set('abyssal:tally_wall', { count: String(count) });
-      server.overworld().getBlock(crypt.x + 8, crypt.y + 2, crypt.z - 1)
-        .set('abyssal:tally_wall', { count: String(count) });
+      level.getBlock(crypt.x + 8, crypt.y + 2, crypt.z).set('abyssal:tally_wall', { count: String(count) });
+      level.getBlock(crypt.x + 8, crypt.y + 2, crypt.z - 1).set('abyssal:tally_wall', { count: String(count) });
     } catch (e) {}
   }
 
@@ -949,8 +1823,14 @@
     var vd = CFG.vesselDialogue || {};
     var elin = vd.elin || {};
 
+    var spawnAnchor = A.getSite(server, 'anchor_starting_crypt_spawn') || A.getSite(server, 'anchor_spawn');
     var crypt = A.getSite(server, 'crypt');
-    if (crypt) {
+    if (slot === 0 && spawnAnchor) {
+      player.teleportTo(spawnAnchor.x + 0.5, spawnAnchor.y, spawnAnchor.z + 0.5);
+    } else if (slot >= 1 && A.getSite(server, 'anchor_clone_' + slot)) {
+      var ca = A.getSite(server, 'anchor_clone_' + slot);
+      player.teleportTo(ca.x + 0.5, ca.y, ca.z + 0.5);
+    } else if (crypt) {
       if (slot === 0) {
         player.teleportTo(crypt.x + 0.5, crypt.y + 1.0, crypt.z - 2.5);
       } else {
@@ -1118,8 +1998,16 @@
   function evaluatePlayerStress(server, player, act, intensity) {
     // Crypt Seal Door anti-bypass guard (§4 & §12.4)
     if (!player.isCreative() && !player.isSpectator() && A.isLedgerRead(server) && A.countNonElinTrueDead(server) < 6) {
+      var doorAnc = A.getSite(server, 'anchor_starting_crypt_seal_door');
       var crypt = A.getSite(server, 'crypt');
-      if (crypt && String(player.level.dimension) === crypt.dim) {
+      if (doorAnc && String(player.level.dimension) === doorAnc.dim) {
+        if (Math.abs(player.x - doorAnc.x) <= 13 && Math.abs(player.y - doorAnc.y) <= 6 &&
+            player.z < doorAnc.z && player.z >= doorAnc.z - 16) {
+          player.teleportTo(doorAnc.x + 0.5, doorAnc.y, doorAnc.z + 2.5);
+          A.playSoundForPlayer(player, 'abyssal:seal_crack', 0.85, 0.75, 0);
+          player.displayClientMessage(Text.of('§cSáu ấn niêm phong vẫn khóa chặt Hầm Mộ (' + A.countNonElinTrueDead(server) + '/6 đã vỡ).'), true);
+        }
+      } else if (crypt && String(player.level.dimension) === crypt.dim) {
         if (Math.abs(player.x - crypt.x) <= 9 && Math.abs(player.y - crypt.y) <= 6 &&
             player.z >= crypt.z - 6 && player.z <= crypt.z + 7) {
           player.teleportTo(crypt.x + 0.5, crypt.y, crypt.z - 10.5);
@@ -1175,6 +2063,11 @@
     }
 
     var mult = intensity === 'low' ? 0.5 : (intensity === 'nightmare' ? 1.6 : 1.0);
+    // Newbie-friendly early grace period (Days 1-3): 50% slower passive dread gain!
+    var worldDay = Math.floor(Number(server.overworld().dayTime) / 24000);
+    if (worldDay < 3) {
+      mult *= 0.5;
+    }
     if (delta > 0) {
       delta = Math.max(1, Math.round(delta * mult + (act >= 3 ? 1 : 0)));
     }
@@ -1361,9 +2254,24 @@
     }
   });
 
+  function rebuildCryptVillageRoad(server) {
+    var ow = server.overworld();
+    var roadStart = A.getSite(server, 'anchor_starting_crypt_road_start') || A.getSite(server, 'crypt');
+    var vSite = A.getSite(server, 'village');
+    if (!roadStart || !vSite) return false;
+    buildGuidedLanternRoad(server, ow, roadStart.x, roadStart.z + 1, vSite.x, vSite.z + 10, true);
+    return true;
+  }
+
   global.AbyssalWorld = {
     initServerState: initServerState,
     ensureSitesInitialized: ensureSitesInitialized,
+    getManifest: getManifest,
+    placeAbyssalTemplate: placeAbyssalTemplate,
+    sealSubterraneanWaterproof: sealSubterraneanWaterproof,
+    drainSubterraneanInterior: drainSubterraneanInterior,
+    buildGuidedLanternRoad: buildGuidedLanternRoad,
+    rebuildCryptVillageRoad: rebuildCryptVillageRoad,
     setCryptDoorSealed: setCryptDoorSealed,
     updateCryptSealBlock: updateCryptSealBlock,
     updateTallyWall: updateTallyWall,

@@ -10,58 +10,23 @@
 	quests: [
 		{
 			description: [
-				"Màn đêm tan dần sau đúng &e8 tiếng chuông đồng&r. Ngươi thức dậy trong quan tài đá giữa Hầm Mộ. Xung quanh là &7bảy quan tài mở nắp, trống trơn, khắc bảy pha trăng&r; dưới chân là bảy hốc ngủ im lìm, còn trên vách đá có &7bảy nhóm vạch đếm&r khắc bằng móng tay."
+				"Sau &e8 tiếng chuông đồng&r, ngươi tỉnh dậy trong quan tài đá khắc vòng tròn rỗng giữa Lăng Mộ. Xung quanh là bảy quan tài mở nắp và bảy nhóm vạch đếm trên tường."
 				""
-				"Một cô gái trùm mũ đứng bên ánh đèn: &o\"Ngươi... tỉnh rồi à? Ta là Elin. Ta trông hầm mộ này cho Giáo Hội. Kẻ từ mộ lên mà không vào làng trước khi chuông tối điểm thì bị coi là quỷ. Đi với ta.\"&r"
-				""
-				"Cổ họng ngươi câm lặng — ngươi không thể cất lời. Hãy bước theo Elin ra ánh sáng."
+				"&aViệc cần làm ngay phút đầu tiên:&r"
+				"1. Bấm &echuột phải&r nói chuyện với cô gái trùm mũ &eElin&r ngay cạnh quan tài đá ở giữa."
+				"2. Kiểm tra hành trang: &6Sổ Nhiệm Vụ&r (xem từng bước & nhận đồ thưởng), &bSách Kinh Điển Codex&r (mở mục 10 Phút Đầu Cho Người Mới), và &eLa Bàn Dẫn Đường&r (bấm chuột phải bất cứ lúc nào bị lạc để xem hướng + khoảng cách + tia sáng dẫn đường!)."
+				"3. &7Ba ngày đầu được giảm nhẹ kinh dị&r để người mới thoải mái làm quen."
 			]
 			icon: "abyssal:vessel_zero_tag"
-			id: "687A935DC652BE27"
+			id: "6906FDAC8C78AFA9"
 			rewards: [
 				{
-					id: "41A164A92CA62686"
+					id: "62A2BE9BDF7FF934"
 					item: "abyssal:covenant_codex"
 					type: "item"
 				}
 				{
-					count: 8
-					id: "50596BFC1D283319"
-					item: "minecraft:torch"
-					type: "item"
-				}
-				{
-					id: "53FA71FE31D71475"
-					type: "xp"
-					xp: 25
-				}
-			]
-			shape: "hexagon"
-			size: 1.5d
-			subtitle: "Ngươi mở mắt trong quan tài đá khắc vòng tròn rỗng"
-			tasks: [
-				{
-					id: "68097DE0F7032B70"
-					title: "Thức tỉnh tại Hầm Mộ Mở Đầu"
-					type: "checkmark"
-				}
-			]
-			title: "&6Tám Tiếng Chuông Trong Bóng Tối"
-			x: -6.0d
-			y: 0.0d
-		}
-		{
-			dependencies: ["687A935DC652BE27"]
-			description: [
-				"Giáo Hội Ánh Sáng Mù dạy rằng khi Vực Thẳm gầm thét nuốt chửng mặt đất, &eThất Thần Nhân Từ&r đã khóa bảy mươi hai Ma Vương xuống đáy sâu và thắp mặt trời cho kẻ trung thành."
-				""
-				"Chuột phải &6Kinh Thư Giao Ước&r để xem trạng thái của ngươi, và mở cuốn &bKinh Điển Giao Ước&r — các chương mới sẽ tự hiện ra khi ngươi tiến sâu vào từng Hồi."
-			]
-			icon: "minecraft:book"
-			id: "5D3F070284E7C49C"
-			rewards: [
-				{
-					id: "70896E3BC6256514"
+					id: "186A11ABACA6EAF5"
 					item: {
 						Count: 1
 						id: "patchouli:guide_book"
@@ -72,272 +37,529 @@
 					type: "item"
 				}
 				{
+					count: 8
+					id: "451C1DA3A396D8F0"
+					item: "minecraft:bread"
+					type: "item"
+				}
+				{
+					count: 16
+					id: "69F38DBF440C61EE"
+					item: "minecraft:torch"
+					type: "item"
+				}
+				{
 					command: "/abyssal grant_fragment @p frag_001"
 					elevate_perms: true
 					icon: "abyssal:lore_tablet_fragment"
-					id: "5842DC365139BB43"
+					id: "722D715E56325BD1"
 					silent: true
 					title: "Mảnh ghi chép: Kinh Khai Nguyên Giao Ước"
 					type: "command"
 				}
 				{
-					id: "1212FD8B0429D048"
+					id: "22012DDA13619004"
 					type: "xp"
-					xp: 35
+					xp: 30
 				}
 			]
-			shape: "rsquare"
-			subtitle: "Kinh Thư không bắt ngươi hiểu — chỉ bắt ngươi nhớ"
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "Chuột phải Elin cạnh quan tài giữa · Bấm chuột phải La Bàn Dẫn Đường khi cần chỉ đường"
 			tasks: [
 				{
-					id: "6052A726F505962D"
-					item: "abyssal:covenant_codex"
-					type: "item"
+					id: "538EFA110355FFBF"
+					title: "Nói chuyện với Elin ngay cạnh quan tài giữa"
+					type: "checkmark"
 				}
 			]
-			title: "Kinh Thư & Biên Niên Sử"
-			x: -3.5d
+			title: "&6Bước 1: Tỉnh Dậy Trong Mộ & Nói Chuyện Với Elin"
+			x: -7.5d
 			y: 0.0d
 		}
 		{
-			dependencies: ["687A935DC652BE27"]
+			dependencies: ["6906FDAC8C78AFA9"]
 			description: [
-				"Giáo Hội đọc ký hiệu khắc trên thẻ đồng của ngươi là &e\"số 0\"&r — dấu của kẻ vô danh bước lên từ hầm mộ. Trong sổ kho nhà thờ đã ghi nhận tới bảy chiếc thẻ đồng giống hệt nhau nhặt được ngoài rừng."
+				"Elin dặn ngươi phải tới làng trước khi chuông tối điểm. Đừng đi lạc vào rừng rậm!"
 				""
-				"Hãy cất giữ miếng thẻ này cẩn thận trong người; đừng bao giờ vứt bỏ nó."
+				"&aCách đi thẳng tới làng không bao giờ lạc:&r"
+				"1. Leo cầu thang đá rời khỏi hầm mộ để bước ra sân trước Lăng Mộ."
+				"2. Bám theo &econ đường đá rêu có đèn lồng treo hai bên&r — đường dẫn thẳng tới Quảng Trường Làng Xám."
+				"3. Nếu mất dấu, cầm &eLa Bàn Dẫn Đường&r bấm chuột phải để hiện mũi tên hướng đi và tia sáng dẫn đường."
 			]
-			icon: "abyssal:vessel_zero_tag"
-			id: "07B378BCC3E823C3"
+			icon: "minecraft:lantern"
+			id: "6707686FDAF8F2B8"
 			rewards: [
 				{
-					count: 2
-					id: "39DE9D1040CFBE01"
+					count: 6
+					id: "3EFA0907A4EE81BB"
+					item: "minecraft:cooked_beef"
+					type: "item"
+				}
+				{
+					count: 4
+					id: "29BC7A56AD07F319"
 					item: "minecraft:lantern"
 					type: "item"
 				}
 				{
-					id: "3781CB1063EB94FE"
-					type: "xp"
-					xp: 35
-				}
-			]
-			subtitle: "Miếng đồng khắc vòng tròn rỗng đeo từ lúc mở mắt"
-			tasks: [
-				{
-					id: "65D67140B039B4A9"
-					item: "abyssal:vessel_zero_tag"
-					type: "item"
-				}
-			]
-			title: "Thẻ Đồng \"Số 0\""
-			x: -3.5d
-			y: -2.2d
-		}
-		{
-			dependencies: ["687A935DC652BE27"]
-			description: [
-				"Khi bóng tối kéo xuống hoặc khi đi sâu dưới lòng đất, chỉ số &cKinh Hoàng&r sẽ tăng dần, kéo theo nhịp tim dồn dập và những giọng nói gọi gần đúng tên ngươi rồi im bặt trước âm tiết cuối."
-				""
-				"Dựng lửa trại nghỉ chân và mang theo &eBùa Lò Sưởi Ấm&r để giữ đầu óc tỉnh táo."
-			]
-			icon: "abyssal:hearth_charm"
-			id: "196A06CAB11DA8E8"
-			rewards: [
-				{
-					id: "2209F89F7E1F3E19"
-					item: "abyssal:hearth_charm"
-					type: "item"
-				}
-				{
-					id: "06D7F5C7B40D379B"
+					id: "240238066A0203F0"
 					type: "xp"
 					xp: 40
 				}
 			]
-			subtitle: "Xua tan Nỗi Kinh Hoàng và tiếng thì thầm sau vách đá"
+			shape: "rsquare"
+			size: 1.2d
+			subtitle: "Leo cầu thang khỏi Lăng Mộ và bám theo con đường đá có đèn lồng"
 			tasks: [
 				{
-					id: "2741D9E355E17651"
-					item: "minecraft:campfire"
-					type: "item"
-				}
-				{
-					count: 16L
-					id: "5ABB9482A100908F"
-					item: "minecraft:torch"
-					type: "item"
+					id: "2483C2C70508BE8D"
+					title: "Rời Lăng Mộ và đi theo đường đèn lồng tới Làng Xám"
+					type: "checkmark"
 				}
 			]
-			title: "Ngọn Lửa Giữ Tâm Trí"
-			x: -3.5d
-			y: 2.2d
+			title: "&eBước 2: Đi Theo Đường Đèn Ra Làng Xám"
+			x: -5.0d
+			y: 0.0d
 		}
 		{
-			dependencies: ["5D3F070284E7C49C"]
+			dependencies: ["6707686FDAF8F2B8"]
 			description: [
-				"Vừa bước tới cổng &eLàng Đầu Tiên&r, chiếc chuông đồng bỗng tự điểm một tiếng dù không có gió. Thánh nữ mù &eLucia&r rút kiếm bước ra và đếm to từ Một đến Mười:"
-				"&o\"Kẻ từ mộ lên. Quỳ xuống trước ánh sáng. Ta đếm tới mười.\"&r"
+				"Vừa bước vào Quảng Trường Làng Xám, chuông đồng tự điểm một tiếng dù không có gió. Thánh nữ mù &eLucia&r rút kiếm đếm từ Một đến Mười (&o\"Quỳ xuống trước ánh sáng\"&r). Chọn hoàn toàn bằng &6hành động trực tiếp&r:"
+				"- &aQuỳ:&r giữ phím ngồi liên tục 3 giây quanh Lucia (&a-3 Điểm Ác Quỷ&r)."
+				"- &7Đứng yên:&r nghe đếm xong không làm gì (&c+3 Điểm Ác Quỷ&r)."
+				"- &4Rút vũ khí:&r đánh Lucia hoặc dân làng (&4+6 Điểm Ác Quỷ&r)."
 				""
-				"Mọi lựa chọn đều bằng &6hành động trực tiếp&r (không bấm nút chat):"
-				"- &aQuỳ:&r giữ phím ngồi liên tục 3 giây trong vòng 6 khối quanh Lucia (&a-3 Điểm Ác Quỷ&r)."
-				"- &7Đứng yên:&r nghe cô đếm hết mười tiếng mà không làm gì (&c+3 Điểm Ác Quỷ&r)."
-				"- &4Rút vũ khí:&r đánh Lucia hoặc dân làng trong lúc đếm (&4+6 Điểm Ác Quỷ&r)."
+				"Sau đó vào Nhà Thờ gặp &eCha Sở Hollis&r để nghe bối cảnh Hồi I và sắc lệnh Thánh Chiến của Giáo Hội."
 			]
 			icon: "minecraft:bell"
 			id: "0BA55D3705BDF8F1"
 			rewards: [
 				{
-					count: 6
-					id: "704A2C787F0A5C37"
-					item: "minecraft:bread"
+					id: "2DF831586702BBC8"
+					item: "minecraft:shield"
 					type: "item"
 				}
 				{
-					id: "1D5A51EAF8554D0C"
-					type: "xp"
-					xp: 45
+					count: 6
+					id: "0F20D3D748EC1475"
+					item: "minecraft:apple"
+					type: "item"
 				}
-			]
-			shape: "diamond"
-			size: 1.25d
-			subtitle: "Chuông làng tự điểm một tiếng khi ngươi đặt chân tới"
-			tasks: [
-				{
-					id: "2DDB4F917E31BD8A"
-					title: "Đặt chân vào Làng Đầu Tiên và chọn bằng hành động"
-					type: "checkmark"
-				}
-			]
-			title: "&eCổng Làng — Mười Tiếng Đếm"
-			x: -1.0d
-			y: 0.0d
-		}
-		{
-			dependencies: ["0BA55D3705BDF8F1"]
-			description: [
-				"Tại nhà thờ giữa làng, &eCha Sở Hollis&r là người giữ chuông đồng và truyền sắc lệnh của Thất Thần. Ông dặn dò: mỗi ác quỷ ngã xuống là một mùa bình yên cho ngôi làng."
-				""
-				"Ông cũng cảnh báo đừng xuống quá sâu dưới lòng đất — dưới đó có những thứ Giáo Hội không muốn ai tìm thấy."
-			]
-			icon: "abyssal:solar_cinder"
-			id: "26FC848F1ED0ED9C"
-			rewards: [
 				{
 					command: "/abyssal grant_fragment @p frag_006"
 					elevate_perms: true
 					icon: "abyssal:lore_tablet_fragment"
-					id: "71AF30EF9D6F810C"
+					id: "4E6174940F1B1E84"
 					silent: true
 					title: "Mảnh ghi chép: Lời Khuyên Cho Người Mới Tới Làng"
 					type: "command"
 				}
 				{
-					count: 4
-					id: "04EDF426C838EED5"
-					item: "minecraft:emerald"
-					type: "item"
-				}
-				{
-					id: "0C8FCE935A52EC7B"
+					id: "53BA1D054EA1F1E7"
 					type: "xp"
-					xp: 45
+					xp: 50
 				}
 			]
-			subtitle: "\"Ở làng này, ai cũng có việc của bàn tay. Việc của con là thánh chiến.\""
+			shape: "diamond"
+			size: 1.3d
+			subtitle: "Chuông làng tự điểm · Chọn bằng hành động rồi vào Nhà Thờ gặp Hollis"
 			tasks: [
 				{
-					id: "55B56B0ACC14A8FA"
-					title: "Gặp Cha Sở Hollis tại nhà thờ làng"
+					id: "6956645B6E54F412"
+					title: "Hoàn thành cảnh cổng làng & gặp Cha Sở Hollis tại Nhà Thờ"
 					type: "checkmark"
 				}
 			]
-			title: "Cha Sở Hollis & Nhà Thờ Làng"
-			x: 1.5d
-			y: -1.8d
+			title: "&eBước 3: Gặp Lucia & Cha Sở Hollis Ở Nhà Thờ"
+			x: -2.5d
+			y: 0.0d
 		}
 		{
 			dependencies: ["0BA55D3705BDF8F1"]
 			description: [
-				"Đi dọc con đường làng, ngươi sẽ gặp thêm hai cư dân đặc biệt:"
-				"- &eRosa&r bên bếp bánh luôn mở cửa sau: &o\"Anh không nói chuyện cũng được. Em nói đủ cho cả hai.\"&r"
-				"- &eWren&r trong xưởng đầy mùi đồng thau và muội than: &o\"Đồng thau là kim loại trung thực. Nó nóng là nó nóng, không giả vờ.\"&r"
+				"Quanh Quảng Trường Làng Xám có hai căn nhà cực kỳ quan trọng cho người mới:"
+				"- &eTiệm Bánh Rosa:&r bếp lò ấm áp, làm quen chế biến bánh mì và đồ ăn sinh tồn."
+				"- &eXưởng Đồng Wren:&r nơi làm quen với công nghệ cơ khí Create (bánh răng, máy ép, máy khuấy)."
 				""
-				"Dân làng hay hát một bài hát ru cũ về bảy tiếng chuông đêm — và nhắc nhau đừng đào sâu xuống giếng đá giữa làng."
+				"&aMục tiêu sinh tồn bước này:&r Dựng chiếc &eLò Nung&r, đào sắt gần làng và rèn cây &eCúp Sắt&r đầu tiên. Hoàn thành sẽ được tặng thêm 8 phôi sắt, bánh mì, than và sẵn 3 len trắng để làm giường!"
 			]
 			icon: "create:cogwheel"
-			id: "1C47DCE103D9AC90"
+			id: "4BB0B7179E35DD6F"
 			rewards: [
+				{
+					count: 8
+					id: "352DDA81C9F1A656"
+					item: "minecraft:iron_ingot"
+					type: "item"
+				}
+				{
+					count: 3
+					id: "33CD98EE467FC31C"
+					item: "minecraft:white_wool"
+					type: "item"
+				}
+				{
+					count: 8
+					id: "7E887A28546E5144"
+					item: "minecraft:bread"
+					type: "item"
+				}
+				{
+					count: 16
+					id: "037ACC74ECED512B"
+					item: "minecraft:coal"
+					type: "item"
+				}
 				{
 					command: "/abyssal grant_fragment @p frag_010"
 					elevate_perms: true
 					icon: "abyssal:lore_tablet_fragment"
-					id: "5BDD14B791CCF931"
+					id: "38A560B3C1CF5C2F"
 					silent: true
 					title: "Mảnh ghi chép: Bài Hát Ru Của Các Bà Mẹ Làng"
 					type: "command"
 				}
 				{
-					count: 6
-					id: "0B13AD10203D98EB"
-					item: "minecraft:sugar"
+					id: "1C0C5041A544AD56"
+					type: "xp"
+					xp: 65
+				}
+			]
+			shape: "rsquare"
+			size: 1.2d
+			subtitle: "Làm quen sinh tồn & Create cơ bản: dựng lò nung và rèn cúp sắt đầu tiên"
+			tasks: [
+				{
+					id: "4739ECB0373E6FD1"
+					item: "minecraft:furnace"
 					type: "item"
 				}
 				{
-					id: "4516B4C10BA10BA7"
-					type: "xp"
-					xp: 45
+					id: "6DE83E1929E92ECF"
+					item: "minecraft:iron_pickaxe"
+					type: "item"
 				}
 			]
-			subtitle: "Hai góc sáng ấm nhất của Làng Đầu Tiên"
+			title: "&aBước 4: Ghé Tiệm Bánh Rosa & Xưởng Đồng Wren"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4BB0B7179E35DD6F"]
+			description: [
+				"Trước khi đi xa khỏi Làng Xám, hãy chuẩn bị chắc chắn để không mất đồ oan:"
+				"1. Dùng 3 len trắng vừa nhận chế tạo &eGiường&r, đặt nơi an toàn trong làng rồi bấm chuột phải để &alưu điểm hồi sinh&r."
+				"2. Rèn &eÁo Giáp Sắt&r và &eKiếm Sắt&r (đeo kèm Khiên đã nhận ở Bước 3)."
+				""
+				"Hoàn thành sẽ nhận ngay cung, 24 mũi tên, táo vàng và thịt nướng để tự tin xuống hang!"
+			]
+			icon: "minecraft:iron_chestplate"
+			id: "2E215DBF1C7D4112"
+			rewards: [
+				{
+					count: 2
+					id: "5E73276EEEADEDB6"
+					item: "minecraft:golden_apple"
+					type: "item"
+				}
+				{
+					id: "189E5B360358BDFD"
+					item: "minecraft:bow"
+					type: "item"
+				}
+				{
+					count: 24
+					id: "4865E7EBC8E6A5A5"
+					item: "minecraft:arrow"
+					type: "item"
+				}
+				{
+					count: 8
+					id: "0A05ABE3CB9A69CA"
+					item: "minecraft:cooked_beef"
+					type: "item"
+				}
+				{
+					id: "68914625EB5F3E3E"
+					type: "xp"
+					xp: 90
+				}
+			]
+			shape: "rsquare"
+			size: 1.2d
+			subtitle: "Lưu điểm hồi sinh · Rèn Áo Giáp Sắt & Kiếm Sắt để sống sót qua đêm"
 			tasks: [
 				{
-					id: "35C2D86DEDDB8992"
-					title: "Ghé thăm tiệm bánh của Rosa và xưởng của Wren"
-					type: "checkmark"
+					id: "2EFBB220173FB05A"
+					item: "minecraft:white_bed"
+					type: "item"
+				}
+				{
+					id: "773CEED244E438C3"
+					item: "minecraft:iron_chestplate"
+					type: "item"
+				}
+				{
+					id: "7A30829FD9EE3759"
+					item: "minecraft:iron_sword"
+					type: "item"
 				}
 			]
-			title: "Bếp Bánh Rosa & Xưởng Máy Wren"
-			x: 1.5d
-			y: 1.8d
+			title: "&bBước 5: Đặt Giường & Sẵn Sàng Ra Khỏi Làng"
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2E215DBF1C7D4112"]
+			description: [
+				"Ba quy tắc sống còn trước khi bước xuống hầm ngục sâu:"
+				"1. &eBóng tối & Kinh Hoàng:&r Đừng đứng lâu trong bóng tối; luôn mang đuốc, lửa trại, &eBùa Lò Sưởi Ấm&r và ngủ đêm để hồi phục tâm trí."
+				"2. &eĐền Thờ & Bảy Cô Gái:&r Quanh thế giới có 7 Đền Thờ (dâng lễ giảm Điểm Ác Quỷ) và 7 cô gái có thể tặng quà tăng Thân Thiết."
+				"3. &cCẢNH BÁO PHÒNG RƯƠNG GIẢ (7:3):&r Dưới hầm ngục sâu có những phòng kho báu chứa 10 rương — &c7 rương là quái vật Mimic giả dạng, chỉ 3 rương là đồ thật&r! Mở trúng rương thật, cả phòng sẽ đứng yên đúng &e36,88 giây&r để ngươi gom đồ thoát ra; mở nhầm (hoặc đập) rương giả là cả 7 con Mimic lập tức tỉnh dậy tấn công cùng lúc!"
+			]
+			icon: "minecraft:campfire"
+			id: "5B0F47E8C97DCD8D"
+			rewards: [
+				{
+					id: "6D12533C9C3E755F"
+					item: "abyssal:hearth_charm"
+					type: "item"
+				}
+				{
+					count: 2
+					id: "68A7A8ECF87BE082"
+					item: "minecraft:golden_apple"
+					type: "item"
+				}
+				{
+					id: "383AD88D6F59337B"
+					type: "xp"
+					xp: 80
+				}
+			]
+			shape: "diamond"
+			size: 1.2d
+			subtitle: "Nỗi Kinh Hoàng · Đền Thờ · Và bẫy Phòng Chiến Lợi Phẩm Giả 7:3"
+			tasks: [
+				{
+					id: "6DC63D9D8A83D230"
+					item: "minecraft:campfire"
+					type: "item"
+				}
+			]
+			title: "&cBước 6: Cảnh Báo Sinh Tồn & Hang Sâu"
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5B0F47E8C97DCD8D"]
+			description: [
+				"Rèn đủ Mũ, Quần và Ủng Sắt để hoàn thiện trọn bộ giáp sinh tồn đầu tiên!"
+				""
+				"&aSau bước này nên đi đâu?&r"
+				"- Mở chương &6Hồi I: Thánh Chiến Của Giáo Hội&r (hạ bất kỳ &e3 thủ lĩnh&r nào là mở Hồi II)."
+				"- Hoặc mở chương &421 Đại Ma Vương&r để xem vị trí và mẹo đánh từng boss. Gợi ý dễ nhất cho người mới: &eBuer&r dưới hầm đá ngầm hoặc &eGremory&r ngoài đồng đêm!"
+				"- Khuyến nghị mang theo: &bTrọn bộ Giáp Sắt, Khiên, Cung Tên, Táo Vàng&r và &eCuộn Dịch Chuyển&r để rút về làng an toàn."
+			]
+			icon: "minecraft:iron_helmet"
+			id: "480F441CD566E823"
+			rewards: [
+				{
+					count: 3
+					id: "40635C69E8677620"
+					item: "minecraft:golden_apple"
+					type: "item"
+				}
+				{
+					count: 8
+					id: "32529C30F1A71527"
+					item: "minecraft:emerald"
+					type: "item"
+				}
+				{
+					count: 2
+					id: "3F8967CA2C515075"
+					item: "waystones:warp_scroll"
+					type: "item"
+				}
+				{
+					id: "1C7B1BD8BF15E57E"
+					type: "xp"
+					xp: 120
+				}
+			]
+			shape: "hexagon"
+			size: 1.4d
+			subtitle: "Hoàn thiện trọn bộ Giáp Sắt rồi mở chương Hồi I hoặc 21 Đại Ma Vương"
+			tasks: [
+				{
+					id: "71FA7498DECF48CA"
+					item: "minecraft:iron_helmet"
+					type: "item"
+				}
+				{
+					id: "01B393AFB5809300"
+					item: "minecraft:iron_leggings"
+					type: "item"
+				}
+				{
+					id: "34726F1C4B45578A"
+					item: "minecraft:iron_boots"
+					type: "item"
+				}
+			]
+			title: "&6Bước 7: Chuẩn Bị Săn Thủ Lĩnh Đầu Tiên"
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6906FDAC8C78AFA9"]
+			description: [
+				"Giáo Hội đọc ký hiệu khắc trên thẻ đồng của ngươi là &e\"số 0\"&r — dấu của kẻ vô danh bước lên từ hầm mộ. Trong sổ kho nhà thờ đã ghi nhận tới bảy chiếc thẻ đồng giống hệt nhau nhặt được ngoài rừng."
+				""
+				"Hãy cất giữ miếng thẻ này cẩn thận trong túi hoặc rương nhà; sau này ngươi sẽ cần đến nó."
+			]
+			icon: "abyssal:vessel_zero_tag"
+			id: "6E9AD769087AF712"
+			optional: true
+			rewards: [
+				{
+					count: 12
+					id: "4CDB1655CC1323DE"
+					item: "minecraft:torch"
+					type: "item"
+				}
+				{
+					id: "0FC003C483E00B13"
+					type: "xp"
+					xp: 35
+				}
+			]
+			subtitle: "Miếng đồng khắc vòng tròn rỗng đeo từ lúc mở mắt — hãy giữ kỹ!"
+			tasks: [
+				{
+					id: "192D0F5C897CFFA2"
+					item: "abyssal:vessel_zero_tag"
+					type: "item"
+				}
+			]
+			title: "Thẻ Đồng \"Số 0\""
+			x: -7.5d
+			y: -2.4d
+		}
+		{
+			dependencies: ["6906FDAC8C78AFA9"]
+			description: [
+				"Cầm &bKinh Điển Giao Ước&r bấm chuột phải để mở sách hướng dẫn đầy đủ về thế giới. Trong chương &eCơ Khí Kỷ Nguyên II & Sinh Tồn&r có bài &a10 Phút Đầu Cho Người Mới&r tóm tắt gọn gàng mọi vật phẩm, lệnh hướng dẫn và mẹo sống sót."
+				""
+				"Mỗi khi ngươi tiến sang Hồi mới, các trang hồ sơ mật trong sách sẽ tự động mở khóa!"
+			]
+			icon: "minecraft:book"
+			id: "353E8949706C7C3E"
+			optional: true
+			rewards: [
+				{
+					count: 2
+					id: "324336A954D950A6"
+					item: "minecraft:emerald"
+					type: "item"
+				}
+				{
+					id: "7E07B13F732588FE"
+					type: "xp"
+					xp: 35
+				}
+			]
+			subtitle: "Mở mục \"10 Phút Đầu Cho Người Mới\" trong Kinh Điển Giao Ước"
+			tasks: [
+				{
+					id: "33840031B8488B83"
+					item: "abyssal:covenant_codex"
+					type: "item"
+				}
+			]
+			title: "Đọc Nhanh Sách Kinh Điển (Codex)"
+			x: -7.5d
+			y: 2.4d
 		}
 		{
 			dependencies: ["0BA55D3705BDF8F1"]
 			description: [
-				"Khi màn đêm buông xuống ở rìa Làng Đầu Tiên, cô gái tóc rối hay cười khúc khích tên &dYara&r đứng lặng dưới những chiếc đèn lồng tắt ngúm, nhìn chằm chằm lên mặt trăng."
+				"Khi màn đêm buông xuống ở rìa Làng Xám, cô gái tóc rối hay cười khúc khích tên &dYara&r đứng lặng dưới những chiếc đèn lồng tắt ngúm, nhìn chằm chằm lên mặt trăng."
 				""
-				"&o\"Ngươi nhìn trăng chưa? Nhìn kỹ vào. Kỹ hơn nữa.\"&r — Cô ngủ suốt ban ngày và biến mất ngay khi mặt trời mọc."
+				"&o\"Ngươi nhìn trăng chưa? Nhìn kỹ vào. Kỹ hơn nữa.\"&r — Cô ngủ suốt ban ngày và chỉ gặp được vào ban đêm."
 			]
 			icon: "abyssal:dream_incense"
-			id: "2D0997EDC393E90D"
+			id: "19EE7AB97BDF5E69"
 			optional: true
 			rewards: [
 				{
 					command: "/abyssal grant_fragment @p frag_009"
 					elevate_perms: true
 					icon: "abyssal:lore_tablet_fragment"
-					id: "7D4BA73F62EC4918"
+					id: "4F82B150FDF8E04E"
 					silent: true
 					title: "Mảnh ghi chép: Chỉ Dẫn Ngọn Đèn Tắt"
 					type: "command"
 				}
 				{
-					id: "72AC1BF496BC7C42"
+					id: "0B5DD198AE34F12E"
 					type: "xp"
 					xp: 55
 				}
 			]
-			subtitle: "Yara chỉ xuất hiện vào ban đêm và biến mất trước bình minh"
+			subtitle: "Yara chỉ xuất hiện vào ban đêm ở rìa làng và biến mất lúc bình minh"
 			tasks: [
 				{
-					id: "570604A0AA5E8EB2"
+					id: "6D350CC5A960FCEF"
 					title: "Tìm gặp Yara ở rìa làng vào ban đêm"
 					type: "checkmark"
 				}
 			]
-			title: "Đèn Lồng Tắt Ở Rìa Làng"
-			x: 4.0d
-			y: 0.0d
+			title: "Đèn Lồng Tắt Ở Rìa Làng (Yara)"
+			x: -2.5d
+			y: 2.4d
+		}
+		{
+			dependencies: ["5B0F47E8C97DCD8D"]
+			description: [
+				"Luôn mang theo &eBùa Lò Sưởi Ấm&r và đèn lồng trong hành trang khi thám hiểm hang sâu hoặc rừng đêm để làm dịu tiếng thì thầm và giữ tâm trí ổn định."
+			]
+			icon: "abyssal:hearth_charm"
+			id: "16D3195A78D4F947"
+			optional: true
+			rewards: [
+				{
+					count: 6
+					id: "664F522168E2CE68"
+					item: "minecraft:bread"
+					type: "item"
+				}
+				{
+					id: "233487561BC77DED"
+					type: "xp"
+					xp: 45
+				}
+			]
+			subtitle: "Bùa Lò Sưởi Ấm giúp hạ nhanh chỉ số Kinh Hoàng khi đi hang"
+			tasks: [
+				{
+					id: "0B0FA844F04C1070"
+					item: "abyssal:hearth_charm"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "1409C81B7D3BDDB7"
+					item: "minecraft:lantern"
+					type: "item"
+				}
+			]
+			title: "Giữ Ánh Đèn Trong Đêm"
+			x: 5.0d
+			y: 2.4d
 		}
 	]
-	title: "Mở Đầu: Hầm Mộ & Tiếng Chuông"
+	title: "Bắt Đầu Từ Đâu? — Lăng Mộ & Làng Xám"
 }

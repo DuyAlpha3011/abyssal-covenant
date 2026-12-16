@@ -1,0 +1,631 @@
+{
+  "version": "2.0.0",
+  "templates": {
+    "core_sanctum": {
+      "structure_id": "abyssal:core_sanctum",
+      "data_version": 3465,
+      "size": [
+        29,
+        19,
+        29
+      ],
+      "stats": {
+        "total_blocks": 9271,
+        "solid_blocks": 4746,
+        "air_blocks": 4525,
+        "unique_states": 42,
+        "clipped_writes": 0
+      },
+      "anchors": {
+        "machine_core": {
+          "x": 14,
+          "y": 3,
+          "z": 14
+        },
+        "ledger_table": {
+          "x": 9,
+          "y": 4,
+          "z": 17,
+          "facing": "east"
+        },
+        "eighth_axle": {
+          "x": 19,
+          "y": 4,
+          "z": 17,
+          "facing": "west"
+        },
+        "spawn": {
+          "x": 14,
+          "y": 4,
+          "z": 21,
+          "facing": "north"
+        }
+      },
+      "ground_y": 3,
+      "name": "core_sanctum",
+      "has_nbt": true
+    },
+    "false_vault": {
+      "structure_id": "abyssal:false_vault",
+      "data_version": 3465,
+      "size": [
+        21,
+        12,
+        29
+      ],
+      "stats": {
+        "total_blocks": 5259,
+        "solid_blocks": 2876,
+        "air_blocks": 2383,
+        "unique_states": 44,
+        "clipped_writes": 0
+      },
+      "anchors": {
+        "chest_0": {
+          "x": 5,
+          "y": 3,
+          "z": 5,
+          "facing": "east",
+          "side": "west"
+        },
+        "chest_1": {
+          "x": 5,
+          "y": 3,
+          "z": 9,
+          "facing": "east",
+          "side": "west"
+        },
+        "chest_2": {
+          "x": 5,
+          "y": 3,
+          "z": 13,
+          "facing": "east",
+          "side": "west"
+        },
+        "chest_3": {
+          "x": 5,
+          "y": 3,
+          "z": 17,
+          "facing": "east",
+          "side": "west"
+        },
+        "chest_4": {
+          "x": 5,
+          "y": 3,
+          "z": 21,
+          "facing": "east",
+          "side": "west"
+        },
+        "chest_5": {
+          "x": 15,
+          "y": 3,
+          "z": 5,
+          "facing": "west",
+          "side": "east"
+        },
+        "chest_6": {
+          "x": 15,
+          "y": 3,
+          "z": 9,
+          "facing": "west",
+          "side": "east"
+        },
+        "chest_7": {
+          "x": 15,
+          "y": 3,
+          "z": 13,
+          "facing": "west",
+          "side": "east"
+        },
+        "chest_8": {
+          "x": 15,
+          "y": 3,
+          "z": 17,
+          "facing": "west",
+          "side": "east"
+        },
+        "chest_9": {
+          "x": 15,
+          "y": 3,
+          "z": 21,
+          "facing": "west",
+          "side": "east"
+        },
+        "entrance": {
+          "x": 10,
+          "y": 2,
+          "z": 27,
+          "facing": "north"
+        },
+        "center": {
+          "x": 10,
+          "y": 2,
+          "z": 13,
+          "facing": "north"
+        }
+      },
+      "ground_y": 1,
+      "name": "false_vault",
+      "has_nbt": true
+    },
+    "ines_sanctuary": {
+      "structure_id": "abyssal:ines_sanctuary",
+      "data_version": 3465,
+      "size": [
+        31,
+        23,
+        25
+      ],
+      "stats": {
+        "total_blocks": 4373,
+        "solid_blocks": 3790,
+        "air_blocks": 583,
+        "unique_states": 90,
+        "clipped_writes": 0
+      },
+      "anchors": {
+        "ines": {
+          "x": 10,
+          "y": 6,
+          "z": 10,
+          "facing": "south"
+        },
+        "entrance": {
+          "x": 10,
+          "y": 5,
+          "z": 17,
+          "facing": "north"
+        },
+        "shrine_nyxar": {
+          "x": 24,
+          "y": 6,
+          "z": 11,
+          "facing": "south",
+          "god": "nyxar"
+        }
+      },
+      "ground_y": 4,
+      "name": "ines_sanctuary",
+      "has_nbt": true
+    },
+    "kaelen_shrine": {
+      "structure_id": "abyssal:kaelen_shrine",
+      "data_version": 3465,
+      "size": [
+        15,
+        15,
+        15
+      ],
+      "stats": {
+        "total_blocks": 821,
+        "solid_blocks": 801,
+        "air_blocks": 20,
+        "unique_states": 40,
+        "clipped_writes": 0
+      },
+      "anchors": {
+        "yara": {
+          "x": 7,
+          "y": 4,
+          "z": 9,
+          "facing": "south"
+        },
+        "shrine_kaelen": {
+          "x": 7,
+          "y": 4,
+          "z": 5
+        },
+        "entrance": {
+          "x": 7,
+          "y": 4,
+          "z": 13,
+          "facing": "north"
+        }
+      },
+      "ground_y": 3,
+      "name": "kaelen_shrine",
+      "has_nbt": true
+    },
+    "oda_harbor": {
+      "structure_id": "abyssal:oda_harbor",
+      "data_version": 3465,
+      "size": [
+        39,
+        30,
+        35
+      ],
+      "stats": {
+        "total_blocks": 6185,
+        "solid_blocks": 5219,
+        "air_blocks": 966,
+        "unique_states": 122,
+        "clipped_writes": 0
+      },
+      "anchors": {
+        "shrine_thalor": {
+          "x": 17,
+          "y": 7,
+          "z": 7,
+          "facing": "south",
+          "god": "thalor"
+        },
+        "pier_entry": {
+          "x": 10,
+          "y": 7,
+          "z": 14,
+          "facing": "south"
+        },
+        "oda": {
+          "x": 21,
+          "y": 8,
+          "z": 25,
+          "facing": "west"
+        },
+        "oda_bed": {
+          "x": 34,
+          "y": 9,
+          "z": 23,
+          "part": "head",
+          "foot": [
+            33,
+            9,
+            23
+          ],
+          "facing": "east"
+        },
+        "ship_deck": {
+          "x": 22,
+          "y": 8,
+          "z": 25,
+          "facing": "west"
+        }
+      },
+      "ground_y": 6,
+      "water_y": 5,
+      "name": "oda_harbor",
+      "has_nbt": true
+    },
+    "rosa_bakery": {
+      "structure_id": "abyssal:rosa_bakery",
+      "data_version": 3465,
+      "size": [
+        19,
+        22,
+        19
+      ],
+      "stats": {
+        "total_blocks": 3332,
+        "solid_blocks": 2344,
+        "air_blocks": 988,
+        "unique_states": 95,
+        "clipped_writes": 0
+      },
+      "anchors": {
+        "rosa": {
+          "x": 6,
+          "y": 5,
+          "z": 9,
+          "facing": "south"
+        },
+        "shrine_sereth": {
+          "x": 4,
+          "y": 5,
+          "z": 4
+        },
+        "entrance": {
+          "x": 13,
+          "y": 4,
+          "z": 17,
+          "facing": "north"
+        }
+      },
+      "ground_y": 3,
+      "name": "rosa_bakery",
+      "has_nbt": true
+    },
+    "starting_crypt": {
+      "structure_id": "abyssal:starting_crypt",
+      "data_version": 3465,
+      "size": [
+        29,
+        36,
+        36
+      ],
+      "stats": {
+        "total_blocks": 11368,
+        "solid_blocks": 6376,
+        "air_blocks": 4992,
+        "unique_states": 94,
+        "clipped_writes": 0
+      },
+      "anchors": {
+        "clone_1": {
+          "x": 5,
+          "y": 2,
+          "z": 2,
+          "facing": "east"
+        },
+        "clone_2": {
+          "x": 5,
+          "y": 2,
+          "z": 4,
+          "facing": "east"
+        },
+        "clone_3": {
+          "x": 5,
+          "y": 2,
+          "z": 6,
+          "facing": "east"
+        },
+        "clone_4": {
+          "x": 5,
+          "y": 2,
+          "z": 8,
+          "facing": "east"
+        },
+        "clone_5": {
+          "x": 5,
+          "y": 2,
+          "z": 10,
+          "facing": "east"
+        },
+        "clone_6": {
+          "x": 5,
+          "y": 2,
+          "z": 12,
+          "facing": "east"
+        },
+        "clone_7": {
+          "x": 5,
+          "y": 2,
+          "z": 14,
+          "facing": "east"
+        },
+        "coffin_new": {
+          "x": 14,
+          "y": 4,
+          "z": 8
+        },
+        "spawn": {
+          "x": 14,
+          "y": 2,
+          "z": 11,
+          "facing": "north"
+        },
+        "elin": {
+          "x": 16,
+          "y": 2,
+          "z": 11,
+          "facing": "west"
+        },
+        "coffin_full": {
+          "x": 14,
+          "y": 2,
+          "z": 3
+        },
+        "coffin_waning_gibbous": {
+          "x": 10,
+          "y": 2,
+          "z": 4
+        },
+        "coffin_third_quarter": {
+          "x": 8,
+          "y": 2,
+          "z": 7
+        },
+        "coffin_waning_crescent": {
+          "x": 9,
+          "y": 2,
+          "z": 11
+        },
+        "coffin_waxing_crescent": {
+          "x": 18,
+          "y": 2,
+          "z": 11
+        },
+        "coffin_first_quarter": {
+          "x": 20,
+          "y": 2,
+          "z": 7
+        },
+        "coffin_waxing_gibbous": {
+          "x": 18,
+          "y": 2,
+          "z": 4
+        },
+        "tally_wall": {
+          "x": 24,
+          "y": 4,
+          "z": 12,
+          "facing": "west"
+        },
+        "memory_vial_chest": {
+          "x": 23,
+          "y": 3,
+          "z": 10,
+          "facing": "west"
+        },
+        "relic_chest": {
+          "x": 23,
+          "y": 3,
+          "z": 13,
+          "facing": "west"
+        },
+        "seal_door": {
+          "x": 14,
+          "y": 2,
+          "z": 15
+        },
+        "seal_aureth": {
+          "x": 11,
+          "y": 5,
+          "z": 15
+        },
+        "seal_thalor": {
+          "x": 11,
+          "y": 4,
+          "z": 15
+        },
+        "seal_veyra": {
+          "x": 11,
+          "y": 3,
+          "z": 15
+        },
+        "seal_nyxar": {
+          "x": 17,
+          "y": 5,
+          "z": 15
+        },
+        "seal_kaelen": {
+          "x": 17,
+          "y": 4,
+          "z": 15
+        },
+        "seal_sereth": {
+          "x": 17,
+          "y": 3,
+          "z": 15
+        },
+        "shrine_malyth": {
+          "x": 21,
+          "y": 3,
+          "z": 18,
+          "facing": "west"
+        },
+        "road_start": {
+          "x": 14,
+          "y": 10,
+          "z": 35,
+          "facing": "south"
+        }
+      },
+      "ground_y": 10,
+      "name": "starting_crypt",
+      "has_nbt": true
+    },
+    "village_chapel": {
+      "structure_id": "abyssal:village_chapel",
+      "data_version": 3465,
+      "size": [
+        17,
+        26,
+        23
+      ],
+      "stats": {
+        "total_blocks": 3198,
+        "solid_blocks": 2238,
+        "air_blocks": 960,
+        "unique_states": 69,
+        "clipped_writes": 0
+      },
+      "anchors": {
+        "hollis": {
+          "x": 8,
+          "y": 4,
+          "z": 14,
+          "facing": "south"
+        },
+        "lucia": {
+          "x": 6,
+          "y": 5,
+          "z": 6,
+          "facing": "south"
+        },
+        "shrine_aureth": {
+          "x": 8,
+          "y": 5,
+          "z": 5
+        },
+        "bell": {
+          "x": 8,
+          "y": 17,
+          "z": 17
+        },
+        "entrance": {
+          "x": 8,
+          "y": 4,
+          "z": 21,
+          "facing": "north"
+        }
+      },
+      "ground_y": 3,
+      "name": "village_chapel",
+      "has_nbt": true
+    },
+    "village_well": {
+      "structure_id": "abyssal:village_well",
+      "data_version": 3465,
+      "size": [
+        11,
+        48,
+        11
+      ],
+      "stats": {
+        "total_blocks": 1627,
+        "solid_blocks": 1174,
+        "air_blocks": 453,
+        "unique_states": 76,
+        "clipped_writes": 0
+      },
+      "anchors": {
+        "well_top": {
+          "x": 5,
+          "y": 39,
+          "z": 5
+        },
+        "well_bottom": {
+          "x": 5,
+          "y": 2,
+          "z": 5
+        },
+        "entrance": {
+          "x": 5,
+          "y": 38,
+          "z": 9,
+          "facing": "north"
+        }
+      },
+      "ground_y": 37,
+      "name": "village_well",
+      "has_nbt": true
+    },
+    "wren_workshop": {
+      "structure_id": "abyssal:wren_workshop",
+      "data_version": 3465,
+      "size": [
+        21,
+        22,
+        19
+      ],
+      "stats": {
+        "total_blocks": 2967,
+        "solid_blocks": 2130,
+        "air_blocks": 837,
+        "unique_states": 86,
+        "clipped_writes": 0
+      },
+      "anchors": {
+        "wren": {
+          "x": 9,
+          "y": 4,
+          "z": 7,
+          "facing": "south"
+        },
+        "shrine_veyra": {
+          "x": 9,
+          "y": 4,
+          "z": 4
+        },
+        "entrance": {
+          "x": 13,
+          "y": 4,
+          "z": 13,
+          "facing": "north"
+        }
+      },
+      "ground_y": 3,
+      "name": "wren_workshop",
+      "has_nbt": true
+    }
+  }
+}

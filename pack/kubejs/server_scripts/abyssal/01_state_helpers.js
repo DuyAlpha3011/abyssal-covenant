@@ -457,6 +457,7 @@
           Text.of(spDef.id).font('abyssal:vaelith').color('dark_aqua'),
           Text.of(' §3[' + spDef.nameVi + '] §f"' + wakeLine + '"')
         ]));
+        triggeringPlayer.tell(Text.of('§8§oMột hơi lạnh cổ xưa khẽ hòa vào nhịp thở của ngươi... (' + curAwake + '/9 Tinh Linh thức tỉnh)'));
       }
     }
 

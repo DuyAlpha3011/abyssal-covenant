@@ -1,7 +1,15 @@
-// Shared atmospheric, timeline, moon, darkness, and health helpers for AbyssalVeil.
+// Shared atmospheric, color space, moon phase, darkness, and health helpers for AbyssalVeil.
 
 #ifndef ABYSSAL_ATMOSPHERE_GLSL
 #define ABYSSAL_ATMOSPHERE_GLSL
+
+vec3 srgbToLinear(vec3 c) {
+    return pow(max(c, vec3(0.0)), vec3(2.2));
+}
+
+vec3 linearToSrgb(vec3 c) {
+    return pow(max(c, vec3(0.0)), vec3(1.0 / 2.2));
+}
 
 float getLuminance(vec3 c) {
     return dot(c, vec3(0.2126, 0.7152, 0.0722));
@@ -12,10 +20,26 @@ vec3 adjustSaturation(vec3 c, float sat) {
     return mix(vec3(l), c, sat);
 }
 
+// ACES Filmic tone mapping (Narkowicz fit)
+vec3 acesToneMap(vec3 x) {
+    const float a = 2.51;
+    const float b = 0.03;
+    const float c = 2.43;
+    const float d = 0.59;
+    const float e = 0.14;
+    return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
+}
+
 // Smooth night factor derived from sunAngle (0.0=sunrise, 0.25=noon, 0.5=sunset, 0.75=midnight)
 float calcNightFactor(float sunAngle) {
     float sunHeight = sin(sunAngle * 6.2831853);
-    return smoothstep(0.08, -0.22, sunHeight);
+    return smoothstep(0.10, -0.20, sunHeight);
+}
+
+// Dawn / Dusk golden-hour factor peaking near horizon transitions
+float calcDawnDuskFactor(float sunAngle) {
+    float sunHeight = sin(sunAngle * 6.2831853);
+    return exp(-pow((sunHeight - 0.02) * 5.2, 2.0));
 }
 
 // Sky exposure ratio (0 = deep caves/indoors, 1 = open sky)
@@ -68,21 +92,21 @@ float calcFullMoonFactor(int moonPhase, float nightFactor) {
 vec3 calcMoonPhaseTint(int moonPhase) {
 #ifdef MOON_PHASE_GRADING
     if (moonPhase == 0) {
-        return vec3(1.04, 1.02, 0.97); // Aureth (Full): clean false gold-white
+        return vec3(1.06, 1.03, 0.97); // Aureth (Full): clean false ivory-silver
     } else if (moonPhase == 1) {
-        return vec3(0.92, 0.98, 1.04); // Thalor (Waning Gibbous): deep sea slate-teal
+        return vec3(0.90, 0.98, 1.06); // Thalor (Waning Gibbous): deep sea slate-teal
     } else if (moonPhase == 2) {
-        return vec3(1.02, 0.97, 0.93); // Veyra (Third Quarter): faint forge-ash brass
+        return vec3(1.03, 0.96, 0.91); // Veyra (Third Quarter): faint forge-ash brass
     } else if (moonPhase == 3) {
-        return vec3(0.91, 0.97, 1.06); // Nyxar (Waning Crescent): pale frost-cyan
+        return vec3(0.89, 0.97, 1.08); // Nyxar (Waning Crescent): pale frost-cyan
     } else if (moonPhase == 4) {
-        return vec3(0.76, 0.85, 1.05); // Player (New Moon): deep blue-black stillness
+        return vec3(0.72, 0.83, 1.08); // Player (New Moon): deep blue-black stillness
     } else if (moonPhase == 5) {
-        return vec3(0.96, 0.94, 1.05); // Kaelen (Waxing Crescent): faint dream-veil indigo
+        return vec3(0.95, 0.93, 1.07); // Kaelen (Waxing Crescent): faint dream-veil indigo
     } else if (moonPhase == 6) {
-        return vec3(1.02, 0.99, 0.96); // Sereth (First Quarter): dim hearth dusk
+        return vec3(1.03, 0.99, 0.95); // Sereth (First Quarter): dim hearth dusk
     } else {
-        return vec3(0.92, 0.97, 0.99); // Malyth (Waxing Gibbous): hushed sculk-ash
+        return vec3(0.90, 0.98, 1.00); // Malyth (Waxing Gibbous): hushed sculk-ash
     }
 #else
     return vec3(1.0);
@@ -114,6 +138,13 @@ float hash12(vec2 p) {
     vec3 p3 = fract(vec3(p.xyx) * 0.1031);
     p3 += dot(p3, p3.yzx + 33.33);
     return fract((p3.x + p3.y) * p3.z);
+}
+
+// Radial shadow-map distortion for 3x sharper near-player shadows
+vec2 distortShadowCoord(vec2 pos) {
+    float dist = length(pos);
+    float factor = 0.82 * dist + 0.18;
+    return pos / factor;
 }
 
 #endif

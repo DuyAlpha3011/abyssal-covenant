@@ -1,0 +1,24 @@
+{
+  "name": "10 Phút Đầu Cho Người Mới",
+  "icon": "minecraft:compass",
+  "category": "abyssal:mechanica",
+  "priority": true,
+  "sortnum": -1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "3 Phút Đầu Cần Làm Gì?",
+      "text": "Đừng lo nếu thế giới mới trông quá rộng lớn — chỉ cần làm đúng 4 bước sau:$(br2)1. $(#ddaa33)Nói chuyện với Elin$() ngay cạnh quan tài đá ở giữa Lăng Mộ (bấm chuột phải).$(br)2. $(#ddaa33)Leo cầu thang rời Mộ$() rồi bám theo $(#44cc44)con đường đá có đèn lồng$() thẳng tới Quảng Trường Làng Xám.$(br)3. Gặp $(#ddaa33)Lucia & Cha Sở Hollis$() ở Nhà Thờ, sau đó ghé Tiệm Bánh Rosa & Xưởng Đồng Wren.$(br)4. $(#44aaff)Bị lạc?$() Cầm $(#ddaa33)La Bàn Dẫn Đường$() bấm chuột phải bất cứ lúc nào để xem hướng, khoảng cách và tia sáng dẫn đường!"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Vật Phẩm Trên Tay & Lệnh Hỗ Trợ",
+      "text": "- $(#ddaa33)Sổ Nhiệm Vụ:$() Mở chương đầu \"Bắt Đầu Từ Đâu?\" để đi từng bước và nhận sẵn đồ ăn, len làm giường, khiên, cung tên và sắt.$(br)- $(#aa55ff)Sách Kinh Điển (cuốn này):$() Tra cứu 7 cô gái, 7 Đền Thờ, 21 thủ lĩnh và cổ ngữ Vaelith.$(br)- $(#44aaff)La Bàn Dẫn Đường:$() Chuột phải chỉ thẳng địa điểm kế tiếp.$(br)- $(#ddaa33)Ba Lô:$() Mở rộng túi đồ khi đi hang.$(br2)Bật/tắt dòng mục tiêu ở đáy màn hình: gõ $(#44cc44)/abyssal guide on$() hoặc $(#cc4444)/abyssal guide off$()."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Mẹo Sống Sót Cho Người Mới",
+      "text": "- $(#44cc44)3 ngày đầu an toàn hơn:$() Tốc độ tăng Kinh Hoàng chậm hơn và chưa có bẫy bất ngờ để ngươi thoải mái đào sắt, rèn trọn bộ giáp sắt và đặt $(#ddaa33)Giường$() lưu điểm hồi sinh.$(br)- $(#ddaa33)Đền Thờ vs Bảy Cô Gái:$() Tặng quà cho 7 cô gái tăng Thân Thiết; dâng lễ tại 7 Đền Thờ giúp giảm Điểm Ác Quỷ.$(br)- $(#cc4444)Cảnh báo Phòng Rương Giả 7:3:$() Gặp phòng 10 rương dưới hầm ngục thì 7 rương là Mimic giả, 3 rương là đồ thật. Mở rương thật có $(#ddaa33)36,88 giây$() thoát; mở nhầm hoặc đập rương giả là cả 7 con Mimic úp cùng lúc!"
+    }
+  ]
+}

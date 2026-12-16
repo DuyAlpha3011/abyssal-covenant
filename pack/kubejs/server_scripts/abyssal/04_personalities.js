@@ -410,27 +410,15 @@
         }
 
         var hpRatio = mob.health / Math.max(1, mob.maxHealth);
-        var lastSpeak = A.getInt(mob.persistentData, 'abyssal_last_speak', -9999);
-        var canSpeak = (tick - lastSpeak) > 360;
-
+        // Subtle AI behavior ONLY — zero proximity chat spam!
         if (temp === 'cowardly' && hpRatio < 0.35) {
           mob.potionEffects.add('minecraft:speed', 45, 1, false, false);
-          if (canSpeak && Math.random() < 0.45) {
-            mob.persistentData.putInt('abyssal_last_speak', tick);
-            var line = pickMonsterLine('cowardly', act);
-            if (line) p.tell(Text.of('§7[Sinh vật hoảng loạn] §o"' + line + '"'));
-          }
+          var fx = mob.x - p.x;
+          var fz = mob.z - p.z;
+          var fd = Math.max(0.5, Math.sqrt(fx * fx + fz * fz));
+          mob.setMotion((fx / fd) * 0.35, 0.1, (fz / fd) * 0.35);
         } else if (temp === 'vengeful' && hpRatio < 0.5) {
           mob.potionEffects.add('minecraft:strength', 65, 0, false, false);
-          if (canSpeak && Math.random() < 0.35) {
-            mob.persistentData.putInt('abyssal_last_speak', tick);
-            var vline = pickMonsterLine('vengeful', act);
-            if (vline) p.tell(Text.of('§c[Sinh vật phẫn nộ] §o"' + vline + '"'));
-          }
-        } else if ((temp === 'curious_stalker' || temp === 'silent_predator') && canSpeak && Math.random() < 0.10) {
-          mob.persistentData.putInt('abyssal_last_speak', tick);
-          var sline = pickMonsterLine(temp, act);
-          if (sline) p.tell(Text.of('§8[...] §o"' + sline + '"'));
         }
       }
     }
@@ -476,14 +464,25 @@
     if (!attacker) return;
 
     var tick = server.tickCount;
-    var lastSpeak = A.getInt(entity.persistentData, 'abyssal_last_speak', -9999);
-    if (tick - lastSpeak > 240 && Math.random() < 0.25) {
-      entity.persistentData.putInt('abyssal_last_speak', tick);
+    var lastPlayerEcho = A.getLong(attacker.persistentData, 'abyssal_last_whisper_tick', -999999);
+    if (tick - lastPlayerEcho >= 12000 && Math.random() < 0.12) {
+      var biome = '';
+      try { biome = String(attacker.block.biomeId).toLowerCase(); } catch (eB) {}
       var line = pickMonsterLine(temp, A.getAct(server));
-      if (line) attacker.tell(Text.of('§7[Tiếng vọng] §o"' + line + '"'));
-      if (temp === 'mournful') attacker.potionEffects.add('minecraft:slowness', 40, 0, false, false);
-      else if (temp === 'zealot') entity.potionEffects.add('minecraft:resistance', 50, 0, false, false);
+      if (line) {
+        var lowLine = line.toLowerCase();
+        var biomeMismatch = (lowLine.indexOf('cát') !== -1 && biome.indexOf('desert') === -1 && biome.indexOf('badlands') === -1) ||
+                            (lowLine.indexOf('tuyết') !== -1 && biome.indexOf('snow') === -1 && biome.indexOf('frozen') === -1) ||
+                            (lowLine.indexOf('biển') !== -1 && biome.indexOf('ocean') === -1 && biome.indexOf('beach') === -1);
+        if (!biomeMismatch) {
+          attacker.persistentData.putLong('abyssal_last_whisper_tick', tick);
+          attacker.tell(Text.of('§7[Tiếng vọng] §o"' + line + '"'));
+          A.playSoundForPlayer(attacker, 'abyssal:whisper_act' + A.getAct(server), 0.6, 0.9, 1.5);
+        }
+      }
     }
+    if (temp === 'mournful') attacker.potionEffects.add('minecraft:slowness', 40, 0, false, false);
+    else if (temp === 'zealot') entity.potionEffects.add('minecraft:resistance', 50, 0, false, false);
   });
 
   // --- Boss Death: First-Only Check (Elder Guardian / Warden), Bosses Slain Count, Stolas Lexicon, Boss Core Orb ---

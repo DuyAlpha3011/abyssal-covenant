@@ -9,10 +9,264 @@
   if (!global.AbyssalKneelSessions) global.AbyssalKneelSessions = {};
   if (!global.AbyssalAxleSessions) global.AbyssalAxleSessions = {};
 
+  var $EasyNpcSkinEntry = null;
+  var $McResourceLocation = null;
+  var $McaGeneType = null;
+  var $McaGender = null;
+  var $McaAgeState = null;
+  var $McaMoveState = null;
+  var $McaPersonality = null;
+  var $McaTraits = null;
+  var $McaHairCategory = null;
+  var $McaHairStyleList = null;
+  var $EqSlotMainHand = null;
+
+  function loadMcaClass(suffix) {
+    try { return Java.loadClass('forge.net.conczin.mca.' + suffix); } catch (e1) {}
+    try { return Java.loadClass('net.conczin.mca.' + suffix); } catch (e2) {}
+    return null;
+  }
+
+  var VESSEL_SKIN_MAP = {
+    elin: 'abyssal:textures/entity/vessels/elin.png',
+    lucia: 'abyssal:textures/entity/vessels/lucia.png',
+    oda: 'abyssal:textures/entity/vessels/oda.png',
+    wren: 'abyssal:textures/entity/vessels/wren.png',
+    ines: 'abyssal:textures/entity/vessels/ines.png',
+    yara: 'abyssal:textures/entity/vessels/yara.png',
+    rosa: 'abyssal:textures/entity/vessels/rosa.png'
+  };
+
+  // Real 3D female MCA Reborn profiles (bytecode + PNG pixel verified against minecraft-comes-alive-7.7.5+1.20.1-universal.jar):
+  // - MCA 7.7.5 VillagerLike.setHair(String) delegates to setHairStyleId() which WIPES legacy HAIR="" without populating HAIR_BASE!
+  //   HairLayer.renderFinal() renders LayeredHair$Category.RENDER_ORDER (HAIR_BASE..EXTRA), so hair MUST be applied via
+  //   HairStyleList.getInstance().get(id) -> setHairStyle(style) + explicit setLayeredHair(Category.BASE, path)!
+  // - All 7 hair PNGs verified 531..675 opaque px, top=64/64 full scalp, body_long=137..236px, colored=0 (pure grayscale -> clean silver tint).
+  //   (Replaces old female/19.png on Oda which had 0 opaque pixels in the JAR!)
+  // - All 7 outfits verified head=0, hat=0 (replaces cultist/0.png's crimson forehead hood + hats/goggles that clipped hair!).
+  // - Visual-corrupting MCA Traits (RAINBOW, RAINBOW_EYES, HETEROCHROMIA, ALBINISM, DWARFISM, SIRBEN, ELECTRIFIED) stripped;
+  //   EYE_BRIGHTNESS=0.50 (1.0x natural scale, zero neon-cyan blowout); clearSkinDye() + HEMOGLOBIN=0.25 for clean skin.
+  // - VillagerData { profession: 'minecraft:none', level: 2 } + Xp: 1 locks vanilla AI from hijacking barrels as Fisherman!
+  var SILVER_HAIR_ARGB = -985601; // 0xFFF0F5FF luminous moon-silver
+  var MCA_VESSEL_PROFILES = {
+    elin:  { cleanName: 'Elin',  personality: 'GLOOMY',      breast: 0.72, width: 0.44, size: 0.50, melanin: 0.08, face: 0.02, skin: 'mca:skins/skin/female/0.png', hair: 'mca:skins/hair/female/14.png', hairArgb: -985601,  eye: -9792323,  clothes: 'mca:skins/clothing/normal/female/none/4.png' },
+    lucia: { cleanName: 'Lucia', personality: 'CONFIDENT',   breast: 0.78, width: 0.45, size: 0.54, melanin: 0.10, face: 0.12, skin: 'mca:skins/skin/female/1.png', hair: 'mca:skins/hair/female/16.png', hairArgb: -525313,  eye: -4683190,  clothes: 'mca:skins/clothing/normal/female/cleric/3.png' },
+    oda:   { cleanName: 'Oda',   personality: 'EXTROVERTED', breast: 0.86, width: 0.46, size: 0.58, melanin: 0.40, face: 0.22, skin: 'mca:skins/skin/female/2.png', hair: 'mca:skins/hair/female/23.png', hairArgb: -1313793, eye: -11700358, clothes: 'mca:skins/clothing/normal/female/fisherman/4.png' },
+    wren:  { cleanName: 'Wren',  personality: 'UPBEAT',      breast: 0.70, width: 0.43, size: 0.49, melanin: 0.14, face: 0.38, skin: 'mca:skins/skin/female/0.png', hair: 'mca:skins/hair/female/36.png', hairArgb: -1181954, eye: -10643848, clothes: 'mca:skins/clothing/normal/female/weaponsmith/2.png' },
+    ines:  { cleanName: 'Ines',  personality: 'INTROVERTED', breast: 0.80, width: 0.44, size: 0.53, melanin: 0.06, face: 0.48, skin: 'mca:skins/skin/female/3.png', hair: 'mca:skins/hair/female/22.png', hairArgb: -787457,  eye: -8608060,  clothes: 'mca:skins/clothing/normal/female/librarian/0.png' },
+    yara:  { cleanName: 'Yara',  personality: 'ODD',         breast: 0.76, width: 0.42, size: 0.51, melanin: 0.09, face: 0.56, skin: 'mca:skins/skin/female/2.png', hair: 'mca:skins/hair/female/2.png',  hairArgb: -1709313, eye: -7639128,  clothes: 'mca:skins/clothing/normal/female/none/9.png' },
+    rosa:  { cleanName: 'Rosa',  personality: 'FRIENDLY',    breast: 0.84, width: 0.46, size: 0.52, melanin: 0.16, face: 0.95, skin: 'mca:skins/skin/female/1.png', hair: 'mca:skins/hair/female/5.png',  hairArgb: -985601,  eye: -7707320,  clothes: 'mca:skins/clothing/normal/female/baker/3.png' }
+  };
+
+  function getSignaturePropStack(server, vesselId) {
+    var isNight = server ? server.overworld().isNight() : false;
+    var ledgerRead = server ? A.isLedgerRead(server) : false;
+    try {
+      if (vesselId === 'rosa') return Item.of(isNight ? 'minecraft:cake' : 'minecraft:bread', 1);
+      if (vesselId === 'elin') return Item.of('minecraft:soul_lantern', 1);
+      if (vesselId === 'lucia') return Item.of('minecraft:bell', 1);
+      if (vesselId === 'wren') return Item.of(Platform.isLoaded('create') ? 'create:wrench' : 'minecraft:copper_ingot', 1);
+      if (vesselId === 'oda') return Item.of('minecraft:iron_sword', 1);
+      if (vesselId === 'ines') {
+        return ledgerRead
+          ? Item.of('abyssal:ines_frost_needle', 1)
+          : Item.of('minecraft:potion', 1, { Potion: 'minecraft:regeneration' });
+      }
+      if (vesselId === 'yara') return Item.of('minecraft:amethyst_shard', 1);
+    } catch (e) {}
+    return null;
+  }
+
+  function equipVesselProp(server, ent, vesselId) {
+    var prop = getSignaturePropStack(server, vesselId);
+    if (!prop || prop.empty) return;
+    try {
+      if (!$EqSlotMainHand) {
+        $EqSlotMainHand = Java.loadClass('net.minecraft.world.entity.EquipmentSlot').MAINHAND;
+      }
+      var cur = ent.getItemBySlot($EqSlotMainHand);
+      if (!cur || String(cur.id) !== String(prop.id)) {
+        ent.setItemSlot($EqSlotMainHand, prop);
+      }
+    } catch (e) {}
+  }
+
+  function lockVesselProfessionNone(ent) {
+    try {
+      var nbt = ent.nbt;
+      var vd = nbt && nbt.contains('VillagerData') ? nbt.getCompound('VillagerData') : null;
+      var curProf = vd ? String(vd.getString('profession')) : '';
+      var curLvl = vd ? vd.getInt('level') : 0;
+      var curXp = nbt ? nbt.getInt('Xp') : 0;
+      if (curProf !== 'minecraft:none' || curLvl < 2 || curXp < 1) {
+        ent.mergeNbt({
+          VillagerData: { profession: 'minecraft:none', level: 2, type: 'minecraft:plains' },
+          Xp: 1,
+          PersistenceRequired: 1,
+          CanPickUpLoot: 0,
+          ClothingLocked: 1
+        });
+      }
+    } catch (e) {}
+  }
+
+  function applyMcaVesselAppearance(server, ent, vesselId) {
+    var prof = MCA_VESSEL_PROFILES[vesselId];
+    if (!ent || !prof || !Platform.isLoaded('mca')) return;
+    if (String(ent.type) !== 'mca:female_villager') return;
+    try {
+      if (!$McaGeneType) $McaGeneType = loadMcaClass('entity.ai.Genetics$GeneType');
+      if (!$McaGender) $McaGender = loadMcaClass('entity.ai.relationship.Gender');
+      if (!$McaAgeState) $McaAgeState = loadMcaClass('entity.ai.relationship.AgeState');
+      if (!$McaMoveState) $McaMoveState = loadMcaClass('entity.ai.MoveState');
+      if (!$McaPersonality) $McaPersonality = loadMcaClass('entity.ai.relationship.Personality');
+      if (!$McaTraits) $McaTraits = loadMcaClass('entity.ai.Traits');
+      if (!$McaHairCategory) $McaHairCategory = loadMcaClass('resources.data.skin.LayeredHair$Category');
+      if (!$McaHairStyleList) $McaHairStyleList = loadMcaClass('resources.HairStyleList');
+
+      // 1. Lock vanilla profession to none + level 2 + Xp 1 so she NEVER turns into Fisherman near barrels!
+      lockVesselProfessionNone(ent);
+
+      // 2. Strip visual-corrupting random MCA traits (RAINBOW, RAINBOW_EYES, HETEROCHROMIA, ALBINISM, DWARFISM, SIRBEN, ELECTRIFIED)
+      if ($McaTraits && typeof ent.getTraits === 'function') {
+        var traits = ent.getTraits();
+        if (traits && typeof traits.removeTrait === 'function') {
+          var badTraits = ['RAINBOW', 'RAINBOW_EYES', 'HETEROCHROMIA', 'ALBINISM', 'DWARFISM', 'SIRBEN', 'ELECTRIFIED'];
+          for (var bt = 0; bt < badTraits.length; bt++) {
+            try {
+              var trObj = $McaTraits[badTraits[bt]];
+              if (trObj) traits.removeTrait(trObj);
+            } catch (eTr) {}
+          }
+        }
+      }
+
+      // 3. Adult 3D female genetics with ZERO carrot-orange pigment + clean skin + natural 1.0x eye brightness!
+      if ($McaAgeState && typeof ent.setAgeState === 'function') {
+        try { ent.setAgeState($McaAgeState.ADULT); } catch (eA) {}
+      }
+      if (typeof ent.getGenetics === 'function') {
+        var gen = ent.getGenetics();
+        if (gen) {
+          if ($McaGender && typeof gen.setGender === 'function') gen.setGender($McaGender.FEMALE);
+          if ($McaGeneType && typeof gen.setGene === 'function') {
+            gen.setGene($McaGeneType.BREAST, prof.breast);
+            gen.setGene($McaGeneType.WIDTH, prof.width);
+            gen.setGene($McaGeneType.SIZE, prof.size);
+            gen.setGene($McaGeneType.MELANIN, prof.melanin);
+            gen.setGene($McaGeneType.HEMOGLOBIN, 0.25);
+            gen.setGene($McaGeneType.EUMELANIN, 0.02);
+            gen.setGene($McaGeneType.PHEOMELANIN, 0.0);
+            gen.setGene($McaGeneType.SKIN, 0.15);
+            gen.setGene($McaGeneType.FACE, prof.face !== undefined ? prof.face : 0.02);
+            gen.setGene($McaGeneType.EYE_BRIGHTNESS, 0.50);
+          }
+        }
+      }
+
+      // 4. Clean skin, eyes, and zero-hat/zero-hood female outfit
+      if (typeof ent.clearSkinDye === 'function') {
+        try { ent.clearSkinDye(); } catch (eSD) {}
+      }
+      if (typeof ent.clearEyeLeftDye === 'function') {
+        try { ent.clearEyeLeftDye(); } catch (eEL) {}
+      }
+      if (typeof ent.setSkin === 'function') ent.setSkin(prof.skin);
+      if (typeof ent.setClothes === 'function') ent.setClothes(prof.clothes);
+      if (typeof ent.setClothingLocked === 'function') ent.setClothingLocked(true);
+
+      // 5. MCA 7.7.5 HairLayer.renderFinal() renders LayeredHair$Category.RENDER_ORDER (HAIR_BASE..EXTRA)!
+      //    NEVER rely on setHair(String) alone (its bytecode calls setHairStyleId() which wipes legacy HAIR="" and leaves HAIR_BASE=""!).
+      if (typeof ent.clearLayeredHair === 'function') {
+        try { ent.clearLayeredHair(); } catch (eCL) {}
+      }
+      var appliedStyle = false;
+      if ($McaHairStyleList && typeof ent.setHairStyle === 'function') {
+        try {
+          var hsInst = $McaHairStyleList.getInstance();
+          var styleObj = hsInst ? hsInst.get(prof.hair) : null;
+          if (styleObj) {
+            ent.setHairStyle(styleObj);
+            appliedStyle = true;
+          }
+        } catch (eHSList) {}
+      }
+      // Guarantee HAIR_STYLE and HAIR_BASE are explicitly populated even if HairStyleList was unavailable!
+      if (!appliedStyle && typeof ent.setHairStyleId === 'function') {
+        try { ent.setHairStyleId(prof.hair); } catch (eHSId) {}
+      }
+      if ($McaHairCategory && $McaHairCategory.BASE && typeof ent.setLayeredHair === 'function') {
+        try { ent.setLayeredHair($McaHairCategory.BASE, prof.hair); } catch (eLH) {}
+      }
+      if (typeof ent.setHairDye === 'function') {
+        try { ent.setHairDye(prof.hairArgb || SILVER_HAIR_ARGB); } catch (eHD) {}
+      }
+      if (typeof ent.setEyeDye === 'function') ent.setEyeDye(prof.eye);
+      if (typeof ent.setName === 'function') ent.setName(prof.cleanName);
+
+      // 6. Calm intelligent MoveState.STAY + lore-matched MCA Personality (stops dumb wall-wandering!)
+      if (typeof ent.getVillagerBrain === 'function') {
+        var brain = ent.getVillagerBrain();
+        if (brain) {
+          if ($McaMoveState && typeof brain.setMoveState === 'function') {
+            try { brain.setMoveState($McaMoveState.STAY, null); } catch (eMS) {}
+          }
+          if ($McaPersonality && prof.personality && $McaPersonality[prof.personality] && typeof brain.setPersonality === 'function') {
+            try { brain.setPersonality($McaPersonality[prof.personality]); } catch (ePS) {}
+          }
+        }
+      }
+
+      // 7. Equip signature held prop
+      equipVesselProp(server, ent, vesselId);
+
+      // Re-stamp ForgeData so mergeNbt never clears singleton tags!
+      ent.persistentData.putString('abyssal_singleton_id', 'vessel_' + vesselId);
+      ent.persistentData.putString('abyssal_vessel_id', vesselId);
+      ent.persistentData.putByte('abyssal_mca_polished_v3', 1);
+    } catch (e) {
+      console.warn('[Abyssal] applyMcaVesselAppearance(' + vesselId + ') warning: ' + e);
+    }
+  }
+
+  function applyEasyNpcResourceSkin(ent, skinTexture) {
+    if (!ent || !skinTexture) return;
+    if (!Platform.isLoaded('easy_npc')) return;
+    try {
+      if (!$EasyNpcSkinEntry) {
+        $EasyNpcSkinEntry = Java.loadClass('de.markusbordihn.easynpc.data.skin.SkinDataEntry');
+      }
+      if (!$McResourceLocation) {
+        $McResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation');
+      }
+      if (typeof ent.getEasyNPCSkinData === 'function') {
+        var skinData = ent.getEasyNPCSkinData();
+        if (skinData) {
+          var current = typeof skinData.getSkinDataEntry === 'function' ? skinData.getSkinDataEntry() : null;
+          var curType = current && typeof current.type === 'function' ? String(current.type()) : '';
+          var curTex = current && typeof current.texture === 'function' && current.texture() ? String(current.texture()) : '';
+          if (curType !== 'RESOURCE_LOCATION' || curTex !== skinTexture) {
+            var rl = $McResourceLocation.tryParse(skinTexture);
+            if (rl) {
+              skinData.setSkinDataEntry($EasyNpcSkinEntry.createResourceLocationSkin(rl));
+            }
+          }
+        }
+      }
+    } catch (e) {}
+  }
+
   // =========================================================================
   // 1. STRICT SINGLETON EASY NPC MANAGER (ZERO DUPLICATES, DISTINCT POSTS)
   // =========================================================================
   function getSingletonPost(server, singletonId) {
+    // 1. Prefer exact manifest anchor from .nbt Structure Templates whenever placed!
+    var directAnchor = A.getSite(server, 'anchor_' + singletonId) ||
+                       A.getSite(server, 'anchor_' + singletonId.replace('vessel_', '').replace('npc_', ''));
+    if (directAnchor) {
+      return { x: directAnchor.x + 0.5, y: directAnchor.y, z: directAnchor.z + 0.5, dim: directAnchor.dim };
+    }
+
     var crypt = A.getSite(server, 'crypt');
     var village = A.getSite(server, 'village');
     var dock = A.getSite(server, 'dock');
@@ -62,7 +316,7 @@
   function inferSingletonIdFromName(entity) {
     if (!entity || !entity.customName) return '';
     var etype = String(entity.type);
-    if (etype.indexOf('easy_npc:') !== 0 && etype !== 'minecraft:vindicator') return '';
+    if (etype.indexOf('easy_npc:') !== 0 && etype.indexOf('mca:') !== 0 && etype !== 'minecraft:vindicator') return '';
     var raw = String(entity.customName.string).replace(/§./g, '').trim().toLowerCase();
     if (raw === 'cha sở hollis' || raw === 'hollis') return 'npc_hollis';
     if (raw === 'thuyền trưởng oda') return 'oda_duel';
@@ -103,20 +357,20 @@
     return found.length > 0 ? found[0] : null;
   }
 
-  function isPersistedSingletonAlive(server, level, singletonId) {
+  function getPersistedSingletonEntity(server, level, singletonId) {
     var pdata = server.persistentData;
-    if (!pdata.contains('abyssal_npc_uuids')) return false;
+    if (!pdata.contains('abyssal_npc_uuids')) return null;
     var map = pdata.getCompound('abyssal_npc_uuids');
-    if (!map.contains(singletonId)) return false;
+    if (!map.contains(singletonId)) return null;
     var savedUuid = String(map.getString(singletonId));
-    if (!savedUuid) return false;
+    if (!savedUuid) return null;
     try {
       var existing = level.getEntity($UUID.fromString(savedUuid));
       if (existing && existing.isAlive()) {
-        return true;
+        return existing;
       }
     } catch (e) {}
-    return false;
+    return null;
   }
 
   function discardSingletonAround(server, singletonId, siteKey) {
@@ -136,18 +390,70 @@
   }
 
   function spawnEasyNpcSingleton(server, level, post, opts) {
-    // Hard guard 1: persisted UUID alive anywhere in loaded dimension (even >72 blocks away!)
-    if (isPersistedSingletonAlive(server, level, opts.singletonId)) {
+    var wantMcaFemale = !!(opts.useMcaFemale && opts.vesselId && Platform.isLoaded('mca'));
+
+    function handleExistingEntity(existing) {
+      // Self-heal upgrade: replace legacy flat easy_npc:humanoid_slim Vessel with real 3D mca:female_villager!
+      if (wantMcaFemale && String(existing.type) !== 'mca:female_villager') {
+        try { existing.discard(); } catch (eD) {}
+        return false; // Proceed to spawn upgraded 3D MCA Vessel!
+      }
+      if (wantMcaFemale && String(existing.type) === 'mca:female_villager') {
+        var needHeal = !existing.persistentData || !existing.persistentData.contains('abyssal_mca_polished_v3');
+        try {
+          var prof = MCA_VESSEL_PROFILES[opts.vesselId];
+          if (prof && typeof existing.getClothes === 'function' && String(existing.getClothes()) !== prof.clothes) {
+            needHeal = true;
+          }
+          if (prof && typeof existing.getHairBase === 'function' && String(existing.getHairBase()) !== prof.hair) {
+            needHeal = true;
+          }
+          if (typeof existing.hasLayeredHair === 'function' && !existing.hasLayeredHair()) {
+            needHeal = true;
+          }
+          if (typeof existing.hasHairDye === 'function' && !existing.hasHairDye()) {
+            needHeal = true;
+          }
+        } catch (eH) {}
+        if (needHeal) {
+          applyMcaVesselAppearance(server, existing, opts.vesselId);
+        } else {
+          lockVesselProfessionNone(existing);
+          equipVesselProp(server, existing, opts.vesselId);
+        }
+        // Keep Vessel calmly anchored to her natural room/deck/shrine post (never stuck in walls!)
+        var hdx = existing.x - post.x;
+        var hdz = existing.z - post.z;
+        if (hdx * hdx + hdz * hdz > 6 * 6) {
+          try { existing.setPosition(post.x, post.y, post.z); } catch (eT) {}
+        }
+      } else if (opts.skinTexture) {
+        applyEasyNpcResourceSkin(existing, opts.skinTexture);
+      }
+      return true;
+    }
+
+    // Hard guard 1: persisted UUID alive anywhere in loaded dimension
+    var persistedEnt = getPersistedSingletonEntity(server, level, opts.singletonId);
+    if (persistedEnt && handleExistingEntity(persistedEnt)) {
       return null;
     }
     // Hard guard 2: spatial scan + exact name fallback
-    if (findExistingSingleton(level, post.x, post.y, post.z, opts.singletonId, 72)) {
+    var existingNear = findExistingSingleton(level, post.x, post.y, post.z, opts.singletonId, 72);
+    if (existingNear && handleExistingEntity(existingNear)) {
       return null;
     }
 
     var ent = null;
+    var spawnedAsMca = false;
     var hasEasyNpc = Platform.isLoaded('easy_npc');
-    if (hasEasyNpc) {
+    if (wantMcaFemale) {
+      try {
+        ent = level.createEntity('mca:female_villager');
+        if (ent) spawnedAsMca = true;
+      } catch (eMca) {}
+    }
+    if (!ent && hasEasyNpc) {
       try {
         ent = level.createEntity(opts.slim ? 'easy_npc:humanoid_slim' : 'easy_npc:humanoid');
       } catch (e) {}
@@ -159,25 +465,33 @@
 
     ent.setPosition(post.x, post.y, post.z);
 
-    // Apply Easy NPC NBT BEFORE setting ForgeData & spawning (so Entity.load() NEVER wipes ForgeData!)
-    if (hasEasyNpc) {
+    if (spawnedAsMca) {
+      try {
+        ent.mergeNbt({
+          PersistenceRequired: 1,
+          CanPickUpLoot: 0,
+          CustomNameVisible: 1,
+          ClothingLocked: 1,
+          VillagerData: { profession: 'minecraft:none', level: 2, type: 'minecraft:plains' },
+          Xp: 1,
+          Age: 0
+        });
+      } catch (eMcaNbt) {}
+    } else if (hasEasyNpc) {
+      // Apply Easy NPC NBT BEFORE setting ForgeData & spawning (so Entity.load() NEVER wipes ForgeData!)
       var nbtPatch = {
         PersistenceRequired: 1,
         CanPickUpLoot: 0,
         CustomNameVisible: 1,
         EasyNPCVersion: 3
       };
-      if (opts.slim) nbtPatch.VariantType = 'ALEX';
       if (opts.skinTexture) {
         nbtPatch.SkinData = {
           Type: 'RESOURCE_LOCATION',
           Texture: opts.skinTexture,
-          Name: opts.skinTexture
-        };
-      } else if (opts.playerSkinName) {
-        nbtPatch.SkinData = {
-          Type: 'PLAYER_SKIN',
-          Name: opts.playerSkinName
+          Name: '',
+          URL: '',
+          DisableLayers: 0
         };
       }
       if (opts.sleeping) {
@@ -200,6 +514,24 @@
     }
 
     ent.spawn();
+
+    // Push live synced appearance AFTER spawn() + 5-tick reinforcement so MCA finalizeSpawn NEVER resets hair/job!
+    if (spawnedAsMca) {
+      applyMcaVesselAppearance(server, ent, opts.vesselId);
+      ent.customName = Text.of(opts.displayName);
+      ent.customNameVisible = true;
+      (function (eRef, vIdRef, dName) {
+        server.scheduleInTicks(5, function () {
+          if (eRef && eRef.isAlive()) {
+            applyMcaVesselAppearance(server, eRef, vIdRef);
+            eRef.customName = Text.of(dName);
+            eRef.customNameVisible = true;
+          }
+        });
+      })(ent, opts.vesselId, opts.displayName);
+    } else if (hasEasyNpc && opts.skinTexture) {
+      applyEasyNpcResourceSkin(ent, opts.skinTexture);
+    }
 
     // Stamp ForgeData AFTER mergeNbt() AND AFTER spawn() so Easy NPC load() can NEVER erase it!
     ent.persistentData.putString('abyssal_singleton_id', opts.singletonId);
@@ -247,6 +579,7 @@
           singletonId: 'vessel_elin',
           vesselId: 'elin',
           displayName: '§bElin',
+          useMcaFemale: true,
           slim: true,
           skinTexture: 'abyssal:textures/entity/vessels/elin.png',
           maxHp: 20
@@ -261,7 +594,7 @@
             cloneSlot: slot,
             displayName: '§8Mảnh Ngủ #' + slot,
             slim: false,
-            playerSkinName: firstPlayerName,
+            skinTexture: 'abyssal:textures/entity/npcs/sleeper.png',
             sleeping: true
           });
         }
@@ -275,7 +608,8 @@
         singletonId: 'npc_hollis',
         npcId: 'hollis',
         displayName: '§6Cha Sở Hollis',
-        slim: false
+        slim: false,
+        skinTexture: 'abyssal:textures/entity/npcs/hollis.png'
       });
 
       var villageVessels = ['lucia', 'rosa', 'wren'];
@@ -289,8 +623,9 @@
               singletonId: 'vessel_' + vid,
               vesselId: vid,
               displayName: '§e' + CFG.VESSELS[vid].nameVi,
+              useMcaFemale: true,
               slim: true,
-              skinTexture: 'abyssal:textures/entity/vessels/' + vid + '.png',
+              skinTexture: VESSEL_SKIN_MAP[vid],
               maxHp: CFG.VESSELS[vid].maxHp
             });
           }
@@ -305,6 +640,7 @@
           singletonId: 'vessel_yara',
           vesselId: 'yara',
           displayName: '§dYara',
+          useMcaFemale: true,
           slim: true,
           skinTexture: 'abyssal:textures/entity/vessels/yara.png',
           maxHp: 20
@@ -323,6 +659,7 @@
             singletonId: 'vessel_oda',
             vesselId: 'oda',
             displayName: '§bOda',
+            useMcaFemale: true,
             slim: true,
             skinTexture: 'abyssal:textures/entity/vessels/oda.png',
             maxHp: 300
@@ -337,6 +674,7 @@
           singletonId: 'vessel_ines',
           vesselId: 'ines',
           displayName: '§9Ines',
+          useMcaFemale: true,
           slim: true,
           skinTexture: 'abyssal:textures/entity/vessels/ines.png',
           maxHp: 40
@@ -451,8 +789,11 @@
       }
     } else if (vesselId === 'elin') {
       A.playSoundForAll(server, 'abyssal:memory_flood', 1.0, 1.0);
+      var mvAnchor = A.getSite(server, 'anchor_starting_crypt_memory_vial_chest');
       var crypt = A.getSite(server, 'crypt');
-      if (crypt) {
+      if (mvAnchor) {
+        try { level.getBlock(mvAnchor.x, mvAnchor.y, mvAnchor.z).set('minecraft:air'); } catch (e) {}
+      } else if (crypt) {
         try { level.getBlock(crypt.x + 7, crypt.y + 1, crypt.z - 2).set('minecraft:air'); } catch (e) {}
       }
       for (var e = 0; e < players.length; e++) {
@@ -509,6 +850,24 @@
 
     A.addHeat(server, 5);
     applyVesselTrueDeathWorldEffects(server, vesselId);
+
+    // Evocative in-world reaction when a Vessel leaves the cycle & a Tomb Seal cracks
+    var vName = vDef ? vDef.nameVi : vesselId;
+    var godObj = vDef && CFG.GODS[vDef.godId];
+    var brokenSeals = A.countNonElinTrueDead(server);
+    var totalDead = A.countAllTrueDead(server);
+    var noteText = (godObj && godObj.hasSeal)
+      ? ('§8§oTừ sâu dưới Lăng Mộ, một tiếng đá rạn trầm đục vọng lên. Dấu ấn của ' + godObj.name + ' vừa nứt vỡ (' + brokenSeals + '/6), và hơi nóng dưới lòng đất dâng thêm một nhịp.')
+      : ('§8§oSợi chỉ buộc ' + vName + ' vào chu kỳ đã đứt lìa (' + totalDead + '/7). Không khí dưới lòng đất nóng rực hơn trước.');
+    var allPl = server.players;
+    for (var np = 0; np < allPl.length; np++) {
+      allPl[np].tell(Text.of(noteText));
+    }
+    if (killer && global.AbyssalHorror && typeof global.AbyssalHorror.triggerContextualWhisper === 'function') {
+      server.scheduleInTicks(50, function () {
+        if (killer.isAlive()) global.AbyssalHorror.triggerContextualWhisper(server, killer, 'milestone');
+      });
+    }
 
     if (A.countNonElinTrueDead(server) >= 6) {
       if (global.AbyssalWorld) {
@@ -658,10 +1017,13 @@
     }
   });
 
-  // --- Lucia Nightly Hunter Check (§6.2 & §9, Demon Tier >= 5, STRICT SINGLETON!) ---
+  // --- Lucia Nightly Hunter Check (§6.2 & §9, Demon Tier >= 5, STRICT SINGLETON, Days 1-3 Grace!) ---
   function onNightfall(server) {
     if (A.isCoreBroken(server)) return;
     if (A.getVesselState(server, 'lucia').true_dead === 1) return;
+    // New-player grace period: no surprise Lucia hunter ambush during Days 1-3
+    var worldDay = Math.floor(Number(server.overworld().dayTime) / 24000);
+    if (worldDay < 3) return;
 
     var players = server.players;
     for (var i = 0; i < players.length; i++) {
@@ -778,6 +1140,7 @@
 
   // --- Lucia Village Gate Count (1..10, §11.1) ---
   function startLuciaCount(server, player) {
+    if (!player || player.isCreative() || player.isSpectator()) return;
     var uuid = String(player.uuid);
     if (global.AbyssalKneelSessions[uuid]) return;
     if (A.getString(player.persistentData, 'abyssal_kneel', '') !== '') return;
@@ -801,7 +1164,11 @@
     var player = event.player;
     var target = event.target;
     if (!player || !target || player.level.isClientSide()) return;
-    if (String(event.hand) !== 'MAIN_HAND') return;
+    // Block OFF_HAND pass on Vessels too so MCA Reborn's default villager GUI NEVER pops up after MAIN_HAND cancels!
+    if (String(event.hand) !== 'MAIN_HAND') {
+      if (getVesselIdFromEntity(target)) event.cancel();
+      return;
+    }
     var server = player.server;
     if (!server) return;
 
@@ -868,11 +1235,22 @@
     if (vid) {
       var vDef = CFG.VESSELS[vid];
       A.updateVesselState(server, vid, { met: 1 });
+      if (vid === 'elin') player.persistentData.putByte('abyssal_ob_met_elin', 1);
       var ledgerRead = A.isLedgerRead(server);
       var worldDay = Math.floor(server.overworld().dayTime / 24000);
 
-      // Ines Frost Needle execution (§6.2)
-      if (vid === 'ines' && itemId === 'abyssal:ines_frost_needle' && ledgerRead) {
+      // Ines Frost Needle execution (§6.2) — requires Shift + Right-Click confirmation (diegetic warning!)
+      if (vid === 'ines' && itemId === 'abyssal:ines_frost_needle') {
+        if (!ledgerRead) {
+          player.tell(Text.of('§7§oĐầu kim băng lạnh cứng, chưa chịu nghe lệnh. Có điều gì đó sâu dưới Phòng Lõi ngươi vẫn chưa tận mắt thấy.'));
+          event.cancel();
+          return;
+        }
+        if (!player.isCrouching()) {
+          player.tell(Text.of('§e§oĐầu kim lạnh buốt khẽ rung trên tay. Nếu ngươi thực sự quyết định, hãy cúi mình §6[Shift]§e§o rồi chạm vào.'));
+          event.cancel();
+          return;
+        }
         item.count -= 1;
         executeVesselTrueDeath(server, 'ines', player, target);
         event.cancel();
@@ -912,6 +1290,45 @@
           event.cancel();
           return;
         }
+      }
+
+      // Reactive contextual awareness on right-click (drawn weapon / held story item / night / bond!)
+      var isWeapon = itemId.indexOf('_sword') !== -1 || itemId.indexOf('_axe') !== -1;
+      if (isWeapon && !ledgerRead) {
+        if (vid === 'rosa') {
+          tellVessel(player, 'rosa', 'Anh cất kiếm đi đã... bánh trong lò mới ra, đừng làm em giật mình.');
+          event.cancel();
+          return;
+        }
+        if (vid === 'ines') {
+          tellVessel(player, 'ines', 'Đừng vung thép trong nhà thuốc. Cất đi rồi ngồi xuống sưởi ấm.');
+          event.cancel();
+          return;
+        }
+        if (vid === 'oda') {
+          tellVessel(player, 'oda', 'Kiếm sắc đấy. Nhưng chưa phải lúc so tài trên boong tàu đâu.');
+          event.cancel();
+          return;
+        }
+      }
+      if (itemId === 'abyssal:old_almanac' && (vid === 'wren' || vid === 'elin')) {
+        tellVessel(player, vid, vid === 'wren'
+          ? 'Niên giám cũ... chín đêm mỗi pha trăng, khớp từng nhịp bánh răng dưới đất đấy.'
+          : 'Cuốn lịch ấy đã nằm trong hầm mộ lâu lắm rồi... đừng để Cha Sở thấy.');
+        event.cancel();
+        return;
+      }
+      if (itemId === 'abyssal:brass_compass' && vid === 'wren') {
+        tellVessel(player, 'wren', 'Kim đồng thau vẫn rung mạnh về phía sâu dưới mộ phải không? Đi theo nó.');
+        event.cancel();
+        return;
+      }
+      if (itemId === 'abyssal:true_lexicon' && (vid === 'wren' || vid === 'lucia')) {
+        tellVessel(player, vid, vid === 'wren'
+          ? 'Từ Điển Thật... vậy là những chữ khắc dưới lòng đất không hề vô nghĩa.'
+          : 'Ngươi cầm thứ cấm thư gì vậy? Cất đi trước khi chuông nhà thờ vang lên!');
+        event.cancel();
+        return;
       }
 
       var act = A.getAct(server);
@@ -1024,11 +1441,16 @@
   BlockEvents.rightClicked(function (event) {
     var player = event.player;
     if (!player || player.level.isClientSide()) return;
-    if (String(event.hand) !== 'MAIN_HAND') return;
+    var bid = String(event.block.id);
+    if (String(event.hand) !== 'MAIN_HAND') {
+      if (bid === 'abyssal:ledger_table' || bid === 'abyssal:eighth_axle' || bid === 'abyssal:heart_lever') {
+        event.cancel();
+      }
+      return;
+    }
     var server = player.server;
     if (!server) return;
 
-    var bid = String(event.block.id);
     var held = player.mainHandItem;
     var heldId = held.empty ? '' : String(held.id);
 
@@ -1074,7 +1496,7 @@
       }
 
       if (!A.isLedgerRead(server)) {
-        player.tell(Text.of('§7Ổ trục thứ tám trống không, lạnh lẽo. Hãy đọc Sổ Chu Kỳ trước.'));
+        player.tell(Text.of('§7§oỔ trục thứ tám trống không, lạnh lẽo — như đang chờ một trang sổ bên cạnh được lật mở trước.'));
         event.cancel();
         return;
       }
@@ -1121,8 +1543,8 @@
     }
 
     if (event.block.hasTag('minecraft:beds')) {
-      var dock = A.getSite(server, 'dock');
-      if (dock && Math.abs(event.block.x - dock.x) <= 24 && Math.abs(event.block.z - dock.z) <= 24) {
+      var odaBed = A.getSite(server, 'anchor_oda_harbor_oda_bed') || A.getSite(server, 'dock');
+      if (odaBed && Math.abs(event.block.x - odaBed.x) <= 24 && Math.abs(event.block.z - odaBed.z) <= 24) {
         if (A.getByte(player.persistentData, 'abyssal_oda_invited', 0) === 1 && !A.isWorldLockedAfterEnding(server)) {
           event.cancel();
           triggerEnding(server, 'sea', player);
@@ -1309,14 +1731,16 @@
     var overworld = server.overworld();
     var players = server.players;
 
+    var relicAnc = A.getSite(server, 'anchor_starting_crypt_relic_chest');
     for (var i = 0; i < players.length; i++) {
       var p = players[i];
-      if (crypt) {
+      if (relicAnc || crypt) {
         try {
-          var cx = crypt.x + ((i % 4) - 1);
-          var cz = crypt.z + 5;
-          overworld.getBlock(cx, crypt.y, cz).set('minecraft:chest');
-          var chestInv = overworld.getBlock(cx, crypt.y, cz).inventory;
+          var cx = relicAnc ? (relicAnc.x - 1 - (i % 3)) : (crypt.x + ((i % 4) - 1));
+          var cy = relicAnc ? relicAnc.y : crypt.y;
+          var cz = relicAnc ? (relicAnc.z + Math.floor(i / 3)) : (crypt.z + 5);
+          overworld.getBlock(cx, cy, cz).set('minecraft:chest');
+          var chestInv = overworld.getBlock(cx, cy, cz).inventory;
           if (chestInv) {
             var pInv = p.inventory;
             for (var slot = 0; slot < pInv.slots; slot++) {
@@ -1484,6 +1908,63 @@
       }
     }
 
+    // Lightweight Living Character Presence Controller (every 15t ONLY for loaded Vessels near players!)
+    // - Smooth eye contact (lookControl.setLookAt) within 7 blocks
+    // - Signature held prop updates (day/night/act)
+    // - Subtle ambient audio & 1 brief approach greeting per visit (strict 3-min = 3600t cooldown!)
+    if (tick % 15 === 0) {
+      var lPlayers = server.players;
+      var lIsNight = server.overworld().isNight();
+      var APPROACH_GREETINGS = {
+        rosa:  { sound: 'minecraft:block.campfire.crackle', day: '§e[Rosa] §o"Vào đi anh, bánh trong lò còn nóng lắm."', night: '§e[Rosa] §o"Khuya rồi sao còn đi ngoài sương? Ngồi cạnh bếp một lát đi."' },
+        elin:  { sound: 'minecraft:block.soul_sand.step',   day: '§b[Elin] §o"Ngươi quay lại hầm mộ à..."', night: '§b[Elin] §o"Đêm xuống rồi, ánh đèn linh hồn sáng rõ hơn."' },
+        lucia: { sound: 'minecraft:block.bell.resonate',    day: '§e[Lucia] §o"Ánh sáng chứng giám bước chân ngươi."', night: '§e[Lucia] §o"Đêm tối dễ sinh tà niệm. Đừng bước lệch khỏi thềm nhà thờ."' },
+        wren:  { sound: 'minecraft:block.anvil.place',      day: '§e[Wren] §o"Đợi chút, tôi đang chỉnh lại trục đồng..."', night: '§e[Wren] §o"Nghe thấy không? Dưới lòng đất bánh răng vẫn quay suốt đêm."' },
+        oda:   { sound: 'minecraft:entity.boat.paddle_water', day: '§b[Oda] §o"Gió biển hôm nay ngược chiều đấy."', night: '§b[Oda] §o"Biển đêm yên ắng quá... cứ như đang chờ ai ra khơi."' },
+        ines:  { sound: 'minecraft:block.amethyst_block.chime', day: '§9[Ines] §o"Tuyết ngoài kia dày lắm, đóng cửa kẻo lạnh."', night: '§9[Ines] §o"Đêm vùng băng kéo dài lắm... cứ sưởi cạnh lò đi."' },
+        yara:  { sound: 'minecraft:block.amethyst_cluster.hit', day: '§d[Yara] §o"..."', night: '§d[Yara] §o"Ngươi nhìn thấy vầng trăng đêm nay không?"' }
+      };
+
+      for (var lp = 0; lp < lPlayers.length; lp++) {
+        var lpl = lPlayers[lp];
+        if (lpl.isSpectator()) continue;
+        var lbox = AABB.of(lpl.x - 16, lpl.y - 6, lpl.z - 16, lpl.x + 16, lpl.y + 6, lpl.z + 16);
+        var lents = lpl.level.getEntitiesWithin(lbox);
+        for (var le = 0; le < lents.length; le++) {
+          var lEnt = lents[le];
+          var lVid = getVesselIdFromEntity(lEnt);
+          if (!lVid) continue;
+          var dist = lEnt.distanceToEntity(lpl);
+          // 1. Natural eye contact & attention when player walks within 7 blocks
+          if (dist <= 7.5) {
+            try {
+              var lc = lEnt.getLookControl();
+              if (lc && typeof lc.setLookAt === 'function') {
+                lc.setLookAt(lpl, 30.0, 30.0);
+              }
+            } catch (eLook) {}
+          }
+          // 2. Refresh held prop occasionally (e.g. Rosa bread -> cake at dusk)
+          if (tick % 150 === 0) {
+            equipVesselProp(server, lEnt, lVid);
+          }
+          // 3. Subtle 1-time approach greeting + ambient cue (strict 3-minute = 3600t cooldown, Survival/Adv only)
+          if (dist <= 5.0 && !lpl.isCreative() && A.getVesselState(server, lVid).met === 1) {
+            var gKey = 'abyssal_greet_' + lVid;
+            var lastGreet = A.getLong(lpl.persistentData, gKey, -999999);
+            if (tick - lastGreet >= 3600) {
+              lpl.persistentData.putLong(gKey, tick);
+              var gr = APPROACH_GREETINGS[lVid];
+              if (gr) {
+                A.playSoundForPlayer(lpl, gr.sound, 0.35, 1.0, 0);
+                lpl.tell(Text.of(lIsNight ? gr.night : gr.day));
+              }
+            }
+          }
+        }
+      }
+    }
+
     if (tick % 100 === 0) {
       var village = A.getSite(server, 'village');
       var worldDay = Math.floor(server.overworld().dayTime / 24000);
@@ -1493,10 +1974,14 @@
         var pl = players[pi];
         if (pl.isSpectator()) continue;
 
-        if (village && A.getString(pl.persistentData, 'abyssal_kneel', '') === '') {
+        if (village && !pl.isCreative() && !pl.isSpectator() &&
+            String(pl.level.dimension) === village.dim &&
+            A.getString(pl.persistentData, 'abyssal_kneel', '') === '') {
+          var luciaRef = A.getSite(server, 'anchor_lucia') || village;
           var vdx = pl.x - village.x;
           var vdz = pl.z - village.z;
-          if (vdx * vdx + vdz * vdz <= 32 * 32) {
+          var vdy = Math.abs(pl.y - luciaRef.y);
+          if (vdx * vdx + vdz * vdz <= 32 * 32 && vdy <= 5) {
             startLuciaCount(server, pl);
           }
         }
@@ -1534,8 +2019,30 @@
     }
   }
 
+  function refreshLoadedVessels(server) {
+    var healed = 0;
+    try {
+      var ow = server.overworld();
+      if (!ow) return 0;
+      var it = ow.getAllEntities().iterator();
+      while (it.hasNext()) {
+        var e = it.next();
+        if (!e || !e.isAlive() || String(e.type) !== 'mca:female_villager') continue;
+        var vid = getVesselIdFromEntity(e);
+        if (vid && MCA_VESSEL_PROFILES[vid]) {
+          applyMcaVesselAppearance(server, e, vid);
+          healed++;
+        }
+      }
+    } catch (err) {
+      console.warn('[Abyssal] refreshLoadedVessels warning: ' + err);
+    }
+    return healed;
+  }
+
   global.AbyssalVessels = {
     ensureNearbyCanonicalNpcs: ensureNearbyCanonicalNpcs,
+    refreshLoadedVessels: refreshLoadedVessels,
     removeSleeperClone: removeSleeperClone,
     onDawnCleanup: onDawnCleanup,
     onPlayerDiedCheckOdaDuel: onPlayerDiedCheckOdaDuel,

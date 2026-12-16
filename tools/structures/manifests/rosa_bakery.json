@@ -1,0 +1,36 @@
+{
+  "structure_id": "abyssal:rosa_bakery",
+  "data_version": 3465,
+  "size": [
+    19,
+    22,
+    19
+  ],
+  "stats": {
+    "total_blocks": 3332,
+    "solid_blocks": 2344,
+    "air_blocks": 988,
+    "unique_states": 95,
+    "clipped_writes": 0
+  },
+  "anchors": {
+    "rosa": {
+      "x": 6,
+      "y": 5,
+      "z": 9,
+      "facing": "south"
+    },
+    "shrine_sereth": {
+      "x": 4,
+      "y": 5,
+      "z": 4
+    },
+    "entrance": {
+      "x": 13,
+      "y": 4,
+      "z": 17,
+      "facing": "north"
+    }
+  },
+  "ground_y": 3
+}

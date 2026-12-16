@@ -1,0 +1,57 @@
+{
+  "structure_id": "abyssal:oda_harbor",
+  "data_version": 3465,
+  "size": [
+    39,
+    30,
+    35
+  ],
+  "stats": {
+    "total_blocks": 6185,
+    "solid_blocks": 5219,
+    "air_blocks": 966,
+    "unique_states": 122,
+    "clipped_writes": 0
+  },
+  "anchors": {
+    "shrine_thalor": {
+      "x": 17,
+      "y": 7,
+      "z": 7,
+      "facing": "south",
+      "god": "thalor"
+    },
+    "pier_entry": {
+      "x": 10,
+      "y": 7,
+      "z": 14,
+      "facing": "south"
+    },
+    "oda": {
+      "x": 21,
+      "y": 8,
+      "z": 25,
+      "facing": "west"
+    },
+    "oda_bed": {
+      "x": 34,
+      "y": 9,
+      "z": 23,
+      "part": "head",
+      "foot": [
+        33,
+        9,
+        23
+      ],
+      "facing": "east"
+    },
+    "ship_deck": {
+      "x": 22,
+      "y": 8,
+      "z": 25,
+      "facing": "west"
+    }
+  },
+  "ground_y": 6,
+  "water_y": 5
+}

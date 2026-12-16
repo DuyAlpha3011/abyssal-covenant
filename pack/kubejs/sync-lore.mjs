@@ -13,6 +13,8 @@ const __dirname = path.dirname(__filename); // .../pack/kubejs
 const PACK_ROOT = path.resolve(__dirname, '..');
 const REPO_ROOT = path.resolve(PACK_ROOT, '..');
 const LORE_DATA_DIR = path.join(REPO_ROOT, 'design', 'lore-data');
+const MANIFESTS_DIR = path.join(REPO_ROOT, 'tools', 'structures', 'manifests');
+const STRUCTURES_DIR = path.join(__dirname, 'data', 'abyssal', 'structures');
 const OUT_DATA_DIR = path.join(__dirname, 'abyssal_data');
 const ADV_DIR = path.join(__dirname, 'data', 'abyssal', 'advancements');
 const ASSETS_DIR = path.join(__dirname, 'assets');
@@ -320,6 +322,23 @@ for (const fileName of DATA_FILES) {
     }
   }
 }
+
+// 3b. Merge tools/structures/manifests/*.json into abyssal_data/structure_manifests.json
+const mergedManifests = { version: '2.0.0', templates: {} };
+if (fs.existsSync(MANIFESTS_DIR)) {
+  for (const fname of fs.readdirSync(MANIFESTS_DIR)) {
+    if (!fname.endsWith('.json')) continue;
+    const m = readJsonIfExists(path.join(MANIFESTS_DIR, fname));
+    if (!m) continue;
+    const baseName = fname.replace(/\.json$/, '');
+    const tName = m.structure_id || m.name || m.template || baseName;
+    const cleanId = String(tName).replace(/^abyssal:/, '');
+    const hasNbt = fs.existsSync(path.join(STRUCTURES_DIR, `${cleanId}.nbt`));
+    mergedManifests.templates[cleanId] = { ...m, name: cleanId, has_nbt: hasNbt };
+  }
+}
+writeJsonNoBom(path.join(OUT_DATA_DIR, 'structure_manifests.json'), mergedManifests);
+syncedStatus.push(`structure_manifests.json: ${Object.keys(mergedManifests.templates).length} templates`);
 
 // 4. Generate Lang files: abyssal (vi_vn & en_us) + 8 boss namespaces
 const abyssalVi = {

@@ -1,0 +1,42 @@
+{
+  "structure_id": "abyssal:core_sanctum",
+  "data_version": 3465,
+  "size": [
+    29,
+    19,
+    29
+  ],
+  "stats": {
+    "total_blocks": 9271,
+    "solid_blocks": 4746,
+    "air_blocks": 4525,
+    "unique_states": 42,
+    "clipped_writes": 0
+  },
+  "anchors": {
+    "machine_core": {
+      "x": 14,
+      "y": 3,
+      "z": 14
+    },
+    "ledger_table": {
+      "x": 9,
+      "y": 4,
+      "z": 17,
+      "facing": "east"
+    },
+    "eighth_axle": {
+      "x": 19,
+      "y": 4,
+      "z": 17,
+      "facing": "west"
+    },
+    "spawn": {
+      "x": 14,
+      "y": 4,
+      "z": 21,
+      "facing": "north"
+    }
+  },
+  "ground_y": 3
+}

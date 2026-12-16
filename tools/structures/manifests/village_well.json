@@ -1,0 +1,35 @@
+{
+  "structure_id": "abyssal:village_well",
+  "data_version": 3465,
+  "size": [
+    11,
+    48,
+    11
+  ],
+  "stats": {
+    "total_blocks": 1627,
+    "solid_blocks": 1174,
+    "air_blocks": 453,
+    "unique_states": 76,
+    "clipped_writes": 0
+  },
+  "anchors": {
+    "well_top": {
+      "x": 5,
+      "y": 39,
+      "z": 5
+    },
+    "well_bottom": {
+      "x": 5,
+      "y": 2,
+      "z": 5
+    },
+    "entrance": {
+      "x": 5,
+      "y": 38,
+      "z": 9,
+      "facing": "north"
+    }
+  },
+  "ground_y": 37
+}
